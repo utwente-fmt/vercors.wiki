@@ -22,7 +22,7 @@ assert |seq<int> { 1, 2, 3, 4 }| == 4;
 ```
 
 #### Concatenation
-Two sequences `s1` and `s2` of the same type can be _concatenated_ using the plus operator: `s1 + s2`. For example in PVL one may verify:
+Two sequences `s1` and `s2` of the same type can be _concatenated_ by using the plus operator: `s1 + s2`. For example in PVL one may verify:
 
 ```java
 seq<int> s1 = seq<int> { 1, 2 };
