@@ -1,0 +1,17 @@
+This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. In particular, it elaborates on design choices and gives implementation details.
+
+#### Syntax highlighting
+
+VerCors provides syntax highlighting support for PVL in TextMate 2 (MacOS X) and Sublime Text (Linux and Windows) as a TextMate Bundle. The bundle is located at `./util/VercorsPVL.tmbundle`. On MacOS X for TextMate 2 one can simply double click the `.tmbundle` file to install it. Sublime Tex requires you to copy the bundle content to some directory:
+
+1. In Sublime Text, click on the `Preferences > Browse Packages…` menu.
+2. Create a new directory and name it `VercorsPVL`.
+3. Move the contents of `VercorsPVL.tmbundle` (that is, the `./Syntaxes` directory) into the directory you just created.
+4. Restart Sublime Text.
+
+## Language features
+
+### Postfix operators
+PVL has support for the postfix incremental and decremental operators, which are `x++` and `x--`. However, these two constructs are implemented as statements rather than expressions; they are simply syntactic sugar for `x = x + 1` and `x := x - 1`, respectively. Currently, VerCors does not support expressions with side-effects, and an expression `x++` (actually, `x = x + 1` is also considered an expression in Java) would have the side-effect of updating `x`. For this reason, the prefix versions, `++x` and `--x`, are also not implemented (and implementing them as statements gives the same reduction as with `x++` and `x--`).
+
+Implementing support for expressions with side-effects is mostly an engineering effort, not so much a theoretical problem. One could simply transform Java programs that use expressions with side-effects to equivalent programs without such expressions (as a pre-processing step in VerCors). This could perhaps be done as a Master's project.
