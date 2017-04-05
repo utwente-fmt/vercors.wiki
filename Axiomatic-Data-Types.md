@@ -10,6 +10,7 @@ The notation `bag<T> { }` is used to denote an _empty bag_ of type `T`. Given a 
 ```java
 bag<int> b = bag<int> { 1, 1, 2, 4 };
 assert |b| == 4;
+assert |bag<int> { 7, 8 }| == 2;
 ```
 
 ## Option Types
