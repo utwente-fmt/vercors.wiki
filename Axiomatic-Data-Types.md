@@ -13,6 +13,16 @@ assert |b| == 4;
 assert |bag<int> { 7, 8 }| == 2;
 ```
 
+#### Bag multiplicity
+Given an integer bag `b`, the notation `2 in b` can be used to test whether `2` occurs in `b` (similar to testing for set membership, see also the section on Sets). However, bags may contain duplicate elements. Therefore, `2 in b` does not give a boolean value (like with set membership), but instead yields an integer value denoting the number of occurrences of `2` in `b`. In other words, `2 in b` denotes the _multiplicity_ of `2` in `b`. For example, one may verify:
+```java
+bag<int> b = bag<int> { 1, 2, 2, 2, 4 };
+assert (2 in b) == 3;
+assert (1 in b) == 1;
+assert (3 in b) == 0;
+```
+
+
 ## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
 ```java
