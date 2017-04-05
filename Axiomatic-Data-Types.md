@@ -6,6 +6,12 @@ The notation `bag<T>` is used by VerCors to denote the type of _bags_ with eleme
 bag<int> b = bag<int> { 1, 1, 2, 4 };
 ```
 
+The notation `bag<T> { }` is used to denote an _empty bag_ of type `T`. Given a bag `b`, the notation `|b|` is used to denote the _length_ of `b` (that is, the number of elements in `b`). For example, one could verify:
+```java
+bag<int> b = bag<int> { 1, 1, 2, 4 };
+assert |b| == 4;
+```
+
 ## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
 ```java
