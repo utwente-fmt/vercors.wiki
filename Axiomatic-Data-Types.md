@@ -44,6 +44,8 @@ assert b1 - b2 == bag<int> { 1, 2 };
 #### Future enhancements
 Given a bag `b`, VerCors currently does not support shorthand notations for adding or removing elements from `b`, like `b += 3` and `b -= 2`. In essence, the notation `b += 3` can be rewritten to `b += bag<int> { 3 }` (by inferring the bag type, in this case `int`), which can in turn be defined as shorthand for `b = b + bag<int> { 3 }`. The same reduction pattern would apply for `-=`.
 
+We could introduce the notation `v member b` as a shorthand for `(v in b) > 0`, thereby returning a boolean result. We may even reuse the notation `v in b` for this, perhaps depending on the context.
+
 ## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
 ```java
