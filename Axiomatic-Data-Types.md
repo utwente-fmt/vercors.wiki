@@ -22,6 +22,16 @@ assert (1 in b) == 1;
 assert (3 in b) == 0;
 ```
 
+#### Bag union
+Given two bags `b1` and `b2` of the same type, the _union_ of `b1` and `b2` is written `b1 + b2`. For example:
+```java
+bag<int> b1 = bag<int> { 1, 2 };
+bag<int> b2 = bag<int> { 2, 3 };
+assert |b1 + b2| == 4;
+assert (1 in b1 + b2) == 1;
+assert (2 in b1 + b2) == 2;
+```
+
 
 ## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
