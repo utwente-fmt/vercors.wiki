@@ -28,6 +28,7 @@ Given two bags `b1` and `b2` of the same type, the _union_ of `b1` and `b2` is w
 bag<int> b1 = bag<int> { 1, 2 };
 bag<int> b2 = bag<int> { 2, 3 };
 assert |b1 + b2| == 4;
+assert b1 + b2 == bag<int> { 1, 2, 2, 3 };
 assert (1 in b1 + b2) == 1;
 assert (2 in b1 + b2) == 2;
 ```
