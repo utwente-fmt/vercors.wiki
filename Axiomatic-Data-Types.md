@@ -1,6 +1,6 @@
 This page discusses the axiomatic data types (ADTs) that are supported by VerCors. Some of these ADTs like sequences and sets are natively supported by the Viper toolset, the main back-end of VerCors. ADTs that are not natively supported, like matrices, vectors, and option types, are specified as _domains_ in the `config/prelude.sil` file (specified in the Silver language). During the translation steps in VerCors, the `SilverClassReduction` class includes all domains that are needed to verify the input program.
 
-## Option types
+## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
 ```java
 option<int> field1 = None;
