@@ -7,7 +7,7 @@ option<int> field1 = None;
 option<int> field2 = Some(3);
 ```
 
-Axioms are provided so that `None != Some(e)` for every element `e`, and `Some(e1) == Some(e1)` only if `e1 == e2` for every `e1` and `e2`.
+Axioms are provided so that `None != Some(e)` for every element `e`, and for every `e1` and `e2` we have `Some(e1) == Some(e1)` only if `e1 == e2`.
 
 ## Sequences
 
