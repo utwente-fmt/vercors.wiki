@@ -34,7 +34,7 @@ assert (2 in b1 + b2) == 2;
 ```
 
 #### Bag difference
-Given two bags `b1` and `b2` of the same type, the _bag difference_ (i.e. the relative complement) of `b1` and `b2` is written `b1 - b2`. In other words, `b1 - b2` denotes the set `b1` where all elements occurring in `b2` removed (of course by keeping multiple occurrences of elements into account). For instance:
+Given two bags `b1` and `b2` of the same type, the _bag difference_ (i.e. the relative complement) of `b1` and `b2` is written `b1 - b2`. In other words, `b1 - b2` denotes the set `b1` with all elements occurring in `b2` removed (of course by keeping multiple occurrences of elements into account). For instance:
 ```java
 bag<int> b1 = bag<int> { 1, 2, 2, 3 };
 bag<int> b2 = bag<int> { 2, 3 };
