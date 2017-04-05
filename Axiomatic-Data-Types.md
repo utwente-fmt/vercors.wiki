@@ -7,13 +7,14 @@ option<int> field1 = None;
 option<int> field2 = Some(3);
 ```
 
+Axioms are provided so that `None != Some(e)` for every element `e`, and `Some(e1) == Some(e1)` only if `e1 == e2` for every `e1` and `e2`.
+
 ## Sequences
 
 VerCors uses the notation `seq<T>` to denote sequence types: the type of sequences with elements of type `T`. Sequences  represent ordered lists and are immutable; once created they cannot be altered.
 
 #### Construction
 Sequences of type `T` can be constructed using the notation `seq<T> { E_0, ..., E_n }`, where `E_i` is of type `T` for every `i`. For example, `seq<int> { 1, 2, 3 }` is the _constant sequence_ of three elements: 1, 2, and 3. In PVL this sequence can be constructed by writing:
-
 ```java
 seq<int> s = seq<int> { 1, 2, 3 };
 ```
@@ -21,7 +22,6 @@ seq<int> s = seq<int> { 1, 2, 3 };
 Naturally, the notation `seq<T> { }` is used to construct an _empty sequence_ of type `T`. 
 
 Two sequences `s1` and `s2` are _equal_ if they are of equal length and if their elements are equal pair-wise. To test for this the standard operator for equality `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of a sequence `s`. In PVL one could for example verify:
-
 ```java
 seq<int> s = seq<int> { 1, 2, 3 };
 assert |s| == 3;
@@ -30,7 +30,6 @@ assert |seq<int> { 1, 2, 3, 4 }| == 4;
 
 #### Concatenation
 Two sequences `s1` and `s2` of the same type can be _concatenated_ by using the plus operator: `s1 + s2`. For example in PVL one may verify:
-
 ```java
 seq<int> s1 = seq<int> { 1, 2 };
 seq<int> s2 = seq<int> { 3, 4 };
@@ -41,7 +40,6 @@ Axioms are provided to make sequence concatenation associative, `s1 + (s2 + s3) 
 
 #### Head-tail notation
 VerCors has built-in functions for obtaining the _head_ and _tail_ of a sequence, which are named `head` and `tail`. The `head(s)` function simply gives the first element of `s`, provided that such an element exists, and `tail(s)` gives the tail sequence of `s`. For example:
-
 ```java
 seq<int> s = seq<int> { 1, 2, 3 };
 assert head(s) == 1;
@@ -49,7 +47,6 @@ assert tail(s) == seq<int> { 2, 3 };
 ```
 
 The head of an empty sequence is undefined. The tail of an empty sequence is empty:
-
 ```java
 seq<int> s = seq<int> { };
 assert tail(s) == seq<int> { };
