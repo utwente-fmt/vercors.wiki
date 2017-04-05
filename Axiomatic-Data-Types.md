@@ -1,5 +1,11 @@
 This page discusses the axiomatic data types (ADTs) that are supported by VerCors. Some of these ADTs like sequences and sets are natively supported by the Viper toolset, the main back-end of VerCors. ADTs that are not natively supported, like matrices, vectors, and option types, are specified as _domains_ in the `config/prelude.sil` file (specified in the Silver language). During the translation steps in VerCors, the `SilverClassReduction` class includes all domains that are needed to verify the input program.
 
+## Bags
+The notation `bag<T>` is used by VerCors to denote the type of _bags_ with elements of type `T`. Bags are very similar to sets, in fact they are _multi-sets_, which means that bags allow duplicate elements. For instance, unlike ordinary sets the multi-set `{1,1,2,4}` is not equal to `{1,2,4}`. An integer bag can be declared in VerCors using the following syntax:
+```java
+bag<int> b = bag<int> { 1, 1, 2, 4 };
+```
+
 ## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
 ```java
