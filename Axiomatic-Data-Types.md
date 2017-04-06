@@ -23,7 +23,7 @@ assert (3 in b) == 0;
 ```
 
 #### Bag union
-Given two bags `b1` and `b2` of the same type, the _union_ of `b1` and `b2` is written `b1 + b2`. For example:
+Given two bags `bag<T> b1` and `bag<T> b2` of the same type `T`, the _union_ of `b1` and `b2` is written `b1 + b2` and denotes the bag containing all elements of `b1` and `b2` (and thereby allowing duplicates). For example:
 ```java
 bag<int> b1 = bag<int> { 1, 2 };
 bag<int> b2 = bag<int> { 2, 3 };
@@ -121,7 +121,7 @@ assert set<int> { 1, 2, 3 } == set<int> { 3, 2, 1 };
 ```
 
 #### Set membership
-The union of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1+s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
+The union of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1 + s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
 ```java
 set<int> s1 = set<int> { 1, 2 };
 set<int> s2 = set<int> { 2, 3 };
