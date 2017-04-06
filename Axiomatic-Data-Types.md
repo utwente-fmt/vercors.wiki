@@ -109,12 +109,20 @@ Another enhancement would be an append operator `::`, so that `2 :: s` would be 
 Like in Dafny we could give support for the _membership operators_ `in` and `!in`, so that `v in s` equals `true` only if `v` is contained in `s` (and likewise `v !in s` only if `!(v in s)`).
 
 ## Sets
-The notation `set<T>` is used by VerCors to denote the type of _sets_ with elements of type `T`. Sets are immutable, orderless (the elements are not ordered), and do not allow duplicates (the sets `{1,1,2}` and `{1,2}` are equal). As an example, a set of integers can be declared as follows:
+The notation `set<T>` is used by VerCors to denote the type of _sets_ with elements of type `T`. Sets are immutable, orderless (meaning that the elements are not ordered), and do not allow duplicates (the sets `{1,1,2}` and `{1,2}` are equivalent). As an example, a set of integers can be declared as follows:
 ```java
 set<int> s = set<int> { 1, 2, 3 };
 ```
 
-The empty set of type `T` is denoted `set<T> { }`, the singleton set is denoted `set<T> { e }` (with `e` of type `T`), et cetera. As said before, sets do not permit duplicate elements:
+The _empty set_ of type `T` is denoted `set<T> { }`, the _singleton set_ is denoted `set<T> { e }` (with `e` of type `T`), et cetera. As said before, sets do not permit duplicate elements:
 ```java
 assert set<int> { 1, 1, 2, 3 } == set<int> { 1, 2, 3 };
+```
+
+#### Set membership
+The union of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1+s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
+```java
+set<int> s1 = set<int> { 1, 2 };
+set<int> s2 = set<int> { 2, 3 };
+assert s1 + s2 == set<int> { 1, 2, 3 };
 ```
