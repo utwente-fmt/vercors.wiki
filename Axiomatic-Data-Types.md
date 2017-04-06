@@ -1,7 +1,7 @@
 This page discusses the axiomatic data types (ADTs) that are supported by VerCors. Some of these ADTs like sequences and sets are natively supported by the Viper toolset, the main back-end of VerCors. ADTs that are not natively supported, like matrices, vectors, and option types, are specified as _domains_ in the `config/prelude.sil` file (specified in the Silver language). During the translation steps in VerCors, the `SilverClassReduction` class includes all domains that are needed to verify the input program.
 
 ## Bags
-The notation `bag<T>` is used by VerCors to denote the type of _bags_ with elements of type `T`. Bags are very similar to sets, in fact they are _multi-sets_, which means that bags allow duplicate elements. For instance, unlike ordinary sets the multi-set `{1,1,2,4}` is not equal to `{1,2,4}`. An integer bag can be declared in VerCors using the following syntax:
+The notation `bag<T>` is used by VerCors to denote the type of _bags_ with elements of type `T`. Bags are immutable and similar to sets; in fact they are _multi-sets_, meaning that bags permit duplicate elements. For instance, unlike ordinary sets the multi-set `{1,1,2,4}` is not equal to `{1,2,4}`. An integer bag can be declared in VerCors using the following syntax:
 ```java
 bag<int> b = bag<int> { 1, 1, 2, 4 };
 ```
@@ -107,3 +107,14 @@ VerCors does not yet permit indexed-based notations for sequences like in Dafny.
 Another enhancement would be an append operator `::`, so that `2 :: s` would be equal to `seq<int> { 2 } + s`. Then `head(2 :: s) == 2` and `tail(2 :: s) == s`. Providing support for `::` does not seem that hard, merely a matter of syntactic transformation.
 
 Like in Dafny we could give support for the _membership operators_ `in` and `!in`, so that `v in s` equals `true` only if `v` is contained in `s` (and likewise `v !in s` only if `!(v in s)`).
+
+## Sets
+The notation `set<T>` is used by VerCors to denote the type of _sets_ with elements of type `T`. Sets are immutable, orderless (the elements are not ordered), and do not allow duplicates (the sets `{1,1,2}` and `{1,2}` are equal). As an example, a set of integers can be declared as follows:
+```java
+set<int> s = set<int> { 1, 2, 3 };
+```
+
+The empty set of type `T` is denoted `set<T> { }`, the singleton set is denoted `set<T> { e }` (with `e` of type `T`), et cetera. As said before, sets do not permit duplicate elements:
+```java
+assert set<int> { 1, 1, 2, 3 } == set<int> { 1, 2, 3 };
+```
