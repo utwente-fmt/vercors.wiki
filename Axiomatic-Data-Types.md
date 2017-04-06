@@ -114,9 +114,10 @@ The notation `set<T>` is used by VerCors to denote the type of _sets_ with eleme
 set<int> s = set<int> { 1, 2, 3 };
 ```
 
-The _empty set_ of type `T` is denoted `set<T> { }`, the _singleton set_ is denoted `set<T> { e }` (with `e` of type `T`), et cetera. As said before, sets do not permit duplicate elements:
+The _empty set_ of type `T` is denoted `set<T> { }`, the _singleton set_ is denoted `set<T> { e }` (with `e` of type `T`), et cetera. As said before, sets do not permit duplicate elements and are orderless:
 ```java
 assert set<int> { 1, 1, 2, 3 } == set<int> { 1, 2, 3 };
+assert set<int> { 1, 2, 3 } == set<int> { 3, 2, 1 };
 ```
 
 #### Set membership
