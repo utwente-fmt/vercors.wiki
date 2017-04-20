@@ -67,7 +67,7 @@ seq<int> s = seq<int> { 1, 2, 3 };
 
 Naturally, the notation `seq<T> { }` is used to construct an _empty sequence_ of type `T`. 
 
-Two sequences `s1` and `s2` are _equal_ if they are of equal length and if their elements are equal pair-wise. To test for this the standard operator for equality `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of a sequence `s`. In PVL one could for example verify:
+Two sequences `s1` and `s2` are _equal_ if they are of equal length and type and if their elements are equal pair-wise. To test for equality the equality operator `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of the sequence `s`. In PVL one may for example verify:
 ```java
 seq<int> s = seq<int> { 1, 2, 3 };
 assert |s| == 3;
@@ -75,7 +75,7 @@ assert |seq<int> { 1, 2, 3, 4 }| == 4;
 ```
 
 #### Concatenation
-Two sequences `s1` and `s2` of the same type can be _concatenated_ by using the plus operator: `s1 + s2`. For example in PVL one may verify:
+Two sequences `seq<T> s1` and `seq<T> s2` of the same type `T` can be _concatenated_ by using the plus operator: `s1 + s2`. For example in PVL one may verify:
 ```java
 seq<int> s1 = seq<int> { 1, 2 };
 seq<int> s2 = seq<int> { 3, 4 };
@@ -121,7 +121,7 @@ assert set<int> { 1, 2, 3 } == set<int> { 3, 2, 1 };
 ```
 
 #### Set membership
-The union of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1 + s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
+The _union_ of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1 + s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
 ```java
 set<int> s1 = set<int> { 1, 2 };
 set<int> s2 = set<int> { 2, 3 };
