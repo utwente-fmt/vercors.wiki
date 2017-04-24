@@ -154,3 +154,5 @@ assert s1 * s2 == set<int> { 2, 3 };
 
 #### Future enhancements
 We do not have a _subset_ notation yet. For example, given two sets `s1` and `s2` of equal type, VerCors might be extended with the notation `s1 <= s2` to test whether `s1` is a subset of `s2`. In the same way, `s1 < s2` might be used as notation for _strict subset_ testing.
+
+Another nice extension would be a notation for _set comprehension_. For example, the notation `set<int> { n | n >= 0 }` might denote the set of all non-negative integers. 
