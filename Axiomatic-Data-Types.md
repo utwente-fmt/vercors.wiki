@@ -120,6 +120,14 @@ assert set<int> { 1, 1, 2, 3 } == set<int> { 1, 2, 3 };
 assert set<int> { 1, 2, 3 } == set<int> { 3, 2, 1 };
 ```
 
+#### Set membership
+Given a set `set<T> s` of type `T` and an element `T e` (an element `e` of type `T`), we may test whether `e` is a _member_ of `s` by writing `(e in s)`. The `in` operation yields a Boolean result when applied to sets, indicating whether the given element (e.g. `e`) occurs in the specified set (e.g. `s`). For example:
+```java
+set<int> s = set<int> { 1, 2, 3 };
+assert (2 in s);
+assert !(8 in s);
+```
+
 #### Set union
 The _union_ of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1 + s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
 ```java
