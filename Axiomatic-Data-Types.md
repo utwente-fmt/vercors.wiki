@@ -65,9 +65,9 @@ Sequences of type `T` can be constructed using the notation `seq<T> { E_0, ..., 
 seq<int> s = seq<int> { 1, 2, 3 };
 ```
 
-Naturally, the notation `seq<T> { }` is used to construct an _empty sequence_ of type `T`. 
+Naturally, the notation `seq<T> { }` is used to denote the _empty sequence_ of type `T`. 
 
-Two sequences `s1` and `s2` are _equal_ if they are of equal length and type and if their elements are equal pair-wise. To test for equality the equality operator `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of the sequence `s`. In PVL one may for example verify:
+Two sequences `s1` and `s2` are _equal_ if they are: of equal length, of equal type, and if their elements are equal pair-wise. To test for equality the standard operator for equality `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of the sequence `s`. In PVL one may for example verify:
 ```java
 seq<int> s = seq<int> { 1, 2, 3 };
 assert |s| == 3;
