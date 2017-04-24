@@ -143,3 +143,11 @@ set<int> s1 = set<int> { 1, 2, 3, 4 };
 set<int> s2 = set<int> { 2, 3, 5 };
 assert s1 - s2 == set<int> { 1, 4 };
 ```
+
+#### Set intersection
+Given two sets `set<T> s1` and `set<T> s2` of the same type `T`, the _intersection_ of `s1` and `s2` is written `s1 * s2` and denotes the set containing all elements that are in both `s1` and `s2`. For example:
+```java
+set<int> s1 = set<int> { 1, 2, 3 };
+set<int> s2 = set<int> { 2, 3, 4 };
+assert s1 * s2 == set<int> { 2, 3 };
+```
