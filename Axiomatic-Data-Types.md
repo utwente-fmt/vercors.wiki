@@ -41,6 +41,15 @@ bag<int> b2 = bag<int> { 2, 3 };
 assert b1 - b2 == bag<int> { 1, 2 };
 ```
 
+#### Bag intersection
+Given two bags `bag<T> b1` and `bag<T> b2` of equal type `T`, the _intersection_ of `b1` and `b2` is written `b1 * b2` and denotes the bag containing all elements that occur both in `b1` and `b2` and thereby keeping multiplicity into account (unlike ordinary set intersection). As an example, one may verify the following program:
+```java
+bag<int> b1 = bag<int> { 1, 2, 2, 3 };
+bag<int> b2 = bag<int> { 1, 2, 4 };
+assert b1 * b2 == bag<int> { 1, 2 };
+assert b1 * bag<int> { 2, 2, 4 } == bag<int> { 2, 2 };
+```
+
 #### Future enhancements
 Given a bag `b`, VerCors currently does not support shorthand notations for adding or removing elements from `b`, like `b += 3` and `b -= 2`. In essence, the notation `b += 3` can be rewritten to `b += bag<int> { 3 }` (by inferring the bag type, in this case `int`), which can in turn be defined as shorthand for `b = b + bag<int> { 3 }`. The same reduction pattern would apply for `-=`.
 
