@@ -11,7 +11,7 @@ VerCors provides syntax highlighting support for PVL in TextMate 2 (MacOS X) and
 
 ## Language features
 
-### Postfix operators
+#### Prefix and postfix operators
 PVL has support for the postfix incremental and decremental operators, which are `x++` and `x--`. However, these two constructs are implemented as statements rather than expressions; they are simply syntactic sugar for `x = x + 1` and `x := x - 1`, respectively. Currently, VerCors does not support expressions with side-effects, and an expression `x++` (actually, `x = x + 1` is also considered an expression in Java) would have the side-effect of updating `x`. For this reason, the prefix versions, `++x` and `--x`, are also not implemented (and implementing them as statements gives the same reduction as with `x++` and `x--`).
 
 Implementing support for expressions with side-effects is mostly an engineering effort, not so much a theoretical problem. One could simply transform Java programs that use expressions with side-effects to equivalent programs without such expressions (as a pre-processing step in VerCors). This could perhaps be done as a Master's project.
