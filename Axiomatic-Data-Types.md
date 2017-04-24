@@ -55,6 +55,9 @@ Given a bag `b`, VerCors currently does not support shorthand notations for addi
 
 We could introduce the notation `v member b` as a shorthand for `(v in b) > 0`, thereby returning a boolean result. We may even reuse the notation `v in b` for this, perhaps depending on the context.
 
+## Maps
+VerCors does not have support for maps yet. As a future enhancement we may implement support for maps, for example using the notation `map<T,U> m`, where `T` denotes the type of all _keys_ of `m` (i.e. the type of the _domain_ of `m`) and `U` denotes the type of the _values_ of `m` (i.e. the codomain type). 
+
 ## Option Types
 The notation `option<T>` is used to denote the _option data type_: the type that extends the given type `T` with an extra element named `None`. More specifically, elements of type `option<T>` are either `None` or `Some(e)`, where `e` is of type `T`. For example, the option integer type can be declared in VerCors using the following notation:
 ```java
