@@ -127,3 +127,11 @@ set<int> s1 = set<int> { 1, 2 };
 set<int> s2 = set<int> { 2, 3 };
 assert s1 + s2 == set<int> { 1, 2, 3 };
 ```
+
+#### Set difference
+Given two sets `set<T> s1` and `set<T> s2` of the same type `T`, the _set difference_ of `s1` and `s2` is written `s1 - s2` and denotes the set of all elements that are in `s1` but not in `s2`. A simple verification example is given below.
+```java
+set<int> s1 = set<int> { 1, 2, 3, 4 };
+set<int> s2 = set<int> { 2, 3, 5 };
+assert s1 - s2 == set<int> { 1, 4 };
+```
