@@ -120,7 +120,7 @@ assert set<int> { 1, 1, 2, 3 } == set<int> { 1, 2, 3 };
 assert set<int> { 1, 2, 3 } == set<int> { 3, 2, 1 };
 ```
 
-#### Set membership
+#### Set union
 The _union_ of two sets `set<T> s1` and `set<T> s2` of the same type `T` is written `s1 + s2` and denotes the set containing all elements of both `s1` and `s2` (that is, without duplicates). For example:
 ```java
 set<int> s1 = set<int> { 1, 2 };
