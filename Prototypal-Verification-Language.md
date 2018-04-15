@@ -9,6 +9,8 @@ VerCors provides syntax highlighting support for PVL in TextMate 2 (MacOS X) and
 3. Move the contents of `VercorsPVL.tmbundle` (that is, the `./Syntaxes` directory) into the directory you just created.
 4. Restart Sublime Text.
 
+Apparently, Visual Studio Code (VS Code) also has support for TextMate bundles to do syntax highlighting (VS Code runs on Windows, Linux and OSX). Click [here](https://code.visualstudio.com/docs/extensions/themes-snippets-colorizers) for instruction on how to install this (I have not tested this however).
+
 ## Language features
 
 #### Prefix and postfix operators
