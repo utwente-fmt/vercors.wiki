@@ -114,7 +114,7 @@ assert tail(s) == seq<int> { };
 
 There is currently no alternative notation to construct sequences from elements, like `[1,2,3]`, but this would be a nice enhancement. 
 
-VerCors does not yet permit indexed-based notations for sequences like in Dafny. For example, `s[1]` might denote the second element of `s`. Furthermore a slicing notation might be introduced, e.g. `s[2..]` could denote the subsequence of `s` starting from index 2. 
+VerCors does not yet permit indexed-based notations for sequences (like in e.g. Dafny). For example, `s[1]` might denote the second element of `s`. Furthermore a slicing notation might be introduced, e.g. `s[2..]` could denote the subsequence of `s` starting from index 2. The Viper toolset currently supports these notations.
 
 Another enhancement would be an append operator `::`, so that `2 :: s` would be equal to `seq<int> { 2 } + s`. Then `head(2 :: s) == 2` and `tail(2 :: s) == s`. Providing support for `::` does not seem that hard, merely a matter of syntactic transformation.
 
