@@ -1,10 +1,10 @@
 This document gives instructions on how to configure and use VerCors.
 
 ## Configuring VerCors for Eclipse
-First make sure that VerCors has been installed according to the instructions given on the main Git page, and that (the latest version of) Eclipse has been installed. Then do the following:
+First make sure that Eclipse is installed. These installation instructions have been tested with Oxygen, release version 4.7.3a. Also make sure that VerCors has been installed according to the instructions given on the main Git page. Then do the following:
 
 1. Install the Scala IDE plugin for Eclipse. Download- and installation instructions can be found [here](http://scala-ide.org/download/current.html). After providing the installation/update site in Eclipse, make sure that _all_ the suggested options are selected for installation.
 2. Perform a command-line build of VerCors: open a terminal, change the directory to the root directory of VerCors and do `ant clean`, followed by `ant`. Please check for build errors afterwards; the build was probably unsuccessful if you see any errors, even though Ant may still give the verdict "_build successful_".
 3. In Eclipse, create a new Java project (_File > New > Java Project_) with project name "HRE", and instead of using the default location, click "_Browse..._" and select the "./hre" subdirectory of your VerCors build.
-4. Create another new Java project with project name "Viper API", and instead of using the default location, click "_Browse..._" and select the "./viper/viper-api" subdirectory of your VerCors build.
-4. Create another Java project with project name "VCT main", and instead of using the default location, click "_Browse..._" and select the "./vercors" subdirectory of your VerCors build.
+4. Create another new Java project with project name "Viper API" and instead of using the default location, click "_Browse..._" and select the "./viper/viper-api" subdirectory of your VerCors build.
+4. Create another Java project with project name "VCT main" and instead of using the default location, click "_Browse..._" and select the "./vercors" subdirectory of your VerCors build. In addition, add the projects "HRE" and "Viper API" as dependencies to "VCT main". To do this, go to the properties of the VCT main project, then to "_Java Build Path_" and then add the two projects under the "_Projects_" tab.
