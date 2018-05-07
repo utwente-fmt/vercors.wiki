@@ -7,5 +7,6 @@ First make sure that Eclipse is installed. The installation instructions describ
 2. Perform a command-line build of VerCors: open a terminal, change the directory to the root directory of VerCors and do `ant clean`, followed by `ant`. Please check for build errors afterwards; the build was probably unsuccessful if you see any errors, even though Ant may still give the verdict "_build successful_".
 3. In Eclipse, create a new Java project (_File > New > Java Project_) with project name "HRE", and instead of using the default location, click "_Browse..._" and select the "./hre" subdirectory of your VerCors build.
 4. Create another new Java project with project name "Viper API" and instead of using the default location, click "_Browse..._" and select the "./viper/viper-api" subdirectory of your VerCors build.
-5. Create another Java project with project name "VCT main" and instead of using the default location, click "_Browse..._" and select the "./vercors" subdirectory of your VerCors build.
-6. Add the projects "HRE" and "Viper API" as dependencies to the "VCT main" project. To do this, go to the properties of the "VCT main" project, then to "_Java Build Path_" and then add the two projects under the "_Projects_" tab. 
+5. Create another Java project with project name "VCT parsers" and select the "./parsers" subdirectory of your VerCors build as its location.
+6. Create another Java project with project name "VCT main" and select the "./vercors" subdirectory of your VerCors build.
+7. Add the projects "HRE", "Viper API" and "VCT parsers" as dependencies to the "VCT main" project. To do this, go to the properties of the "VCT main" project, then to "_Java Build Path_" and then add the three projects under the "_Projects_" tab. 
