@@ -1,7 +1,7 @@
 This document gives instructions on how to configure and use VerCors.
 
 ## Configuring VerCors for Eclipse
-First make sure that Eclipse is installed. These installation instructions have been tested with Oxygen, release version 4.7.3a (April 2018). Also make sure that VerCors has been installed according to the instructions given on the main Git page. Then do the following:
+First make sure that Eclipse is installed. The installation instructions described below have been tested with Oxygen, release version 4.7.3a (April 2018). Also make sure that VerCors has been installed according to the instructions given on the main Git page. Then do the following:
 
 1. Install the Scala IDE plugin for Eclipse. Download- and installation instructions can be found [here](http://scala-ide.org/download/current.html). After providing the installation/update site in Eclipse, make sure that _all_ the suggested options are selected for installation.
 2. Perform a command-line build of VerCors: open a terminal, change the directory to the root directory of VerCors and do `ant clean`, followed by `ant`. Please check for build errors afterwards; the build was probably unsuccessful if you see any errors, even though Ant may still give the verdict "_build successful_".
