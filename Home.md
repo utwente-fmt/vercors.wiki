@@ -14,3 +14,5 @@ First make sure that Eclipse is installed. The installation instructions describ
 After performing these steps, Eclipse should _not_ give you any errors on any of the four new projects you just created. We will now continue to configure the Viper modules in Eclipse:
 
 8. In Eclipse, create a new Scala project (_File > New > Project... > Scala Wizards > Scala Project_) with project name "Silver", and instead of using the default location, click "_Browse..._" and select the "./viper/silver" subdirectory of your VerCors build.
+9. Create a new Scala project with project name "Silicon" and choose the "./viper/silicon" subdirectory of your VerCors build as its location.
+10. Create a new Scala project with project name "Carbon" and choose the "./viper/carbon" subdirectory of your VerCors build.
