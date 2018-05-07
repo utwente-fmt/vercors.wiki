@@ -11,6 +11,6 @@ First make sure that Eclipse is installed. The installation instructions describ
 6. Create another Java project with project name "VCT main" and select the "./vercors" subdirectory of your VerCors build.
 7. Add the projects "HRE", "Viper API" and "VCT parsers" as dependencies to the "VCT main" project. To do this, go to the properties of the "VCT main" project, then to "_Java Build Path_" and then add the three projects under the "_Projects_" tab.
 
-After performing these steps, Eclipse should _not_ give you any errors on any of the four new projects you just created. We will now continue to configure the Viper modules in Eclipse (notice that these are Scala projects):
+After performing these steps, Eclipse should _not_ give you any errors on any of the four new projects you just created. We will now continue to configure the Viper modules in Eclipse:
 
 8. In Eclipse, create a new Scala project (_File > New > Project... > Scala Wizards > Scala Project_) with project name "Silver", and instead of using the default location, click "_Browse..._" and select the "./viper/silver" subdirectory of your VerCors build.
