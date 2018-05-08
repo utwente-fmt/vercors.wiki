@@ -8,10 +8,10 @@ First make sure that Eclipse is installed. The installation instructions describ
 3. In Eclipse, create a new Java project (_File > New > Java Project_) with project name "HRE", and instead of using the default location, click "_Browse..._" and select the "./hre" subdirectory of your VerCors build.
 4. Create another new Java project with project name "Viper API" and instead of using the default location, click "_Browse..._" and select the "./viper/viper-api" subdirectory of your VerCors build.
 5. Create another Java project with project name "VCT parsers" and select the "./parsers" subdirectory of your VerCors build as its location.
-6. Create another Java project with project name "VCT main" and select the "./vercors" subdirectory of your VerCors build.
+6. Create another Java project with project name "VCT main" and select the "./vercors" subdirectory of your VerCors build. After creating the project, add a Scala-nature to the project: Right-click on the "VCT main" project, then "_Configure > Add Scala Nature_". If Eclipse complains about incompatible Scala versions, try to change the version of the Scala nature and see if that resolves the incompatibility errors.
 7. Add the projects "HRE", "Viper API" and "VCT parsers" as dependencies to the "VCT main" project. To do this, go to the properties of the "VCT main" project, then to "_Java Build Path_" and then add the three projects under the "_Projects_" tab.
 
-After performing these steps, Eclipse should _not_ give you any errors on any of the four new projects you just created. We will now continue to configure the Viper modules in Eclipse:
+Now try to rebuild VerCors from the console using `ant clean` and `ant`. After performing these steps, Eclipse should _not_ give you any errors on any of the four new projects you just created. If there are any, try to resolve those first before continuing. We will now continue to configure the Viper modules in Eclipse:
 
 8. In Eclipse, create a new Scala project (_File > New > Project... > Scala Wizards > Scala Project_) with project name "Silver", and instead of using the default location, click "_Browse..._" and select the "./viper/silver" subdirectory of your VerCors build. Eclipse will probably provide some errors at this point. Further configuration of this new project is needed to fix these, which we shall do later.
 9. Create a new Scala project with project name "Silicon" and choose the "./viper/silicon" subdirectory of your VerCors build as its location. Further configuration of this new project is needed, which we shall do later.
