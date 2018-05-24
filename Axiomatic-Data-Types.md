@@ -86,6 +86,18 @@ assert |s| == 3;
 assert |seq<int> { 1, 2, 3, 4 }| == 4;
 ```
 
+#### Indexing
+A sequence `seq<T> xs` may be _indexed_ at position `i`, written `xs[i]`, to retrieve the `i`-th element of `xs`. For example, the following should verify:
+```java
+seq<int> xs = seq<int> { 1, 2, 3 };
+assert xs[0] == 1;
+assert xs[2] == 3;
+```
+However, the current version of VerCors is rather limited in its indexing support. For example, the line `assert seq<int> { 1, 2, 3 }[0] == 1` gives a syntax error. This is because the left-hand side `E1` of any indexing notation `E1[E2]` can not be an arbitrary expression of type `seq<T>`, but most be _exactly_ a sequence of type `T`. To solve this, one can either declare the sequence explicitly, like in the code example given above, or define an auxiliary `get` function as given below, and write `get(seq<int> { 1, 2, 3 }, i)` instead.
+```java
+static pure int get(seq<int> xs, int n) = xs[n];
+```
+
 #### Concatenation
 Two sequences `seq<T> s1` and `seq<T> s2` of the same type `T` can be _concatenated_ by using the plus operator: `s1 + s2`. For example in PVL one may verify:
 ```java
@@ -114,7 +126,7 @@ assert tail(s) == seq<int> { };
 
 There is currently no alternative notation to construct sequences from elements, like `[1,2,3]`, but this would be a nice enhancement. 
 
-VerCors does not yet permit indexed-based notations for sequences (like in e.g. Dafny). For example, `s[1]` might denote the second element of `s`. Furthermore a slicing notation might be introduced, e.g. `s[2..]` could denote the subsequence of `s` starting from index 2. The Viper toolset currently supports these notations.
+VerCors does not yet permit slicing notations for sequences. For example, `s[2..]` should denote the subsequence of `s` starting from index 2. The Viper toolset currently supports these notations.
 
 Another enhancement would be an append operator `::`, so that `2 :: s` would be equal to `seq<int> { 2 } + s`. Then `head(2 :: s) == 2` and `tail(2 :: s) == s`. Providing support for `::` does not seem that hard, merely a matter of syntactic transformation.
 
