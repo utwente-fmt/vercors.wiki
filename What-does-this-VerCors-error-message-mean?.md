@@ -17,6 +17,8 @@ This is a parsing error, you may have made a typo, or inadvertently used a reser
 ### NotWellFormed:InsufficientPermission
 This error is shown at a specification. We require rules to be 'self framing', this means that you need read-permission in order to access variables, even inside specifications. Furthermore, checks like array accesses being within bounds need to hold. The order of the specifications makes a difference here: the lines of your specifications are checked from top to bottom, and from left to right. In order to establish permissions and bounds, add a line of specification before the line that gives you trouble, asserting that you have read permission, or that the access is within bounds.
 
+If you see this error in the `\old(..)` part of an ensures expression, you need permission to that variable before executing the function. For constructors (e.g. `foo` method of class `foo`), there is no `\old(this.x)`, as the variable `this.x` is only created when the constructor is called.
+
 ### Pre-condition of constructor may not refer to this
 When calling the constructor method of a class, the class variables are not yet initialised. Therefore, you should not refer to them. Do you need write-permission? Don't worry, the class constructor already has it by definition (as it implicitly creates the variables)!
 
