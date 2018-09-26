@@ -5,6 +5,12 @@ If you know the answer to a question asked here, please replace the question wit
 ### AssignmentFailed: insufficient permission
 This means you are trying to write to a variable (at the left hand side of an assignment) to which VerCors cannot establish a write-permission. The statement ``assert(Perm(lhs,1));`` in which ``lhs`` is the left hand side of this assignment will fail at this point in your code, but should be provable.
 
+### Illegal argument count
+This is a internal VerCors error, that might be due to a parse-error in your script. We have opened a issue for this [here](https://github.com/utwente-fmt/vercors/issues/125).
+
+### java.lang.Exception: Stack trace
+This is never supposed to happen, but unfortunately, it did. Thank you for finding this bug in VerCors. Try searching our issue tracker to see if you believe this bug is already being addressed. If not, please let us know about it by adding it!
+
 ### No viable alternative at ...
 This is a parsing error, you may have made a typo, or inadvertently used a reserved keyword as a variable. Check your code at the position indicated. If this is the start of a line, make sure there is a semicolon ``;`` at the previous line.
 
