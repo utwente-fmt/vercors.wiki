@@ -17,5 +17,8 @@ This is a parsing error, you may have made a typo, or inadvertently used a reser
 ### NotWellFormed:InsufficientPermission
 This error is shown at a specification. We require rules to be 'self framing', this means that you need read-permission in order to access variables, even inside specifications. Furthermore, checks like array accesses being within bounds need to hold. The order of the specifications makes a difference here: the lines of your specifications are checked from top to bottom, and from left to right. In order to establish permissions and bounds, add a line of specification before the line that gives you trouble, asserting that you have read permission, or that the access is within bounds.
 
+### Pre-condition of constructor may not refer to this
+When calling the constructor method of a class, the class variables are not yet initialised. Therefore, you should not refer to them. Do you need write-permission? Don't worry, the class constructor already has it by definition (as it implicitly creates the variables)!
+
 ### Type of left/right argument is Resource rather than Boolean:
 This is a type error. You are using a symbol like ``&&`` that requires boolean values on both sides. Changing ``&&`` to ``**``, or breaking up your specification into multiple lines might solve the problem for you.
