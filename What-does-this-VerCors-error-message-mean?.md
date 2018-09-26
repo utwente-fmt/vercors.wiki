@@ -1,4 +1,4 @@
-This page is to explain what the different error messages in VerCors mean. We try to keep this page alphabetically ordered by error message (for sentences: spaces come before letters in the alphabet).
+This page is to explain what the different error messages in VerCors mean. We try to keep this page alphabetically ordered by error message (case insensitive sorting. For sentences: spaces come before letters in the alphabet).
 If you have a question about error messages, please add a question to this wiki page.
 If you know the answer to a question asked here, please replace the question with the answer (or with a link to the answer elsewhere on the wiki).
 
