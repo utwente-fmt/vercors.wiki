@@ -8,7 +8,7 @@ This means you are trying to write to a variable (at the left hand side of an as
 ### Illegal argument count
 This is a internal VerCors error, that might be due to a parse-error in your script. We have opened a issue for this [here](https://github.com/utwente-fmt/vercors/issues/125).
 
-### java.lang.Exception: Stack trace
+### java.lang.*
 This is never supposed to happen, but unfortunately, it did. Thank you for finding this bug in VerCors. Try searching our issue tracker to see if you believe this bug is already being addressed. If not, please let us know about it by adding it!
 
 ### No viable alternative at ...
