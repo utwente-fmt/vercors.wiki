@@ -18,7 +18,9 @@ _Below you can find a description of what a typical workflow looks like._
 # Review guidelines
 _Below you can find a list of things to take into account when reviewing a pull request. Note that these are also things that you can take into account __before__ submitting a pull request._
 
-* Are any newly added pieces of code/methods documented?
-* Are there any hardcoded Strings/integers/etc.?
-* Are pieces of code repeated? 
+* Are all newly added pieces of code/methods documented?
+* Are there no hardcoded Strings/integers/etc.?
+* Are pieces of code not repeated? 
 * Can all (correct) examples (in the examples directory) still be verified without errors?
+
+All questions above should typically be answered with "Yes". If not, then you may want to request changes on the pull request before accepting the changes.
