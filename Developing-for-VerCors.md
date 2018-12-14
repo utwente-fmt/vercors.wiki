@@ -21,4 +21,4 @@ _Below you can find a list of things to take into account when reviewing a pull 
 * Are any newly added pieces of code/methods documented?
 * Are there any hardcoded Strings/integers/etc.?
 * Are pieces of code repeated? 
-* Can all (correct) examples still be verified without errors?
+* Can all (correct) examples (in the examples directory) still be verified without errors?
