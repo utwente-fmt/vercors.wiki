@@ -1,11 +1,23 @@
-This document gives instructions on how to configure and use VerCors.
+## Currently broken
+The description below to configure VerCors for eclipse is currently broken, but is currently being fixed. ~Pieter
+
+This document gives instructions on how to configure a development environment for VerCors.
+
+## TODO home Readme.md:
+ - JDK 8 should not be required, now installed openjdk11 & works
+ - should not need to get apache commons
+ - why do we distribute vct-sbt if it is required anyway
+ - ant comes with eclipse on linux
 
 ## Configuring VerCors for Eclipse
-First make sure that Eclipse is installed. The installation instructions described below have been tested with Oxygen, release version 4.7.3a (April 2018). Also make sure that VerCors has been installed according to the instructions given on the [main Git page](https://github.com/utwente-fmt/vercors).
+First make sure that Eclipse is installed. The installation instructions described below have been tested with Ubuntu 18.04 and Eclipse version 4.11.0 (March 2019). Also make sure that VerCors has been installed according to the instructions given on the [main Git page](https://github.com/utwente-fmt/vercors).
+
+Install the Scala IDE plugin for Eclipse. Download- and installation instructions can be found [here](http://scala-ide.org/download/current.html). After providing the installation/update site in Eclipse, make sure that _all_ the suggested options are selected for installation.
+
+Install the eclipse plugin for sbt, instructions for which can be found [here](https://github.com/sbt/sbteclipse).
 
 ### Configuring the VerCors modules
-
-1. Install the Scala IDE plugin for Eclipse. Download- and installation instructions can be found [here](http://scala-ide.org/download/current.html). After providing the installation/update site in Eclipse, make sure that _all_ the suggested options are selected for installation.
+1. Navigate to the vercors subdirectory using a terminal, and run `sbt eclipse`. This will generate all the eclipse projects necessary to build vercors within eclipse.
 2. Perform a command-line build of VerCors: open a terminal, change the directory to the root directory of VerCors and do `ant clean`, followed by `ant`. Please check for build errors afterwards; the build was probably unsuccessful if you see any errors, even though Ant may still give the verdict "_build successful_".
 3. In Eclipse, create a new Java project (_File > New > Java Project_) with project name "HRE", and instead of using the default location, click "_Browse..._" and select the `./hre` subdirectory of your VerCors build.
 4. Create another new Java project with project name "Viper API" and instead of using the default location, click "_Browse..._" and select the `./viper/viper-api` subdirectory of your VerCors build.
