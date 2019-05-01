@@ -1,11 +1,5 @@
 This document gives instructions on how to configure a development environment for VerCors, using either Eclipse or Intellij IDEA. Below the instructions there is a list of encountered errors, you might want to check there if you encounter one. The setup for IntelliJ IDEA is considerably easier, so we recommend using that.
 
-## TODO home Readme.md:
- - JDK 8 should not be required, now installed openjdk11 & works
- - should not need to get apache commons
- - why do we distribute vct-sbt if it is required anyway
- - ant comes with eclipse on linux
-
 ## Configuring VerCors for Eclipse
 First make sure that Eclipse is installed. The installation instructions described below have been tested with Ubuntu 18.04 and Eclipse version 4.11.0 (March 2019) from snap, not apt. The version from the eclipse website should be equivalent. Also make sure that VerCors has been installed according to the instructions given on the [main Git page](https://github.com/utwente-fmt/vercors).
 
