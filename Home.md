@@ -29,7 +29,7 @@ The steps below were testing with Ubuntu 18.04 and Intellij IDEA community editi
 When first installed, go to Configure > Plugins, or when already installed go to File > Settings > Plugins. Install the Scala plugin, and restart the IDE as suggested.
 
 ### Configuring the project
-1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "use sbt for import" and "build".
+1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "Use sbt shell: for builds" and untick "Allow overriding sbt version".
 2. Wait for the running process to complete, which configures the whole project.
 
 ### Running VerCors from IntelliJ IDEA
@@ -51,3 +51,4 @@ Here is a collection of errors we encountered, with a solution. Is your problem 
  * _Silicon is not detected as a project when running `sbt eclipse`._ By default, parent projects (SBT projects that aggregate other projects) are not included by this tool. Remember to add `EclipseKeys.skipParents in ThisBuild := false` to the global SBT settings file.
  * _Only VerCors is detected as a project by eclipse._ Remember to tick "Search for nested projects".
  * _The run configuration only outputs NoClassDefFoundError: scala/Product._ For whatever reason, the scala runtime environment is not included in the run configuration. You should add manual dependencies in the run configuration, at Dependencies > Classpath Entries > Add External JARs. Add `scala-library.jar` and `scala-reflect.jar`, which should be present in the sbt configuration directory, `~/.sbt/boot/scala-x.x.x/` or similar. It seems to me that these libraries should be included from the project classpath, so please let me know if I'm misunderstanding!
+ * _While IntelliJ is building, it encounters import errors in package `vct.antlr4.generated`_. When creating the project from `vercors/build.sbt`, do not forget to tick "Use sbt shell: for builds", do not tick imports, and untick "allow overriding sbt version".
