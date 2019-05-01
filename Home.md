@@ -1,4 +1,4 @@
-This document gives instructions on how to configure a development environment for VerCors, using either Eclipse or Intellij IDEA. Below the instructions there is a list of encountered errors, you might want to check there if you encounter one.
+This document gives instructions on how to configure a development environment for VerCors, using either Eclipse or Intellij IDEA. Below the instructions there is a list of encountered errors, you might want to check there if you encounter one. The setup for IntelliJ IDEA is considerably easier, so we recommend using that.
 
 ## TODO home Readme.md:
  - JDK 8 should not be required, now installed openjdk11 & works
@@ -47,8 +47,8 @@ You should now be able to run and debug VerCors from within IntellJ IDEA! The fi
 ## I encountered an error!
 Here is a collection of errors we encountered, with a solution. Is your problem not here? Please file an issue!
 
- * _While eclipse is building the workspace, I get a StackOverflowException._ The scala compiler has insufficient memory to compile the project, try increasing the limit at Help > Install New Software > Manage, then Scala > Compiler. Try adding -J-X____m at "Additional command line parameters", substituting ___ with the amount of memory you want to try.
+ * _While eclipse is building the workspace, I get a StackOverflowException._ The scala compiler has insufficient memory to compile the project, try increasing the limit at Help > Install New Software > Manage, then Scala > Compiler. Try adding -J-X____m at "Additional command line parameters", substituting ___ with the amount of memory (in MB) you want to try.
  * _Silicon is not detected as a project when running `sbt eclipse`._ By default, parent projects (SBT projects that aggregate other projects) are not included by this tool. Remember to add `EclipseKeys.skipParents in ThisBuild := false` to the global SBT settings file.
  * _Only VerCors is detected as a project by eclipse._ Remember to tick "Search for nested projects".
  * _The run configuration only outputs NoClassDefFoundError: scala/Product._ For whatever reason, the scala runtime environment is not included in the run configuration. You should add manual dependencies in the run configuration, at Dependencies > Classpath Entries > Add External JARs. Add `scala-library.jar` and `scala-reflect.jar`, which should be present in the sbt configuration directory, `~/.sbt/boot/scala-x.x.x/` or similar. It seems to me that these libraries should be included from the project classpath, so please let me know if I'm misunderstanding!
- * _While IntelliJ is building, it encounters import errors in package `vct.antlr4.generated`_. When creating the project from `vercors/build.sbt`, do not forget to tick "Use sbt shell: for builds", do not tick imports, and untick "allow overriding sbt version".
+ * _While IntelliJ is building, it encounters import errors in package `vct.antlr4.generated`_. When creating the project from `vercors/build.sbt`, do not forget to tick "Use sbt shell: for builds", do not tick imports, and untick "allow overriding sbt version". I only encountered this on initial setup of the project and sometimes "accidentally" fixed it, so please let me know if you did set these options, but got this result anyway.
