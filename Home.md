@@ -1,7 +1,4 @@
-## Currently broken
-The description below to configure VerCors for eclipse is currently broken, but is currently being fixed. ~Pieter
-
-This document gives instructions on how to configure a development environment for VerCors.
+This document gives instructions on how to configure a development environment for VerCors, using either Eclipse or Intellij IDEA. Below the instructions there is a list of encountered errors, you might want to check there if you encounter one.
 
 ## TODO home Readme.md:
  - JDK 8 should not be required, now installed openjdk11 & works
@@ -24,12 +21,33 @@ Install the eclipse plugin for sbt, instructions for which can be found [here](h
 ### Running VerCors from Eclipse
 To run VerCors from Eclipse, and thereby allow debugging within Eclipse, a _Run Configuration_ needs to be created and used. To create a run configuration, do the following. In the menu, navigate to "_Run > Run Configurations..._". Select "_Java Application_" in the left menu and press the "New" button/icon in the toolbar. From here you can assign a name to the new configuration, for example "VerCors". Under "_Project_" select the "Vercors" project. Under "_Main class_" select or type `vct.main.Main`. Under the "_Arguments_" tab, type `${string_prompt}` in the "_Program arguments_" field, so that every time VerCors is run with this new configuration, a pop-up window will be given in which arguments to VerCors can be specified. Moreover, in the "_VM arguments_" field, type `-Xss16m`, which increases the stack size to 16MB for VerCors runs (the default stack size may not be enough). Set the working directory to the root directory of the git repository (so vercors, not vercors/vercors). Finally, move to the "_Environment_" tab, click on the button "_New..._", and add two new environment variables: VCT_HOME, set to "." and TOOL_HOME, set to "./deps".
 
-After performing these steps, you should be able to run VerCors from Eclipse via the "_Run_" option (do not forget selecting the new run configuration). The output of VerCors is then printed in Eclipse console view. To validate the configuration, try for example "--silicon examples/manual/fibonacci.pvl".
+After performing these steps, you should be able to run VerCors from Eclipse via the "_Run_" option (do not forget selecting the new run configuration). The output of VerCors is then printed in Eclipse console view. To validate the configuration, try for example "--silicon examples/manual/fibonacci.pvl". If you get an error like `NoClassDefFoundError: scala/Product`, perform the workaround listed under "I got an error!" below.
 
-### I encountered an error!
-Here is a collection of errors we encountered with a solution. Is your issue not here? Please file an issue!
+## Configuring VerCors for IntelliJ IDEA
+The steps below were testing with Ubuntu 18.04 and Intellij IDEA community edition, version 2019.1.1 retrieved via snap. Also make sure that VerCors has been installed according to the instructions given on the [main Git page](https://github.com/utwente-fmt/vercors).
 
- * While eclipse is building the workspace, I get a StackOverflowException. The scala compiler has insufficient memory to compile the project, try increasing the limit at Help > Install New Software > Manage, then Scala > Compiler. Try adding -J-X____m at "Additional command line parameters", substituting ___ with the amount of memory you want to try.
- * Silicon is not detected as a project when running `sbt eclipse`. By default, parent projects (SBT projects that aggregate other projects) are not included by this tool. Remember to add `EclipseKeys.skipParents in ThisBuild := false` to the global SBT settings file.
- * Only VerCors is detected as a project by eclipse. Remember to tick "Search for nested projects".
- * The run configuration only outputs NoClassDefFoundError: scala/Product. For whatever reason, the scala runtime environment is not included in the run configuration. You should add manual dependencies in the run configuration, at Dependencies > Classpath Entries > Add External JARs. Add `scala-library.jar` and `scala-reflect.jar`, which should be present in the sbt configuration directory, `~/.sbt/boot/scala-x.x.x/` or similar.
+When first installed, go to Configure > Plugins, or when already installed go to File > Settings > Plugins. Install the Scala plugin, and restart the IDE as suggested.
+
+### Configuring the project
+1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you can leave all settings default.
+2. Wait for the running process to complete, which configures the whole project.
+
+### Running VerCors from IntelliJ IDEA
+Go to Run > Edit configurations, and add a Java application with the following settings:
+
+ * Main class: `vct.main.Main`
+ * VM options: `-Xss 16m` (increases the stack size to 16MB)
+ * Program arguments: `$Prompt$` (asks for parameters every time)
+ * Working directory: the root of the git repository (so vercors, not vercors/vercors)
+ * Environment variables: `VCT_HOME = "."`; `TOOL_HOME = "./deps"`
+ * Use classpath of module: `Vercors`
+
+You should now be able to run and debug VerCors from within IntellJ IDEA! The first time the run configuration is used the project will be built in full, so that will take some time.
+
+## I encountered an error!
+Here is a collection of errors we encountered, with a solution. Is your problem not here? Please file an issue!
+
+ * _While eclipse is building the workspace, I get a StackOverflowException._ The scala compiler has insufficient memory to compile the project, try increasing the limit at Help > Install New Software > Manage, then Scala > Compiler. Try adding -J-X____m at "Additional command line parameters", substituting ___ with the amount of memory you want to try.
+ * _Silicon is not detected as a project when running `sbt eclipse`._ By default, parent projects (SBT projects that aggregate other projects) are not included by this tool. Remember to add `EclipseKeys.skipParents in ThisBuild := false` to the global SBT settings file.
+ * _Only VerCors is detected as a project by eclipse._ Remember to tick "Search for nested projects".
+ * _The run configuration only outputs NoClassDefFoundError: scala/Product._ For whatever reason, the scala runtime environment is not included in the run configuration. You should add manual dependencies in the run configuration, at Dependencies > Classpath Entries > Add External JARs. Add `scala-library.jar` and `scala-reflect.jar`, which should be present in the sbt configuration directory, `~/.sbt/boot/scala-x.x.x/` or similar. It seems to me that these libraries should be included from the project classpath, so please let me know if I'm misunderstanding!
