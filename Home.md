@@ -29,7 +29,7 @@ The steps below were testing with Ubuntu 18.04 and Intellij IDEA community editi
 When first installed, go to Configure > Plugins, or when already installed go to File > Settings > Plugins. Install the Scala plugin, and restart the IDE as suggested.
 
 ### Configuring the project
-1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you can leave all settings default.
+1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "use sbt for import" and "build".
 2. Wait for the running process to complete, which configures the whole project.
 
 ### Running VerCors from IntelliJ IDEA
