@@ -1,0 +1,141 @@
+On this page you can find a description of the syntax of PVL, Prototypal Verification Language; one of the languages for which VerCors supports verification.
+
+# General
+* **Identifiers** can consist of the characters a-z, A-Z, 0-9 and _. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result and \current_thread. (? Note, do we want to mention these reserved words? because there are a lot more that should not be used such as for, while, etc.)
+* The keyword `this` is used to refer to the current object.
+* A program is typically defined within a `class`:
+```
+class ClassName {
+    // Here you can add any constructors, fields and method declarations
+}
+```
+* You can write single-line or multi-line comments as follows:
+```
+// This is a single-line comment
+/* 
+    This is a 
+    multi-line comment 
+*/
+```
+* Lines in PVL should end with a semi-colon `;`.
+* Unlike JML, PVL specifications are __not__ written in comments!
+
+# Types and Data Structures
+| Type | Description |
+| --- | --- |
+| `int` | Integer |
+| `boolean` | `true` or `false` | 
+| `void` | Used when a method does not return anything | 
+| `resource` | Boolean-like type that also allows reasoning about permissions |
+| `frac` | Fraction |
+| `zfrac` | Fraction that can also be zero. |
+| `process` | //TODO | 
+| `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. |
+| `seq<T> var` | Defines an immutable ordered list (sequence) named `var`. `T` should be replaced by a type. |
+| `set<T> var` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. |
+| `bag<T> var`| Defines an immutable orderless collection (bag) that does allow duplicates. `T` should be replaced by a type. |
+| `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. //TODO: Check support for this. |
+
+For more information on sequences, sets, bags and options, have a look at the wiki page on [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types).
+
+
+# Expressions
+## Infix Operators
+
+| Code | Description |
+| --- | --- |
+| `==`, `!=` | Equals and not equals for reasoning about the equality of expressions |
+| `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean variables |
+| `<`, `<=`, `>`, `>=` | Smaller than, smaller than equals, greater than and greater than equals respectively. They are used to compare integers. |
+| `+`, `-`, `*`, `%` | Addition, subtraction, multiplication and division respectively. |
+| `++`, `--`| Increase by 1 and decrease by 1 respectively. Unlike the other operators, this only requires an variable on the left-hand side. |
+| `==>` | Implication. This statement evaluates to true unless the statement before the arrow evaluates to true and the statement after the arrow evaluates to false.|
+| `**` | Separating conjunction. `a ** b` denotes that `a` and `b`point to different variables on the heap and that both expressions mus tevaluate to true. This is used to reason about multiple resources.|
+| `-*`| Magic wand or separating implication. This is used to reason about resources. //TODO: investigate what is supported. |
+| `new Type()` | Creates a new object of type `T`. |
+| `new Type[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
+| `boolExpr ? exprA : exprB;` | Evaluates `boolExpr`, if this is true it will return `exprA` and otherwise `exprB`. //TODO: Look whether it can return any expression or only things of type resource. |
+
+## Quantified Expressions
+| Code | Description |
+| --- | --- |
+| `(\forall vars; range; boolExpr)` | Construct that allows you to repeat a certain expression for several variables. For example, `(\forall int j; j >= 0 && j < n; array[j] >= 0)` denotes that all elements in `array` nonnegative. It is equal to the following statement: `array[0] >= 0 && array[1] >= 0 && ... && array[n-1] >= 0`. `vars` should declare the variables over which we will reason. `range` can be any boolean expression, often used to describe the range of `vars`. `boolExpr` is some expression that should evaluate to a boolean for all variables in the given range.|
+| `(\forall* vars; range; expr)`| Similar construct to the `\forall` except that the expressions are separated by `**` instead of `&&`. One can for example write `(\forall* int j; j >= 0 && j < array.length; Perm(array[j], write)` which denotes that the thread has writing access to all elements in `array`.|
+| `(\exists Type id; range; expr)` | Evaluates to true if there exists an element, called `id`, such that the final expression evaluates to true. |
+| `array[*]` | This is a simplified `\forall*` expression that ranges over all elements in the array `array`. Instead of the example mentioned above for `\forall*`, you can then write `Perm(array[*], write)`. This __cannot__ be used within nested `\forall*` expressions.
+
+## Specification-only Expressions
+| Code | Description |
+| --- | --- |
+| `\result` | Keyword that refers to the object that the method returns
+| `\old(expr)` | Refers to the value of the specified expression in the pre-state. This can be used in a postcondition (ensures) in which case the pre-state is when the method was called. It can also be used in a loop invariant in which case the pre-state refers to the previous loop iteration.
+| `\typeof expr`| Gives the type of the expression. //TODO: Check support |
+
+## Resources
+
+| Code | Description |
+| --- | --- |
+| `Perm(var, p)` | Defines permissions for variable `var`. If `p` is `1` or `write` then it denotes write permission, anything between 0 and 1 or `read` denotes read permission. `Perm()` is of the type Resource. |
+| `PointsTo(var, p, val)` | Denotes permissions `p` for variable `var` similar to `Perm()`. Moreover, variable `var` points to the value `val`. `PointsTo()` is of the type Resource. |
+| `Value(var)`| Defines a read-only permission on the given variable. This read-only permission cannot become a write permission and it can duplicate as often as necessary. |
+
+
+# Control flow constructs
+
+| Control flow construct | Example |
+| --- | --- |
+| Return | `return` can be used to exit the current method. `return expr` can be used within a method to return a specific object as a result. |
+| If-statement | <ul><li>Single-line option: `if (boolExpr) ...;`</li><li>Multi-line option: `if (boolExpr) { ... }`</li></ul> |
+| If-then-else | if (boolExpr) { ... } else { ... }`|
+| For-loop | `loop_invariant p; for (...) { ... }`|
+| While-loop | `loop_invariant p; while (boolExpr) { ... }` |
+| Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The identifier is optional. `iters` specifies what variables are iterated over. |
+| //TODO | `vec (iters) { ... }` is a variant of the parallel block where every step is executed in lock step. You do not need to specify a pre- and postcondition. |
+| Atomic block | `atomic(id_list) { ... }` |
+| Barrier | `barrier(identifier) { contract }` |
+| Fork a thread | `fork expr` |
+| Join a thread | `join expr` |
+| //TODO | `wait expr` |
+| //TODO | `notify expr` |
+| Acquire a lock | ` lock expr` |
+| Release a lock | `unlock expr`| 
+
+Note that __for-loops__ and __while-loops__ should be __preceded with a contract__ consisting of one or more loop invariants.
+Parallel blocks require a contract in the form of requires/ensures clauses.
+
+
+# Verification flow constructs
+
+| Code | Description |
+| --- | --- |
+| `assert expr` | Defines an assert statement `expr` which describes a condition that should hold at the program point where this statement is defined. |
+| `assume expr` | Defines a statement that assumes that `expr` holds. It can be put anywhere within the code. |
+| `requires expr` | Defines the precondition as `expr`, i.e., `expr` must hold when calling this method. The precondition should be specified __before__ the method declaration. |
+| `ensures expr` | Defines the postcondition as `expr`, i.e., `expr` must hold when completing this method. The postcondition should be specified __before__ the method declaration. |
+| `context expr` | This is an abbreviation that combines the statements `requires expr` and `ensures expr`. This statement should be specified __before__ the method declaration. |
+| `loop_invariant expr` | Defines a loop invariant `expr` which is a condition that must hold when entering the loop and after each loop iteration. A loop invariant should be specified __before__ the corresponding loop. |
+| `invariant expr`| This is an abbreviation that combines the statement `requires expr` and `ensures expr`. Moreover, it also adds `loop_invariant expr` to all loops within the method. This statement should be specified __before__ the method declaration. |
+| `given T p` | Defines that a ghost parameter (specification-only parameter) of type `T` with the name `p` is passed when this method is called. This statement should be specified __before__ the method declaration. |
+| `yields x`| Returns a ghost parameter (specification-only parameter) to the callee of this method. This statement should be specified __before__ the method declaration. |
+| `with ... then ...` | `with` is used to pass a parameter to a method (which has a given statement) and `then` can be used to store a returned value from a `yields` statement. This statement is specified after the corresponding method call (on the same line) where you want to pass the parameter. All the `...` should be replaced by an assignment.|
+| `unfolding ... in expr`| ... The `...` should be replaced by a predicate. |
+| `refute p` | Tries to disprove `p`at the given program point. This statement can be put anywhere in the code.  //TODO: Check support |
+| `inhale p` | //TODO |
+| `exhale p` | //TODO |
+| `fold x` | //TODO |
+| `unfold x` | //TODO |
+| `witness x` | //TODO |
+
+
+## Histories & Futures
+* HPerm
+* Hist
+* Action
+* Create
+* Destroy
+* Modifies?
+* Accessible?
+
+
+* Send . to .?
+* Recv . from .?
