@@ -29,7 +29,7 @@ class ClassName {
 | `resource` | Boolean-like type that also allows reasoning about permissions |
 | `frac` | Fraction |
 | `zfrac` | Fraction that can also be zero. |
-| `process` | //TODO | 
+| `process` | Type of actions and defined processes in histories. For more information on histories & futures, have a look at the section on [Histories & Futures](#historiesAndFutures). | 
 | `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. |
 | `seq<T> var` | Defines an immutable ordered list (sequence) named `var`. `T` should be replaced by a type. |
 | `set<T> var` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. |
@@ -45,7 +45,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | Code | Description |
 | --- | --- |
 | `==`, `!=` | Equals and not equals for reasoning about the equality of expressions |
-| `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean variables |
+| `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean variables. |
 | `<`, `<=`, `>`, `>=` | Smaller than, smaller than equals, greater than and greater than equals respectively. They are used to compare integers. |
 | `+`, `-`, `*`, `%` | Addition, subtraction, multiplication and division respectively. |
 | `++`, `--`| Increase by 1 and decrease by 1 respectively. Unlike the other operators, this only requires an variable on the left-hand side. |
@@ -86,7 +86,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | --- | --- |
 | Return | `return` can be used to exit the current method. `return expr` can be used within a method to return a specific object as a result. |
 | If-statement | <ul><li>Single-line option: `if (boolExpr) ...;`</li><li>Multi-line option: `if (boolExpr) { ... }`</li></ul> |
-| If-then-else | if (boolExpr) { ... } else { ... }`|
+| If-then-else | `if (boolExpr) { ... } else { ... }`|
 | For-loop | `loop_invariant p; for (...) { ... }`|
 | While-loop | `loop_invariant p; while (boolExpr) { ... }` |
 | Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The identifier is optional. `iters` specifies what variables are iterated over. |
@@ -115,27 +115,31 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 | `context expr` | This is an abbreviation that combines the statements `requires expr` and `ensures expr`. This statement should be specified __before__ the method declaration. |
 | `loop_invariant expr` | Defines a loop invariant `expr` which is a condition that must hold when entering the loop and after each loop iteration. A loop invariant should be specified __before__ the corresponding loop. |
 | `invariant expr`| This is an abbreviation that combines the statement `requires expr` and `ensures expr`. Moreover, it also adds `loop_invariant expr` to all loops within the method. This statement should be specified __before__ the method declaration. |
-| `given T p` | Defines that a ghost parameter (specification-only parameter) of type `T` with the name `p` is passed when this method is called. This statement should be specified __before__ the method declaration. |
-| `yields x`| Returns a ghost parameter (specification-only parameter) to the callee of this method. This statement should be specified __before__ the method declaration. |
+| `given T p` | Defines that a ghost input parameter (specification-only parameter) of type `T` with the name `p` is passed when this method is called. This statement should be specified __before__ the method declaration. |
+| `yields x`| Returns a ghost output parameter (specification-only parameter) to the callee of this method. This statement should be specified __before__ the method declaration. |
 | `with ... then ...` | `with` is used to pass a parameter to a method (which has a given statement) and `then` can be used to store a returned value from a `yields` statement. This statement is specified after the corresponding method call (on the same line) where you want to pass the parameter. All the `...` should be replaced by an assignment.|
-| `unfolding ... in expr`| ... The `...` should be replaced by a predicate. |
-| `refute p` | Tries to disprove `p`at the given program point. This statement can be put anywhere in the code.  //TODO: Check support |
-| `inhale p` | //TODO |
-| `exhale p` | //TODO |
-| `fold x` | //TODO |
-| `unfold x` | //TODO |
-| `witness x` | //TODO |
+| `unfolding ... in expr`| Temporarily unfold definitions in (pure) expressions. The `...` should be replaced by a predicate. |
+| `refute p` | Disproves `p`at the given program point. This statement can be put anywhere in the code.  //TODO: Check support |
+| `inhale p` | Add the given permissions and properties. |
+| `exhale p` | Discard thee specified permissions |
+| `fold x` | Wrap permissions inside the definition |
+| `unfold x` | Unwrap a bundle of permissions |
+| `witness x` | Declares witness names. _This feature is deprecated_. |
 
 
-## Histories & Futures
-* HPerm
-* Hist
-* Action
-* Create
-* Destroy
-* Modifies?
-* Accessible?
+## Histories & Futures <a name="historiesAndFutures">
+
+| Code | Description |
+| --- | --- |
+| process | ... |
+| `HPerm` | History-specific permissions |
+| `Hist` | Declare a History object |
+| `action(h, perm, preState, postState, .., ..)` | Insert an action into a history |
+| `create h` | Create a history |
+| `destroy h` | Destroy a history |
+| `modifies vars` | List of locations that might be modified |
+| `accessible vars` | List of locations that might be accessed |
 
 
-* Send . to .?
-* Recv . from .?
+* Send . to . | Release permission to a future loop iteration
+* Recv . from . | Acquire permission from a previous loop iteration
