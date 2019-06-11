@@ -128,10 +128,19 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 
 
 ## Histories & Futures <a name="historiesAndFutures">
+### Defining processes
 
 | Code | Description |
 | --- | --- |
 | `process` | Type of actions and defined processes in histories. |
+| `process1 + process 2` | Do either `process1` or `process2` |
+| `process1 * process 2` | Sequential composition, do `process1` followed by `process2` |
+| `process1 \|\| process 2` | Parallel composition, do `process1` and `process2` at the same time (interleaved) |
+
+### History-related constructs
+
+| Code | Description |
+| --- | --- |
 | `History hist` | Declare a History object called `hist` |
 | `HPerm(var, p)` | History-specific permissions where `var` refers to a variable in the history and `p` is the amount of permissions (a value between 0 and 1) |
 | `Hist(var, p, val)` | Similar to `PointsTo`, it denotes permissions `p` for variable `var` (which is in a history). Moreover, variable `var` points to the value `val`.|
@@ -139,7 +148,7 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 | `action(h, perm, preState, postState, .., ..)` | Insert an action into a history |
 | `create h` | Create a history. Note that the History class should be instantiated beforehand. |
 | `destroy h, val` | Destroy a history `h` which has the value `val` |
-| `split h, p1, val1, p2, val2 | Split a history into two such that the first part has permissions `p1` and value `val1` and the second part has permissions `p2` and value `val2` |
+| `split h, p1, val1, p2, val2` | Split a history into two such that the first part has permissions `p1` and value `val1` and the second part has permissions `p2` and value `val2` |
 | `merge h, p1, val1, p2, val2` | Merge two histories such that resulting history `h` has permissions `p1+p2` and consists of combination of the actions described in `val1` and `val2` |
 | `modifies vars` | List of locations that might be modified |
 | `accessible vars` | List of locations that might be accessed |
