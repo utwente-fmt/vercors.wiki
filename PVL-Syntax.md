@@ -52,8 +52,8 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | `==>` | Implication. This statement evaluates to true unless the statement before the arrow evaluates to true and the statement after the arrow evaluates to false.|
 | `**` | Separating conjunction. `a ** b` denotes that `a` and `b`point to different variables on the heap and that both expressions mus tevaluate to true. This is used to reason about multiple resources.|
 | `-*`| Magic wand or separating implication. This is used to reason about resources. //TODO: investigate what is supported. |
-| `new Type()` | Creates a new object of type `T`. |
-| `new Type[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
+| `new T()` | Creates a new object of type `T`. |
+| `new T[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
 | `boolExpr ? exprA : exprB;` | Evaluates `boolExpr`, if this is true it will return `exprA` and otherwise `exprB`. //TODO: Look whether it can return any expression or only things of type resource. |
 
 ## Quantified Expressions
