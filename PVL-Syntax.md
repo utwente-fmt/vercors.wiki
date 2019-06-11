@@ -144,15 +144,28 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 | `History hist` | Declare a History object called `hist` |
 | `HPerm(var, p)` | History-specific permissions where `var` refers to a variable in the history and `p` is the amount of permissions (a value between 0 and 1) |
 | `Hist(var, p, val)` | Similar to `PointsTo`, it denotes permissions `p` for variable `var` (which is in a history). Moreover, variable `var` points to the value `val`.|
-| `AbstractState(h, boolExpr)` | This can be used to check that the given boolean expression holds in the history `h` |
-| `action(h, perm, preState, postState, .., ..)` | Insert an action into a history |
+| `AbstractState(h, boolExpr)` | This can be used to check that the given boolean expression holds in the history (or future) `h` |
+| `action(h, perm, preState, postState) { ... }` | The action describes how the state of the history (or future) is changed by the code within `{ ... }`. The pre- and post-state describe the state of the history (or future) in terms of processes. `perm` describes the permissions we have on the history (or future) and `h` is the name of the history (or future) |
 | `create h` | Create a history. Note that the History class should be instantiated beforehand. |
 | `destroy h, val` | Destroy a history `h` which has the value `val` |
-| `split h, p1, val1, p2, val2` | Split a history into two such that the first part has permissions `p1` and value `val1` and the second part has permissions `p2` and value `val2` |
-| `merge h, p1, val1, p2, val2` | Merge two histories such that resulting history `h` has permissions `p1+p2` and consists of combination of the actions described in `val1` and `val2` |
+| `split h, p1, val1, p2, val2` | Split a history (or future) into two such that the first part has permissions `p1` and value `val1` and the second part has permissions `p2` and value `val2` |
+| `merge h, p1, val1, p2, val2` | Merge two histories (or futures) such that resulting history `h` has permissions `p1+p2` and consists of combination of the actions described in `val1` and `val2` |
 | `modifies vars` | List of locations that might be modified |
 | `accessible vars` | List of locations that might be accessed |
 
+### Future-related constructs
 
+| Code | Description |
+| --- | --- |
+| `Future f` | Declare a Future object called `f` |
+| `Future(f, p, val)` | It denotes that we have permissions `p` on future `f` of which the state is  `val` |
+| `choose f, p1, pre, post` | //TODO check this support and definition
+| `create f, val` | Create a future `f` with the initial state `val` |
+| `destroy f` | Destroy the future `f` |
+
+
+
+### Other
+* APerm ??
 * Send . to . | Release permission to a future loop iteration
 * Recv . from . | Acquire permission from a previous loop iteration
