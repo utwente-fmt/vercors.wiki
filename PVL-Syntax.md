@@ -34,7 +34,7 @@ class ClassName {
 | `seq<T> var` | Defines an immutable ordered list (sequence) named `var`. `T` should be replaced by a type. |
 | `set<T> var` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. |
 | `bag<T> var`| Defines an immutable orderless collection (bag) that does allow duplicates. `T` should be replaced by a type. |
-| `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. Options cannot be unpacked at the moment. Options can be initialized by assigning `Some(x)` or `None` to an option variable (no __new__ keyword). |
+| `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. Options cannot be unpacked at the moment. |
 
 For more information on sequences, sets, bags and options, have a look at the wiki page on [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types).
 
