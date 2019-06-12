@@ -69,7 +69,6 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | --- | --- |
 | `\result` | Keyword that refers to the object that the method returns
 | `\old(expr)` | Refers to the value of the specified expression in the pre-state. This can be used in a postcondition (ensures) in which case the pre-state is when the method was called. It can also be used in a loop invariant in which case the pre-state refers to the previous loop iteration.
-| `\typeof expr`| Gives the type of the expression. //TODO: Check support |
 
 ## Resources
 
