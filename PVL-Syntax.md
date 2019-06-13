@@ -88,7 +88,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | If-then-else | `if (boolExpr) { ... } else { ... }`|
 | For-loop | `loop_invariant p; for (...) { ... }`|
 | While-loop | `loop_invariant p; while (boolExpr) { ... }` |
-| Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The identifier is optional. `iters` specifies what variables are iterated over. |
+| Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The `identifier` is optional and `iters` can be empty. `iters` specifies what variables are iterated over. Note that you can also extend a parallel block with another parallel block as follows: `par contract { ... } and contract { ... }` OR `par identifier(iters) contract { ... } and identifier(iters) contract { ... }`.|
 | Vector block | `vec (iters) { ... }` is a variant of the parallel block where every step is executed in lock step. You do not need to specify a pre- and postcondition. `iters` should define what variables are iterated over, e.g., `int i = 0..10`. |
 | Atomic block | `atomic(id_list) { ... }` |
 | Barrier | `barrier(identifier) { contract }` |
