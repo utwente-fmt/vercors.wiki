@@ -1,7 +1,7 @@
 On this page you can find a description of the syntax of PVL, Prototypal Verification Language; one of the languages for which VerCors supports verification.
 
 # General
-* **Identifiers** can consist of the characters a-z, A-Z, 0-9 and _. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread. (? Note, do we want to mention these reserved words? because there are a lot more that should not be used such as for, while, etc.)
+* **Identifiers** can consist of the characters a-z, A-Z, 0-9 and _. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread.
 * The keyword `this` is used to refer to the current object.
 * A program is typically defined within a `class`:
 ```
