@@ -30,7 +30,7 @@ class ClassName {
 | `frac` | Fraction |
 | `zfrac` | Fraction that can also be zero. |
 | `process` | Type of actions and defined processes in histories. For more information on histories & futures, have a look at the section on [Histories & Futures](#historiesAndFutures). | 
-| `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. |
+| `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. Note that when you initialize a new array, you should always define the length of the array, e.g. `new int[3]` instead of `new int[]`. |
 | `seq<T> var` | Defines an immutable ordered list (sequence) named `var`. `T` should be replaced by a type. |
 | `set<T> var` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. |
 | `bag<T> var`| Defines an immutable orderless collection (bag) that does allow duplicates. `T` should be replaced by a type. |
