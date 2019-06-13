@@ -6,7 +6,7 @@ On this page you can find a description of the syntax of PVL, Prototypal Verific
 * A program is typically defined within a `class`:
 ```
 class ClassName {
-    // Here you can add any constructors, fields and method declarations
+    // Here you can add any constructors, class variables and method declarations
 }
 ```
 * You can write single-line or multi-line comments as follows:
@@ -90,14 +90,14 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | While-loop | `loop_invariant p; while (boolExpr) { ... }` |
 | Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The `identifier` is optional and `iters` can be empty. `iters` specifies what variables are iterated over. Note that you can also extend a parallel block with another parallel block as follows: `par contract { ... } and contract { ... }` OR `par identifier(iters) contract { ... } and identifier(iters) contract { ... }`.|
 | Vector block | `vec (iters) { ... }` is a variant of the parallel block where every step is executed in lock step. You do not need to specify a pre- and postcondition. `iters` should define what variables are iterated over, e.g., `int i = 0..10`. |
-| Atomic block | `atomic(id_list) { ... }` |
-| Barrier | `barrier(identifier) { contract }` |
-| Fork a thread | `fork expr` |
-| Join a thread | `join expr` |
-| //TODO | `wait expr` |
-| //TODO | `notify expr` |
+| Atomic block | `atomic(inv) { ... }` performs the actions within the block atomically. As a result, other threads will not be able to see any intermediate results, only the result before or after executing the atomic block. `inv` is an invariant on which the atomic block synchronizes. |
+| Barrier | `barrier(identifier) { contract }` waits for all threads to reach this point in the program, then permissions can be redistributed amongst all threads, as specified in the contract, after which the threads are allowed to continue. The barrier needs to know how many threads should reach it before everyone is allowed to continue, this is done by specifying `identifier` which refers to a parallel block before the barrier. |
+| Fork a thread | `fork expr` starts a new thread. |
+| Join a thread | `join expr` waits for the specified thread to complete. |
+| Wait | `wait expr` will pause the thread until it is notified to continue. |
+| Notify | `notify expr` will notify another thread that it may continue if it is waiting. |
 | Acquire a lock | ` lock expr` |
-| Release a lock | `unlock expr`| 
+| Release a lock | `unlock expr` | 
 
 Note that __for-loops__ and __while-loops__ should be __preceded with a contract__ consisting of one or more loop invariants.
 Parallel blocks require a contract in the form of requires/ensures clauses.
