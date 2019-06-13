@@ -89,7 +89,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | For-loop | `loop_invariant p; for (...) { ... }`|
 | While-loop | `loop_invariant p; while (boolExpr) { ... }` |
 | Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The identifier is optional. `iters` specifies what variables are iterated over. |
-| //TODO | `vec (iters) { ... }` is a variant of the parallel block where every step is executed in lock step. You do not need to specify a pre- and postcondition. |
+| Vector block | `vec (iters) { ... }` is a variant of the parallel block where every step is executed in lock step. You do not need to specify a pre- and postcondition. `iters` should define what variables are iterated over, e.g., `int i = 0..10`. |
 | Atomic block | `atomic(id_list) { ... }` |
 | Barrier | `barrier(identifier) { contract }` |
 | Fork a thread | `fork expr` |
