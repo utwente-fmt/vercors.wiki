@@ -83,6 +83,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 
 | Control flow construct | Example |
 | --- | --- |
+| Function | `contract returnType functionName(paramType paramName, ...) { ... }`. `contract` should describe the specification of the method. `returnType` should be replaced by a specific type or `void` depending on what (if anything) the method returns. `functionName` should be replaced by the name of the function. `paramType paramName, ...` is a comma-separated list of parameters, for every parameter you should define its type and its name. It is also possible to have no parameters. For example: `ensures \result == a + b; int sum(int a, int b) { return a + b; }` is a function which returns an integer that is the sum of the parameters given. |
 | Return | `return` can be used to exit the current method. `return expr` can be used within a method to return a specific object as a result. |
 | If-statement | <ul><li>Single-line option: `if (boolExpr) ...;`</li><li>Multi-line option: `if (boolExpr) { ... }`</li></ul> |
 | If-then-else | `if (boolExpr) { ... } else { ... }`|
@@ -90,7 +91,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | While-loop | `loop_invariant p; while (boolExpr) { ... }` |
 | Parallel block | `par contract { ... }` OR `par identifier(iters) contract { ... }`. The `identifier` is optional and `iters` can be empty. `iters` specifies what variables are iterated over. Note that you can also extend a parallel block with another parallel block as follows: `par contract { ... } and contract { ... }` OR `par identifier(iters) contract { ... } and identifier(iters) contract { ... }`.|
 | Vector block | `vec (iters) { ... }` is a variant of the parallel block where every step is executed in lock step. You do not need to specify a pre- and postcondition. `iters` should define what variables are iterated over, e.g., `int i = 0..10`. |
-| Atomic block | `atomic(inv) { ... }` performs the actions within the block atomically. As a result, other threads will not be able to see any intermediate results, only the result before or after executing the atomic block. `inv` is an invariant on which the atomic block synchronizes. |
+| Atomic block | `atomic(inv) { ... }` performs the actions within the block atomically. As a result, other threads will not be able to see any intermediate results, only the result before or after executing the atomic block. `inv` refers to an invariant which stores permissions that are necessary when executing the atomic block. |
 | Barrier | `barrier(identifier) { contract }` waits for all threads to reach this point in the program, then permissions can be redistributed amongst all threads, as specified in the contract, after which the threads are allowed to continue. The barrier needs to know how many threads should reach it before everyone is allowed to continue, this is done by specifying `identifier` which refers to a parallel block before the barrier. |
 | Fork a thread | `fork expr` starts a new thread. |
 | Join a thread | `join expr` waits for the specified thread to complete. |
@@ -118,12 +119,12 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 | `yields x`| Returns a ghost output parameter (specification-only parameter) to the callee of this method. This statement should be specified __before__ the method declaration. |
 | `with ... then ...` | `with` is used to pass a parameter to a method (which has a given statement) and `then` can be used to store a returned value from a `yields` statement. This statement is specified after the corresponding method call (on the same line) where you want to pass the parameter. All the `...` should be replaced by an assignment.|
 | `unfolding ... in expr`| Temporarily unfold definitions in (pure) expressions. The `...` should be replaced by a predicate. |
-| `refute p` | Disproves `p`at the given program point. This statement can be put anywhere in the code.  //TODO: Check support |
-| `inhale p` | Add the given permissions and properties. |
-| `exhale p` | Discard thee specified permissions |
+| `refute expr` | Disproves `expr` at the given program point. This statement can be put anywhere in the code.  Internally it is translated to `assert !(expr)`. |
+| `inhale p` | Take in the specified permissions and properties. |
+| `exhale p` | Discard the specified permissions |
 | `fold x` | Wrap permissions inside the definition |
 | `unfold x` | Unwrap a bundle of permissions |
-| `witness x` | Declares witness names. _This feature is deprecated_. |
+| `witness x` | Declares witness names. _This feature is deprecated and should no longer be used_. |
 
 
 ## Histories & Futures <a name="historiesAndFutures">
@@ -166,5 +167,6 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 
 ### Other
 * APerm ??
-* Send . to . | Release permission to a future loop iteration
-* Recv . from . | Acquire permission from a previous loop iteration
+* `Ls: send p to Lr, d` | Release permissions `p` to the statement labelled `Lr` with `d` being the distance of dependence. This statement is labelled `Ls`.
+* `Lr: recv p from Ls, d` | Acquire permission `p` from the statement labelled `Ls` with the distance of dependence `d`. This statement is labelled `Lr`.
+* Iteration contract | An iteration contract specifies the iteration's resources. The precondition of an iteration contract specifies the resources that a particular iteration needs, and the postcondition specifies the resources that become available after the execution of the iteration.
