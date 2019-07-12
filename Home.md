@@ -30,10 +30,10 @@ When first installed, go to Configure > Plugins, or when already installed go to
 Go to Run > Edit configurations, and add a Java application with the following settings:
 
  * Main class: `vct.main.Main`
- * VM options: `-Xss 16m` (increases the stack size to 16MB)
+ * VM options: `-Xss16m` (increases the stack size to 16MB)
  * Program arguments: `$Prompt$` (asks for parameters every time)
  * Working directory: the root of the git repository (so vercors, not vercors/vercors)
- * Environment variables: `VCT_HOME = "."`; `TOOL_HOME = "./deps"`
+ * Environment variables: `VCT_HOME = .`; `TOOL_HOME = ./deps`
  * Use classpath of module: `Vercors`
 
 You should now be able to run and debug VerCors from within IntellJ IDEA! The first time the run configuration is used the project will be built in full, so that will take some time.
