@@ -47,7 +47,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | `==`, `!=` | Equals and not equals for reasoning about the equality of expressions |
 | `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean variables. |
 | `<`, `<=`, `>`, `>=` | Smaller than, smaller than equals, greater than and greater than equals respectively. They are used to compare integers. |
-| `+`, `-`, `*`, `%` | Addition, subtraction, multiplication and division respectively. |
+| `+`, `-`, `*`, `/` | Addition, subtraction, multiplication and division respectively. |
 | `++`, `--`| Increase by 1 and decrease by 1 respectively. Unlike the other operators, this only requires an variable on the left-hand side. |
 | `==>` | Implication. This statement evaluates to true unless the statement before the arrow evaluates to true and the statement after the arrow evaluates to false.|
 | `**` | Separating conjunction. `a ** b` denotes that `a` and `b`point to different variables on the heap and that both expressions mus tevaluate to true. This is used to reason about multiple resources.|
