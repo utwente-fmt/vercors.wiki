@@ -13,7 +13,7 @@ Install the eclipse plugin for sbt, instructions for which can be found [here](h
 3. Eclipse will automatically build vercors; wait for it to finish. If eclipse fails to build the projects in this stage, unfortunately the projects are left in a broken state. You should remove all the projects or clear the workspace, and try again.
 
 ### Running VerCors from Eclipse
-To run VerCors from Eclipse, and thereby allow debugging within Eclipse, a _Run Configuration_ needs to be created and used. To create a run configuration, do the following. In the menu, navigate to "_Run > Run Configurations..._". Select "_Java Application_" in the left menu and press the "New" button/icon in the toolbar. From here you can assign a name to the new configuration, for example "VerCors". Under "_Project_" select the "Vercors" project. Under "_Main class_" select or type `vct.main.Main`. Under the "_Arguments_" tab, type `${string_prompt}` in the "_Program arguments_" field, so that every time VerCors is run with this new configuration, a pop-up window will be given in which arguments to VerCors can be specified. Moreover, in the "_VM arguments_" field, type `-Xss16m`, which increases the stack size to 16MB for VerCors runs (the default stack size may not be enough). Set the working directory to the root directory of the git repository (so vercors, not vercors/vercors). Finally, move to the "_Environment_" tab, click on the button "_New..._", and add two new environment variables: VCT_HOME, set to "." and TOOL_HOME, set to "./deps".
+To run VerCors from Eclipse, and thereby allow debugging within Eclipse, a _Run Configuration_ needs to be created and used. To create a run configuration, do the following. In the menu, navigate to "_Run > Run Configurations..._". Select "_Java Application_" in the left menu and press the "New" button/icon in the toolbar. From here you can assign a name to the new configuration, for example "VerCors". Under "_Project_" select the "Vercors" project. Under "_Main class_" select or type `vct.main.Main`. Under the "_Arguments_" tab, type `${string_prompt}` in the "_Program arguments_" field, so that every time VerCors is run with this new configuration, a pop-up window will be given in which arguments to VerCors can be specified. Moreover, in the "_VM arguments_" field, type `-Xss16m`, which increases the stack size to 16MB for VerCors runs (the default stack size may not be enough). Set the working directory to the root directory of the git repository.
 
 After performing these steps, you should be able to run VerCors from Eclipse via the "_Run_" option (do not forget selecting the new run configuration). The output of VerCors is then printed in Eclipse console view. To validate the configuration, try for example "--silicon examples/manual/fibonacci.pvl". If you get an error like `NoClassDefFoundError: scala/Product`, perform the workaround listed under "I got an error!" below.
 
@@ -23,8 +23,9 @@ The steps below were testing with Ubuntu 18.04 and Intellij IDEA community editi
 When first installed, go to Configure > Plugins, or when already installed go to File > Settings > Plugins. Install the Scala plugin, and restart the IDE as suggested.
 
 ### Configuring the project
-1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "Use sbt shell: for builds" and untick "Allow overriding sbt version".
+1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "Use sbt shell: for imports" and "for builds"
 2. Wait for the running process to complete, which configures the whole project.
+3. If IntelliJ did not present you with the option "Use sbt shell [] for imports [] for build"; open File > Settings, and tick the two options in Build, Execution, Deployment > Build Tools > sbt.
 
 ### Running VerCors from IntelliJ IDEA
 Go to Run > Edit configurations, and add a Java application with the following settings:
@@ -32,8 +33,7 @@ Go to Run > Edit configurations, and add a Java application with the following s
  * Main class: `vct.main.Main`
  * VM options: `-Xss16m` (increases the stack size to 16MB)
  * Program arguments: `$Prompt$` (asks for parameters every time)
- * Working directory: the root of the git repository (so vercors, not vercors/vercors)
- * Environment variables: `VCT_HOME=.;TOOL_HOME=./deps`
+ * Working directory: the root of the git repository
  * Use classpath of module: `Vercors`
 
 You should now be able to run and debug VerCors from within IntellJ IDEA! The first time the run configuration is used the project will be built in full, so that will take some time.
