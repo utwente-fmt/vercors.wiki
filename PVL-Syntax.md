@@ -170,3 +170,4 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 * `Ls: send p to Lr, d` | Release permissions `p` to the statement labelled `Lr` with `d` being the distance of dependence. This statement is labelled `Ls`.
 * `Lr: recv p from Ls, d` | Acquire permission `p` from the statement labelled `Ls` with the distance of dependence `d`. This statement is labelled `Lr`.
 * Iteration contract | An iteration contract specifies the iteration's resources. The precondition of an iteration contract specifies the resources that a particular iteration needs, and the postcondition specifies the resources that become available after the execution of the iteration.
+* \pointer(var, length, perm), \pointer_index(...)?
