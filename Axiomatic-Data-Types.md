@@ -12,6 +12,7 @@ bag<int> b = bag<int> { 1, 1, 2, 4 };
 assert |b| == 4;
 assert |bag<int> { 7, 8 }| == 2;
 ```
+Please note that in some languages (like Java), `|=` is an operator. It is therefore recommended to put spaces between the size operator and any subsequent comparison or implication (`==>`), i.e. `|b| == n` instead of `|b|==n`. This avoids ambiguity for the parser.
 
 #### Bag multiplicity
 Given an integer bag `b`, the notation `2 in b` can be used to test whether `2` occurs in `b` (similar to testing for set membership, see also the section on Sets). However, bags may contain duplicate elements. Therefore, `2 in b` does not give a boolean value (like with set membership), but instead yields an integer value denoting the number of occurrences of `2` in `b`. In other words, `2 in b` denotes the _multiplicity_ of `2` in `b`. For example, one may verify:
@@ -79,7 +80,7 @@ seq<int> s = seq<int> { 1, 2, 3 };
 
 Naturally, the notation `seq<T> { }` is used to denote the _empty sequence_ of type `T`. 
 
-Two sequences `s1` and `s2` are _equal_ if they are: of equal length, of equal type, and if their elements are equal pair-wise. To test for equality the standard operator for equality `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of the sequence `s`. In PVL one may for example verify:
+Two sequences `s1` and `s2` are _equal_ if they are: of equal length, of equal type, and if their elements are equal pair-wise. To test for equality the standard operator for equality `s1 == s2` can be used. The notation `|s|` is used to obtain the _length_ of the sequence `s`. As with bags, it is recommended to put a space between the length operator and any subsequent comparison or implication, to avoid ambiguity with the `|=` operator when the code is parsed. In PVL one may for example verify:
 ```java
 seq<int> s = seq<int> { 1, 2, 3 };
 assert |s| == 3;
