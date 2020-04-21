@@ -1,1 +1,1 @@
-.
+Head to the [tutorial introduction to get started](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)!
