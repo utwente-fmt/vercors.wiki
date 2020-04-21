@@ -1,3 +1,5 @@
+_Maybe this page should be merged with https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax_ ?
+
 This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. In particular, it elaborates on design choices and gives implementation details.
 
 #### Syntax highlighting
