@@ -6,3 +6,4 @@
     * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/What-does-this-VerCors-error-message-mean%3F)
 * Developing for VerCors
     * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
+    * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
