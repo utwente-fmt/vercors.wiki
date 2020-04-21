@@ -1,7 +1,7 @@
 **[Home](https://github.com/utwente-fmt/vercors/wiki)**
 
 **Tutorial**
-_Please remove ~ when finished_
+_Please remove `~` when finished_
 * ~[Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)
 * ~[PVL Syntax](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
 * ~[Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
