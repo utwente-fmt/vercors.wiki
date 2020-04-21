@@ -1,4 +1,4 @@
-We're writing a new tutorial! Currently this is available:
+We're writing a new tutorial! Currently this is available from the older documentation:
 
 * [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
 * [PVL Syntax Highlighting](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
