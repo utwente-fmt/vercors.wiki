@@ -20,5 +20,3 @@
 **Developing for VerCors**
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
-
-**Needs editing**
