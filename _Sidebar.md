@@ -20,4 +20,5 @@ _Please remove `~` when finished_
 
 **Developing for VerCors**
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
+* [Project Structure](https://github.com/utwente-fmt/vercors/wiki/Project-Structure)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
