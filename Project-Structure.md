@@ -26,3 +26,9 @@ VerCors is written in java and scala. Code is accepted in either language, but a
 
 ## Project Structure
 ### `/`
+* `build.sbt` is the root build definition. It configures global plugin options, wires sub-project dependencies, configures run-time build information, denotes external dependencies, configures metadata about the project and configures compiler options.
+* `.travis.yml` sets up caching and parallelizes the build. The actual build steps are in `.travis/build.sh`.
+
+### `/.travis`
+* `travis_fold.sh`: Wrapper script that causes travis to make a foldable section of text. 
+* `travis_tar.sh`: Replacement for the system `tar` that packs our cache in a format that SBT ends up being happy with. Should be default by now <https://travis-ci.community/t/change-tar-format-to-posix/5467>
