@@ -1,6 +1,28 @@
-## High-Level overview
+## Functional Overview
 VerCors verifies programs by going through three stages:
 
 * **The frontend, or parsing**: in this step a collection of files is read and parsed into COL, the common object  language. This is the internal intermediate representation of programs in VerCors.
 * **The rewrite stage**: The COL AST (usually referred to as just the AST) is transformed into a different AST, or it is checked for some property, together called a "pass". Depending on user-supplied options many passes are applied to the AST. They can be divided in several categories:
-    * 
+    * _Reducing a feature_: The subset of COL used is reduced, by encoding the proof obligations of a language construct in some other way. An example is that we reduce `for` loops to `while` loops, by placing the initialization before a new while loop, retaining the condition, and appending the update to the end of the loop body.
+    * _Checking for consistency_: in some places it is useful that the type structure of the AST is not as strict as the set of ASTs we want to allow. Almost all checks are done in the type check, a single pass executed many times.
+    * _Standardization_: many passes expect certain properties to be true about the AST (e.g. "expresions have no side effects"), but on the other hand it is useful not to constrain passes too much in what they can generate. Therefor we standardize the AST between passes, to reduce simple language features.
+    * _Importing builtins_: some features are supported by importing a header of sorts into the AST.
+    * _Optimization_: optimizing passes transform the AST (in particular expressions) such that they are faster to prove, or rely less on heuristics of the backend.
+* **The backend, or verification**: the very much reduced AST is transformed once more, into the language of the selected backend. The backend makes a judgement on the program. This judgement is translated back into useful information about the program.
+
+There are also a few cross-cutting concerns:
+
+* **The origin system** tracks how the frontend parse tree is transformed via COL into a backend language. This means that if a message from the backend mentions a part of the AST in the backend language, it can be translated all the way back to its origin in the frontend input.
+* **Logging**: we have a bespoke logging system and outputting via stdout or stderr is forbidden programatically. This makes it possible to set verbosity with the granularity we want (e.g. only verdict, progress information, filter debug information by class)
+
+## Technical Setup
+The VerCors project sources are managed on GitHub, at https://github.com/utwente-fmt/vercors. The unstable development branch is `dev`, from where we branch to develop new features and bugfixes. Those with access may push feature branches to the main repository, or create a fork if they prefer. A pull request is then made and reviewed by someone appropriate.
+
+Pushed commits as well as pull requests are checked via continuous integration, currently Travis + Sonarcloud. Travis builds Vercors and runs the test suite. The (committed) code is linted by Sonarcloud. Once the checks pas and a code review is completed, the PR is merged in dev. In dev is also where we hope to notice bad interactions between new features.
+
+We aim to make a new VerCors release once per month, which is done via a tagged merge commit to the `master` branch, followed by a GitHub release.
+
+VerCors is written in java and scala. Code is accepted in either language, but all things being equal scala is preferred. The build structure is defined in the scala build tool. We use the sbt-native-packager plugin to package the tool as a .deb and a .tar.gz (compiled). The sbt-buildinfo plugin supplies the tool with run-time access to versioning and build time information.
+
+## Project Structure
+### `/`
