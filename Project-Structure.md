@@ -32,3 +32,10 @@ VerCors is written in java and scala. Code is accepted in either language, but a
 ### `/.travis`
 * `travis_fold.sh`: Wrapper script that causes travis to make a foldable section of text. 
 * `travis_tar.sh`: Replacement for the system `tar` that packs our cache in a format that SBT ends up being happy with. Should be default by now <https://travis-ci.community/t/change-tar-format-to-posix/5467>
+
+### `/bin`
+Convenience run scripts that targets the last-compiled classes in the vercors directory. This is the least stable method of running Vercors. If bleeding edge features are not needed, use the release version. If possible, run Vercors imported in an IDE instead. Failing that, the run scripts can be useful.
+
+* `run-class.sh` and `.classpath`: run-class obtains the run-time class path from SBT and caches it in .classpath. A supplied main class + arguments is run from this class path. Other scripts in the directory only select a main class and refer to run-class.
+
+ 
