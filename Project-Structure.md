@@ -38,4 +38,14 @@ Convenience run scripts that targets the last-compiled classes in the vercors di
 
 * `run-class.sh` and `.classpath`: run-class obtains the run-time class path from SBT and caches it in .classpath. A supplied main class + arguments is run from this class path. Other scripts in the directory only select a main class and refer to run-class.
 
- 
+### `/examples`
+This directory serves the dual purpose of being an archive of past case studies and competition results, as well as the test suite of VerCors. Files in this directory have a header denoting how they are used in the test suite. Names denoted by "case" or "cases" are collected, where overlapping names are joined together as one test case. Files may occur in more than one "case." "tools" denotes the backend used (silicon by default), "verdict" the expected final result (Pass by default).
+
+* `private`: this can be created as a subdirectory and is ignored by git. Contributing examples (however small) that reproduce issues are however appreciated.
+
+### `/parsers`
+A sub-project of Vercors that implements the parsing infrastructure of Vercors.
+
+* `build.sbt`: runs ANTLR 4, the parser generator, prior to compilation if necessary. Grammar source sets are encoded explicitly in the build file.
+* `src/main/antlr/*.g4`: root grammars from which parsers are generated. These only glue a language grammar to the specification grammar, though the language grammar itself is also modified somewhat.
+* `lib/antlr4/*.g4`: non-root grammars, defining languages (such as C and Java), embedded languages (such as OpenMP) and specifications.
