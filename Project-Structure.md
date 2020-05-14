@@ -49,3 +49,13 @@ A sub-project of Vercors that implements the parsing infrastructure of Vercors.
 * `build.sbt`: runs ANTLR 4, the parser generator, prior to compilation if necessary. Grammar source sets are encoded explicitly in the build file.
 * `src/main/antlr/*.g4`: root grammars from which parsers are generated. These only glue a language grammar to the specification grammar, though the language grammar itself is also modified somewhat.
 * `lib/antlr4/*.g4`: non-root grammars, defining languages (such as C and Java), embedded languages (such as OpenMP) and specifications.
+
+### `/project`
+An artifact of how SBT works. SBT projects are layered, not in the sense that we have sub-project dependencies, but that you can define meta-projects. This directory defines a meta-project, which means it is available in compiled form in the upper build definition. We just use it to add some plugins.
+
+### `/SplitVerify`
+This tool is not part of VerCors itself, but interacts with VerCors to cache the verification result of _parts_ of a test case. That means that changing part of a test case only requires re-verifying the changed part. Refer to the readme there for further information.
+
+### `/util`
+* `VercorsPVL.tmbundle`: textmate bundle, defining PVL as a grammar, enabling syntax highlighting for PVL in some editors.
+
