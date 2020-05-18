@@ -99,3 +99,16 @@ Please don't use this directory anymore. Scala sources also compile fine when in
 * `silver`: maps COL to Silver, the language used by the viper project.
 * `test`: the testing framework of Vercors. Collects cases from the examples directory and tests each in an isolated process.
 * `util/Configuration.java`: contains most command-line options, as well as the logic to determine the location of external tools (z3, silicon, etc.)
+
+### `/viper`
+More logic to interface with the viper backend(s), unclear where exactly the cut is with regards to `/src/main/java/vct/silver`.
+
+### `/viper/hre`
+The general utilities project ("Hybrid Runtime Environment"), located here so `/viper` may depend on it. From here under `src/main/java`:
+
+* `hre/ast`: definitions for the different types of `Origin`.
+* `hre/config`: defines different types of command line options (integer, choice, collect...)
+* `hre/debug/HeapDump`: dumps a class and its fields recursively using reflection. Largely replaced by `DebugNode`
+* `hre/io`: inter-process communication. 
+* `hre/lang/System`: defines the logging system. Currently output to stdout and stderr directly is forbidden programatically, so that you're forced to use the logging framework. 
+
