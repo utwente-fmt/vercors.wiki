@@ -84,3 +84,18 @@ Please don't use this directory anymore. Scala sources also compile fine when in
 * `boogie`: Old (?) prototypes for supporting boogie, dafny and chalice.
 * `col/annotate`: A single feature rewrite pass, unclear why it's in a different package.
 * `col/ast`: the AST of COL, divided into expressions (`expr`), declarations (`stmt/decl`), statements (`stmt/{composite,terminal}`) and types (`type`). Also defines some abstract intermediate node types (`generic`) and utility classes for traversing the tree in various ways (`util`).
+* `col/print`: logic to translate COL into text again for different frontends. Only Java is well-supported, as it's the default diagnostic output.
+* `col/rewrite`: this is where all rewrite passes are defined. They are under-documented, but the `Main` class offers a brief explanation for each of them.
+* `col/syntax`: abstract representation of the syntax of various frontends.
+* `demo`: unclear why this is in the source tree.
+* `error`: probably an attempt at better abstracting errors from the backend
+* `learn`: experiment that counts the different types of nodes in the AST, to attempt to correlate verification time with the presence of particular nodes.
+* `logging`: barely used; abstracts messages and errors for a particular pass
+* `main`: entry points for VerCors, as well as some poorly-sorted classes.
+    * `ApiGen`: echoes back a java program immediately after parsing something; purpose unclear.
+    * `BoogieFOL`: another prototype to interface with boogie, a deprecated backend (?)
+    * `Brain`, `SMTinter`, `SMTresult`, `Translator`: attempt by student (?) to interface with z3
+    * `Main`: the true entry point of Vercors.
+* `silver`: maps COL to Silver, the language used by the viper project.
+* `test`: the testing framework of Vercors. Collects cases from the examples directory and tests each in an isolated process.
+* `util/Configuration.java`: contains most command-line options, as well as the logic to determine the location of external tools (z3, silicon, etc.)
