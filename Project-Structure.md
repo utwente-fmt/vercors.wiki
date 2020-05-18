@@ -76,4 +76,11 @@ Here live the resources of VerCors. Normally they would be in a directory `res` 
 Please don't use this directory anymore. Scala sources also compile fine when included in the java directory, so this "mirror" of the package structure only serves to confuse where classes are defined. Only a few rewrite passes are defined here.
 
 ### `/src/main/java`
-* `col/lang`: 
+* `col/lang`: I believe this is an implementation of some verification constructs, to facilitate compiling PVL to Java.
+* `puptol`, `rise4fun`: external tool support, now obsolete.
+
+### `/src/main/java/vct`
+* `antlr/parser`: Takes ANTLR parse trees and converts them to COL. The classes ending in `Parser` guide the conversion process. Classes ending in `ToCOL` do the actual immediate translation. Finally there are a few rewrite passes that solve language-specific problems.
+* `boogie`: Old (?) prototypes for supporting boogie, dafny and chalice.
+* `col/annotate`: A single feature rewrite pass, unclear why it's in a different package.
+* `col/ast`: the AST of COL, divided into expressions (`expr`), declarations (`stmt/decl`), statements (`stmt/{composite,terminal}`) and types (`type`). Also defines some abstract intermediate node types (`generic`) and utility classes for traversing the tree in various ways (`util`).
