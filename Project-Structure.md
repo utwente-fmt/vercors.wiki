@@ -72,3 +72,8 @@ Here live the resources of VerCors. Normally they would be in a directory `res` 
 * `include`: Include files ("headers") that are available to front-end files, though currently only C.
 * `selftest`: Ancient test files that are still accessible via the test suite. Unclear if they still work.
 
+### `/src/main/scala`
+Please don't use this directory anymore. Scala sources also compile fine when included in the java directory, so this "mirror" of the package structure only serves to confuse where classes are defined. Only a few rewrite passes are defined here.
+
+### `/src/main/java`
+* `col/lang`: 
