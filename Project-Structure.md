@@ -51,11 +51,24 @@ A sub-project of Vercors that implements the parsing infrastructure of Vercors.
 * `lib/antlr4/*.g4`: non-root grammars, defining languages (such as C and Java), embedded languages (such as OpenMP) and specifications.
 
 ### `/project`
-An artifact of how SBT works. SBT projects are layered, not in the sense that we have sub-project dependencies, but that you can define meta-projects. This directory defines a meta-project, which means it is available in compiled form in the upper build definition. We just use it to add some plugins.
+An artifact of how SBT works. SBT projects are layered, not in the sense that we have sub-project dependencies, but that you can define meta-projects. This directory defines a meta-project, which means it is available in compiled form in the upper build definition. We just use it to add some plugins to the compiler.
 
 ### `/SplitVerify`
 This tool is not part of VerCors itself, but interacts with VerCors to cache the verification result of _parts_ of a test case. That means that changing part of a test case only requires re-verifying the changed part. Refer to the readme there for further information.
 
 ### `/util`
 * `VercorsPVL.tmbundle`: textmate bundle, defining PVL as a grammar, enabling syntax highlighting for PVL in some editors.
+
+### `/src`
+The sources associated with the top-level SBT project, i.e. the main part of VerCors. 
+
+### `/src/universal/res`
+Here live the resources of VerCors. Normally they would be in a directory `res` or so in the root, but we have a custom solution to ensure that they remain regular files, even when packed into a jar by the build tool. Universal refers to the native-packager also being called the "Universal" plugin. "res" is the name of the directory in which the resources end up in .tar.gz deployment.
+
+* `config`: Include files ("headers") that are put in the AST at some intermediate stage. 
+    * `config/prelude(_C)?.sil`: here the standard axiomatic data types that we need are defined
+    * *.jspec: simplification rules that we assume to be true, applied at various stages.
+* `deps`: Software dependencies that we do not refer to in the project structure, but rather by including the binary.
+* `include`: Include files ("headers") that are available to front-end files, though currently only C.
+* `selftest`: Ancient test files that are still accessible via the test suite. Unclear if they still work.
 
