@@ -121,7 +121,7 @@ void incr(int n) {
 VerCors enforces that shared-memory accesses are _framed_ by ownership resources. Before accessing `this.val` in the first `ensures` clause, the permissions for `this.val` must already be known! In the program given above, the access to `this.val` in the postcondition is _not_ framed by the ownership predicate: it comes too late.
 
 ## Some extra notation
-We end the section by mentioning some notational enhancements for handling with permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`. 
+We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`. 
 
 Similarly, one can write `Perm(o.f, read)` to express a non-zero read permission. Note that if this is used in a pre- and postcondition, it is not guaranteed to be the same amount of permissions. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely. 
 
