@@ -19,9 +19,11 @@ However, if you run VerCors on this example, as it is now, you will see that Ver
 class Counter {
   public int val;
 
-  requires Perm(this.val, 1);
-  ensures Perm(this.val, 1);
-  ensures this.val == \old(this.val) + n;
+  /*@
+    requires Perm(this.val, 1);
+    ensures Perm(this.val, 1);
+    ensures this.val == \old(this.val) + n;
+  */
   void incr(int n) {
     this.val = this.val + n;
   }
@@ -33,9 +35,11 @@ Observe that the clause `Perm(this.val, 1)` expresses write permission for `this
 
 Let us now go a bit deeper into the ownership system of VerCors. If one has a permission predicate `Perm(o.f, q)`, then this predicate can be _split_ into `Perm(o.f, q\2) ** Perm(o.f, q\2)`. Moreover, a formula of the form `Perm(o.f, q1) ** Perm(o.f, q2)` can be _merged_ back into `Perm(o.f, q1 + q2)`. For example, if we change the program annotations as shown below, the program still verifies successfully:
 ```java
-requires Perm(this.val, 1\2) ** Perm(this.val, 1\2);
-ensures Perm(this.val, 1\2) ** Perm(this.val, 1\2);
-ensures this.val == \old(this.val) + n;
+/*@
+  requires Perm(this.val, 1\2) ** Perm(this.val, 1\2);
+  ensures Perm(this.val, 1\2) ** Perm(this.val, 1\2);
+  ensures this.val == \old(this.val) + n;
+*/
 void incr(int n) {
   this.val = this.val + n;
 }
@@ -44,35 +48,43 @@ For splitting and merging we use the `**` operator, which is known as the separa
 
 One may also try to verify the following alteration, which obviously does not pass, since write permission for `this.val` is needed, but only read permission is obtained via the precondition. VerCors will again give an 'InsufficientPermission' failure on this example.
 ```java
-requires Perm(this.val, 1\2);
-ensures Perm(this.val, 1\2);
-ensures this.val == \old(this.val) + n;
+/*@
+  requires Perm(this.val, 1\2);
+  ensures Perm(this.val, 1\2);
+  ensures this.val == \old(this.val) + n;
+*/
 void incr(int n) {
   this.val = this.val + n;
 }
 ```
-If you replace both ownership predicates for `Perm(this.val, 3/2)`, then the tool will report a 'MethodPreConditionUnsound: MethodPreConditionFalse' error because the precondition can then never by satisfied by any caller, since no thread can have permission greater than `1` for any shared-memory location. VerCors is a verification tool for _partial correctness_; it establishes that a method is correct if, for any program state satisfying the methods' precondition, if from that state the program terminates, then the postcondition holds in the terminated state. The implication of this is that, if the precondition of a method cannot be satisfied because it is absurd, then the program trivially verifies. To illustrate this, try to change the precondition into `requires false` and see what happens when running VerCors. Note that VerCors does try to help the user identify these cases by showing a 'MethodPreConditionUnsound' if it can derive that the precondition is unsatisfiable. So one has to be a bit careful about the assumptions made on the program as preconditions.
+If you replace both ownership predicates for `Perm(this.val, 3/2)`, then the tool will report a 'MethodPreConditionUnsound: MethodPreConditionFalse' error because the precondition can then never by satisfied by any caller, since no thread can have permission greater than `1` for any shared-memory location. VerCors is a verification tool for _partial correctness_; it establishes that a method is correct if, for any program state satisfying the methods' precondition, if from that state the program terminates, then the postcondition holds in the terminated state. The implication of this is that, if the precondition of a method cannot be satisfied because it is absurd, then the program trivially verifies. To illustrate this, try to change the precondition into `requires false` and see what happens when running VerCors. Note that VerCors does try to help the user identify these cases by showing a 'MethodPreConditionUnsound' if it can derive that the precondition is unsatisfiable. But one has to be a bit careful about the assumptions made on the program as preconditions.
 
 ## Permission leaks
 So what about the following change? Can VerCors successfully verify the following program?
 ```java
-requires Perm(this.val, 1);
-ensures Perm(this.val, 1\2);
-ensures this.val == \old(this.val) + n;
+/*@
+  requires Perm(this.val, 1);
+  ensures Perm(this.val, 1\2);
+  ensures this.val == \old(this.val) + n;
+*/
 void incr(int n) {
   this.val = this.val + n;
 }
 ```
 VerCors is able to verify the example program given above. However, less permission for `this.val` is ensured then is required, meaning that any thread that calls `c.incr` will need to give up write permission for `c.val`, but only receives read permission back in return, after `incr` has terminated. So this example has a _permission leak_. Recall that threads need full permission in order to write to shared heap locations, so essentially, calling `c.incr` has the effect of losing the ability to ever write to `c.val` again. In some cases this can be problematic, while in other cases this can be helpful, as losing permissions in such a way causes shared-memory to become read-only, specification-wise. However, in the scenario given below the permission leak will prevent successful verification:
 ```java
-requires Perm(this.val, 1);
-ensures Perm(this.val, 1\2);
-ensures this.val == \old(this.val) + n;
+/*@
+  requires Perm(this.val, 1);
+  ensures Perm(this.val, 1\2);
+  ensures this.val == \old(this.val) + n;
+*/
 void incr(int n) {
   this.val = this.val + n;
 }
-
-requires Perm(this.val, 1);
+  
+/*@
+  requires Perm(this.val, 1);
+*/
 void incr2(int n) {
   incr(n);
   incr(n);
@@ -85,8 +97,10 @@ As a side note, from a logical perspective, VerCors is based on an _intuitionist
 ## Self-framing
 Let us consider one last variant on the counter program before moving to the next topic. Consider the following variant on our program. Would this verify?
 ```java
-requires Perm(this.val, 1);
-ensures this.val == \old(this.val) + n;
+/*@
+  requires Perm(this.val, 1);
+  ensures this.val == \old(this.val) + n;
+*/
 void incr(int n) {
   this.val = this.val + n;
 }
@@ -95,9 +109,11 @@ This program does not verify and gives an 'InsufficientPermission' failure when 
 
 Moreover, the order of specifying permissions and functional properties does matter. For example, the following program also does not verify, even though it ensures enough permissions to establish the postcondition:
 ```java
-requires Perm(this.val, 1);
-ensures this.val == \old(this.val) + n;
-ensures Perm(this.val, 1);
+/*@
+  requires Perm(this.val, 1);
+  ensures this.val == \old(this.val) + n;
+  ensures Perm(this.val, 1);
+*/
 void incr(int n) {
   this.val = this.val + n;
 }
