@@ -36,6 +36,21 @@ As a reward for the additional effort, the user can get more accurate results.
 VerCors follows this approach, requiring the user to provide specifications as annotations.
 Chapter 3 of this tutorial describes the syntax for these annotations.
 
+Two important categories of annotations are _assumptions_ and _assertions_.
+The tools then try to prove: If before executing a piece of code, the assumptions hold, then afterwards the assertions hold.
+As an example, consider the following code:
+```java
+int foo(int arg) {
+  return 10/arg;
+}
+```
+If we _assume_ that the method is only invoked with arguments `arg>0`, then we can _assert_ that no division by zero occurs, and even that the result is between 0 and 10. 
+These specifications are the _pre-condition_ and _post-condition_ of the method, respectively.
+When analysing the method's body, the pre-condition is assumed, and the tool tries to assert the post-condition.
+When the method is used, i.e. another part of the code invokes for instance `foo(42)`, then the tool tries to assert the pre-condition before the method invocation (i.e. check that it is allowed to call the method like this), and then assumes the post-condition.
+This makes the analysis modular.
+Note that if the pre-condition is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then verifying the method will succeed with any post-condition, because the implication "if pre-condition then post-condition" is trivially true. 
+Thus, users must be careful in their choice of assumptions.
 
 
 # VerCors
@@ -56,6 +71,9 @@ For more info on CSL, ownership and permissions, see Chapter 4.
 
 While it currently supports Java, C (incl. OpenMP), OpenCL and PVL, it is designed to be modular, in the sense that extensions to other input languages (like, for example, C#) with parallel and concurrent language constructs can be added without much difficulty.
 The aim for VerCors is therefore to allow reasoning over many different general concurrency structures, like statically-scoped concurrency (e.g. GPU kernels), dynamically-scoped concurrency (e.g. fork/join parallelism), and automated parallelism (e.g. programs that are automatically parallelised using OpenMP).
+
+Note that VerCors checks for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions. 
+No proof is attempted to check whether the program actually terminates.
 
 It is worth noting that VerCors is not the only tool that can perform static verification on annotated programs; there are actually many tools that can do a very similar job. 
 Examples of such tools are: Dafny, OpenJML, KeY, VeriFast, and VCC. 
