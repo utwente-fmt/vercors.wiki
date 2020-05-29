@@ -80,3 +80,11 @@ Examples of such tools are: Dafny, OpenJML, KeY, VeriFast, and VCC.
 However, VerCors distinguishes by focussing on _different parallel and concurrent language constructs_ (e.g. Dafny, OpenJML, and KeY only allow verifying sequential programs) of _high-level programming languages_ (e.g. VCC only allows to verify C programs). 
 Moreover, VerCors is not designed to be language-dependent, but instead focusses on verification techniques for _general_ concurrency patterns.
 
+
+## Underneath the Hood
+In case that you are interested in the architecture within VerCors, here is a brief introduction:
+VerCors parses your input file(s), which contain the program in the target language (e.g. Java) and the specifications, into an _abstract syntax tree (AST)_.
+It then traverses the AST multiple times to perform various checks (e.g. type check) and transformations.
+It then passes the modified AST on to the [Viper backend](https://www.pm.inf.ethz.ch/research/viper.html) (some of the transformations are for example needed to turn your program into something Viper understands).
+Viper then performs the actual analysis, using the Z3 SMT solver.
+The results from Z3 / Viper are then related back to your original input file(s) and presented to you in a more human-understandable way.
