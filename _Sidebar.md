@@ -3,7 +3,6 @@
 **Tutorial**
 _Please remove `~` when finished_
 * ~[Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)
-* ~[PVL Syntax](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
 * ~[Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * ~[Syntax](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax)
 * ~[Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
@@ -16,7 +15,9 @@ _Please remove `~` when finished_
 * ~[Resources and Predicates](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)
 * ~[Inheritance](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Inheritance)
 * ~[Exceptions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions)
-* [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/What-does-this-VerCors-error-message-mean%3F)
+* Annex
+  * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/What-does-this-VerCors-error-message-mean%3F)
+  * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
 
 **Developing for VerCors**
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
