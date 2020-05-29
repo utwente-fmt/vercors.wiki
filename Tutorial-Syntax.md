@@ -67,8 +67,43 @@ To give a value to a variable of type `frac`, the new operator of _fractional di
 While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
 For more on this topic, including some additional keywords for short-hand notations, see the Chapter on permissions.
 
+## Quantifiers
+Note that most target languages, such as Java and C, support array types, such as `int[]`.
+Sometimes, you might want to reason about all elements of the array, or need permission to access all those elements.
+How do you do that, especially if the size of the array is not known beforehand (e.g. user input)?
+To do that, VerCors supports using quantifiers in the specifications: `(\forall varDecls; range; expr)`.
+The syntax is similar to the header of a for loop:
+`varDecls` declares one or more variables, e.g. `int i`.
+`range` is a boolean expression describing a boundary condition, restricting the declared variable(s) to the applicable cases, e.g. defining the range of the integer `0<=i && i<arr.length`.
+`expr` is the boolean expression you are interested in, such as a statement you want to assert.
+Such a quantified expression typically relates to an array, or an axiomatic data type like a `seq`.
+However, it is not restricted to such cases.
+Here is an example:
+```java
+//@ requires (\forall int i ; 0<=i && i<arr.length ; arr[i]>0);
+void foo(int[] arr) {...}
+```
+Note that in practice, you would also have to specify permissions to access the values in the array.
+More on that in the next chapter.
 
-TODO: Option? Array? quantifiers!
+A brief glimpse behind the curtain to the inner workings of VerCors:
+In the method body, VerCors might encounter a statement like `x = arr[1]`, and it now needs to apply the generic knowledge of the quantifier to the concrete case `arr[1]`. 
+This is done by _instantiating_ the quantifier, which basically replaces the quantified variable(s), in this case `i`, with concrete values.
+But this is only done when necessary, so when the concrete case `arr[1]` is actually encountered.
+If the instantiation would already happen eagerly when the `\forall` is encountered, that might generate a lot of unnecessary overhead, instantiating the expression for values that are never actually needed.
+In fact, depending on the type of the quantified variable and the range expression, there might be infinitely many possible instantiations.
+Recognising that the quantifier must be instantiated was fairly easy in this case, but for more complex expression it can become rather difficult.
+In those cases, VerCors might use heuristics, and even randomisation.
+This can lead to VerCors verifying a program successfully, and when you call it again with the exact same program, the analysis takes forever.
+So if you experience such behaviour, quantified expressions are a likely cause.
+
+Even worse than `\forall` is the `\exists` quantifier: `(\exists varDecl; range; expr)`, where `varDecl` declares a variable, e.g. `int i`, `range` is a boolean boundary condition like before, and `expr` is the expression of interest.
+For instance, we could use a similar example as above, but requiring that _at least one_ array element is positive:
+```java
+//@ requires (\exits int i ; 0<=i && i<arr.length ; arr[i]>0);
+void foo(int[] arr) {...}
+```
+Because `\exists` quantifiers are even more likely to cause issues than `\forall`, they should be used with care!
 
 # Assumptions and Assertions
 Two of the most important specification elements are _assumptions_ and _assertions_.
