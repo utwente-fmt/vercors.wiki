@@ -6,6 +6,8 @@ In this part of the tutorial, we will take a look at how specifications are expr
 While this tutorial provides more detailed explanations of the various constructs, a concise list can be found at [PVL Syntax].
 The specification language is similar to [JML](http://www.eecs.ucf.edu/~leavens/JML/index.shtml).
 
+In VerCors, specifications consist largely of statements, each of which has to end with a semicolon.
+
 Depending on the input language, specification are integrated in two different ways:
 In most languages, such as Java and C, the specifications are provided in special comments.
 These special comments are either line comments starting with `//@`, or block comments wrapped in `/*@` and `@*/`.
@@ -31,15 +33,42 @@ assert x == 2;
 int y = x + 3;
 assert y == 5;
 ```
-Given that the syntax is otherwise identical, we will mostly use the commented version in the rest of the tutorial.
+Given that the syntax is otherwise identical, we will mostly use the commented version in the rest of the tutorial, to make the separation between specifications and target code more obvious.
 
-In VerCors, specifications consist largely of statements, each of which ends with a semicolon.
-However, specifications must be free of side-effects (on the program state), otherwise the compiler ignoring the specifications would compute something different from the analysis tool that takes the specifications into account.
+
+# Expressions
+In principle, the specifications extend the language of the program you analyse (such as Java, C or PVL).
+So if you analyse a Java program, you can use expressions like `a&&b` or `x==y+1` in the specifications just like in Java.
+However, specifications must be free of side-effects (on the program state), otherwise the compiler ignoring the specifications would compute something different than the analysis tool that takes the specifications into account.
 As a result, for example method calls are not allowed.
 Note that later on, we will discuss so-called ghost code, such as defining additional variables purely for the sake of specification.
 Depending on the circumstances, side-effects on the state of ghost variables are allowed.
 But for the beginning, let's only consider specifications without side-effects.
 
+VerCors extends the expressions of the target language by a few more features that you can use in specifications.
+One of them is the implication operator `==>`, which works like you would expect from a logical implication.
+A common usage is `requires x!=null ==> <some statement about fields of x>`.
+Note that the implication binds less than equality or conjunction, so `a==>b&&c` is equivalent to `a==>(b&&c)`. 
+You need to use parentheses explicitly if the operators shall associate differently.
+
+Two other new operators are `**` and `-*` from separation logic.
+`**` is the separating conjunct, while `-*` is the separating implication (or "magic wand").
+For more on this, see the Chapter on Permissions and separation logic.
+
+The target language is also extended to include new data types.
+In particular, these include the axiomatic data types `seq<T>`, `set<T>` and `bag<T>`, which describe sequences, sets and multi-sets, respectively.
+For more information on them and their supported operations (such as getting the size, and indexing elements), see the respective chapter.
+Another important new type are fractions, `frac`. 
+VerCors uses concurrent separation logic (CSL) to manage the ownership and permissions to access heap locations.
+A permission is a value from the interval [0,1], with 0 meaning no permission, and 1 meaning full write access.
+A permission in between those values means only read access.
+To express these permission values, the type `frac` is used.
+To give a value to a variable of type `frac`, the new operator of _fractional division_ can be used:
+While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
+For more on this topic, including some additional keywords for short-hand notations, see the Chapter on permissions.
+
+
+TODO: Option? Array? quantifiers!
 
 # Assumptions and Assertions
 Two of the most important specification elements are _assumptions_ and _assertions_.
@@ -63,6 +92,11 @@ However, they can be helpful e.g. for debugging.
 `assert` statements can also help debugging.
 Additionally, they can actually help in the verification process:
 Asserting intermediate results of a complex computation can help proving valid results that would otherwise be difficult to prove.
+
+VerCors also supports a `refute` statement, which is the opposite of `assert`.
+Internally, `refute expr;` is transformed into `assert !(expr);`, i.e. asserting the negation.
+Note that a failing `assert expr;` is not equivalent to a successful `refute expr;`.
+For example, if we know nothing about the value of a variable `a`, then both `assert a>0;` and `refute a>0;` will fail, as `a` _could_ be greater than zero, but it also could be less.
 
 ## Pre- and Post-Conditions
 The concept of _pre-conditions_ and _post-conditions_ of methods is closely related to assumptions and assertions.
@@ -146,3 +180,55 @@ This could lead to the problem of doing the same mistakes twice:
 A program verifies in VerCors, thus you can be sure that it adheres to its specifications, but still it does not do what you want because the specifications contain the same error as the code.
 However, in many cases the specifications will be simpler than the executable code, avoiding the duplication of code and errors.
 Nevertheless, it can sometimes be useful to have one person write the specifications (e.g. the developer who wants to use the method), and another person writing the implementation.
+
+
+# Loop Invariants
+So far, we have looked at rather straight-forward programs that progress linearly from the top to the bottom.
+For them, it was rather easy to specify "if this holds at the top, then that holds at the bottom".
+But what if we use loops?
+Now we cannot know at the end of the program whether we did the loop once, 100 times or skipped it completely.
+How can we make assertions about such a program?
+The answer are _loop invariants_.
+A loop invariant is a statement that has to evaluate to `true` right before the loop is entered and at the end of each loop iteration.
+Thereby, we can be sure that after the loop, the loop invariant holds, no matter how often it was executed.
+In VerCors, loop invariants are specified right above the loop header using the keyword `loop_invariant`:
+```java
+//@ requires a>0 && b>0;
+//@ ensures \result == a*b;
+public int mult(int a, int b) {
+  int res = 0;
+  //@ loop_invariant res == i*a;
+  //@ loop_invariant i <= b;
+  for (int i=0; i<b; i++) {
+    res += a;
+  }
+  return res;
+}
+```
+Let us examine why this program verifies.
+The first loop invariant holds before we start the loop, because we initialise both `i` and `res` to zero, and `0 == 0*a` is true.
+Then in each iteration, we increase `i` by one and `res` by `a`, so if `res == i*a` held before the iteration, then it will also hold afterwards.
+Note the clear similarity between analysing a method body, where we assume the pre-condition, analyse the body and try to assert the post-condition, and analysing a loop body, where we assume the invariant, analyse the body, and try to assert the invariant again.
+Looking at the second invariant, we see that it holds before the loop execution because `i` is initialised to zero and `b` is required to be greater than zero.
+To understand why the invariant holds after each iteration, we also have to consider the loop condition, `i<b`.
+This condition has to be true at the beginning of the iteration, otherwise the loop would have stopped iterating.
+Since `i` and `b` are integers and `i<b` at the beginning of the iteration, an increment of `i` by one during the iteration will ensure that at the end of the iteration, `i<=b` still holds.
+Note that if `i` or `b` were floating point numbers, `i` might have gone from `b-0.5` to `b+0.5`, and we would not have been able to assert the loop invariant.
+Likewise, any increment by more than one could step over b.
+Only the combination of all these factors lets us assert the invariant at the end of the loop iteration.
+When the loop stops iterating, we know three things: Each of the two loop invariants holds, and the loop condition does no longer hold (otherwise we would still be iterating).
+Note that the combination of the second loop invariant and the negated loop condition, `i<=b && !(i<b)`, ensures that `i==b`. 
+Combining that with the first invariant ensures the post-condition of the method.
+
+Remember that VerCors checks for partial correctness, so there is no check whether the loop actually stops iterating at some point. 
+It just asserts that _if_ the loop stops, then the post-condition holds.
+
+Note that, because loop bodies are analysed similarly to method bodies, you need to treat heap variables the same:
+If you want to use them in the loop body, you have to explicitly allow accessing them by including permissions in the loop invariant.
+And if a loop invariant does not mention the value of a heap variable, VerCors has to assume that it can have any arbitrary value after executing the loop.
+Note that this does not apply to stack variables, so the primitive boolean variables in our example do not require permissions, and we could `assert a==\old(a);` after the loop despite not asserting anything about the value of `a` in the loop invariant.
+Because it is a common issue that you need to specify the same permissions in the method's pre-condition, post-condition and loop invariants, there is a short-hand notation `context_everywhere`.
+It extends the semantics of `context`, so `context_everywhere expr;` will add `expr` to the pre- and post-condition (i.e. `requires expr; ensures expr;`) and as an invariant to _all_ loops inside the method's body.
+So if you have multiple loops inside your method's body, be careful what you put inside `context_everywhere`: 
+You might give a loop permission for a heap variable without realising it, and then wonder why you cannot assert anything about the variable's value after that loop, despite the loop and its explicitly given invariants not touching it.
+Since `context_everywhere` also adds the expression to the pre- and post-condition, it can only occur in a method contract (just like `requires`, `ensures` and `context`).
