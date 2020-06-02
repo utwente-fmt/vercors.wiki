@@ -356,7 +356,68 @@ static pure int cond_add(bool cond, int x, int y)
   = cond ? x+y : x;
 @*/
 ```
+Remember that in VerCors, only the contract of a method is used to reason about the behaviour of a method call, the actual behaviour of the method body is not taken into account at this point.
+For functions, this restriction is not as strict: 
+For simple functions like the one above, VerCors actually uses the "real" behaviour of the function to analyse the behaviour of a call to that function.
+Thus, the behaviour does not need to be specified explicitly in a post-condition, as for other methods.
+However, this only works for simple functions, and for example a recursive function may still need a post-condition specifying its behaviour.
 
+### Abstract Methods and Functions
+Ghost functions and methods do not require a body.
+Sometimes, you are only interested in the assertions that a function or method gives in its post-condition, and do not care about the actual implementation.
+In such a case, you can omit the body, turning the method or function _abstract_.
+Given that method calls are usually reasoned about only based on the contract and not on the body, the call site does not see a difference between an abstract method and a "real" method.
+However, this removes the assurance that it is actually possible to derive the post-condition from the pre-condition by some computation.
+Consider a post-condition of `false`.
+The call site will simply assume that the method establishes its post-condition, and treat it as a known fact.
+Normally, verifying the method body will check that the post-condition is actually fulfilled; but for an abstract method, this check is missing.
+Since `false` implies everything, this can easily lead to unsoundness.
+Therefore, from the perspective of correctness, it is always better to have a body proving that the post-condition can actually be established based on the pre-condition.
+
+However, making a method abstract relieves VerCors from the effort to check that the method body actually adheres to the contract.
+Therefore, if you modified parts of your code and want to re-run the analysis, this can be an interesting option to speed up the repeated analysis:
+You first check the part of your program that you will not touch with the respective bodies in place. 
+Once that verifies and you are certain that the post-conditions are realistic, you can make the methods abstract while you focus on the rest of your program.
+Thereby, VerCors does not have to re-analyse those methods every time you change other parts of your code.
+
+Syntactically, an abstract method or function has a semicolon in place of its body (similar to method declarations e.g. in C header files):
+```java
+//@ requires a>0 && b>0;
+//@ ensures \result == a*b;
+public int mult(int a, int b);
+// commented out body for the sake of speeding up the analysis:
+//{
+//  int res = 0;
+//  //@ loop_invariant res == i*a;
+//  //@ loop_invariant i <= b;
+//  for (int i=0; i<b; i++) {
+//    res += a;
+//  }
+//  return res;
+//}
+
+/*@ ghost
+requires a>0 && b>0;
+ensures \result == a+b;
+public pure int add(int a, int b);
+@*/
+```
+Note that VerCors can also work with abstract methods that are not ghost methods (like `mult` in the example above), but your compiler may complain about missing method definitions.
+
+
+### Inline Functions
+Programmers who are familiar with for example C know about the existence and the power of `#define`:
+You can write an expression that occurs frequently in your code as a define and then use it as if it were a function.
+However, the pre-processor of the compiler replaces every call to that function with the respective expression, so no real function call occurs, reducing e.g. performance overhead.
+A similar concept in VerCors are _inline functions_:
+Before verifying the program, VerCors also replaces every call to an inline function with the function's body as if you had written out the body in place of the function call.
+Therefore, during the analysis, the "real" behaviour of the function is taken into account, rather than just the specification of the function's contract.
+However, inline functions are only possible if the body of the function is simple enough; for example a recursive function cannot be used in that way, otherwise there would be an infinite loop of replacing a function call with the body, which again contains a call.
+Inline functions are declared using the `inline` keyword.
+```java
+pure inline int min(int x, int y) = (x<y ? x : y);
+```
+Note that the `inline` keyword is also used for inlining resources (see Chapter on resources), where boolean conditions that often occur together (e.g. permissions for all the fields of an object of a certain type) are grouped together and are treated similarly.
 
 ## Ghost Parameters and Results
 So far, we have seen ghost code extending the body of an existing method, and being an entire method.
