@@ -267,3 +267,95 @@ It extends the semantics of `context`, so `context_everywhere expr;` will add `e
 So if you have multiple loops inside your method's body, be careful what you put inside `context_everywhere`: 
 You might give a loop permission for a heap variable without realising it, and then wonder why you cannot assert anything about the variable's value after that loop, despite the loop and its explicitly given invariants not touching it.
 Since `context_everywhere` also adds the expression to the pre- and post-condition, it can only occur in a method contract (just like `requires`, `ensures` and `context`).
+
+
+# Ghost Code
+Sometimes, it is useful to write actual code just for the sake of specifications, for example to declare a helper variable.
+Such code is called _ghost code_.
+It is written in the framework of specifications, so for most languages, that is within the `/*@` comments.
+As a direct consequence of that, the regular compiler is not aware of it, and the "real" code cannot reference e.g. ghost variables.
+Since the specification language extends the target language, any expression that is possible in the target language is also possible in ghost code, for example method definitions, variable declarations, loops, etc.
+Additionally, the ghost code can use the extensions that the specification add to the target language, so you can for instance declare a variable of type `seq<T>`, which might not exist in the target language like Java, but does exist for specifications (see above).
+Like any specification, ghost code must not affect the state of the "real" program.
+For that reason, it is not possible to change the values of "regular" variables or call "regular" methods, as the latter may have side effects on the program state.
+However, it is possible to read from "regular" variables (e.g. create a ghost variable with the same value), if you have permission to access that variable.
+Also, it is allowed to affect the _ghost state_, i.e. the state of the ghost variables (e.g. change their value).
+So while calling a "regular" method is forbidden due to potential side effects on the program state, calling a ghost method is allowed, even if it has side effects on ghost variables.
+Therefore, it is important that you keep in your mind a clear separation between ghost state and "real" program state.
+
+This is all rather abstract, so let's look at an example:
+```java
+public int whatever(int x, int y) {
+  if (y > 0) {
+    x = x + y;
+  }
+  //@ ghost int x_before_loop = x;
+  
+  //@ loop_invariant i<=y;
+  //@ loop_invariant x == x_before_loop + i;
+  for (int i=0; i<y; i++) {
+    x = x+1;
+  }
+  /*@ ghost
+  if (y > 0) {
+    assert x == \old(x) + 2*y;
+  } else {
+    assert x == \old(x);
+  }
+  @*/
+}
+```
+As you can see, we introduce a ghost variable `x_before_loop`, which captures the value of `x` at a specific point in the computation.
+We already know the `\old` keyword to reference the state at the beginning of method, but referencing the state in the middle of the execution is more difficult.
+Thus, a helper variable is an easy solution.
+Using this helper, the loop invariant becomes much easier to formulate and to understand.
+After the loop, we use a ghost `if` to differentiate between different cases.
+We could have also used a ternary expression `assert (boolExpr ? expr1 : expr2);`, but that would not showcase the use of ghost code ;)
+
+## Ghost Methods and Functions
+You can use ghost code not only within regular methods: 
+As mentioned above, ghost code supports everything the target language supports, so you can declare entire ghost methods and even ghost classes (if your target language is object oriented).
+Here is an example of a ghost method:
+```java
+/*@ ghost
+requires x > 0;
+static int cond_add(bool cond, int x, int y) {
+  if (cond) {
+    return x+y;
+  } else {
+    return x;
+  }
+}
+@*/
+
+//@ requires val1 > 0;
+//@ requires z == cond_add(val2>0, val1, val2);
+void some_method(int val1, int val2, int z) {...}
+```
+The conditional addition `cond_add` is defined as a ghost method.
+Otherwise, it looks like any normal method, including having a method contract (in this case, just a single precondition).
+Note that the precondition is not wrapped in the special comment `//@`, like the precondition of `some_method` is.
+This is due to the fact that the entire ghost method already is inside a special comment `/*@`, so no no additional comment is needed.
+We then use this ghost method in the pre-condition of `some_method`. 
+If `cond_add` were a regular method, this would not be allowed, due to the potential of side effects (even though this particular method does not have any side effects).
+Note that `some_method` has another pre-condition `val>0`. 
+Without this, calling `cond_add` would result in a failed verification, as its pre-condition might not be fulfilled at the time of the call.
+Pre-conditions are processed in-order, so swapping the two pre-conditions would also result in a failed verification, because the pre-condition of `cond_add` is not (yet) established _at the time of the call_.
+
+_Pure functions_ are, in a way, a special kind of ghost methods.
+They have the form `modifiers pure return_type name(args) = expr;`, where modifiers is a potentially empty set of modifiers like `public` or `static`, the `return_type` and `name` are exactly what they say, `args` is a potentially empty list of arguments, and `expr` is a single expression defining the return value of the function.
+So it looks like any method, except the additional keyword `pure` and the fact that the body is a single expression following an `=`, rather than a block of statements.
+The important distinction to normal methods, apart from the fact that they have just one expression, is that pure functions _must be without side-effects_, even on the ghost state.
+Thus, the body `expr` cannot contain for instance calls to methods or variable assignments.
+Another consequence is that, while regular methods must return permissions explicitly in the post-condition, pure functions automatically return all their permissions, and the post-condition must _not_ include permissions (see next Chapter on Permissions).
+Since the example ghost method above actually does not have side-effects, we can turn it into a pure function using a ternary expression:
+```java
+/*@ ghost
+requires x > 0;
+static pure int cond_add(bool cond, int x, int y) 
+  = cond ? x+y : x;
+@*/
+```
+
+
+## Ghost Parameters and Results
