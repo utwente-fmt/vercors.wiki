@@ -343,7 +343,7 @@ Without this, calling `cond_add` would result in a failed verification, as its p
 Pre-conditions are processed in-order, so swapping the two pre-conditions would also result in a failed verification, because the pre-condition of `cond_add` is not (yet) established _at the time of the call_.
 
 _Pure functions_ are, in a way, a special kind of ghost methods.
-They have the form `modifiers pure return_type name(args) = expr;`, where modifiers is a potentially empty set of modifiers like `public` or `static`, the `return_type` and `name` are exactly what they say, `args` is a potentially empty list of arguments, and `expr` is a single expression defining the return value of the function.
+They have the form `modifiers pure return_type name(args) = expr;`, where `modifiers` is a potentially empty set of modifiers like `public` or `static`, the `return_type` and `name` are exactly what they say, `args` is a potentially empty list of arguments, and `expr` is a single expression defining the return value of the function.
 So it looks like any method, except the additional keyword `pure` and the fact that the body is a single expression following an `=`, rather than a block of statements.
 The important distinction to normal methods, apart from the fact that they have just one expression, is that pure functions _must be without side-effects_, even on the ghost state.
 Thus, the body `expr` cannot contain for instance calls to methods or variable assignments.
@@ -359,3 +359,41 @@ static pure int cond_add(bool cond, int x, int y)
 
 
 ## Ghost Parameters and Results
+So far, we have seen ghost code extending the body of an existing method, and being an entire method.
+You can also extend the header of an existing method, by adding additional parameters and return values to a method.
+This is done by using the `given` and `yields` keywords in the method contract, respectively.
+To assign and retrieve the values when calling the method, use `with` and `then`, respectively:
+```java
+/*@
+given int x;
+given int y;
+yields int modified_x;
+requires x > 0;
+ensures modified_x > 0;
+@*/
+int some_method(boolean real_arg) {
+  int res = 0;
+  ...
+  //@ ghost modified_x = x + 1;
+  ...
+  return res;
+}
+
+void other_method() {
+  //@ ghost int who_cares;
+  int whatever = some_method(true) /*@ with {y=3; x=2;} then {who_cares=modified_x;} @*/;
+}
+```
+There are several points of interest in this example:
+Note that the pre- and post-condition of `some_method` can reference the ghost parameter and result just like normal parameters. 
+However, as stated before, the method contract is processed in the order it is given, so the `given int x;` must appear before the `requires` that mentions `x`.
+If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see following chapter).
+There is no explicit return statement for the ghost result; instead, the ghost result is whatever value the variable has when the method returns.
+Therefore, make sure that you always have a defined value assigned to your ghost result variable when you return!
+In `other_method`, the `with` keyword is followed by a block of statements that assign values to the ghost parameters. 
+The parameters are named, so the assignment can be in any order, and need not adhere to the order in which the ghost parameters are defined. 
+Make sure to assign a value to each ghost parameter!
+Otherwise, the method will be missing a parameter, just as if you called a method `void foo(int x)` as `foo();`.
+Similarly, the `then` keyword is followed by a block of statements that can use the ghost result, in particular storing their value in local variables.
+The respective local variable, `who_cares`, must be a ghost variable, otherwise you would affect the state of the "real" program.
+Both the `with` and the `then` are placed in a specification comment between the method call and the respective semicolon.
