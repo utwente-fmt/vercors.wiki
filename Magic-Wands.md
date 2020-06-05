@@ -1,0 +1,2 @@
+The handling of magic wands is non-trivial, so this chapter takes a closer look at that.
+For further reading, see e.g. _"Witnessing the elimination of magic wands". Blom, S.; and Huisman, M. STTT, 17(6): 757–781. 2015_.
