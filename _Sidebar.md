@@ -15,6 +15,9 @@ _Please remove `~` when finished_
 * ~[Resources and Predicates](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)
 * ~[Inheritance](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Inheritance)
 * ~[Exceptions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions)
+* Advanced Concepts
+  * ~[Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Rewriting-Rules)
+  * ~[Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/What-does-this-VerCors-error-message-mean%3F)
   * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
