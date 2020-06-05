@@ -1,9 +1,7 @@
-TODO @??
-Make the separation between annotations/pvl/java/c clear and what is supported for java and c
-
+_This section describes the syntax of the specification language, which is independent of the target language. Thus, unless otherwise stated, all features are supported for all languages._
 
 In this part of the tutorial, we will take a look at how specifications are expressed in VerCors.
-While this tutorial provides more detailed explanations of the various constructs, a concise list can be found at [PVL Syntax].
+While this tutorial provides more detailed explanations of the various constructs, a concise list can be found in the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax) in the annex.
 The specification language is similar to [JML](http://www.eecs.ucf.edu/~leavens/JML/index.shtml).
 
 In VerCors, specifications consist largely of statements, each of which has to end with a semicolon.
@@ -19,7 +17,7 @@ int y = x + 3;
 assert y == 5;
 @*/
 ```
-Since these are simply a type of comments, regular compilers ignore them and can still compile the program.
+Since these are simply a type of comment, regular compilers ignore them and can still compile the program.
 However, VerCors can interpret them.
 Note that this style of comment matches the JML definition, so VerCors is not the only tool using them.
 However, the exact interpretation of the comments may vary between tools, so a valid specification in VerCors may not be recognised by another tool and vice versa.
@@ -33,7 +31,8 @@ assert x == 2;
 int y = x + 3;
 assert y == 5;
 ```
-Given that the syntax is otherwise identical, we will mostly use the commented version in the rest of the tutorial, to make the separation between specifications and target code more obvious.
+Given that the syntax is otherwise identical, we will use the commented version in the rest of the tutorial, to make the separation between specifications and target code more obvious.
+The examples in this chapter are in Java, but you can find the respective examples in other languages on the [website](https://vercors.ewi.utwente.nl/try_online/examples?ExampleSearch%5Bid%5D=&ExampleSearch%5Btitle%5D=&ExampleSearch%5Bfeature%5D=&ExampleSearch%5Bsource%5D=1&ExampleSearch%5Blanguagename%5D=) (as well as a Java file of all the examples below).
 
 
 # Expressions
@@ -49,33 +48,55 @@ VerCors extends the expressions of the target language by a few more features th
 One of them is the implication operator `==>`, which works like you would expect from a logical implication.
 A common usage is `requires x!=null ==> <some statement about fields of x>`.
 Note that the implication binds less than equality or conjunction, so `a==>b&&c` is equivalent to `a==>(b&&c)`. 
-You need to use parentheses explicitly if the operators shall associate differently.
+You need to explicitly use parentheses if the operators shall associate differently.
 
 Two other new operators are `**` and `-*` from separation logic.
 `**` is the separating conjunct, while `-*` is the separating implication (or "magic wand").
-For more on this, see the Chapter on Permissions and separation logic.
+For more on this, see the Chapters on [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions) and [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands).
 
 The target language is also extended to include new data types.
-In particular, these include the axiomatic data types `seq<T>`, `set<T>` and `bag<T>`, which describe sequences, sets and multi-sets, respectively.
-For more information on them and their supported operations (such as getting the size, and indexing elements), see the respective chapter.
-Another important new type are fractions, `frac`. 
+A simple case is the boolean type `bool`, which can be useful in specifications if the target language has no boolean type (e.g. old C).
+If the target language does support boolean (e.g. Java), this is not needed (but can be used nonetheless).
+More interestingly, the new types include the generic axiomatic data types `seq<T>`, `set<T>` and `bag<T>` (with `T` being a type), which describe sequences, sets and multi-sets, respectively.
+For more information on them and their supported operations (such as getting the size, and indexing elements), see the [respective chapter](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types).
+Another new container type is `option<T>`.
+It can either take the predefined value `None`, or it is `Some(val)` with `val` being an expression of type `T`.
+For example, you might use
+```java
+/*@
+ghost option<int> x = (arr==null ? None : Some(arr.length);
+@*/
+```
+(You can for now ignore the `ghost` keyword, it will be discussed later in this chapter).
+
+An important new type are fractions, `frac`. 
 VerCors uses concurrent separation logic (CSL) to manage the ownership and permissions to access heap locations.
 A permission is a value from the interval [0,1], with 0 meaning no permission, and 1 meaning full write access.
 A permission in between those values means only read access.
 To express these permission values, the type `frac` is used.
 To give a value to a variable of type `frac`, the new operator of _fractional division_ can be used:
 While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
-For more on this topic, including some additional keywords for short-hand notations, see the Chapter on permissions.
+For more on this topic, including some additional keywords for short-hand notations, see the chapter on [permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+
+Sometimes, you might create complicated expressions and want to use helper variables to simplify them.
+However, certain constructs only allow for expressions, and not for statements such as variable declarations.
+To alleviate that, there is the `\let` construct, which defines a variable just for a single expression: 
+`( \let type name = expr1 ; expr2 )`, where `type` is the type of the helper variable, `name` its name, `expr1` defines its value, and `expr2` the complicated expression that you can now simplify by using the helper variable.
+Example:
+```java
+//@ assert (\let int abs_x = (x<0 ? -x : x); y==(z==null ? abs_x : 5*abs_x));
+```
 
 ## Quantifiers
 Note that most target languages, such as Java and C, support array types, such as `int[]`.
 Sometimes, you might want to reason about all elements of the array, or need permission to access all those elements.
 How do you do that, especially if the size of the array is not known beforehand (e.g. user input)?
-To do that, VerCors supports using quantifiers in the specifications: `(\forall varDecls; range; expr)`.
+To do that, VerCors supports using _quantifiers_ in the specifications: `(\forall varDecl; cond; expr)`.
 The syntax is similar to the header of a for loop:
-`varDecls` declares one or more variables, e.g. `int i`.
-`range` is a boolean expression describing a boundary condition, restricting the declared variable(s) to the applicable cases, e.g. defining the range of the integer `0<=i && i<arr.length`.
+`varDecl` declares a variable, e.g. `int i`.
+`cond` is a boolean expression describing a boundary condition, restricting the declared variable to the applicable cases, e.g. defining the range of the integer `0<=i && i<arr.length`.
 `expr` is the boolean expression you are interested in, such as a statement you want to assert.
+Note that the parentheses are mandatory.
 Such a quantified expression typically relates to an array, or an axiomatic data type like a `seq`.
 However, it is not restricted to such cases.
 Here is an example:
@@ -84,7 +105,12 @@ Here is an example:
 void foo(int[] arr) {...}
 ```
 Note that in practice, you would also have to specify permissions to access the values in the array.
-More on that in the next chapter.
+More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+
+**Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), use nesting: `(\forall int i; 0<=i && i<arr1.length; (\forall int j; 0<=j && j<arr2.length; arr1[i]!=arr2[j]))`.
+
+If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` is a type that supports comparison with `<` (e.g. integer, fraction), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`.
+Note that, depending on the circumstances, spaces are necessary around the `..`.
 
 A brief glimpse behind the curtain to the inner workings of VerCors:
 In the method body, VerCors might encounter a statement like `x = arr[1]`, and it now needs to apply the generic knowledge of the quantifier to the concrete case `arr[1]`. 
@@ -97,18 +123,27 @@ In those cases, VerCors might use heuristics, and even randomisation.
 This can lead to VerCors verifying a program successfully, and when you call it again with the exact same program, the analysis takes forever.
 So if you experience such behaviour, quantified expressions are a likely cause.
 
-Even worse than `\forall` is the `\exists` quantifier: `(\exists varDecl; range; expr)`, where `varDecl` declares a variable, e.g. `int i`, `range` is a boolean boundary condition like before, and `expr` is the expression of interest.
+Even worse than `\forall` is the `\exists` quantifier: `(\exists varDecl; cond; expr)`, where `varDecl` declares a variable, e.g. `int i`, `cond` is a boolean boundary condition like before, and `expr` is the expression of interest.
 For instance, we could use a similar example as above, but requiring that _at least one_ array element is positive:
 ```java
-//@ requires (\exits int i ; 0<=i && i<arr.length ; arr[i]>0);
+//@ requires (\exists int i ; 0<=i && i<arr.length ; arr[i]>0);
 void foo(int[] arr) {...}
 ```
 Because `\exists` quantifiers are even more likely to cause issues than `\forall`, they should be used with care!
 
+Another construct, which is somewhat related to quantifiers, is `\sum`, that allows you to add up all elements of a certain kind: `(\sum type name ; cond ; valExpr )`, with `type name` declaring an iteration variable similar to the quantified variable, `cond` being a boolean expression restricting the iteration (e.g. a range), and `valExpr` being the expression defining the summand.
+Example:
+```java
+assert x == (\sum int i; 0<i && i<arr.length; arr[i]*arr[i]);
+```
+This is particularly useful regarding arrays (but not limited to that), and there are several related constructs specifically for arrays (see Chapter [Arrays](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Arrays-and-Pointers)).
+**Note: Support for `\sum` is questionable.**
+
+
 # Assumptions and Assertions
 Two of the most important specification elements are _assumptions_ and _assertions_.
 These are expressions that can evaluate to either `true` or `false`, depending on the program state.
-As explained in the introductory chapter, VerCors tries to verify that, if the assumptions hold before executing a piece of code, then the assertions hold afterwards.
+As explained in the [introductory chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction), VerCors tries to verify that, if the assumptions hold before executing a piece of code, then the assertions hold afterwards.
 While other, more complex specification constructs might have a similar meaning to assumptions or assertions in certain contexts, you can explicitly provide them using the `assume` keyword and the `assert` keyword, respectively:
 ```java
 int x = 2;
@@ -137,8 +172,10 @@ For example, if we know nothing about the value of a variable `a`, then both `as
 The concept of _pre-conditions_ and _post-conditions_ of methods is closely related to assumptions and assertions.
 Pre-conditions specify in what state the program is expected to be whenever the method is called, and post-conditions describe the state in which the method leaves the program when it is done.
 This leads to a modular approach to verification:
-To verify the body of a method, we can do localised reasoning and check that, assuming that the method's pre-conditions are true, then behaves correctly and generates the expected output, and the post-condition can be asserted.
+To verify the body of a method, we can do localised reasoning and check: 
+Assuming that the method's pre-conditions are true, does the method then behave correctly and generate the expected output, i.e. can the post-condition be asserted?
 We do not need to concern ourselves with all the different program locations where the method is called, and check all the different states the program can be in.
+For example we do not need to check all call sites to see what values a method parameter might have, we just assume that its value satisfies the pre-condition and focus our analysis on the method itself.
 In VerCors, pre-conditions are statements using the `requires` keyword, and post-conditions use `ensures`.
 They are placed above the method header, and these keywords can only be used in combination with a method header:
 ```java
@@ -151,14 +188,14 @@ public void foo(int x) {
 }
 ```
 In this example, `y` is a global variable.
-Note that in reality, permissions would be required to access global variables (see following Chapter).
+Note that in reality, permissions would be required to access global variables (see [following chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)).
 We omitted these here for simplicity.
 
 The example above verifies successfully.
-Changing the post-condition to `y==6` would cause VerCors to raise an error, due to the post-condition not being a consequence of pre-condition and method body.
+Changing the post-condition to `y==6` would cause VerCors to raise an error, due to the post-condition not being a consequence of combining the pre-condition and the method body.
 
 Whenever the method is called, VerCors checks that the program state right before the method invocation satisfies the pre-condition, and raises an error if that is not the case.
-Then, it assumes that the specifications of the post-condition hold after the invocation, without considering what the method body actually does:
+Then, it assumes that the specifications of the post-condition hold after the invocation, without considering what the method body actually does internally:
 ```java
 void bar() {
   int a = 2;
@@ -175,9 +212,9 @@ The pre- and post-condition of a method together form its _contract_.
 The method's behaviour is bound to be as specified in the contract, but no commitment is made regarding things not mentioned in the contract.
 For example, if a method `foo` has permission to access a global variable `z` and the contract does not mention the value of `z`, then the method is allowed to do whatever it likes to that variable.
 Consequently, any method `bar` calling `foo` must take into account that `z` could have any arbitrary value after the call to `foo` returns.
-Therefore, the author of `foo` should specify what happens to all the variables it has access to, even if it remains unchanged, in order to allow the developer of `bar` to make reasonable statements about their own method.
+Therefore, the author of `foo` should specify what happens to all the variables it has access to, even if they remain unchanged, in order to allow the developer of `bar` to make reasonable statements about their own method.
 While you might now fear that you have to specify huge contracts about all the things your method does _not_ do, rest assured: 
-In practice, the permissions that a method has restrict heavily what it can do, and it is simply impossible for `foo` to do anything to most of your precious variables, because it does not have access to them.
+In practice, the permissions, which a method has, restrict heavily what it can do, and it is simply impossible for `foo` to do anything bad to most of your precious variables, because it does not have access to them.
 But let this be a lesson to not be too generous with your permissions, and only give a method access to the variables it actually needs.
 
 If something remains unchanged and you want to add it to both pre- and post-condition, you can use the short-hand notation `context expr;`. 
@@ -192,13 +229,15 @@ int incr(int x) {
 ```
 This is particularly useful when dealing with permissions, as a method will often require access to a variable, and then return this permission back to the call site.
 
+Pre- and post-conditions are processed in-order, so swapping the order of two pre-conditions could result in a failed verification (e.g. you need to specify the permissions first, before you can use the respective heap variable in a pre-condition).
+
 Two other interesting constructs that are often used in method contracts are `\result` and `\old`.
 When dealing with a non-void method like the example above, `\result` can be used in the post-condition to refer to the return value of the method.
 So we could move the assert statement in the example into the method contract as a post condition `ensures \result == x+10;`.
 The `\old` construct can be used to refer to the value of an expression before executing the method.
 This can be especially useful in post-conditions, when you want to relate the value after the method's execution to the one before, e.g. `ensures y == \old(y);`.
 However, it can also be used at any point in the body of the method to refer back to the value that the expression had at the beginning of the method.
-Note that you can also place more complicated expressions within the `\old` than just a simple variable, for example an in-place algorithm to remove an element from a list might say `ensures list.length == \old(list.length - 1)`.
+Note that you can also place more complicated expressions within `\old` than just a simple variable, for example an in-place algorithm to remove an element from a list might say `ensures list.length == \old(list.length - 1)`.
 But one important restriction is that the expression has to be free of side effects, even on the ghost state.
 Obviously, `\result` cannot occur inside `\old`, as the return value is not known at the beginning of the method.
 So we can adapt the previous example:
@@ -235,7 +274,7 @@ public int mult(int a, int b) {
   //@ loop_invariant res == i*a;
   //@ loop_invariant i <= b;
   for (int i=0; i<b; i++) {
-    res += a;
+    res = res + a;
   }
   return res;
 }
@@ -261,7 +300,8 @@ It just asserts that _if_ the loop stops, then the post-condition holds.
 Note that, because loop bodies are analysed similarly to method bodies, you need to treat heap variables the same:
 If you want to use them in the loop body, you have to explicitly allow accessing them by including permissions in the loop invariant.
 And if a loop invariant does not mention the value of a heap variable, VerCors has to assume that it can have any arbitrary value after executing the loop.
-Note that this does not apply to stack variables, so the primitive boolean variables in our example do not require permissions, and we could `assert a==\old(a);` after the loop despite not asserting anything about the value of `a` in the loop invariant.
+Note that this does not apply to stack variables, so the primitive integer variables in our example do not require permissions.
+
 Because it is a common issue that you need to specify the same permissions in the method's pre-condition, post-condition and loop invariants, there is a short-hand notation `context_everywhere`.
 It extends the semantics of `context`, so `context_everywhere expr;` will add `expr` to the pre- and post-condition (i.e. `requires expr; ensures expr;`) and as an invariant to _all_ loops inside the method's body.
 So if you have multiple loops inside your method's body, be careful what you put inside `context_everywhere`: 
@@ -275,7 +315,7 @@ Such code is called _ghost code_.
 It is written in the framework of specifications, so for most languages, that is within the `/*@` comments.
 As a direct consequence of that, the regular compiler is not aware of it, and the "real" code cannot reference e.g. ghost variables.
 Since the specification language extends the target language, any expression that is possible in the target language is also possible in ghost code, for example method definitions, variable declarations, loops, etc.
-Additionally, the ghost code can use the extensions that the specification add to the target language, so you can for instance declare a variable of type `seq<T>`, which might not exist in the target language like Java, but does exist for specifications (see above).
+Additionally, the ghost code can use the extensions that the specification language adds to the target language, so you can for instance declare a variable of type `seq<T>`, which is defined explicitly for specifications (see above).
 Like any specification, ghost code must not affect the state of the "real" program.
 For that reason, it is not possible to change the values of "regular" variables or call "regular" methods, as the latter may have side effects on the program state.
 However, it is possible to read from "regular" variables (e.g. create a ghost variable with the same value), if you have permission to access that variable.
@@ -285,41 +325,40 @@ Therefore, it is important that you keep in your mind a clear separation between
 
 This is all rather abstract, so let's look at an example:
 ```java
-public int whatever(int x, int y) {
-  if (y > 0) {
-    x = x + y;
+/*@
+  requires arr != null ** Perm(arr[*], read);
+@*/
+public void whatever(int x, int y, int[] arr) {
+  x = 2;
+  //@ ghost int min = (x<y ? x : y);
+  //@ assert (\forall int i; 0<=i && i<arr.length; min<=arr[i] && arr[i] < 2*min);
+  if (arr.length > 0) {
+    x = 4;
   }
-  //@ ghost int x_before_loop = x;
-  
-  //@ loop_invariant i<=y;
-  //@ loop_invariant x == x_before_loop + i;
-  for (int i=0; i<y; i++) {
-    x = x+1;
-  }
-  /*@ ghost
-  if (y > 0) {
-    assert x == \old(x) + 2*y;
-  } else {
-    assert x == \old(x);
+  /*@ ghost 
+  if (min < x) {
+    assert (\forall int i; 0<=i && i<arr.length; min<=arr[i] && arr[i] < 2*min);
   }
   @*/
 }
+
 ```
-As you can see, we introduce a ghost variable `x_before_loop`, which captures the value of `x` at a specific point in the computation.
-We already know the `\old` keyword to reference the state at the beginning of method, but referencing the state in the middle of the execution is more difficult.
+As you can see, we introduce a ghost variable `min`, which captures minimum of the values of `x` and `y` at a specific point in the computation (after assigning 2 to `x`).
+We already know the `\old` keyword to reference the state at the beginning of a method, but referencing the state in the middle of the execution is more difficult.
 Thus, a helper variable is an easy solution.
-Using this helper, the loop invariant becomes much easier to formulate and to understand.
-After the loop, we use a ghost `if` to differentiate between different cases.
-We could have also used a ternary expression `assert (boolExpr ? expr1 : expr2);`, but that would not showcase the use of ghost code ;)
+Using this helper, the quantified assertion becomes much easier to formulate and to understand.
+After the first `if`, we use a ghost `if` to check our previous assertion again, but only in certain cases.
+Note that we have changed the value of `x` inside the first `if`, but `min` was not changed and thus is still based on the earlier value of `x` (just like a regular variable would be).
+Instead of the ghost `if`, we could have also used an implication `assert boolExpr ==> expr;`, but that would not showcase the use of ghost code ;)
 
 ## Ghost Methods and Functions
 You can use ghost code not only within regular methods: 
-As mentioned above, ghost code supports everything the target language supports, so you can declare entire ghost methods and even ghost classes (if your target language is object oriented).
+As mentioned above, ghost code supports everything the target language supports, so you can declare entire ghost methods.
 Here is an example of a ghost method:
 ```java
-/*@ ghost
+/*@
 requires x > 0;
-static int cond_add(bool cond, int x, int y) {
+ghost static int cond_add(bool cond, int x, int y) {
   if (cond) {
     return x+y;
   } else {
@@ -328,38 +367,43 @@ static int cond_add(bool cond, int x, int y) {
 }
 @*/
 
-//@ requires val1 > 0;
-//@ requires z == cond_add(val2>0, val1, val2);
-void some_method(int val1, int val2, int z) {...}
+//@ requires val1 > 0 && val2>0 && z==val1+val2;
+void some_method(int val1, int val2, int z) {
+  //@ ghost int z2 = cond_add(val2>0, val1, val2);
+  //@ assert z == z2;
+}
 ```
 The conditional addition `cond_add` is defined as a ghost method.
 Otherwise, it looks like any normal method, including having a method contract (in this case, just a single precondition).
 Note that the precondition is not wrapped in the special comment `//@`, like the precondition of `some_method` is.
-This is due to the fact that the entire ghost method already is inside a special comment `/*@`, so no no additional comment is needed.
-We then use this ghost method in the pre-condition of `some_method`. 
+This is due to the fact that the entire ghost method already is inside a special comment `/*@`, so no additional comment is needed.
+We then use this ghost method in the body of `some_method`. 
 If `cond_add` were a regular method, this would not be allowed, due to the potential of side effects (even though this particular method does not have any side effects).
-Note that `some_method` has another pre-condition `val>0`. 
+Note that `some_method` has as part of its pre-condition `val>0`. 
 Without this, calling `cond_add` would result in a failed verification, as its pre-condition might not be fulfilled at the time of the call.
-Pre-conditions are processed in-order, so swapping the two pre-conditions would also result in a failed verification, because the pre-condition of `cond_add` is not (yet) established _at the time of the call_.
 
 _Pure functions_ are, in a way, a special kind of ghost methods.
 They have the form `modifiers pure return_type name(args) = expr;`, where `modifiers` is a potentially empty set of modifiers like `public` or `static`, the `return_type` and `name` are exactly what they say, `args` is a potentially empty list of arguments, and `expr` is a single expression defining the return value of the function.
 So it looks like any method, except the additional keyword `pure` and the fact that the body is a single expression following an `=`, rather than a block of statements.
 The important distinction to normal methods, apart from the fact that they have just one expression, is that pure functions _must be without side-effects_, even on the ghost state.
 Thus, the body `expr` cannot contain for instance calls to methods or variable assignments.
-Another consequence is that, while regular methods must return permissions explicitly in the post-condition, pure functions automatically return all their permissions, and the post-condition must _not_ include permissions (see next Chapter on Permissions).
+Another consequence is that, while regular methods must return permissions explicitly in the post-condition, pure functions automatically return all their permissions, and the post-condition must _not_ include permissions (see next chapter on [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)).
 Since the example ghost method above actually does not have side-effects, we can turn it into a pure function using a ternary expression:
 ```java
-/*@ ghost
+/*@
 requires x > 0;
 static pure int cond_add(bool cond, int x, int y) 
   = cond ? x+y : x;
 @*/
 ```
+Note that the `ghost` keyword is not used.
+It is only required when using a statement or declaration from the target language (e.g. `if`, method definitions, etc), _not_ for specification-internal constructs like defining a pure function.
+However, calling the pure function as a stand-alone statement (e.g. invoking a lemma) is seen as a method call from the target language, and therefore needs the `ghost` keyword: `//@ ghost myLemma();`.
+
 Remember that in VerCors, only the contract of a method is used to reason about the behaviour of a method call, the actual behaviour of the method body is not taken into account at this point.
 For functions, this restriction is not as strict: 
 For simple functions like the one above, VerCors actually uses the "real" behaviour of the function to analyse the behaviour of a call to that function.
-Thus, the behaviour does not need to be specified explicitly in a post-condition, as for other methods.
+Thus, the behaviour does not need to be specified explicitly in a post-condition, like it does for other methods.
 However, this only works for simple functions, and for example a recursive function may still need a post-condition specifying its behaviour.
 
 ### Abstract Methods and Functions
@@ -396,7 +440,7 @@ public int mult(int a, int b);
 //  return res;
 //}
 
-/*@ ghost
+/*@
 requires a>0 && b>0;
 ensures \result == a+b;
 public pure int add(int a, int b);
@@ -406,7 +450,7 @@ Note that VerCors can also work with abstract methods that are not ghost methods
 
 
 ### Inline Functions
-Programmers who are familiar with for example C know about the existence and the power of `#define`:
+Programmers, who are familiar with for example C, know about the existence and the power of `#define`:
 You can write an expression that occurs frequently in your code as a define and then use it as if it were a function.
 However, the pre-processor of the compiler replaces every call to that function with the respective expression, so no real function call occurs, reducing e.g. performance overhead.
 A similar concept in VerCors are _inline functions_:
@@ -415,9 +459,9 @@ Therefore, during the analysis, the "real" behaviour of the function is taken in
 However, inline functions are only possible if the body of the function is simple enough; for example a recursive function cannot be used in that way, otherwise there would be an infinite loop of replacing a function call with the body, which again contains a call.
 Inline functions are declared using the `inline` keyword.
 ```java
-pure inline int min(int x, int y) = (x<y ? x : y);
+//@ pure inline int min(int x, int y) = (x<y ? x : y);
 ```
-Note that the `inline` keyword is also used for inlining resources (see Chapter on resources), where boolean conditions that often occur together (e.g. permissions for all the fields of an object of a certain type) are grouped together and are treated similarly.
+Note that the `inline` keyword is also used for inlining resources (see chapter on [resources](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Resources-and-Predicates)), where boolean conditions that often occur together (e.g. permissions for all the fields of an object of a certain type) are grouped together and are treated similarly to inline functions.
 
 ## Ghost Parameters and Results
 So far, we have seen ghost code extending the body of an existing method, and being an entire method.
@@ -441,16 +485,16 @@ int some_method(boolean real_arg) {
 }
 
 void other_method() {
-  //@ ghost int who_cares;
-  int whatever = some_method(true) /*@ with {y=3; x=2;} then {who_cares=modified_x;} @*/;
+  //@ ghost int some_ghost;
+  int some_result = some_method(true) /*@ with {y=3; x=2;} then {some_ghost=modified_x;} @*/;
 }
 ```
 There are several points of interest in this example:
 Note that the pre- and post-condition of `some_method` can reference the ghost parameter and result just like normal parameters. 
 However, as stated before, the method contract is processed in the order it is given, so the `given int x;` must appear before the `requires` that mentions `x`.
-If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see following chapter).
-There is no explicit return statement for the ghost result; instead, the ghost result is whatever value the variable has when the method returns.
-Therefore, make sure that you always have a defined value assigned to your ghost result variable when you return!
+If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see [following chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)).
+There is no explicit `return` statement for the ghost result; instead, the ghost result is whatever value the variable has when the method returns.
+Therefore, make sure when your method returns that you always have a defined value assigned to your ghost result variable!
 In `other_method`, the `with` keyword is followed by a block of statements that assign values to the ghost parameters. 
 The parameters are named, so the assignment can be in any order, and need not adhere to the order in which the ghost parameters are defined. 
 Make sure to assign a value to each ghost parameter!
