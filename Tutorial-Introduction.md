@@ -5,8 +5,9 @@ VerCors is a toolset for software verification.
 It can be used to reason about programs written in Java, C, OpenCL and PVL, which is a _Prototypal Verification Language_ that is often used to demonstrate and test the capabilities of VerCors.
 
 In this tutorial, we will first take a brief look at what software verification is, and where VerCors fits in.
-Then, we will discuss the syntax of VerCors and PVL.
-Once we have a basic idea of how things work, we look at several more advanced concepts, either of VerCors (e.g. resources) or of the input languages (e.g. inheritance).
+Then, we will discuss the syntax of [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and [VerCors](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax).
+Once we have a basic idea of how things work, we look at several more advanced concepts, either of VerCors (e.g. [resources](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)) or of the input languages (e.g. [inheritance](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Inheritance)).
+You can find an overview of the chapters on the right.
 
 # Software Verification
 Nowadays, we as a society rely heavily on software, and software errors can have a major impact, even causing deaths.
@@ -14,7 +15,7 @@ Thus, software developers strive to reduce the number of software errors as much
 _Software verification_ is the task of reasoning about the behaviour of the software, in order to ensure that it behaves correctly.
 The most basic case could be considered to be the compiler, which checks that the program e.g. does not misspell a name. 
 Only if the compiler does not find any errors, then the program can be executed.
-However, many more intricate errors can slip past the compiler.
+However, many errors that are more intricate can slip past the compiler.
 To catch these, there are two possibilities: _Static analysis_ and _dynamic analysis_. 
 Dynamic analysis runs the program and watches its behaviour.
 One example is testing, where you provide the software with a concrete input, let it compute an output and check that it is the expected one. 
@@ -34,7 +35,7 @@ Other tools require the user (meaning the software developer) to specify which v
 This requires much more effort by the user, who has to _annotate_ the code, i.e. provide additional information inside the program that is not needed to run the program, but only for analysing it.
 As a reward for the additional effort, the user can get more accurate results.
 VerCors follows this approach, requiring the user to provide specifications as annotations.
-Chapter 3 of this tutorial describes the syntax for these annotations.
+[Chapter 3](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax) of this tutorial describes the syntax for these annotations.
 
 Two important categories of annotations are _assumptions_ and _assertions_.
 The tools then try to prove: If before executing a piece of code, the assumptions hold, then afterwards the assertions hold.
@@ -67,24 +68,24 @@ An advantage of concurrent separation logic is that, due to the explicit handlin
 You will notice that the handling of permissions makes up a significant part of the verification effort, and _"Insufficient Permissions"_ is a frequent complaint by VerCors in the beginning.
 So while VerCors can be used to analyse sequential programs, it always requires this overhead of managing permissions.
 Therefore, if you only wish to verify sequential algorithms, it may be worthwhile to look at alternative tools such as OpenJML and KeY, which do not use CSL as their logical foundation.
-For more info on CSL, ownership and permissions, see Chapter 4.
+For more info on CSL, ownership and permissions, see [Chapter 4](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
 
-While it currently supports Java, C (incl. OpenMP), OpenCL and PVL, it is designed to be modular, in the sense that extensions to other input languages (like, for example, C#) with parallel and concurrent language constructs can be added without much difficulty.
-The aim for VerCors is therefore to allow reasoning over many different general concurrency structures, like statically-scoped concurrency (e.g. GPU kernels), dynamically-scoped concurrency (e.g. fork/join parallelism), and automated parallelism (e.g. programs that are automatically parallelised using OpenMP).
+While VerCors currently supports Java, C (incl. OpenMP), OpenCL and PVL, it is designed to be modular, in the sense that extensions to other input languages (like, for example, C#) with parallel and concurrent language constructs can be added without much difficulty.
+For that, the aim for VerCors is to allow reasoning over many different general concurrency structures, like statically-scoped concurrency (e.g. GPU kernels), dynamically-scoped concurrency (e.g. fork/join parallelism), and automated parallelism (e.g. programs that are automatically parallelised using OpenMP).
 
 Note that VerCors checks for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions. 
 No proof is attempted to check whether the program actually terminates.
 
 It is worth noting that VerCors is not the only tool that can perform static verification on annotated programs; there are actually many tools that can do a very similar job. 
 Examples of such tools are: Dafny, OpenJML, KeY, VeriFast, and VCC. 
-However, VerCors distinguishes by focussing on _different parallel and concurrent language constructs_ (e.g. Dafny, OpenJML, and KeY only allow verifying sequential programs) of _high-level programming languages_ (e.g. VCC only allows to verify C programs). 
+However, VerCors distinguishes itself by focussing on _different parallel and concurrent language constructs_ (e.g. Dafny, OpenJML, and KeY only allow verifying sequential programs) of _high-level programming languages_ (e.g. VCC only allows to verify C programs). 
 Moreover, VerCors is not designed to be language-dependent, but instead focusses on verification techniques for _general_ concurrency patterns.
 
 
 ## Underneath the Hood
 In case that you are interested in the architecture within VerCors, here is a brief introduction:
-VerCors parses your input file(s), which contain the program in the target language (e.g. Java) and the specifications, into an _abstract syntax tree (AST)_.
+VerCors parses your input file(s), which contain the program in the target language (e.g. Java) as well as the specifications, into an _abstract syntax tree (AST)_.
 It then traverses the AST multiple times to perform various checks (e.g. type check) and transformations.
 It then passes the modified AST on to the [Viper backend](https://www.pm.inf.ethz.ch/research/viper.html) (some of the transformations are for example needed to turn your program into something Viper understands).
-Viper then performs the actual analysis, using the Z3 SMT solver.
+Viper then performs the actual analysis, using the SMT solver _Z3_.
 The results from Z3 / Viper are then related back to your original input file(s) and presented to you in a more human-understandable way.
