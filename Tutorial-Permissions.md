@@ -1,4 +1,3 @@
-# Ownership / Permissions
 _This feature is supported for all languages._
 
 This section discusses the basics of handling ownership using a simple toy example. 
