@@ -5,7 +5,7 @@ _Please remove `~` when finished_
 * [Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)
 * ~[Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * [Syntax](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax)
-* ~[Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
+* [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
 * ~[OpenCL/Cuda/GPGPU](https://github.com/utwente-fmt/vercors/wiki/Tutorial-GPGPU)
 * ~[Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
 * ~[Arrays and Pointers](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Arrays-and-Pointers)
