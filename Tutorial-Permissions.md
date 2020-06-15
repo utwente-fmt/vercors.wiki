@@ -1,6 +1,6 @@
 _This feature is supported for all languages._
 
-This section discusses the basics of handling ownership using a simple toy example. 
+This section discusses the basics of handling ownership using a simple toy example. Ownership is used to express whether a thread (or synchronization object) has access to a specific element on the heap. This access can be shared among multiple threads (or synchronization objects), which allows the threads to read the value of this element, or it can be unique to one, in which case the value can written to or read from. Permission annotations are used to express ownership.
 We start by considering the following simple example program, written in Java:
 ```java
 class Counter {
@@ -121,7 +121,35 @@ In the `incr2` method, the first call `incr(n)` will consume write permission fo
 ## Some extra notation
 We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`. 
 
-Similarly, one can write `Perm(o.f, read)` to express a non-zero read permission. Note that if this is used in a pre- and postcondition, it is not guaranteed to be the same amount of permissions. The underlying amount of permissions is unspecified and can therefore not be merged back into a write permission. It is mostly useful for specifying immutable data structures. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely. 
+Similarly, one can write `Perm(o.f, read)` to express a non-zero read permission. Note that if this is used in a pre- and postcondition, it is not guaranteed to be the same amount of permissions. The underlying amount of permissions is an unspecified fraction and can therefore not be merged back into a write permission. This can be observed in the following program where the `assert` fails:
+```
+class Counter {
+	int val;
+
+	/*@
+	requires Perm(this.val, write);
+	ensures Perm(this.val, write);
+	ensures this.val == \old(this.val) + n;
+	*/
+	void incr(int n) {
+		int oldValue = getValue();
+		//@ assert Perm(this.val, write);
+		this.val = oldValue + n;
+	}
+	
+	/*@
+	requires Perm(this.val, read);
+	ensures Perm(this.val, read);
+	ensures \result == this.val;
+	*/
+	int getValue() {
+		return this.val;
+	}
+}
+```
+`read` is mostly useful for specifying immutable data structures. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely. 
+
+If you want to express that a thread has no ownership over a certain heap element, then one can use the keyword `none`, e.g. `Perm(o.f, none)`.
 
 If you want to express permissions to multiple locations, one may use `\forall* vars; range; expr`. For example, `(\forall* int j; j >= 0 && j < array.length; Perm(array[j], write)` denotes that the thread has write access to all elements in `array`. It is equivalent to writing `Perm(array[0], write) ** Perm(array[1], write) ** … ** Perm(array[array.length-1], write)`. Another way to specify permissions of all array elements is to use `Perm(array[*], write)` which is equivalent to the previous expression.
 
