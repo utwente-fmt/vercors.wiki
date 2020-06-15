@@ -18,7 +18,7 @@ _Please remove `~` when finished_
 * Advanced Concepts
   * ~[Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Rewriting-Rules)
   * ~[Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands)
-  * ~Inhale and exhale
+  * ~[Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/What-does-this-VerCors-error-message-mean%3F)
   * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
