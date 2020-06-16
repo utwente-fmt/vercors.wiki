@@ -1,6 +1,6 @@
 # Using a Release
 
-##Installation
+## Installation
 
 VerCors requires a java runtime environment (version 8 or later), as well as clang if you want support for C.
 
