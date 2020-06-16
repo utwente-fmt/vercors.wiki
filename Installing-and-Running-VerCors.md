@@ -1,3 +1,5 @@
+You can install VerCors by either using a release (recommended for beginners), or by building VerCors from its source code.
+
 # Using a Release
 
 ## Installation
