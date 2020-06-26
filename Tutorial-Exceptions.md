@@ -2,16 +2,9 @@
 TODO @Bob
 - make small tutorial snippet for the Prototypical Verification Language chapter
 - add goto/label to syntax table
+- where does synchronized go?
 
 Discuss:
-- Concrete support
-    - Java only
-    - Java elements: throw, catch, throws, finally
-    - Specificaton elements: Signals
-    - Defining own exceptions
-        - must inherit directly from exception, runtime-exception, throwable, error
-    - Not: multi-catch (need more inheritance support)
-    - Link to PR listing support progress
 - Basic overview of primitives supported for Java
     - try/catch catches exceptions
     - throw throws an exception
@@ -47,6 +40,7 @@ VerCors currently only supports Java exceptions. They are not supported in PVL. 
 | `try-catch-finally` | Yes |
 | `try-with-resources` | No |
 | Multi-catch | No |
+| Defining custom exceptions | Yes, but only if directly inheriting from one of: Exception, RuntimeException, Throwable, Error. This limitation is temporary. |
 | JML `signals` | Yes |
 | JML `signals_only` | No |
 
@@ -54,7 +48,42 @@ Support for exceptions is still being worked on currently. Progress on the imple
 
 # Java Exceptions
 
-B
+We will now discuss a short artificial example of exception usage in Java. For a more thorough overview, we refer the reader to the Java tutorial on exceptions: <https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html>.
+
+In the following code example, the `find` method determines if an array contains a specific integer value:
+
+```java
+class MyFind {
+    public static boolean find(int[] xs, int value) throws Exception {
+        for (int i = 0; i < xs.length; i++) {
+            if (xs[i] == value) {
+                return true;
+            } else if (xs[i] < 0) {
+                throw new Exception();
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] myXs = int[3];
+        myXs[0] = 1;
+        myXs[1] = 10;
+        myXs[2] = -3;
+        
+        try {
+            find(myXs, 22);
+        } catch (Exception e) {
+            System.out.println("An error occurred");
+        }
+    }
+}
+```
+
+However, if the `find` method encounters a negative array element while searching, it throws an exception. The fact the method throws an exception at all is indicated by the `throws Exception` modifier when the `find` methos is defined. Specifically, the exception is thrown by the `throw new Exception()` statement in the `find` method.
+
+The thrown exception is handled in the `main` method by wrapping the call to `find` in a `try-catch` block. Whenever an exception is thrown within a `try-catch` block, the exception is passed to the `catch` block of the type of the exception matches the type of the `catch` block. This catch block can then handle the exception to allow the program to continue, or perform cleanup such that the program can exit safely. If none of the catch blocks can handle the exception, it is passed further up the call stack, possibly terminating the program if it is not caught and handled.
+
+## Try-catch
 
 # Signals
 
