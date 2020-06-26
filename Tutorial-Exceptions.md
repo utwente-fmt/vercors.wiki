@@ -85,6 +85,8 @@ However, if the `find` method encounters a negative array element while searchin
 
 The thrown exception is handled in the `main` method by wrapping the call to `find` in a `try-catch` block. Whenever an exception is thrown within a `try-catch` block, the exception is passed to the `catch` block of the type of the exception matches the type of the `catch` block. This catch block can then handle the exception to allow the program to continue, or perform cleanup such that the program can exit safely. If none of the catch blocks can handle the exception, it is passed further up the call stack, possibly terminating the program if it is not caught and handled.
 
+<!-- this should not be visible -->
+
 # Signals
 
 C
