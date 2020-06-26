@@ -50,7 +50,7 @@ VerCors currently only supports Java exceptions. They are not supported in PVL. 
 | JML `signals` | Yes |
 | JML `signals_only` | No |
 
-Support for exceptions is still being worked on currently. Progress on the implementation can be followed [here]<https://github.com/utwente-fmt/vercors/pull/464>.
+Support for exceptions is still being worked on currently. Progress on the implementation can be followed [here](https://github.com/utwente-fmt/vercors/pull/464).
 
 # Java Exceptions
 
