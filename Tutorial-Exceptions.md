@@ -36,7 +36,19 @@ This section discusses support for exceptions in VerCors. First the support that
 
 # Support
 
-A
+VerCors currently only supports Java exceptions. The table below lists which facets of exceptions in Java are currently supported in VerCors.
+
+| Feature | Supported |
+| ------- | --------- |
+| `throw` | Yes |
+| `throws` | Yes |
+| `try-catch` | Yes |
+| `try-finally` | Yes |
+| `try-catch-finally` | Yes |
+| `try-with-resources` | No |
+| Multi-catch | No |
+| JML `signals` | Yes |
+| JML `signals_only` | No |
 
 # Java Exceptions
 
