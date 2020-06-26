@@ -36,7 +36,7 @@ This section discusses support for exceptions in VerCors. First the support that
 
 # Support
 
-VerCors currently only supports Java exceptions. The table below lists which facets of exceptions in Java are currently supported in VerCors.
+VerCors currently only supports Java exceptions. They are not supported in PVL. We also do not support signal handlers in C. The table below lists which facets of exceptions in Java are currently supported in VerCors.
 
 | Feature | Supported |
 | ------- | --------- |
@@ -49,6 +49,8 @@ VerCors currently only supports Java exceptions. The table below lists which fac
 | Multi-catch | No |
 | JML `signals` | Yes |
 | JML `signals_only` | No |
+
+Support for exceptions is still being worked on currently. Progress on the implementation can be followed [here]<https://github.com/utwente-fmt/vercors/pull/464>.
 
 # Java Exceptions
 
