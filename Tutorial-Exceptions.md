@@ -5,11 +5,6 @@ TODO @Bob
 - where does synchronized go?
 
 Discuss:
-- Basic overview of primitives supported for Java
-    - try/catch catches exceptions
-    - throw throws an exception
-    - throws lists exceptions a method can throw. checked is mandatory, unchecked not
-    - finally is always executed inbetween
 - Signals
     - link JML
     - declares post-condition in case exception is thrown
