@@ -1,7 +1,7 @@
 On this page you can find a description of the syntax of PVL, Prototypal Verification Language; one of the languages for which VerCors supports verification.
 
 # General
-* **Identifiers** can consist of the characters a-z, A-Z, 0-9 and _. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread.
+* **Identifiers** can consist of the characters a-z, A-Z, 0-9 and \_. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread.
 * The keyword `this` is used to refer to the current object.
 * A program is typically defined within a `class`:
 ```
@@ -102,6 +102,8 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | Notify | `notify expr` will notify another thread that it may continue if it is waiting. |
 | Acquire a lock | ` lock expr` |
 | Release a lock | `unlock expr` | 
+| Label | `label l` indicates a location in the program that can be jumped to with `goto l`. |
+| Goto | `goto l` indicates control flow must be transferred to the location of the label `l`. |
 
 Note that __for-loops__ and __while-loops__ should be __preceded with a contract__ consisting of one or more loop invariants.
 Parallel blocks require a contract in the form of requires/ensures clauses.
