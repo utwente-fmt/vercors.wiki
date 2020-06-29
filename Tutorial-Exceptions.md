@@ -84,4 +84,4 @@ Discuss:
         - this can be modeled by adding signals runtimeexception
 ```
 
-The signals clauses supported in VerCors are very similar to the signals clauses supported in JML (documented [here]<http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109>).
+The signals clauses supported in VerCors are very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)).
