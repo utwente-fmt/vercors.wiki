@@ -1,23 +1,6 @@
 ```org
 TODO @Bob
-- make small tutorial snippet for the Prototypical Verification Language chapter
-- add goto/label to syntax table
 - where does synchronized go?
-
-Discuss:
-- Signals
-    - link JML
-    - declares post-condition in case exception is thrown
-    - can be both checked and unchecked
-        - checked requires throws as well
-    - signals_only is not supported (maybe ref thesis here?)
-    - Does not mean that the signals condition always implies an exception!
-        - example
-        - regular postconditions can be used to work around this
-    - VerCors assumes every exception that is thrown is declared
-        - i.e. no "unexpected" runtime exceptions
-            - this is allowed in java
-        - this can be modeled by adding signals runtimeexception
 ```
 
 This section discusses support for exceptions in VerCors. First the support that is currently implemented and support that is still being worked on is listed. Then a brief summary of exceptions in Java is given. Finally, we discuss the `signals` contract clause, which models exceptions in VerCors.
@@ -66,7 +49,7 @@ class MyFind {
         myXs[0] = 1;
         myXs[1] = 10;
         myXs[2] = -3;
-        
+       
         try {
             find(myXs, 22);
         } catch (Exception e) {
@@ -84,4 +67,21 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 # Signals
 
-C
+```org
+Discuss:
+- Signals
+    - link JML
+    - declares post-condition in case exception is thrown
+    - can be both checked and unchecked
+        - checked requires throws as well
+    - signals_only is not supported (maybe ref thesis here?)
+    - Does not mean that the signals condition always implies an exception!
+        - example
+        - regular postconditions can be used to work around this
+    - VerCors assumes every exception that is thrown is declared
+        - i.e. no "unexpected" runtime exceptions
+            - this is allowed in java
+        - this can be modeled by adding signals runtimeexception
+```
+
+The signals clauses supported in VerCors are very similar to the signals clauses supported in JML (documented [here]<http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109>).
