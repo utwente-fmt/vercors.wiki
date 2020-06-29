@@ -49,20 +49,19 @@ class D {
   int m() {
 -->
 ``` pvl
-    int r = 10;
-
-    loop_invariant r == 10;
-    while (true) {
-      r = 20;
-      goto lbl2;
-    }
-    assert r == 10;
-    label lbl2;
-    assert r == 20;
+int r = 10;
+loop_invariant r == 10;
+while (true) {
+  r = 20;
+  goto lbl2;
+}
+assert r == 10; // Never executed
+label lbl2;
+assert r == 20;
 ```
 <!-- snip-end
   }
 }
 -->
 
-The reason for this is that it allows PVL to model more programs. If `goto`s that exit a `while` loop would check the loop invariant, it would be hard to model programs where this is not the case. If it is desired that the loop invariant is checked at `goto` as well, this can be modeled by adding asserts at the exit labels of the `while` loop.
+The reason for this is that it allows PVL to model more programs. If `goto`s that exit a `while` loop would check the loop invariant, it would be hard to model programs where this is not desired. If it is desired that the loop invariant is checked at `goto` as well, this can be modeled by adding asserts at the exit labels of the `while` loop.
