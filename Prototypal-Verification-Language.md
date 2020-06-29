@@ -42,7 +42,9 @@ assert x == 3;
 }
 -->
 
-As PVL does not have a construct like `finally` in Java, there are no exceptions for the semantics of `goto` in PVL. However, while using `goto` to exit a `while` loop is supported, the result can be counterintuitive. This is because the loop invariant is not checked when the while loop is exited with `goto`. For example, the following program verifies:
+As PVL does not have a construct like `finally` in Java, there are no exceptions for the semantics of `goto` in PVL. 
+
+One example where use of `goto` might lead to confusing results is the following. In the below example, `goto` is used to exit the `while` loop. Because `goto` redirects control flow to the destination label immediately, checking the loop invariant is skipped. 
 
 <!-- snip-begin
 class D {
@@ -64,4 +66,4 @@ assert r == 20;
 }
 -->
 
-The reason for this is that it allows PVL to model more programs. If `goto`s that exit a `while` loop would check the loop invariant, it would be hard to model programs where this is not desired. If it is desired that the loop invariant is checked at `goto` as well, this can be modeled by adding asserts at the exit labels of the `while` loop.
+If it is desired that the loop invariant is checked at `goto` as well, this can be modeled by adding asserts at the exit labels of the `while` loop.
