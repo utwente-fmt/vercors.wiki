@@ -22,7 +22,7 @@ Implementing support for expressions with side-effects is mostly an engineering 
 
 #### Goto and labels
 
-PVL has support for `goto` and `labels`. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
+PVL has support for `goto` and `label`. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
 
 <!-- snip-begin
 class C {
