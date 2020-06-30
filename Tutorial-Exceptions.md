@@ -67,7 +67,7 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 # The signals clause
 
-The signals clause supported in VerCors is very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It declares the post condition in case an exception is thrown. The declared post-condition holds when the thrown type matches the type stated in the `signals` clause.
+The signals clause supported in VerCors is very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the post condition in case an exception is thrown. The declared post-condition holds when the thrown type matches the type stated in the `signals` clause.
 
 As an artificial example, we can define a `signals` clause for a method that sums two numbers. The method throws an exception if one of the numers is equal to five.
 
@@ -89,37 +89,7 @@ void sum(int a, int b) {
 
 Similar to the `throws` attribute, the `signals` clause can name both checked and unchecked exceptions. The only limitation is that the type must extend `Throwable`.
 
-#### Exception guarantees
-
-Java guarantees that methods only throw checked exceptions if they are explicitly mentioned in the `throws` attribute. Unchecked exceptions can always be thrown.
-
-VerCors does not implement this exact semantics. Instead, it assumes that any exception that can be thrown is mentioned in either the `throws` attribute or in a `signals` clause. A downside of this is that the VerCors exception semantics do not 100% reflect the Java semantics. The upside of this is that it is usually still accurate in practice, and that it reduces annotation overhead as less exceptions have to be specified.
-
-In some situations it might be necessary to opt into the more realistic Java semantics of unchecked exceptions. VerCors does not support this directly, but it can be moddeled with an additional `signals` clause. To do this, an additional `signals` clause must be added with the condition `true`. For example, we can modify the contract of the earlier presented `sum` method to allow throwing a `RuntimeException` randomly:
-
-```java
-//@ signals (Exception e) a == 5 || b == 5;
-//@ signals (RuntimeException e) true;
-//@ ensures \result == (a + b);
-void sum(int a, int b) {
-    if (a == 5 || b == 5) {
-        throw new Exception();
-    } else {
-        return a + b;
-    }
-}
-
-void useSum() {
-    int result = sum(5, 10);
-    System.out.println("Result: " + result);
-}
-```
-
-If the previous example is checked by VerCors, it will yield an error in the `useSum` method. The error will complain that `sum` might throw a `RuntimeException`, but that it is not specified in the contract nor handled in the `useSum` body.
-
-A way to resolve this would be to catch the `RuntimeException` by wrapping the call to `sum` in a `try-catch` block. However, since catching a `RuntimeException` is bad practice, it is better to indicate in the contract of `useSum` that `useSum` might also throw a `RuntimeException`.
-
-#### Side note: signals does not guarantee an exception
+#### Signals does not guarantee an exception
 
 A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause are sometimes interpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
 
@@ -155,6 +125,36 @@ void consistentSum(int a, int b) {
 ```
 
 By ensuring that the method cannot terminate normally if one of the arguments equals 5, it is guaranteed that an exception is thrown when one of the arguments equals 5.
+
+#### Exception guarantees
+
+Java guarantees that methods only throw checked exceptions if they are explicitly mentioned in the `throws` attribute. Unchecked exceptions can always be thrown.
+
+VerCors does not implement this exact semantics. Instead, it assumes that any exception that can be thrown is mentioned in either the `throws` attribute or in a `signals` clause. A downside of this is that the VerCors exception semantics do not 100% reflect the Java semantics. The upside of this is that it is usually still accurate in practice, and that it reduces annotation overhead as less exceptions have to be specified.
+
+In some situations it might be necessary to opt into the more realistic Java semantics of unchecked exceptions. VerCors does not support this directly, but it can be moddeled with an additional `signals` clause. To do this, an additional `signals` clause must be added with the condition `true`. For example, we can modify the contract of the earlier presented `sum` method to allow throwing a `RuntimeException` randomly:
+
+```java
+//@ signals (Exception e) a == 5 || b == 5;
+//@ signals (RuntimeException e) true;
+//@ ensures \result == (a + b);
+void sum(int a, int b) {
+    if (a == 5 || b == 5) {
+        throw new Exception();
+    } else {
+        return a + b;
+    }
+}
+
+void useSum() {
+    int result = sum(5, 10);
+    System.out.println("Result: " + result);
+}
+```
+
+If the previous example is checked by VerCors, it will yield an error in the `useSum` method. The error will complain that `sum` might throw a `RuntimeException`, but that it is not specified in the contract nor handled in the `useSum` body.
+
+A way to resolve this would be to catch the `RuntimeException` by wrapping the call to `sum` in a `try-catch` block. However, since catching a `RuntimeException` is bad practice, it is better to indicate in the contract of `useSum` that `useSum` might also throw a `RuntimeException`.
 
 ## The signals_only clause
 
