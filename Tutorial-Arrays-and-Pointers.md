@@ -44,7 +44,7 @@ void identity(int[] ar) {
 }
 ```
 
-# Syntax sugar
+# Syntactic sugar
 Specifying arrays quickly leads to prefix a lot of statement with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
 
 ```java
@@ -92,4 +92,26 @@ mat != null ** mat.length == M **
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
 
 # Pointers
-# Injecitivty and object arrays
+Pointers themselves are quite well-supported, but we don't support casting and structs in C, making the end result quite limited. For the support that we do have, pointers can be specified with two constructs: `\pointer` and `\pointer_index`.
+
+We write `\pointer(p, size, perm)` to express that `p != NULL`, the pointer `p` is valid from (at least) `0` to `size-1`, and we assert `perm` permission over those locations.
+
+We write `\pointer_index(p, index, perm)` to express that `p != NULL`, `(p+i)` is a valid location, and we have permission `perm` at that location.
+
+```c
+/*@
+requires \pointer(a, 10, write);
+*/
+void test(int *a) {
+    //@ assert \pointer(a, 10, write);
+    //@ assert \pointer(a, 8, write);
+    //@ assert (\forall* int i; 0 <= i && i < 10; \pointer_index(a, i, write));
+    int *b = a+5;
+    //@ assert a[5] == b[0];
+    //@ assert \pointer(b, 5, write);
+}
+```
+
+# Injectivity, object arrays and efficient verification
+
+# Internals
