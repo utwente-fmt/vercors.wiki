@@ -67,15 +67,6 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 # The signals clause
 
-```org
-Discuss:
-- Signals
-    - VerCors assumes every exception that is thrown is declared
-        - i.e. no "unexpected" runtime exceptions
-            - this is allowed in java
-        - this can be modeled by adding signals runtimeexception
-```
-
 The signals clause supported in VerCors is very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It declares the post condition in case an exception is thrown. The declared post-condition holds when the thrown type matches the type stated in the `signals` clause.
 
 As an artificial example, we can define a `signals` clause for a method that sums two numbers. The method throws an exception if one of the numers is equal to five.
