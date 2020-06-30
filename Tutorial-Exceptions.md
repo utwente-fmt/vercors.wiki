@@ -65,28 +65,77 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 <!-- this should not be visible -->
 
-# `signals`
+# The signals clause
 
 ```org
 Discuss:
 - Signals
-    - link JML
-    - declares post-condition in case exception is thrown
-    - can be both checked and unchecked
-        - checked requires throws as well
-    - signals_only is not supported (maybe ref thesis here?)
-    - Does not mean that the signals condition always implies an exception!
-        - example
-        - regular postconditions can be used to work around this
     - VerCors assumes every exception that is thrown is declared
         - i.e. no "unexpected" runtime exceptions
             - this is allowed in java
         - this can be modeled by adding signals runtimeexception
 ```
 
-The signals clauses supported in VerCors are very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). 
+The signals clause supported in VerCors are very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It declares the post condition in case an exception is thrown. The declared post-condition holds when the thrown type matches the type stated in the `signals` clause.
 
-## `signals_only`
+As an artificial example, we can define a `signals` clause for a method that sums two numbers. The method throws an exception if one of the numers is equal to five.
+
+<!--
+Nice example would be overflowing addition here. But we do not have that yet in vercors
+-->
+
+```java
+//@ signals (Exception e) a == 5 || b == 5;
+//@ ensures \result == (a + b);
+void sum(int a, int b) {
+    if (a == 5 || b == 5) {
+        throw new Exception();
+    } else {
+        return a + b;
+    }
+}
+```
+
+Similar to the `throws` attribute, the `signals` clause can name both checked and unchecked exceptions. The only limitation is that the type must extend `Throwable`.
+
+#### Side note: signals does not guarantee an exception
+
+A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause are sometimes interpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
+
+```java
+//@ signals (Exception e) a == 5 || b == 5;
+//@ ensures \result == (a + b);
+void pickySum(int a, int b) {
+    if ((a == 5 || b == 5) && dayOfTheWeek() == "tuesday") {
+        throw new Exception();
+    } else {
+        return a + b;
+    }
+}
+```
+
+Instead, `pickySum` only throws an exception if one of the arguments equals five, _and_ today is tuesday. Would `pickySum` be called on a monday with 5 and 10, an exception would not be thrown, and instead 15 would be returned.
+
+This artificial example shows how a signals clause should be interpreted: when an exception of the appropriate type is thrown, the `signals` clause can be assumed to hold. It is _not_ guaranteed that an exception is thrown if a `signals` condition occurs.
+
+While VerCors does not support the other `signals` semantics natively, there is a way to model it using an additional `ensures` clause. To do this, an `ensures` clause needs to be added that implies `false` when the `signals` condition occurs. For example, `pickySum` can be made consistent as follows:
+
+```java
+//@ signals (Exception e) a == 5 || b == 5;
+//@ ensures (a == 5 || b == 5) ==> false;
+//@ ensures \result == (a + b);
+void consistentSum(int a, int b) {
+    if (a == 5 || b == 5) {
+        throw new Exception();
+    } else {
+        return a + b;
+    }
+}
+```
+
+By ensuring that the method cannot terminate normally if one of the arguments equals 5, it is guaranteed that an exception is thrown when one of the arguments equals 5.
+
+## The signals_only clause
 
 The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses as follows:
 
