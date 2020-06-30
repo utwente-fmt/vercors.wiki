@@ -91,7 +91,7 @@ Similar to the `throws` attribute, the `signals` clause can name both checked an
 
 #### Signals does not guarantee an exception
 
-A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause are sometimes interpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
+A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause are sometimes misinterpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
 
 ```java
 //@ signals (Exception e) a == 5 || b == 5;
