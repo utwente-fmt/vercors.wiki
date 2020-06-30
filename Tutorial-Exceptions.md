@@ -65,7 +65,7 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 <!-- this should not be visible -->
 
-# Signals
+# `signals`
 
 ```org
 Discuss:
@@ -84,4 +84,13 @@ Discuss:
         - this can be modeled by adding signals runtimeexception
 ```
 
-The signals clauses supported in VerCors are very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)).
+The signals clauses supported in VerCors are very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). 
+
+## `signals_only`
+
+The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses as follows:
+
+```java
+//@ signals (T1 e) true;
+//@ signals (T2 e) true;
+```
