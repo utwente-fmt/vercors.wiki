@@ -154,7 +154,7 @@ void useSum() {
 
 If the previous example is checked by VerCors, it will yield an error in the `useSum` method. The error will complain that `sum` might throw a `RuntimeException`, but that it is not specified in the contract nor handled in the `useSum` body.
 
-A way to resolve this would be to catch the `RuntimeException` by wrapping the call to `sum` in a `try-catch` block. However, since catching a `RuntimeException` is bad practice, it is better to indicate in the contract of `useSum` that `useSum` might also throw a `RuntimeException`.
+A way to resolve this would be to catch the `RuntimeException` by wrapping the call to `sum` in a `try-catch` block. However, since catching a `RuntimeException` is bad practice, it is sometimes better to indicate in the contract of `useSum` that `useSum` might also throw a `RuntimeException`. This propagates the responsibility for handling the unchecked exception to the caller.
 
 ## The signals_only clause
 
