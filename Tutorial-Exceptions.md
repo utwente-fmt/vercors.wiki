@@ -158,9 +158,12 @@ A way to resolve this would be to catch the `RuntimeException` by wrapping the c
 
 ## The signals_only clause
 
-The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses as follows:
+The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
 
 ```java
 //@ signals (T1 e) true;
 //@ signals (T2 e) true;
+void m() {
+    ...
+}
 ```
