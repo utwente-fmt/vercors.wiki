@@ -1,1 +1,95 @@
-TODO @Pieter
+_This tutorial explains how to specify arrays and pointers in vercors. Java and PVL support arrays, whereas C and the GPGPU frontends only support pointers. The tutorial assumes you are familiar with arrays and pointers already._
+
+# Array permissions
+We have learned already how to specify ownership of variables on the heap. Arrays generalize this concept by treating each element of the array as a separate location on the heap. For example, you might specify:
+
+```java
+/*@
+requires ar != null && ar.length == 3;
+context Perm(ar[0], write) ** Perm(ar[1], write) ** Perm(ar[2], write);
+*/
+void example1(int[] ar);
+```
+
+This means we require the length to be 3, and require and return permission over each of the elements of the array. Length is treated in a special way here: even though it is a "field", we do not need permission to read it, because the length of an array cannot be changed and it is baked into Vercors.
+
+Of course writing a specific length and manually asserting permission over each location is cumbersome, so we can write a contract that accepts arrays of any length as such:
+
+```java
+/*@
+requires ar != null;
+context (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
+*/
+void example2(int[] ar);
+```
+
+As mentioned in the permissions tutorial, the permissions are combined with `**` to `Perm(ar[0], write) ** Perm(ar[1], write) ** … ** Perm(ar[ar.length-1], write)`. Please note the `*` after forall, which denotes that the body of the forall is combined with separating conjunction (`**`) and not boolean conjunction (`&&`).
+
+As you might expect, we can also use forall to specify properties about the values of the array:
+
+```java
+/*@
+requires ar != null;
+context (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
+ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
+*/
+void identity(int[] ar) {
+    for(int i = 0; i < ar.length; i++)
+    /*@
+    loop_invariant (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
+    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
+    {
+        ar[i] = i;
+    }
+}
+```
+
+# Syntax sugar
+Specifying arrays quickly leads to prefix a lot of statement with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
+
+```java
+/*@
+context_everywhere (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
+ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
+*/
+void identity(int[] ar) {
+    for(int i = 0; i < ar.length; i++)
+    /*@
+    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
+    {
+        ar[i] = i;
+    }
+}
+```
+
+This whole forall* can also be written as `Perm(ar[*], write)`, which still means write permission over all the elements of the array:
+
+```java
+/*@
+requires ar != null;
+context_everywhere Perm(ar[*], write);
+ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
+*/
+void identity(int[] ar) {
+    for(int i = 0; i < ar.length; i++)
+    /*@
+    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
+    {
+        ar[i] = i;
+    }
+}
+```
+
+If you want to specify the length of an array, you can write as well: `\array(ar, N)` which is equivalent to `ar != null && ar.length == N`. More interestingly, there is also `\matrix(mat, M, N)`, which is equivalent to:
+
+```
+mat != null ** mat.length == M **
+(\forall* int i; 0 <= i && i < M; Perm(mat[i], read)) **
+(\forall int i; 0 <= i && i < M; mat[i].length == N) **
+(\forall int i; 0 <= i && i < M; (\forall int j; 0 <= j && j < M && mat[i] == mat[j]; i == j))
+```
+
+The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
+
+# Pointers
+# Injecitivty and object arrays
