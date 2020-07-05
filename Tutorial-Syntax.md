@@ -129,15 +129,7 @@ For instance, we could use a similar example as above, but requiring that _at le
 //@ requires (\exists int i ; 0<=i && i<arr.length ; arr[i]>0);
 void foo(int[] arr) {...}
 ```
-Because `\exists` quantifiers are even more likely to cause issues than `\forall`, they should be used with care!
-
-Another construct, which is somewhat related to quantifiers, is `\sum`, that allows you to add up all elements of a certain kind: `(\sum type name ; cond ; valExpr )`, with `type name` declaring an iteration variable similar to the quantified variable, `cond` being a boolean expression restricting the iteration (e.g. a range), and `valExpr` being the expression defining the summand.
-Example:
-```java
-assert x == (\sum int i; 0<i && i<arr.length; arr[i]*arr[i]);
-```
-This is particularly useful regarding arrays (but not limited to that), and there are several related constructs specifically for arrays (see Chapter [Arrays](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Arrays-and-Pointers)).
-**Note: Support for `\sum` is questionable.**
+**Note** Because `\exists` quantifiers are even more likely to cause issues than `\forall`, they should be **used with care**!
 
 
 # Assumptions and Assertions
