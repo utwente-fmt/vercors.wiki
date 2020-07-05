@@ -30,7 +30,7 @@ We will now discuss a basic artificial example of exception usage in Java. For a
 
 In the following code example, the `find` method determines if an array contains a specific integer value:
 
-```java
+```java MyFind
 class MyFind {
     public static boolean find(int[] xs, int value) throws Exception {
         for (int i = 0; i < xs.length; i++) {
@@ -75,7 +75,10 @@ As an artificial example, we can define a `signals` clause for a method that sum
 Nice example would be overflowing addition here. But we do not have that yet in vercors
 -->
 
-```java
+<!-- snip plainSum
+class C {
+-->
+```java plainSum
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures \result == (a + b);
 void sum(int a, int b) {
@@ -86,6 +89,9 @@ void sum(int a, int b) {
     }
 }
 ```
+<!-- snip plainSum
+}
+-->
 
 Similar to the `throws` attribute, the `signals` clause can name both checked and unchecked exceptions. The only limitation is that the type must extend `Throwable`.
 
@@ -93,7 +99,10 @@ Similar to the `throws` attribute, the `signals` clause can name both checked an
 
 A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause are sometimes misinterpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` below demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
 
-```java
+<!-- snip pickySum
+class C
+-->
+```java {"snip": "pickySum"}
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures \result == (a + b);
 void pickySum(int a, int b) {
@@ -104,6 +113,9 @@ void pickySum(int a, int b) {
     }
 }
 ```
+<!-- snip pickySum
+}
+-->
 
 Instead, `pickySum` only throws an exception if one of the arguments equals five, _and_ today is tuesday. Would `pickySum` be called on a monday with 5 and 10, an exception would not be thrown, and instead 15 would be returned.
 
@@ -111,7 +123,10 @@ This artificial example shows how a signals clause should be interpreted: when a
 
 While VerCors does not support the other `signals` semantics natively, there is a way to model it using an additional `ensures` clause. To do this, an `ensures` clause needs to be added that implies `false` when the `signals` condition occurs. For example, `pickySum` can be made consistent as follows:
 
-```java
+<!-- snip {"snip": "consistentSum", "lang": "java"}
+class C {
+-->
+```java consistentSum
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures (a == 5 || b == 5) ==> false;
 //@ ensures \result == (a + b);
@@ -123,6 +138,9 @@ void consistentSum(int a, int b) {
     }
 }
 ```
+<!-- snip consistentSum
+}
+-->
 
 By ensuring that the method cannot terminate normally if one of the arguments equals 5, it is guaranteed that an exception is thrown when one of the arguments equals 5.
 
