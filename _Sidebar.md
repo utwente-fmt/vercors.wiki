@@ -15,7 +15,7 @@ _Please remove `~` when finished_
 * ~[Models](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Models)
 * ~[Resources and Predicates](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)
 * ~[Inheritance](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Inheritance)
-* ~[Exceptions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions)
+* ~[Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto)
 * Advanced Concepts
   * ~[Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Rewriting-Rules)
   * ~[Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands)
