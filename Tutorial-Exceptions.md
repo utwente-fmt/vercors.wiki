@@ -178,11 +178,17 @@ A way to resolve this would be to catch the `RuntimeException` by wrapping the c
 
 The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
 
+<!-- header-snip TwoSignals -->
+<!-- standalone-snip TwoSignals 
+class T1 extends Exception {}
+class T2 extends Exception {}
+-->
+<!-- wrap-class-snip TwoSignals -->
 ```java
 //@ signals (T1 e) true;
 //@ signals (T2 e) true;
 void m() {
-    ...
+    
 }
 ```
 
@@ -190,11 +196,8 @@ void m() {
 
 PVL has support for `goto` and `label`. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
 
-<!-- snip-begin
-class C {
-
-void m() {
--->
+<!-- header-snip GotoEx1 -->
+<!-- wrap-method-snip GotoEx1 -->
 ``` pvl
 int x = 3;
 goto l;
@@ -202,20 +205,13 @@ x = 4;
 label l;
 assert x == 3;
 ```
-<!-- snip-end
-}
-
-}
--->
 
 As PVL does not have a construct like `finally` in Java, there are no exceptions for the semantics of `goto` in PVL. 
 
 One example where use of `goto` might lead to confusing results is the following. In the below example, `goto` is used to exit the `while` loop. Because `goto` redirects control flow to the destination label immediately, checking the loop invariant is skipped. 
 
-<!-- snip-begin
-class D {
-  int m() {
--->
+<!-- header-snip GotoEx2 -->
+<!-- wrap-method-snip GotoEx2 -->
 ``` pvl
 int r = 10;
 loop_invariant r == 10;
@@ -227,9 +223,5 @@ assert r == 10; // Never executed
 label lbl2;
 assert r == 20;
 ```
-<!-- snip-end
-  }
-}
--->
 
 If it is desired that the loop invariant is checked at `goto` as well, this can be modeled by adding asserts at the exit labels of the `while` loop.
