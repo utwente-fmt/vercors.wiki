@@ -1,11 +1,8 @@
-```org
-TODO @Bob
-- where does synchronized go?
-```
+This section discusses support for exceptions and goto in VerCors. First the support that is currently implemented and support that is still being worked on is listed. Then a brief summary of exceptions in Java is given. Then we discuss the `signals` contract clause, which models exceptions in VerCors. Finally, support for goto is discussed.
 
-This section discusses support for exceptions in VerCors. First the support that is currently implemented and support that is still being worked on is listed. Then a brief summary of exceptions in Java is given. Finally, we discuss the `signals` contract clause, which models exceptions in VerCors.
+# Exceptions
 
-# Support
+## Support
 
 VerCors currently only supports Java exceptions. They are not supported in PVL. We also do not support signal handlers in C. The table below lists which facets of exceptions in Java are currently supported in VerCors.
 
@@ -24,7 +21,7 @@ VerCors currently only supports Java exceptions. They are not supported in PVL. 
 
 Support for exceptions is still being worked on currently. Progress on the implementation can be followed [here](https://github.com/utwente-fmt/vercors/pull/464).
 
-# Java Exceptions
+## Java Exceptions Example
 
 We will now discuss a basic artificial example of exception usage in Java. For a more thorough overview, we refer the reader to the Java tutorial on exceptions: <https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html>.
 
@@ -65,7 +62,7 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 <!-- this should not be visible -->
 
-# The signals clause
+## The signals clause
 
 The signals clause supported in VerCors is very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the post condition in case an exception is thrown. The declared post-condition holds when the thrown type matches the type stated in the `signals` clause.
 
@@ -188,3 +185,51 @@ void m() {
     ...
 }
 ```
+
+# Goto and labels
+
+PVL has support for `goto` and `label`. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
+
+<!-- snip-begin
+class C {
+
+void m() {
+-->
+``` pvl
+int x = 3;
+goto l;
+x = 4;
+label l;
+assert x == 3;
+```
+<!-- snip-end
+}
+
+}
+-->
+
+As PVL does not have a construct like `finally` in Java, there are no exceptions for the semantics of `goto` in PVL. 
+
+One example where use of `goto` might lead to confusing results is the following. In the below example, `goto` is used to exit the `while` loop. Because `goto` redirects control flow to the destination label immediately, checking the loop invariant is skipped. 
+
+<!-- snip-begin
+class D {
+  int m() {
+-->
+``` pvl
+int r = 10;
+loop_invariant r == 10;
+while (true) {
+  r = 20;
+  goto lbl2;
+}
+assert r == 10; // Never executed
+label lbl2;
+assert r == 20;
+```
+<!-- snip-end
+  }
+}
+-->
+
+If it is desired that the loop invariant is checked at `goto` as well, this can be modeled by adding asserts at the exit labels of the `while` loop.
