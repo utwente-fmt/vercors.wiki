@@ -2,6 +2,8 @@ This section discusses support for exceptions and goto in VerCors. First the sup
 
 # Exceptions
 
+<MyCustomObj>Hello</MyCustomObj>
+
 ## Support
 
 VerCors currently only supports Java exceptions. They are not supported in PVL. We also do not support signal handlers in C. The table below lists which facets of exceptions in Java are currently supported in VerCors.
