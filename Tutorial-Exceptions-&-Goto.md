@@ -150,7 +150,7 @@ Java guarantees that methods only throw checked exceptions if they are explicitl
 
 VerCors does not implement this exact semantics. Instead, it assumes that any exception that can be thrown is mentioned in either the `throws` attribute or in a `signals` clause. A downside of this is that the VerCors exception semantics do not 100% reflect the Java semantics. The upside is that VerCors can now guarantee that all specified exceptions are caught, as all relevant exceptions are stated explicitly. 
 
-In other words, if a method does not have a `signals` clause stating it does not throw a `RuntimeException`, VerCors assumes this exception will never be thrown by the method. Conversely, if a `throw new RuntimeException()` statement occurs in method M, VerCors will give an error if M does not have a `signals` clause for RuntimeException.
+In other words, if a method does not have a `signals` clause stating it throws a `RuntimeException`, VerCors assumes this exception will never be thrown by the method. Conversely, if a `throw new RuntimeException()` statement occurs in method M, VerCors will give an error if M does not have a `signals` clause for RuntimeException.
 
 In some situations it might be necessary to opt into the more realistic Java semantics of unchecked exceptions. VerCors does not support this directly, but it can be moddeled with an additional `signals` clause. To do this, an additional `signals` clause must be added with the condition `true`. For example, we can modify the contract of the earlier presented `sum` method to allow throwing a `RuntimeException` randomly:
 
