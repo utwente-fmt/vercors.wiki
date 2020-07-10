@@ -198,7 +198,7 @@ PVL has support for `goto` and `label`. The semantics are standard: when the `go
 
 <!-- header-snip GotoEx1 -->
 <!-- wrap-method-snip GotoEx1 -->
-``` pvl
+```java
 int x = 3;
 goto l;
 x = 4;
@@ -212,7 +212,7 @@ One example where use of `goto` might lead to confusing results is the following
 
 <!-- header-snip GotoEx2 -->
 <!-- wrap-method-snip GotoEx2 -->
-``` pvl
+```java
 int r = 10;
 loop_invariant r == 10;
 while (true) {
