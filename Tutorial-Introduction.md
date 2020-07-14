@@ -40,6 +40,7 @@ VerCors follows this approach, requiring the user to provide specifications as a
 Two important categories of annotations are _assumptions_ and _assertions_.
 The tools then try to prove: If before executing a piece of code, the assumptions hold, then afterwards the assertions hold.
 As an example, consider the following code:
+<!-- testMethod -->
 ```java
 int foo(int arg) {
   return 10/arg;
