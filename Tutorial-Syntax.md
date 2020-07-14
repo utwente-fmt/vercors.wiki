@@ -27,7 +27,7 @@ However, the exact interpretation of the comments may vary between tools, so a v
 
 For PVL, the specifications are inserted directly into the code, _without_ the special comments around them:
 <!-- testBlock -->
-```java
+```pvl
 int x = 2;
 assert x == 2;
 int y = x + 3;
