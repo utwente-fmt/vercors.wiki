@@ -132,7 +132,7 @@ Parallel blocks require a contract in the form of requires/ensures clauses.
 | `witness x` | Declares witness names. _This feature is deprecated and should no longer be used_. |
 
 
-## Histories & Futures <a name="historiesAndFutures">
+## Histories & Futures <a name="historiesAndFutures"></a>
 ### Defining processes
 
 | Code | Description |
