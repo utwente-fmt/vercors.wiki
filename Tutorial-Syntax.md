@@ -9,6 +9,7 @@ In VerCors, specifications consist largely of statements, each of which has to e
 Depending on the input language, specification are integrated in two different ways:
 In most languages, such as Java and C, the specifications are provided in special comments.
 These special comments are either line comments starting with `//@`, or block comments wrapped in `/*@` and `@*/`.
+<!-- testBlock -->
 ```java
 int x = 2;
 //@ assert x == 2;
