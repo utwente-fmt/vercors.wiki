@@ -26,6 +26,7 @@ However, the exact interpretation of the comments may vary between tools, so a v
 **Tip** Always remember to place the `@`! It can be aggravating to spend significant time debugging, just to realise that parts of the specification were put in regular comments and ignored by the tool.
 
 For PVL, the specifications are inserted directly into the code, _without_ the special comments around them:
+<!-- testBlock -->
 ```java
 int x = 2;
 assert x == 2;
@@ -63,6 +64,7 @@ For more information on them and their supported operations (such as getting the
 Another new container type is `option<T>`.
 It can either take the predefined value `None`, or it is `Some(val)` with `val` being an expression of type `T`.
 For example, you might use
+<!-- testBlock -->
 ```java
 /*@
 ghost option<int> x = (arr==null ? None : Some(arr.length);
@@ -101,6 +103,7 @@ Note that the parentheses are mandatory.
 Such a quantified expression typically relates to an array, or an axiomatic data type like a `seq`.
 However, it is not restricted to such cases.
 Here is an example:
+<!-- testMethod -->
 ```java
 //@ requires (\forall int i ; 0<=i && i<arr.length ; arr[i]>0);
 void foo(int[] arr) {...}
@@ -126,6 +129,7 @@ So if you experience such behaviour, quantified expressions are a likely cause.
 
 Even worse than `\forall` is the `\exists` quantifier: `(\exists varDecl; cond; expr)`, where `varDecl` declares a variable, e.g. `int i`, `cond` is a boolean boundary condition like before, and `expr` is the expression of interest.
 For instance, we could use a similar example as above, but requiring that _at least one_ array element is positive:
+<!-- testMethod -->
 ```java
 //@ requires (\exists int i ; 0<=i && i<arr.length ; arr[i]>0);
 void foo(int[] arr) {...}
@@ -138,6 +142,7 @@ Two of the most important specification elements are _assumptions_ and _assertio
 These are expressions that can evaluate to either `true` or `false`, depending on the program state.
 As explained in the [introductory chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction), VerCors tries to verify that, if the assumptions hold before executing a piece of code, then the assertions hold afterwards.
 While other, more complex specification constructs might have a similar meaning to assumptions or assertions in certain contexts, you can explicitly provide them using the `assume` keyword and the `assert` keyword, respectively:
+<!-- testBlock -->
 ```java
 int x = 2;
 //@ assume x == 1;
@@ -171,6 +176,7 @@ We do not need to concern ourselves with all the different program locations whe
 For example we do not need to check all call sites to see what values a method parameter might have, we just assume that its value satisfies the pre-condition and focus our analysis on the method itself.
 In VerCors, pre-conditions are statements using the `requires` keyword, and post-conditions use `ensures`.
 They are placed above the method header, and these keywords can only be used in combination with a method header:
+<!-- testMethod -->
 ```java
 /*@ 
  requires x == 2;
@@ -189,6 +195,7 @@ Changing the post-condition to `y==6` would cause VerCors to raise an error, due
 
 Whenever the method is called, VerCors checks that the program state right before the method invocation satisfies the pre-condition, and raises an error if that is not the case.
 Then, it assumes that the specifications of the post-condition hold after the invocation, without considering what the method body actually does internally:
+<!-- testMethod -->
 ```java
 void bar() {
   int a = 2;
@@ -212,6 +219,7 @@ But let this be a lesson to not be too generous with your permissions, and only 
 
 If something remains unchanged and you want to add it to both pre- and post-condition, you can use the short-hand notation `context expr;`. 
 This is an abbreviation for `requires expr; ensures expr;`:
+<!-- testMethod -->
 ```java
 //@ context y == 5;
 int incr(int x) {
@@ -234,6 +242,7 @@ Note that you can also place more complicated expressions within `\old` than jus
 But one important restriction is that the expression has to be free of side effects, even on the ghost state.
 Obviously, `\result` cannot occur inside `\old`, as the return value is not known at the beginning of the method.
 So we can adapt the previous example:
+<!-- testMethod -->
 ```java
 //@ ensures y == \old(y);
 //@ ensures \result == x + 2*y;
@@ -259,6 +268,7 @@ The answer are _loop invariants_.
 A loop invariant is a statement that has to evaluate to `true` right before the loop is entered and at the end of each loop iteration.
 Thereby, we can be sure that after the loop, the loop invariant holds, no matter how often it was executed.
 In VerCors, loop invariants are specified right above the loop header using the keyword `loop_invariant`:
+<!-- testMethod -->
 ```java
 //@ requires a>0 && b>0;
 //@ ensures \result == a*b;
@@ -317,6 +327,7 @@ So while calling a "regular" method is forbidden due to potential side effects o
 Therefore, it is important that you keep in your mind a clear separation between ghost state and "real" program state.
 
 This is all rather abstract, so let's look at an example:
+<!-- testMethod -->
 ```java
 /*@
   requires arr != null ** Perm(arr[*], read);
@@ -348,6 +359,7 @@ Instead of the ghost `if`, we could have also used an implication `assert boolEx
 You can use ghost code not only within regular methods: 
 As mentioned above, ghost code supports everything the target language supports, so you can declare entire ghost methods.
 Here is an example of a ghost method:
+<!-- testMethod -->
 ```java
 /*@
 requires x > 0;
@@ -382,6 +394,7 @@ The important distinction to normal methods, apart from the fact that they have 
 Thus, the body `expr` cannot contain for instance calls to methods or variable assignments.
 Another consequence is that, while regular methods must return permissions explicitly in the post-condition, pure functions automatically return all their permissions, and the post-condition must _not_ include permissions (see next chapter on [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)).
 Since the example ghost method above actually does not have side-effects, we can turn it into a pure function using a ternary expression:
+<!-- testMethod -->
 ```java
 /*@
 requires x > 0;
@@ -418,6 +431,7 @@ Once that verifies and you are certain that the post-conditions are realistic, y
 Thereby, VerCors does not have to re-analyse those methods every time you change other parts of your code.
 
 Syntactically, an abstract method or function has a semicolon in place of its body (similar to method declarations e.g. in C header files):
+<!-- testMethod -->
 ```java
 //@ requires a>0 && b>0;
 //@ ensures \result == a*b;
@@ -451,6 +465,7 @@ Before verifying the program, VerCors also replaces every call to an inline func
 Therefore, during the analysis, the "real" behaviour of the function is taken into account, rather than just the specification of the function's contract.
 However, inline functions are only possible if the body of the function is simple enough; for example a recursive function cannot be used in that way, otherwise there would be an infinite loop of replacing a function call with the body, which again contains a call.
 Inline functions are declared using the `inline` keyword.
+<!-- testMethod -->
 ```java
 //@ pure inline int min(int x, int y) = (x<y ? x : y);
 ```
@@ -461,6 +476,7 @@ So far, we have seen ghost code extending the body of an existing method, and be
 You can also extend the header of an existing method, by adding additional parameters and return values to a method.
 This is done by using the `given` and `yields` keywords in the method contract, respectively.
 To assign and retrieve the values when calling the method, use `with` and `then`, respectively:
+<!-- testMethod -->
 ```java
 /*@
 given int x;
