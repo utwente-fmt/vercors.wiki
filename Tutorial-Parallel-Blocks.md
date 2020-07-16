@@ -1,7 +1,6 @@
 TODO @Mohsen (including barriers)
 In this section we explain how to verify parallel algorithms by creating parallel blocks in PVL. To demonstrate this, we go through an example as follows:
 <!-- testBlock -->
-```pvl
 context_everywhere array != null && array.length == size;
 requires (\forall* int i; i >= 0 &&  i < size; Perm(array[i], 1\2));
 ensures (\forall* int i; i >= 0 &&  i < size; Perm(array[i], 1));
@@ -33,4 +32,3 @@ void leftRotation(int[] array, int size){
         array[tid] = temp;
     }
 }
-,,,
