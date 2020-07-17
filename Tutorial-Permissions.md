@@ -2,6 +2,7 @@ _This feature is supported for all languages._
 
 This section discusses the basics of handling ownership using a simple toy example. Ownership is used to express whether a thread (or synchronization object) has access to a specific element on the heap. This access can be shared among multiple threads (or synchronization objects), which allows the threads to read the value of this element, or it can be unique to one, in which case the value can written to or read from. Permission annotations are used to express ownership.
 We start by considering the following simple example program, written in Java:
+<!-- test Fail -->
 ```java
 class Counter {
   public int val;
@@ -14,6 +15,7 @@ class Counter {
 If you wish, you can store this file as, say, `counter.java`, and try to run VerCors on this file by running `vct --silicon counter.java` in a console (assuming you have VerCors installed). This program currently does not contain any annotations, but we will eventually annotate the program to verify the following simple property: after calling the `incr` function, the value of `val` has been increased by an amount `n`. This can be expressed as a postcondition for the `incr` method: `ensures this.val == \old(this.val) + n`.
 
 However, if you run VerCors on this example, as it is now, you will see that VerCors fails to verify the correctness of the program and reports an 'AssignmentFailed: InsufficientPermission' error, since the caller of the method has insufficient permission to access `this.val`. First observe that `this.val` is shared-memory; there may be other threads that also access the `val` field, since the field is public. In order to prevent other threads from accessing `this.val` while the calling thread is executing `incr`, we need to specify that threads may only call `c.incr` (on any object `c` that is an instance of `Counter`) when they have _write permission_ for `c.val`:
+<!-- test -->
 ```java
 class Counter {
   public int val;
@@ -33,6 +35,13 @@ We added three things to the counter program. The first is a `requires` clause, 
 Observe that the clause `Perm(this.val, 1)` expresses write permission for `this.val`. Recall that VerCors has a very explicit notion of ownership, and that ownership is expressed via fractional permissions. The second argument to the `Perm` predicate is a _fractional permission_; a rational number `q` in the range `0 < q <= 1`. The ownership system in VerCors enforces that all permissions for a shared memory location together cannot exceed `1`. This implies that, if some thread has permission `1` for a shared-memory location at some point, then no other thread can have any permission predicate for that location at that point, for otherwise the total amount of permissions for that location exceeds `1` (since fractional permissions are strictly larger than `0`). For this reason, we refer to permission predicates of the form `Perm(o.f, 1)` as _write permissions_, and `Perm(o.f, q)` with `q < 1` as _read permissions_. Threads are only allowed to read from shared memory if they have read permission for that shared memory, and may only write to shared memory if they have write permission. In the above example, the function `incr` both reads and writes `this.val`, which is fine: having write permission for a field implies having read permission for that field.
 
 Let us now go a bit deeper into the ownership system of VerCors. If one has a permission predicate `Perm(o.f, q)`, then this predicate can be _split_ into `Perm(o.f, q\2) ** Perm(o.f, q\2)`. Moreover, a formula of the form `Perm(o.f, q1) ** Perm(o.f, q2)` can be _merged_ back into `Perm(o.f, q1 + q2)`. For example, if we change the program annotations as shown below, the program still verifies successfully:
+<!-- standaloneSnip mergedPerm 
+//:: case MergedPermission
+//:: verdict Pass
+class Counter {
+public int val;
+-->
+<!-- codeSnip mergedPerm -->
 ```java
 /*@
   requires Perm(this.val, 1\2) ** Perm(this.val, 1\2);
@@ -43,6 +52,9 @@ void incr(int n) {
   this.val = this.val + n;
 }
 ```
+<!-- standaloneSnip mergedPerm
+}
+-->
 For splitting and merging we use the `**` operator, which is known as the separating conjunction, a connective from separation logic. A formula of the form `P ** Q` can be read as: "`P`, and _separately_ `Q`", and comes somewhat close to the standard logical conjunction. In essence, `P ** Q` expresses that the subformulas `P` and `Q` both hold, and in addition, that all ownership resources in `P` and `Q` are together _disjoint_, meaning that all the permission components together do not exceed `1` for any field.
 Consider the formula `Perm(x.f, 1) ** Perm(y.f, 1)`. The permissions for a field `f` cannot exceed `1`, therefore we can deduce that `x != y`.
 
