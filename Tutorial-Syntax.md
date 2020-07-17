@@ -106,7 +106,7 @@ Here is an example:
 <!-- testMethod -->
 ```java
 //@ requires (\forall int i ; 0<=i && i<arr.length ; arr[i]>0);
-void foo(int[] arr) {...}
+void foo(int[] arr) {/*...*/}
 ```
 Note that in practice, you would also have to specify permissions to access the values in the array.
 More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
