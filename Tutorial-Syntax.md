@@ -132,7 +132,7 @@ For instance, we could use a similar example as above, but requiring that _at le
 <!-- testMethod -->
 ```java
 //@ requires (\exists int i ; 0<=i && i<arr.length ; arr[i]>0);
-void foo(int[] arr) {...}
+void foo(int[] arr) {/*...*/}
 ```
 **Note** Because `\exists` quantifiers are even more likely to cause issues than `\forall`, they should be **used with care**!
 
