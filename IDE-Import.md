@@ -1,33 +1,33 @@
 This document gives instructions on how to configure a development environment for VerCors, using either Eclipse or Intellij IDEA. Below the instructions there is a list of encountered errors, you might want to check there if you encounter one. The setup for IntelliJ IDEA is considerably easier, so we recommend using that.
 
-## Configuring VerCors for Eclipse
+# Configuring VerCors for Eclipse
 First make sure that Eclipse is installed. The installation instructions described below have been tested with Ubuntu 18.04 and Eclipse version 4.11.0 (March 2019) from snap, not apt. The version from the eclipse website should be equivalent. Also make sure that VerCors has been installed according to the instructions given on the [main Git page](https://github.com/utwente-fmt/vercors).
 
 Install the Scala IDE plugin for Eclipse. Download- and installation instructions can be found [here](http://scala-ide.org/download/current.html). After providing the installation/update site in Eclipse, make sure that _all_ the suggested options are selected for installation. After installation has completed, navigate to Help > Install new software > Manage, and go to Scala > Compiler. We have to give scalac more memory to compile VerCors than is available by default, so enter "-J-Xmx2048m" under "Additional command line options" to increase the limit to 2048MB.
 
 Install the eclipse plugin for sbt, instructions for which can be found [here](https://github.com/sbt/sbteclipse). It is recommended that you install it in the global file, and not in the vercors file, as we do not want to add eclipse-specific configuration in the repository. Create a global settings file for SBT (e.g. in ~/.sbt/1.0/global.sbt) and add the setting `EclipseKeys.skipParents in ThisBuild := false`
 
-### Configuring the VerCors modules
+## Configuring the VerCors modules
 1. Navigate to the vercors subdirectory using a terminal, and run `sbt eclipse`. This will generate all the eclipse projects necessary to build vercors within eclipse.
 2. In eclipse, go to File > Import and select General > Existing Projects into Workspace. Select the vercors subdirectory, and tick Search for nested projects. If all went well, it should list all the vercors subprojects (vercors, hre, parsers, viper, silicon, etc.). Click finish.
 3. Eclipse will automatically build vercors; wait for it to finish. If eclipse fails to build the projects in this stage, unfortunately the projects are left in a broken state. You should remove all the projects or clear the workspace, and try again.
 
-### Running VerCors from Eclipse
+## Running VerCors from Eclipse
 To run VerCors from Eclipse, and thereby allow debugging within Eclipse, a _Run Configuration_ needs to be created and used. To create a run configuration, do the following. In the menu, navigate to "_Run > Run Configurations..._". Select "_Java Application_" in the left menu and press the "New" button/icon in the toolbar. From here you can assign a name to the new configuration, for example "VerCors". Under "_Project_" select the "Vercors" project. Under "_Main class_" select or type `vct.main.Main`. Under the "_Arguments_" tab, type `${string_prompt}` in the "_Program arguments_" field, so that every time VerCors is run with this new configuration, a pop-up window will be given in which arguments to VerCors can be specified. Moreover, in the "_VM arguments_" field, type `-Xss16m`, which increases the stack size to 16MB for VerCors runs (the default stack size may not be enough). Set the working directory to the root directory of the git repository.
 
 After performing these steps, you should be able to run VerCors from Eclipse via the "_Run_" option (do not forget selecting the new run configuration). The output of VerCors is then printed in Eclipse console view. To validate the configuration, try for example "--silicon examples/manual/fibonacci.pvl". If you get an error like `NoClassDefFoundError: scala/Product`, perform the workaround listed under "I got an error!" below.
 
-## Configuring VerCors for IntelliJ IDEA
+# Configuring VerCors for IntelliJ IDEA
 The steps below were testing with Ubuntu 18.04 and Intellij IDEA community edition, version 2019.1.1 retrieved via snap. Also make sure that VerCors has been installed according to the instructions given on the [main Git page](https://github.com/utwente-fmt/vercors).
 
 When first installed, go to Configure > Plugins, or when already installed go to File > Settings > Plugins. Install the Scala plugin, and restart the IDE as suggested.
 
-### Configuring the project
+## Configuring the project
 1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "Use sbt shell: for imports" and "for builds"
 2. Wait for the running process to complete, which configures the whole project.
 3. If IntelliJ did not present you with the option "Use sbt shell [] for imports [] for build"; open File > Settings, and tick the two options in Build, Execution, Deployment > Build Tools > sbt.
 
-### Running VerCors from IntelliJ IDEA
+## Running VerCors from IntelliJ IDEA
 Go to Run > Edit configurations, and add a Java application with the following settings:
 
  * Main class: `vct.main.Main`
@@ -38,7 +38,7 @@ Go to Run > Edit configurations, and add a Java application with the following s
 
 You should now be able to run and debug VerCors from within IntellJ IDEA! The first time the run configuration is used the project will be built in full, so that will take some time.
 
-## I encountered an error!
+# I encountered an error!
 Here is a collection of errors we encountered, with a solution. Is your problem not here? Please file an issue!
 
  * _While eclipse is building the workspace, I get a StackOverflowException._ The scala compiler has insufficient memory to compile the project, try increasing the limit at Help > Install New Software > Manage, then Scala > Compiler. Try adding -J-X____m at "Additional command line parameters", substituting ___ with the amount of memory (in MB) you want to try.
