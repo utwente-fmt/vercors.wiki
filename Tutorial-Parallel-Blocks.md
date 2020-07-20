@@ -1,5 +1,3 @@
-TODO @Mohsen (including barriers)
-
 In this section we explain how to verify parallel algorithms by creating parallel blocks in PVL. First, we explain an example of a simple method included a parallel block. Then, we illustrate another example with a barrier inside the parallel block. A barrier is used to synchronize threads inside a parallel block.
 
 ## Parallel Block without Barrier
