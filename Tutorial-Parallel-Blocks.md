@@ -26,7 +26,7 @@ In this method there is a parallel block (lines 9-14) named "_threads_". The key
 In addition to the specification of the method (lines 1-6), we should add thread-level specification into the parallel block (lines 10-11). The precondition of the method indicates that we have read permission over all locations in arrays "_a_" and "_b_" and write permission in array "_c_" (lines 3-5). In the parallel block, we specify that each thread ("_tid_") has read permission to its own location in arrays "_a_" and "_b_" and write permission to its own location in array "_c_" (line 10). Then, after termination of the parallel block as postcondition (1) we have the same permission (line 10) and (2) the result of each location in array "_c_" is the addition of two corresponding locations in arrays "_a_" and "_b_" (line 11). From the postcondition of the parallel block, we can specify the postcondition of the method using universal quantifier for all locations in the arrays (line 3-6). 
 
 ## Parallel Block with Barrier  
-We demonstrate an example of a parallel block which needs a barrier to synchronize threads:
+We demonstrate an example of a parallel block which needs barrier to synchronize threads:
 
 <!-- testMethod -->
 ```pvl
