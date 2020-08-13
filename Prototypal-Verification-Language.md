@@ -53,7 +53,7 @@ int myExampleMethod(int nr) {
                      in the if-branch */
         nr = nr-3;
         for(int i = 0; i < 2 && nr > 5; i++) {
-            nr/2;
+            nr = nr/2;
         }
     } else { //we subtract a bit
         while (nr > 2) {
