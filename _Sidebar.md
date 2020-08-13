@@ -4,7 +4,7 @@
 _Please remove `~` when finished_
 * [Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
-* ~[Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
+* [Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * [Syntax](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax)
 * [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
 * ~[OpenCL/Cuda/GPGPU](https://github.com/utwente-fmt/vercors/wiki/Tutorial-GPGPU)
