@@ -41,9 +41,8 @@ A method body consists of statements. The basic statements of PVL are:
 * return: ```return e;```, where e is an expression of the type of the method
 * if-statement: ```if (b) then { s1 }``` or ```if (b) then { s1 } else { s2 }```, where ```b``` is a boolean expression and  ```s1``` and ```s2``` are (sequences of) statements.
 * while-loop: ```while (b) { s1 }```, where ```b``` is a boolean expression and  ```s1``` a (sequence of) statement.
-* for-loop:
-
-Single line comments are preceded by ```//```, multiline comments are put between ```/*``` and ```*/```.
+* for-loop: ```for(int i = e1; b; e2)```, where ```i``` is an identifier ```e1``` is an integer expression, ```b``` a boolean about ```i``` and ```e2``` an update of ```i```.
+* comments: single line comments ```// put a comment here```, or multiline comments ```/*  put a comment here */```.
 
 
 
