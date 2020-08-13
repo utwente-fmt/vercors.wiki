@@ -2,21 +2,17 @@ This page discusses the language features of PVL, the Prototypal Verification La
 
 ## Basic types and expressions
 
-Currently, VerCors supports the types ```int```, ```boolean```, and ```void``` (for return types of methods). Identifiers, e.g. variables and method names, can consist of the characters a-z, A-Z, 0-9 and \_. However, they must start with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread.
+Currently, VerCors supports the types ```int```, ```boolean```, and ```void``` (for return types of methods). Identifiers, e.g. variables and method names, can consist of the characters a-z, A-Z, 0-9 and \_. However, they must start with a letter (a-z, A-Z). The following words are reserved and can therefore not be used as identifiers: 
 
-### Identifiers
+```create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty, current_thread```
 
+Standard operators can be used to form expressions from values and variables of type ```int``` or ```boolean```:
+* boolean operators: ```&&, ||, !, ==>, ==, !=, <, <=, >, >=```
+* arithmetic operators: ```+, -, *, /, ++, --```
 
+PVL statements end with a semi-colon `;`.
 
-* You can write single-line or multi-line comments as follows:
-```
-// This is a single-line comment
-/* 
-    This is a 
-    multi-line comment 
-*/
-```
-* Lines in PVL should end with a semi-colon `;`.
+Single line comments are preceded by ```//```, multiline comments are put between ```/*``` and ```*/```.
 
 ## Classes, fields, methods
 
