@@ -26,8 +26,8 @@ class MyForest {
         nrTrees = nr;
     }
 
-    void addTree() {
-        nrTrees++;
+    void plantTrees(int nr) {
+        nrTrees = nrTrees + nr;
     }
 }
 ```
@@ -36,7 +36,12 @@ The keyword `this` can be used to refer to the current object. The modifier ```s
 
 ## Control flow: return, if, while, for
 
-PVL statements end with a semi-colon `;`.
+A method body consists of statements. The basic statements of PVL are:
+* assignment: ```x = e;``` where ```x``` is a variable and ```e``` an expression.
+* return: ```return e;```, where e is an expression of the type of the method
+* if-statement: ```if (b) then { s1 }``` or ```if (b) then { s1 } else { s2 }```, where ```b``` is a boolean expression and  ```s1``` and ```s2``` are (sequences of) statements.
+* while-loop: ```while (b) { s1 }```, where ```b``` is a boolean expression and  ```s1``` a (sequence of) statement.
+* for-loop:
 
 Single line comments are preceded by ```//```, multiline comments are put between ```/*``` and ```*/```.
 
