@@ -44,7 +44,25 @@ A method body consists of statements. The basic statements of PVL are:
 * for-loop: ```for(int i = e1; b; e2)```, where ```i``` is an identifier ```e1``` is an integer expression, ```b``` a boolean about ```i``` and ```e2``` an update of ```i```.
 * comments: single line comments ```// put a comment here```, or multiline comments ```/*  put a comment here */```.
 
+Below we show a method using these constructs:
 
+```
+int myExampleMethod(int nr) {
+    nr = nr + 3;
+    if(nr > 10) { /* here is a multi-line comment
+                     in the if-branch */
+        nr = nr-3;
+        for(int i = 0; i < 2 && nr > 5; i++) {
+            nr/2;
+        }
+    } else { //we subtract a bit
+        while (nr > 2) {
+            nr--;
+        }
+    }
+    return nr + 5;
+}
+```
 
 
 
