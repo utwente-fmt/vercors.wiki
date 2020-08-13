@@ -15,6 +15,24 @@ Other expressions:
 * Create new object: ```new T(...)``` where ```T(...)``` is defined by the constructor of class ```T```
 * Create an array: ```new T[i]``` where ```T``` is a type (so ```int```, ```boolean```, or a class ```T```) and ```i``` a non-negative integer.
 
+## Classes, fields, methods
+
+A program consists of one of more classes. Classes have a name, zero or more fields, zero or more constructors, and zero or more methods. Below we show a small example class:
+```
+class MyForest {
+    int nrTrees;
+    
+    MyForest(int nr) {
+        nrTrees = nr;
+    }
+
+    void addTree() {
+        nrTrees++;
+    }
+}
+```
+
+The keyword `this` can be used to refer to the current object. The modifier ```static``` can be added to methods that do not change any fields or call any non-static methods.
 
 ## Control flow: return, if, while, for
 
@@ -22,15 +40,7 @@ PVL statements end with a semi-colon `;`.
 
 Single line comments are preceded by ```//```, multiline comments are put between ```/*``` and ```*/```.
 
-## Classes, fields, methods
 
-* The keyword `this` is used to refer to the current object.
-* A program is typically defined within a `class`:
-```
-class ClassName {
-    // Here you can add any constructors, class variables and method declarations
-}
-```
 
 
 
