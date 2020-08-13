@@ -9,6 +9,14 @@ Currently, VerCors supports the types ```int```, ```boolean```, and ```void``` (
 Standard operators can be used to form expressions from values and variables of type ```int``` or ```boolean```:
 * boolean operators: ```&&, ||, !, ==>, ==, !=, <, <=, >, >=```
 * arithmetic operators: ```+, -, *, /, ++, --```
+* if-then-else expression: ```b ? e1 : e2``` where b is a boolean expressions, and e1 and e2 are expressions of the same type
+
+Other expressions:
+* Create new object: ```new T(...)``` where ```T(...)``` is defined by the constructor of class ```T```
+* Create an array: ```new T[i]``` where ```T``` is a type (so ```int```, ```boolean```, or a class ```T```) and ```i``` a non-negative integer.
+
+
+## Control flow: return, if, while, for
 
 PVL statements end with a semi-colon `;`.
 
@@ -23,8 +31,6 @@ class ClassName {
     // Here you can add any constructors, class variables and method declarations
 }
 ```
-
-## Control flow: return, if, while, for
 
 
 
