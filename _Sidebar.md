@@ -8,7 +8,7 @@ _Please remove `~` when finished_
 * [Syntax](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax)
 * [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
 * ~[OpenCL/Cuda/GPGPU](https://github.com/utwente-fmt/vercors/wiki/Tutorial-GPGPU)
-* ~[Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
+* [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
 * ~[Arrays and Pointers](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Arrays-and-Pointers)
 * [Parallel Blocks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Parallel-Blocks)
 * ~[Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Atomics-and-Locks)
