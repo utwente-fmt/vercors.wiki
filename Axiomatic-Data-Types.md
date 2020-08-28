@@ -178,7 +178,7 @@ set<int> {x | int x <- {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}; x % 2 == 0};
 To use more complex `main` expressions (i.e. non-identity functions), it is recommended to wrap the expression in a function and use that function in the `main` expression. For example, suppose we have a set of integers from 0 to 5 (inclusive) and we want to construct the set of integers where each element is doubled, we could use set comprehension as follows:
 
 <!-- testMethod Pass -->
-```
+```pvl
 class SetComp {
     requires 0 <= j && j < 5;
     void myMethod(int j) {
