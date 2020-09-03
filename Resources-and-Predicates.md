@@ -48,9 +48,11 @@ class Counter {
   void increment(int n);
 }
 
-class Main {
-  void main() {
-    Counter c = new Count();
+class MyProgram {
+  //@ requires c != null;
+  //@ requires Perm(c.count, write);
+  //@ requires c.count == 0;
+  void foo(Counter c) {
     //@ assert c.count == 0;
     c.increment(2);
     //@ assert c.count == 2;
@@ -71,9 +73,11 @@ class CounterExtended {
   void increment(int n);
 }
 
-class Main {
-  void main() {
-    Counter c = new Count();
+class MyProgram {
+  //@ requires c != null;
+  //@ requires Perm(c.count, write);
+  //@ requires c.count == 0;
+  void foo(Counter c) {
     //@ assert c.count == 0;
     c.increment(2);
     //@ assert c.count == 2;
