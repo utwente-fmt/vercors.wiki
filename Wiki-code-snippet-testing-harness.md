@@ -22,22 +22,33 @@ The case name of the generated test is derived from the heading structure.
   
 # Snippets
 
-A testcase consisting of custom snippets, e.g.:
+To combine multiple code blocks into one test case (potentially with hidden glue code), you can use Snippets.
+The markdown for that might look like this:
 
 ``````markdown
 <!-- standaloneSnip smallCase
 //:: cases smallCase
 //:: verdict Fail
 class Test {
-void test() {
 -->
-
-
-This example will **fail**:
 
 <!-- codeSnip smallCase -->
 ```java
-assert false;
+boolean never() {
+  return false;
+}
+```
+*Here could be some more explanation about "never".*
+
+<!-- standaloneSnip smallCase
+void test() {
+-->
+
+Then the following example will **fail**:
+
+<!-- codeSnip smallCase -->
+```java
+assert never();
 ```
 
 <!-- standaloneSnip smallCase
@@ -45,3 +56,5 @@ assert false;
 }
 -->
 ``````
+Note that the hidden glue code uses `standaloneSnip`, and includes the code inside the HTML comment tags `<!--` and `-->`. 
+The visible code snippets use `codeSnip`, and the code is outside the comment tags, enclosed in triple back-ticks like any displayed code block.
