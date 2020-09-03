@@ -400,7 +400,7 @@ Short Description | Return type | Syntax
 Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the sequence is not initialized, an empty sequence is constructed.
 Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the sequence to be initiliazed.
 Constructor | `seq<T>` | `[ t: T ]`<br>Constructs an empty sequence with element of type `T`
-Length | `int` | `|s1|`<br>Returns the length/cardinality of the sequence `s1` 
+Length | `int` | `\|s1\|` <br>Returns the length/cardinality of the sequence `s1` 
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
 Concatenation | `seq<T>` | `s1 + s2`<br>Denotes the sequence with elements from `s1` followed by the elements of `s2`
 Indexing | `T` | `s1[i]`<br>Returns the element at index `i` of sequence `s1`
@@ -417,7 +417,7 @@ Short Description | Return type | Syntax
 Constructor | `set<T>` | `set<T> { e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the set is not initialized, an empty set is constructed.
 Constructor | `set<T>` | `{ e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the set to be initiliazed.
 Constructor | `set<T>` | `{ t: T }`<br>Constructs an empty set with element of type `T`
-Length | `int` | `|s1|`<br>Returns the length/cardinality of the set `s1` 
+Length | `int` | `\|s1\|`<br>Returns the length/cardinality of the set `s1` 
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
 Membership | `boolean` | `e in s1`<br>Returns `true` if the value `e` is in the set `s1`
 Set Union | `set<T>` | `s1 + s2`<br>Denotes the set of all elements from sets `s1` and `s2` of the same type `T`
@@ -434,7 +434,7 @@ Short Description | Return type | Syntax
 Constructor | `bag<T>` | `bag<T> { e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the bag is not initialized, an empty bag is constructed.
 Constructor | `bag<T>` | `b{ e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the bag to be initiliazed.
 Constructor | `bag<T>` | `b{ t: T }`<br>Constructs an empty bag with element of type `T`
-Length | `int` | `|b1|`<br>Returns the length/cardinality of the bag `b1` 
+Length | `int` | `\|b1\|`<br>Returns the length/cardinality of the bag `b1` 
 Multiplicity | `int` | `e in b1`<br>Returns the number of occurrences of value `e` in bag `b1`
 Comparison | `boolean` | `b1 == b2`<br>Returns `true` if `b1` and `b2` are equivalent
 Bag Union | `bag<T>` | `b1 + b2`<br>Denotes the bag of all elements from bags `b1` and `b2` of the same type `T`
@@ -451,7 +451,7 @@ Constructor | `map<K,V>` | `map<K,V> { k1 -> v1, k2 -> v2, ...}`<br>Constructs a
 Build/Add | `map<K,V>` | `buildMap(m1, k1, v1)`or `m1 + (k1, v1)`<br>Adds the key/value pair `(k1,v1)` to the map `m1`. If the key is already present in `m1`, update the value of the key.
 GetByKey | `V` | `getFromMap(m1, k1)` or `map[k1]`<br>Gets the value mapped by the key `k1` from the map `m1`.
 Remove | `map<K,V>` | `removeFromMap(m1, k1)`<br>Removes the key `k1` and its associated value from the map `m1`.
-Length | `int` | `cardMap(m1)` or `|m1|`<br>Returns the length/cardinality of the map `m1` 
+Length | `int` | `cardMap(m1)` or `\|m1\|`<br>Returns the length/cardinality of the map `m1` 
 Comparison | `boolean` | `equalsMap(m1, m2)` or `m1 == m2`<br>Returns `true` if the keysets of `m1` and `m2` are equivalent and the keys map to the same values.
 Key Set | `set<K>` | `keysMap(m1)`<br>Returns a set of keys in map `m1`
 Value Set | `set<V>` | `valuesMap(m1)`<br>Returns a set of the values in map `m1`
