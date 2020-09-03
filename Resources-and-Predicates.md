@@ -33,7 +33,7 @@
   * Using predicates in while loops
 -->
 
-This section discusses syntax and semantics of resources and predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates.
+This section discusses syntax and semantics of resources and predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates and known problems.
 
 In this section, the language used for the code examples is Java. However, the concepts presented apply to PVL as well. In PVL, all ghost code delimiters (i.e. `//@` and `/*@`) can be left out.
 
