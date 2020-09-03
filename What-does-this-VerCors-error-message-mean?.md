@@ -27,3 +27,7 @@ When calling the constructor method of a class, the class variables are not yet 
 
 ### Type of left/right argument is Resource rather than Boolean:
 This is a type error. You are using a symbol like ``&&`` that requires boolean values on both sides. Changing ``&&`` to ``**``, or breaking up your specification into multiple lines might solve the problem for you.
+
+### Verification aborted exceptionally: java.util.concurrent.ExecutionException: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
+
+See [VerCors crashes when predicates are unfolded](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates#vercors-crashes-when-predicates-are-unfolded).

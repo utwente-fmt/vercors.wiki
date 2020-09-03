@@ -99,11 +99,11 @@ A predicate is declared as follows:
 //@ resource myPredicate(int a, bool b, ...) = body;
 ```
 
-It consists of zero or more arguments, and a body where arguments can be used. In Java, the declaration must be placed in ghost code. In PVL, it is a plain declaration.
+A predicate consists of zero or more arguments, and a body where arguments can be used. In Java, the declaration must be placed in ghost code. In PVL, it is a plain declaration.
 
-To create a predicate instance, the contents of the body must be exchanged for a predicate instance. This is called "folding". In the following example a basic example of folding is shown:
+To create a predicate instance, the contents of the body must be exchanged for a predicate instance. This is called "folding". Specifically, folding a predicate means any permissions present in the predicate are removed from the program state. In return, an instance of the predicate is added to the state. In the following example folding is shown:
 
-<!-- testMethod Pass -->
+<!-- testMethod Fail -->
 ```java
 int x;
 
@@ -116,7 +116,7 @@ void foo(int n) {
 }
 ```
 
-A predicate can also be "unfolded". This exchanges a predicate instance for its body. (Example please)
+A predicate can also be "unfolded". This exchanges a predicate instance for its body. 
 
 <!-- testMethod Pass -->
 ```java
@@ -191,7 +191,7 @@ class MyProgram {
 }
 ```
 
-The client only uses the predicate when expressing how it manipulates the counter. Therefore, the counter class is now free to change its internal composition without affecting any of its clients. This is possible because only relevant details are exposed through the predicate. In this case, this is the value of the counter. For example, adding another field does not break the client method:
+The client only uses the predicate when expressing how it manipulates the counter. Therefore, the counter class is now free to change its internal composition without affecting any of its clients. This is possible because only relevant details are exposed through the predicate. In this case, this is the value of the counter. For example, adding another field does not break the client method. However, if the interface of `Counter` changes, the client will have to update its code too. In the next example this is shown by adding an argument to the `state` predicate of `CounterExtended`:
 
 <!-- test Pass -->
 ```java
@@ -222,7 +222,11 @@ class MyProgram {
 }
 ```
 
+To summarise, predicates are very effective at hiding implementation details. They allow encapsulation. However, predicates do not protect the client from breaking changes. If the interface changes, any clients will have to change too.
+
 # Reserved/internal predicates
+
+There are a few situations where VerCors attaches special meanings to certain predicate names.
 
 ## For atomics/locks
 
@@ -230,13 +234,13 @@ For atomics and locks a predicate ```lock_invariant``` is defined. This predicat
 
 Additionally, it can be checked if a lock is currently held through the `held(x)` syntax. `held` is in this case effectively a predicate that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held` (such as splitting and scaling).
 
-For more information, see the section on atomics/locks.
+For more information, see the [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Atomics-and-Locks) section.
 
 ## Threads
 
 A thread can be in several states, such as idle and running. The syntax for this is `idle(thread)` and `running(thread)`. `idle` and `running` are effectively predicates that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held` (such as splitting and scaling).
 
-See PVL-Syntax for more details.
+See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax) section for more details.
 
 # Advanced usage of predicates
 
@@ -249,6 +253,38 @@ See PVL-Syntax for more details.
 ## Inheritance
 
 # Known problems
+
+## VerCors crashes when predicates are unfolded
+
+When using predicates, VerCors might yield the following error:
+
+```
+Verification aborted exceptionally: java.util.concurrent.ExecutionException: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
+  Cause: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
+```
+
+This is because the current implementation of Java inheritance in VerCors is incomplete. There are two workarounds for this.
+
+First, a predicate declaration can be marked as `final`. This ensures that the inheritance-related logic in VerCors is not applied to that predicate, which means it can be used as described in this chapter. In the code below we show an example usage of this workaround.
+
+<!-- testMethod Pass -->
+```java
+int x;
+
+final resource state(int val) = Perm(x, Write) ** x == val;
+
+//@ requires Perm(x, write) ** x == n;
+//@ ensures state(n);
+void foo(int n) {
+    //@ fold state(n);
+}
+```
+
+Second, if a class has many predicates, or the first workaround does not seem to work, the whole class can be marked as `final`. This ensures the inheritance-related logic in VerCors is not applied to the class at all.
+
+Both workarounds do not change the semantics of Java code that does not use inheritance.
+
+Finally, if neither of the workarounds work, please file an issue.
 
 ## Interaction between loop conditions and predicates
 
