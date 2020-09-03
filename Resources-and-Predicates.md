@@ -60,7 +60,7 @@ class Main {
 
 It is clear that the counter class modifies internal state to the client. But, when the counter changes implementation, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will have to change. Observe:
 
-```
+```java
 class CounterExtended {
   int count;
   int numIncrements
