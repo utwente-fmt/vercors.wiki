@@ -35,10 +35,13 @@
 
 This section discusses syntax and semantics of resources and predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates.
 
+In this section, the language used for the code examples is Java. However, the concepts presented apply to PVL as well. In PVL, all ghost code delimiters (i.e. `//@` and `/*@`) can be left out.
+
 # Why predicates?
 
-Permissions are useful for indicating access rights and modifications to data. But this leaks implementation details. Consider the following example
+Permissions are useful for indicating access rights and modifications to data. But, adding permissions to private members in the contract leaks implementation details. Consider the following example:
 
+<!-- test Pass -->
 ```java
 class Counter {
   int count;
@@ -60,12 +63,13 @@ class MyProgram {
 }
 ```
 
-It is clear that the counter class modifies internal state to the client. But, when the counter changes implementation, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will have to change. Observe:
+It is clear from the contract that the `Counter` class modifies internal state to the client. Therefore, when the `Counter` changes its implementation, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will have to change. This is shown in the next example:
 
+<!-- test Pass -->
 ```java
 class CounterExtended {
   int count;
-  int numIncrements
+  int numIncrements;
   
   //@ context Perm(count, write) ** Perm(numIncrements, write);
   //@ ensures count == \old(count) + n
@@ -89,27 +93,134 @@ It is desirable that permissions are managed such that client code does not depe
 
 # Predicate syntax and usage
 
-A predicate is defined as follows:
+A predicate is declared as follows:
 
-```
-resource myPredicate(int a, bool b, ...) = body;
+```java
+//@ resource myPredicate(int a, bool b, ...) = body;
 ```
 
-Consists of arguments and a body where arguments can be used. To create a predicate, the contents of the body must be exchanged for a predicate instance. This is called "folding". (Example please)
+It consists of zero or more arguments, and a body where arguments can be used. In Java, the declaration must be placed in ghost code. In PVL, it is a plain declaration.
+
+To create a predicate instance, the contents of the body must be exchanged for a predicate instance. This is called "folding". In the following example a basic example of folding is shown:
+
+<!-- testMethod Pass -->
+```java
+int x;
+
+resource state(int val) = Perm(x, Write) ** x == val;
+
+//@ requires Perm(x, write) ** x == n;
+//@ ensures state(n);
+void foo(int n) {
+    //@ fold state(n);
+}
+```
 
 A predicate can also be "unfolded". This exchanges a predicate instance for its body. (Example please)
+
+<!-- testMethod Pass -->
+```java
+int x;
+
+//@ resource state(int val) = Perm(x, Write) ** x == val;
+
+//@ requires state(n);
+//@ ensures Perm(x, write) ** x == n;
+void foo(int n) {
+    //@ unfold state(n);
+}
+```
+
+The previous two examples also show that fields of the current class can be used in the predicate body. This is because a predicate instance is implicitly bound to an instance of the class it is defined in. The following example verifies, because the `this` part of the predicate instance is implicit. It also shows how to name predicates on objects other than `this`.
+
+<!-- test Pass -->
+```java
+class Cell {
+    int x;
+
+    //@ resource state(int val) = Perm(x, Write) ** x == val;
+
+    // "this" is implicit:
+    //@ requires this.state(n);
+    //@ ensures state(n);
+    void foo(int n) {
+
+    }
+
+    // Predicates can appear on distinct objects too:
+    //@ given int n;
+    //@ given int m;
+    //@ context other.state(m);
+    //@ requires state(n)
+    //@ ensures state(n+m);
+    void combine(Cell other) {
+        //@ unfold state(n);
+        //@ unfold other.state(m);
+        x += other.x;
+        //@ fold other.state(m);
+        //@ fold state(n+m);
+    }
+}
+```
 
 # The `Counter` example, now with predicates
 
 In the next snippet we redefine the `Counter` class to use predicates, instead of plain permissions:
 
-```
-class CounterEncapsulated {
+<!-- test Pass -->
+```java
+class Counter {
+  int count;
 
+  //@ resource state(int val) = Perm(count, write) ** count == val;
+  
+  //@ given int oldCount;
+  //@ requires state(oldCount);
+  //@ ensures state(oldCount + n);
+  void increment(int n);
+}
+
+class MyProgram {
+  //@ requires c != null ** c.state(0);
+  //@ ensures c.state(2);
+  void foo(Counter c) {
+    //@ assert c.state(0);
+    c.increment(2) /* with { oldCount = 0 } */;
+    //@ assert c.state(2);
+  }
 }
 ```
 
-The client only uses the predicate when expressing how it manipulates the counter. Therefore, the counter class is now free to change its internal composition without affecting any of its clients. This is possible because only relevant details are exposed through the predicate. In this case, this is the value of the counter.
+The client only uses the predicate when expressing how it manipulates the counter. Therefore, the counter class is now free to change its internal composition without affecting any of its clients. This is possible because only relevant details are exposed through the predicate. In this case, this is the value of the counter. For example, adding another field does not break the client method:
+
+<!-- test Pass -->
+```java
+class CounterExtended {
+  int count;
+  int numIncrements;
+
+  /*@ resource state(int val, int val2) = Perm(count, write) ** count == val 
+        ** Perm(numIncrements, write) ** numIncrements = val2;
+    @*/
+  
+  //@ given int oldCount;
+  //@ given int oldIncrements;
+  //@ requires state(oldCount, oldIncrements);
+  //@ ensures state(oldCount + n, oldIncrements + 1);
+  void increment(int n);
+}
+
+class MyProgram {
+  //@ given int oldIncrements
+  //@ requires c != null ** c.state(0, oldIncrements);
+  //@ ensures c.state(2, oldIncrements + 1);
+  void foo(Counter c) {
+    //@ assert c.state(0, oldIncrements);
+    c.increment(2) /* with { oldCount = 0; oldIncrements = oldIncrements; } */;
+    //@ assert c.state(2, oldIncrements + 1);
+  }
+}
+```
 
 # Reserved/internal predicates
 
