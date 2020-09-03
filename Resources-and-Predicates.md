@@ -39,17 +39,45 @@ This section discusses syntax and semantics of resources and predicates. First a
 
 Permissions are useful for indicating access rights and modifications to data. But this leaks implementation details. Consider the following example
 
-```
+```java
 class Counter {
+  int count;
+  
+  //@ context Perm(count, write);
+  //@ ensures count == \old(count) + n
+  void increment(int n);
+}
 
+class Main {
+  void main() {
+    Counter c = new Count();
+    //@ assert c.count == 0;
+    c.increment(2);
+    //@ assert c.count == 2;
+  }
 }
 ```
 
-It is clear that the counter class modifies some internal state to the client. But, when the counter changes implementation, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will have to change. Observe:
+It is clear that the counter class modifies internal state to the client. But, when the counter changes implementation, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will have to change. Observe:
 
 ```
 class CounterExtended {
+  int count;
+  int numIncrements
+  
+  //@ context Perm(count, write) ** Perm(numIncrements, write);
+  //@ ensures count == \old(count) + n
+  //@ ensures numIncrements == \old(numIncrements) + 1;
+  void increment(int n);
+}
 
+class Main {
+  void main() {
+    Counter c = new Count();
+    //@ assert c.count == 0;
+    c.increment(2);
+    //@ assert c.count == 2;
+  }
 }
 ```
 
