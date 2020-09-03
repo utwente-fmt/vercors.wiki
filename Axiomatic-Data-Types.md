@@ -1,5 +1,3 @@
-# Axiomatic Data Types (ADTs)
-
 *This section discusses axiomatic data types supported by VerCors.*
 
 
@@ -9,7 +7,7 @@ In the sections below, we are going to go over all ADTs supported by VerCors, gi
 
 The axiomatizations used by VerCors and its back end Viper can be found [here](https://github.com/viperproject/silicon/tree/master/src/main/resources/dafny_axioms) (for sequences sets and bags) and [here](https://github.com/utwente-fmt/vercors/blob/dev/src/main/universal/res/config/prelude.sil) (for the other ADTs).
 
-## Sequence 
+# Sequence 
 Sequences are an ordered/enumerated collection also commonly referred to as lists. Sequences are finite and immutable (i.e. once created they cannot be altered).
 
 There are two ways to construct a sequence: the explicit syntax and the implicit syntax. The explicit syntax requires the type of the sequence to be explicitly defined. For example, `s1` is a sequence of integers initialized with the values 1, 2 and 3 and `s2` is an empty sequence of integers.
@@ -40,7 +38,7 @@ assert s5 == seq<int> { 1, 2, 4, 8, 16 };
 ```
 <br>
 
-### Constructing sequences from existing sequences
+## Constructing sequences from existing sequences
 As mentioned above sequences are immutable, however it is possible to construct a new sequence from an existing sequence.
 
 Elements can be added to a sequence in two ways. The first way is by concatenating two sequences `s6 + s7`. This expression represents a new sequence with the elements of `s6` followed by the elements of `s7`. The second way is to add a single value to either the front or the back of a sequence. The syntax `e::s6` is used to prepend `e` at the front of `s6` and the syntax `s6 ++ e` is used to append `e` at the end of `s6`.
@@ -65,8 +63,8 @@ assert s8[..2] == [ 1, 2 ];
 assert tail(s8) == s8[1..]; 
 ```
 
-### Examples
-#### Sortedness
+## Examples
+### Sortedness
 Sortedness is a property that is often used in the verification of sorting algorithms. The sortedness property for a sequence of integers could be defined as follows:
 
 <!-- testBlock Pass -->
@@ -74,7 +72,7 @@ Sortedness is a property that is often used in the verification of sorting algor
 pure static boolean sorted(seq<int> xs) = (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
 ```
 
-#### Distinct Element
+### Distinct Element
 Another property on sequences is the uniqueness of the elements. This property could be expressed for a sequence of integers as follows: 
 
 <!-- testBlock Pass -->
@@ -85,7 +83,7 @@ pure boolean distinct(seq<int> s) =
     );
 ```
 
-#### Maximum element
+### Maximum element
 Recursive functions are often used to transform or reduce a sequence. The example below goes over a sequence to get its maximum value. This function could be defined for a sequence of integers as follows:
 
 <!-- testBlock Pass -->
@@ -112,7 +110,7 @@ pure static int max(seq<int> xs) =
 
 
 
-## Set 
+# Set 
 Sets are an unordered collection with unique values. Sets are finite and immutable (i.e. once created they cannot be altered).
 
 Similar to sequences, there are two ways to construct a set: the explicit syntax and the implicit syntax. The explicit syntax requires the type of the set explicitly defined. For example, `s1` is a set of integers initialized with the values 1, 2 and 3 and `s2` is an empty set of integers.
@@ -147,7 +145,7 @@ assert e1 in s8;
 assert s8 < s5;
 ```
 
-### Constructing sets from existing sets
+## Constructing sets from existing sets
 As mentioned above sets are immutable, however it is possible to construct a new set from an existing set.
 
 There are several operations defined on sets that are part of set theory. The union of two sets is denoted by `s5 + s6`, the difference between two sets is denoted by `s5 - s6` and the intersection of two sets is denoted by `s5 * s6`. 
@@ -163,7 +161,7 @@ assert s6 - s5 == { 4, 5, 6};
 assert s5 * s6 == { 3 };
 ```
 
-### Set comprehension
+## Set comprehension
 
 An advanced way to create a set is using *set comprehension*. The syntax is `set<T> { main | variables; selector }` and consists of three parts: the `main`, the `variables` and the `selector`.
 
@@ -204,7 +202,7 @@ Here we define a function `plus` to wrap the expression `a+b` and use an invokat
 
 
 
-## Bag
+# Bag
 Bags are an unordered collection. Bags are finite and immutable (i.e. once created they cannot be altered).
 
 Similar to sequences and sets, there are two ways to construct a bag: the explicit syntax and the implicit syntax. The explicit syntax requires the type of the bag explicitly defined. For example, `b1` is a bag of integers initialized with the values 1, 2, 2 and 3 and `b2` is an empty bag of integers.
@@ -242,7 +240,7 @@ assert b7 == b8;
 
 
 
-### Constructing bags from existing bags
+## Constructing bags from existing bags
 As mentioned above bags are immutable, however it is possible to construct a new bag from an existing bag.
 
 The union of two bags is denoted by `b9 + b10`, the difference between two bags is denoted by `b11 - b12` and the intersection of two bags is denoted by `b13 * b14`. 
@@ -262,7 +260,7 @@ assert b11 - b12 == bag<int> { 1, 2 };
 assert b13 * b14 == bag<int> { 2, 3 };
 ```
 
-### Examples
+## Examples
 `TODO`
 
 
@@ -277,7 +275,7 @@ assert b13 * b14 == bag<int> { 2, 3 };
 
 
 
-## Map 
+# Map 
 Maps are an unordered, collection of key/value pairs with unique keys. Maps are finite and immutable (i.e. once created they cannot be altered).
 
 A map can be constructed using the syntax `map<K,V> { k1 -> v1, k2 -> v2, ...}`. This syntax constructs a map with keys/value pairs `(k1, v1)` and `(k2, v2)` (of type `K` and type `V` respectively). An empty map can be constructed by declaring no key/value pair.
@@ -328,12 +326,12 @@ assert m3[3] == 9;
 assert |m4| == 0;
 ```
 
-### Examples
+## Examples
 `TODO`
 
 
 
-## Tuple
+# Tuple
 A tuple is an ordered, immutable collection containing exactly two elements.
 
 A tuple can be constructed using the syntax `tuple<F,S> { fst, snd }`. This syntax constructs a tuple with the first value `fst` of type `F` and the second value `snd` of type `S`. A tuple can also be deconstructed into its first and second value by using the functions `getFst(t2)` and `getSnd(t2)` respectively. For example, a tuple `t1` with values `(1, false)` is constructed as:
@@ -345,7 +343,7 @@ assert getFst(t1) == 1;
 assert getSnd(t1) == false;
 ```
 
-### Examples
+## Examples
 `TODO`
 
 
@@ -354,7 +352,7 @@ assert getSnd(t1) == false;
 
 
 
-## Option
+# Option
 The option data type is a container that either represents the presence of an element in the container or the absence of it.
 
 An option type can be constructed with the constructors `Some(e)` or `None`. The constructor `Some(e)` represents the presence of the value `e` in the option type and the constructor `None` represents the absence of an element.
@@ -379,7 +377,7 @@ assert o4 != o5;
 assert 05 != 06;
 ```
 
-### Examples
+## Examples
 `TODO`
 
 
@@ -391,10 +389,10 @@ assert 05 != 06;
 
 
 
-## ADT Reference
+# ADT Reference
 The tables below are a reference for all the functions/operations that are defined on the different ADTs.
 
-### Sequence 
+## Sequence 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the sequence is not initialized, an empty sequence is constructed.
@@ -411,7 +409,7 @@ Prepend | `seq<T>` | `x::xs`<br>Denotes the sequence with elements of `xs` prepe
 Slicing | `seq<T>` | `s1[i..j]`<br>Denotes the subsequence of sequence `s1` from index `i` until index `j` (exlusive)
 Summation | int | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements of a sequence of integers `s1` between the indices `low` and `up` (exclusive) 
 
-### Set
+## Set
 Short Description | Return type | Syntax
 ----------------- | ------------- | -------------
 Constructor | `set<T>` | `set<T> { e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the set is not initialized, an empty set is constructed.
@@ -428,7 +426,7 @@ Intersection |`set<T>` | `s1 * s2`<br>Denotes the set of all elements that are b
 Set Comprehension | `set<T>` | `set<T> { main | variables; selector }`<br>Constructs a set of elements of the form `main` over the quantified variables in `variables` that match `selector`
 
 
-### Bag
+## Bag
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `bag<T>` | `bag<T> { e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the bag is not initialized, an empty bag is constructed.
@@ -444,7 +442,7 @@ Strict Subset | `boolean` | `b1 < b2` <br>Returns `true` if bag `b1` is a strict
 Intersection |`bag<T>` | `b1 * b2`<br>Denotes the bag of all elements that are both in bags `b1` and `b2`
 
 
-### Map
+## Map
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `map<K,V>` | `map<K,V> { k1 -> v1, k2 -> v2, ...}`<br>Constructs a map with key-value pairs of type `K` and `V` respectively initiliazed with pairs `k1,v1`, `k2,v2`, etc. 
@@ -459,14 +457,14 @@ Item Set | `set<tuple<K,V>>` | `itemsMap(m1)`<br>Returns a set of tuples corresp
 Disjoint | `boolean` | `disjointMap(m1, m2)`<br>Returns `true` if no key is in both the key set of `m1` and the key set of `m2`.
 
 
-### Tuple
+## Tuple
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `tuple<F,S>` | `tuple<F,S> {fst, snd}`<br>Construct a tuple with first element `fst` (of type `F`) and second element `snd` (of type `S`)
 Get First Element | `F` | `getFst(t)`<br> Get the first element of the tuple `t` (of type `tuple<F,S>`)
 Get Second Element | `S` | `getSnd(t)`<br> Get the second element of the tuple `t` (of type `tuple<F,S>`)
 
-### Option
+## Option
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `option<T>` | `Some(e)`<br> Constructs an option which contains the element `e` of type `T`
