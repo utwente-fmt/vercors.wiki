@@ -28,3 +28,4 @@ _Please remove `~` when finished_
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
 * [Project Structure](https://github.com/utwente-fmt/vercors/wiki/Project-Structure)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
+* [Wiki Code Snippet Testing Harness](https://github.com/utwente-fmt/vercors/wiki/Wiki-code-snippet-testing-harness)
