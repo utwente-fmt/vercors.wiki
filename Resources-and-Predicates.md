@@ -29,6 +29,8 @@
   * Scaling & splitting
   * Inline predicates
   * Inheritance
+* Known problems
+  * Using predicates in while loops
 -->
 
 This section discusses syntax and semantics of resources and predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates.
@@ -102,3 +104,107 @@ See PVL-Syntax for more details.
 ## Inline predicates
 
 ## Inheritance
+
+# Known problems
+
+## Interaction between loop conditions and predicates
+
+Consider the following example:
+
+<!-- testMethod Fail -->
+```java
+//@ resource wrapX(int val) = Perm(x, write) ** x == val;
+int x;
+
+//@ requires wrapX(5);
+void m() {
+  //@ ghost int i = 5;
+
+  //@ loop_invariant wrapX(i);
+  //@ loop_invariant \unfolding wrapX(i) \in 5 <= x && x <= 10;
+  while (x < 10) {
+    //@ unfold wrapX(i);
+    x++;
+    //@ ghost i++;
+    //@ fold wrapX(i);
+  } 
+}
+```
+
+This will give an error on the `while` condition, stating that there is no permission for `x`. Intuitively, the following extra syntax should work:
+
+<!-- testMethod Error -->
+```java
+//@ resource wrapX(int val) = Perm(x, write) ** x == val;
+int x;
+
+//@ requires wrapX(5);
+void m() {
+  //@ ghost int i = 5;
+
+  //@ loop_invariant wrapX(i);
+  //@ loop_invariant \unfolding wrapX(i) \in 5 <= x && x <= 10;
+  while (/*@ \unfolding wrapX(i) \in @*/ x < 10) {
+    //@ unfold wrapX(i);
+    x++;
+    //@ ghost i++;
+    //@ fold wrapX(i);
+  } 
+}
+```
+
+However, this syntax is currently *not* supported by VerCors. Instead, it is recommended to use an inline predicate if possible (see the [Inline Predicates](#inline-predicates) section for more info). Applying this workaround results in the following program:
+
+<!-- testMethod Pass -->
+```java
+//@ inline resource wrapX(int val) = Perm(x, write) ** x == val;
+int x;
+
+//@ requires wrapX(5);
+void m() {
+  //@ ghost int i = 5;
+
+  //@ loop_invariant wrapX(i);
+  //@ loop_invariant 5 <= x && x <= 10;
+  while (x < 10) {
+    x++;
+    //@ ghost i++;
+  } 
+}
+```
+
+Alternatively, the condition can be lifted into its own boolean variable as in the example below. However, this 1) leads to verbose code, and 2) requires modification of non-ghost code.
+
+<!-- testMethod Pass -->
+```java
+//@ resource wrapX(int val) = Perm(x, write) ** x == val;
+int x;
+
+//@ requires wrapX(5);
+void m() {
+  // Put the loop condition in a separate variable. This requires unfolding the predicate temporarily.
+  //@ unfold wrapX(5);
+  boolean p = 5 <= x && x < 10;
+  //@ fold wrapX(5);
+
+  //@ ghost int i = 5;
+
+  //@ loop_invariant wrapX(i);
+  //@ loop_invariant \unfolding wrapX(i) \in 5 <= x && x <= 10;
+  // Require that loop maintains that p equals the previous loop condition
+  //@ loop_invariant p == \unfolding wrapX(i) \in (5 <= x && x < 10);
+  while (p) {
+    //@ unfold wrapX(i);
+    x++;
+    //@ ghost i++;
+
+    // Before the while loop ends, check the loop condition manually
+    // And put the result in p again.
+    p = 5 <= x && x < 10;
+    //@ fold wrapX(i);
+  }
+
+  //@ assert wrapX(10);
+}
+
+```
