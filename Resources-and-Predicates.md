@@ -273,7 +273,7 @@ First, a predicate declaration can be marked as `final`. This ensures that the i
 ```java
 int x;
 
-final resource state(int val) = Perm(x, Write) ** x == val;
+//@ final resource state(int val) = Perm(x, Write) ** x == val;
 
 //@ requires Perm(x, write) ** x == n;
 //@ ensures state(n);
