@@ -131,7 +131,7 @@ void m() {
 }
 ```
 
-This will give an error on the `while` condition, stating that there is no permission for `x`. Intuitively, the following extra syntax should work:
+This will give an error on the `while` condition, stating that there is no permission for `x`. This is to be expected, since permission for `x` is contained in the predicate `wrapX(i)`. Since we did not give instructions to `unfold` it, the loop condition cannot access `x`. Intuitively, the following extra syntax should work:
 
 <!-- testMethod Error -->
 ```java
