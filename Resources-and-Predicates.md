@@ -191,7 +191,9 @@ class MyProgram {
 }
 ```
 
-The client only uses the predicate when expressing how it manipulates the counter. Therefore, the counter class is now free to change its internal composition without affecting any of its clients. This is possible because only relevant details are exposed through the predicate. In this case, this is the value of the counter. For example, adding another field does not break the client method:
+The client only uses the predicate when expressing how it manipulates the counter. Therefore, the counter class is now free to change its internal composition without affecting any of its clients. This is possible because only relevant details are exposed through the predicate. In this case, this is the value of the counter. For example, adding a plain field does not break the client.
+
+If the interface of `Counter` changes, the client code will have to change too. However, the client code does not have to manage any extra permissions: it only has to specify how it uses the interface from `CounterExtended`. The next example shows this.
 
 <!-- test Pass -->
 ```java
