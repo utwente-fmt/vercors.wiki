@@ -1,4 +1,4 @@
-VerCors supports extracting tests from the tutorial and automatically running the extracted tests. The following syntax is recognized in the tutorial. For example usages of this syntax, see the chapter of [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types).
+VerCors supports extracting tests from the tutorial and automatically running the extracted tests. The following syntax is recognized in the tutorial. For example usages of this syntax, see the raw version of the chapter of [Axiomatic Data Types](https://raw.githubusercontent.com/wiki/utwente-fmt/vercors/Axiomatic-Data-Types.md). As the annotations will be hidden when viewing the rendered markdown, click on "edit page"
 
 # Self-contained code blocks
 
