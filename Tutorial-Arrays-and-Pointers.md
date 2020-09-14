@@ -119,6 +119,15 @@ Due to a technical limitation in the backend of Vercors, the location denoted by
 
 <!-- test Fail -->
 ```pvl
+class Box {
+	int value;
+
+	void test() {
+		Box box1 = new Box();
+		seq<Box> boxes = seq<Box>{box1, box1};
+		exhale (\forall* int i; 0 <= i && i < |boxes|; Perm(boxes[i].value, 1\10));
+	}
+}
 ```
 
-# Internals
+This can be technically correct: we only exhale `2\10` permission of `box1.value`. The expression is however not well-formed: `i==0` and `i==1` cause the expression `boxes[i].value` to point to the same location. 
