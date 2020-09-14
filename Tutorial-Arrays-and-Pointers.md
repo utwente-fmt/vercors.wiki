@@ -113,5 +113,12 @@ void test(int *a) {
 ```
 
 # Injectivity, object arrays and efficient verification
+_This section contains advanced information, and can be skipped on a first read._
+
+Due to a technical limitation in the backend of Vercors, the location denoted by a permission expression in a quantified expression must be unique for each binding of the quantifier. For example, if we write:
+
+<!-- test Fail -->
+```pvl
+```
 
 # Internals
