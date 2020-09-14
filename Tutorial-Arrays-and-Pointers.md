@@ -115,7 +115,7 @@ void test(int *a) {
 # Injectivity, object arrays and efficient verification
 _This section contains advanced information, and can be skipped on a first read._
 
-Due to a technical limitation in the backend of Vercors, the location denoted by a permission expression in a quantified expression must be unique for each binding of the quantifier. For example, if we write:
+Due to a technical limitation in the backend of VerCors, the location denoted by a permission expression in a quantified expression must be unique for each binding of the quantifier. For example, if we write:
 
 <!-- test Fail -->
 ```pvl
@@ -130,4 +130,27 @@ class Box {
 }
 ```
 
-This can be technically correct: we only exhale `2\10` permission of `box1.value`. The expression is however not well-formed: `i==0` and `i==1` cause the expression `boxes[i].value` to point to the same location. 
+This could be correct: we only exhale `2\10` permission of `box1.value`. The expression is however not well-formed: `i==0` and `i==1` cause the expression `boxes[i].value` to point to the same location. (Please note that it seems that the error from our backend currently is not propagated correctly. Silicon reports "Receiver of boxes[i].value might not be injective." and VerCors translates this into "ExhaleFailed:InsufficientPermission".)
+
+The reason we refer to this as injectivity, is that we should be able to construct a function that assigns bindings for a location, e.g. for a given `Box` we can find a unique `i` that refers to the `Box` (or none at all). That function is the inverse of the expression in the `Perm`. The truth value of a `\forall*` carries with it this property of injectivity. This means, for example, that in a method definition a requirement assumes that `\forall*` statements are injective with repsect to locations, whereas we must prove it in ensures statements. This usually follows directly from a requirement. In method invokations then as per usual it's the opposite: we must prove that `\forall*` statements in the requirements are injective.
+
+This limitation is especially important in for example arrays of objects:
+
+<!-- test Pass -->
+```pvl
+class Box {
+    int value;
+
+    requires a != null && (\forall* int i; 0 <= i && i < a.length; Perm(a[i], read));
+    requires (\forall* int i; 0 <= i && i < a.length; a[i] != null && Perm(a[i].value, write));
+    void test(Box[] a) {
+        
+    }
+
+    void use() {
+        Box box = new Box();
+        Box[] boxes = new Box[]{box, box};
+        test(boxes);
+    }
+}
+```
