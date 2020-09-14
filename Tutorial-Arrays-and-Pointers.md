@@ -23,7 +23,7 @@ context (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
 void example2(int[] ar);
 ```
 
-As mentioned in the permissions tutorial, the permissions are combined with `**` to `Perm(ar[0], write) ** Perm(ar[1], write) ** … ** Perm(ar[ar.length-1], write)`. Please note the `*` after forall, which denotes that the body of the forall is combined with separating conjunction (`**`) and not boolean conjunction (`&&`).
+As mentioned in the permissions tutorial, the permissions are combined with `**` to `Perm(ar[0], write) ** Perm(ar[1], write) ** … ** Perm(ar[ar.length-1], write)`. Please note the `*` after `forall`, which denotes that the body of the forall is combined with separating conjunction (`**`) and not boolean conjunction (`&&`).
 
 As you might expect, we can also use forall to specify properties about the values of the array:
 
