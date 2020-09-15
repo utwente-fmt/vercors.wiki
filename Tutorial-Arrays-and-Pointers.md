@@ -45,7 +45,7 @@ void identity(int[] ar) {
 ```
 
 # Syntactic sugar
-Specifying arrays quickly leads to prefix a lot of statement with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
+Specifying arrays quickly leads to prefix a lot of statements with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
 
 ```java
 /*@
