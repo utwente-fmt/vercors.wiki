@@ -3,6 +3,7 @@ You can install VerCors by either using a release (recommended for beginners), o
 # Using a Release
 
 ## Installation
+
 VerCors requires a java runtime environment (version 8 or later), as well as clang if you want support for C.
 
 ### Linux
@@ -53,7 +54,7 @@ When building VerCors, you additionally need these dependencies:
 2. Run `sbt compile` to compile VerCors.
 3. Test whether the build was successful by running `./bin/vct --test=examples/manual --tool=silicon --lang=pvl,java --progress`.
 
-The last command tests the VerCors installation by verifying a large collection of examples (from the `./examples` directory). This command should eventually report that `all ? tests passed`. There are also intstructions for importing VerCors into either eclipse or IntelliJ IDEA [here](https://github.com/utwente-fmt/vercors/wiki/IDE-Import).
+The last command tests the VerCors installation by verifying a large collection of examples (from the `./examples` directory). This command should eventually report that `all ? tests passed`. There are also instructions for importing VerCors into either eclipse or IntelliJ IDEA [here](https://github.com/utwente-fmt/vercors/wiki/IDE-Import).
 
 
 ## Running VerCors
