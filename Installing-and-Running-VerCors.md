@@ -3,7 +3,6 @@ You can install VerCors by either using a release (recommended for beginners), o
 # Using a Release
 
 ## Installation
-
 VerCors requires a java runtime environment (version 8 or later), as well as clang if you want support for C.
 
 ### Linux
@@ -35,8 +34,8 @@ You can obtain a java runtime environment e.g. [here](https://jdk.java.net). Mak
 
 Next, download the latest zip release of VerCors [here](https://github.com/utwente-fmt/vercors/releases/latest) and unzip it. You can find the batch script for VerCors in the `bin` subdirectory.
 
-
-## Running VerCors
+## Usage
+VerCors verifies programs that are annotated with JML-style specifications (the underlying theory uses separation logic with permission accounting). Details on the specification language can be found on the VerCors [Wiki pages](https://github.com/utwente-fmt/vercors/wiki). Furthermore, a large collection of example programs can be found (and verified) in the `./examples` directory.
 
 The VerCors toolset can be used by running `vercors --silicon <filepath>`, with `<filepath>` the path of the (Java, C, or PVL) file to verify.
 
@@ -48,18 +47,20 @@ When building VerCors, you additionally need these dependencies:
 
 - A Java _Development_ Kit, version 8 or greater, either OpenJDK or Oracle.
 - Git (on Windows you need Git Bash, see <https://git-scm.com/downloads>)
-- Mercurial (See <https://www.mercurial-scm.org/downloads>)
 - Scala SBT, version 1.3.0 or greater (see <http://www.scala-sbt.org> for instructions)
 
 1. Clone the VerCors repository using `git clone https://github.com/utwente-fmt/vercors.git` and move into the cloned directory, `cd vercors`.
 2. Run `sbt compile` to compile VerCors.
 3. Test whether the build was successful by running `./bin/vct --test=examples/manual --tool=silicon --lang=pvl,java --progress`.
 
-The last command tests the VerCors installation by verifying a large collection of examples (from the `./examples` directory). This command should eventually report that `all ? tests passed`. There are also instructions for importing VerCors into either eclipse or IntelliJ IDEA [here](https://github.com/utwente-fmt/vercors/wiki/IDE-Import).
+The last command tests the VerCors installation by verifying a large collection of examples (from the `./examples` directory). This command should eventually report that `all ? tests passed`. There are also intstructions for importing VerCors into either eclipse or IntelliJ IDEA [here](https://github.com/utwente-fmt/vercors/wiki/IDE-Import).
+
 
 ## Running VerCors
 
-The VerCors toolset can be used by running `./bin/vct --silicon <filepath>`, with `<filepath>` the path of the (Java, C, or PVL) file to verify.
+VerCors verifies programs that are annotated with JML-style specifications (the underlying theory uses separation logic with permission accounting). Details on the specification language can be found on the VerCors [Wiki pages](https://github.com/utwente-fmt/vercors/wiki). Furthermore, a large collection of example programs can be found (and verified) in the `./examples` directory.
+
+The VerCors toolset can be used by running `vercors --silicon <filepath>`, with `<filepath>` the path of the (Java, C, or PVL) file to verify.
 
 # Syntax highlighting
 
