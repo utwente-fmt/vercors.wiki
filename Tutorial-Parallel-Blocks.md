@@ -81,7 +81,7 @@ In the previous examples, we defined a parallel block of threads to work on one-
 3 context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
 4 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
 5 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-6 ensures (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+6 ensures (\forall int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
 7 void transpose(int[][] inp, int[][] out, int size){
 8
 9    par threadX (int tidX = 0 .. size)
@@ -103,12 +103,12 @@ As we can see defining nested parallel blocks allow us to define thread layout i
 
 <!-- testMethod -->
 ```pvl
-1 context_everywhere inp != null && out == size;
+1 context_everywhere inp != null && out != null;
 2 context_everywhere inp.length == size && out.length == size; 
 3 context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
 4 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
 5 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-6 ensures (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+6 ensures (\forall int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
 7 void transpose(int[][] inp, int[][] out, int size){
 8
 9    par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
@@ -122,4 +122,36 @@ As we can see defining nested parallel blocks allow us to define thread layout i
 ```
 
 ### Simultaneous Parallel Blocks
-There might be some scenarios that we have multiple parallel blocks and the threads in these parallel blocks are working in disjoint memory locations. In this case we can define these parallel blocks in such a way that the threads in these parallel blocks run simultaneously. That means, threads in each parallel block run independently of other threads in different parallel blocks. 
+There might be some scenarios that we have multiple parallel blocks and all threads in each parallel block are working in disjoint memory locations. In this case we can define multiple parallel blocks to run simultaneously. That means, threads in each parallel block run independently of other threads in different parallel blocks. Below is an example of such a scenario:
+
+<!-- testMethod -->
+```pvl
+1 context_everywhere a != null && b != null && c != null;
+2 context_everywhere a.length == size && b.length == size && c.length == size; 
+3 context (\forall* int i; i >= 0 &&  i < size; Perm(a[i], write));
+4 context (\forall* int i; i >= 0 &&  i < size; Perm(b[i], write));
+5 context (\forall* int i; i >= 0 &&  i < size; Perm(c[i], write));
+6 ensures (\forall int i; i >= 0 &&  i < size; a[i] == \old(a[i]) + 1 && b[i] == \old(b[i]) + 1 && c[i] == \old(c[i]) + 1);
+7 void simPar(int[] a, int[] b, int[] c, int size){
+8
+9    par thread1 (int tid1 = 0 .. size)
+10    context Perm(a[tid1], write);
+11    ensures a[tid1] == \old(a[tid1]) + 1;
+12   {
+13     a[tid1] = a[tid1] + 1; 
+15   } and
+16   par thread2 (int tid2 = 0 .. size)
+17    context Perm(b[tid2], write);
+18    ensures b[tid2] == \old(b[tid2]) + 1;
+19   {
+20     b[tid2] = b[tid2] + 1;
+21   } and
+22   par thread3 (int tid3 = 0 .. size)
+23    context Perm(c[tid3], write);
+24    ensures c[tid3] == \old(c[tid3]) + 1;
+25    {
+26      c[tid3] = c[tid3] + 1;
+27    }
+28 }
+```
+As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks.
