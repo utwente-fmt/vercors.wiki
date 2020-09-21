@@ -1,6 +1,7 @@
 In this section we explain how to verify parallel algorithms by creating parallel blocks in PVL. First, we give an example of a simple method using parallel block. Then, we discuss a more complex example with a barrier inside the parallel block. A barrier is used to synchronize threads inside a parallel block.
 
-## Parallel Block without Barrier
+## Simple Parallel Blocks
+### Parallel Block without Barrier
 This example shows a simple method that adds two arrays in parallel and stores the result in another array:
 
 <!-- testMethod -->
@@ -25,7 +26,7 @@ In this method there is a parallel block (lines 9-14) named "_threads_". The key
 
 In addition to the specification of the method (lines 1-6), we add thread-level specification to the parallel block (lines 10-11). The precondition of the method indicates that we have read permission over all locations in arrays "_a_" and "_b_" and write permission for array "_c_" (lines 3-5). In the parallel block, we specify that each thread ("_tid_") has read permission to its own location in arrays "_a_" and "_b_" and write permission to its own location in array "_c_" (line 10). After termination of the parallel block as postcondition (1) we have the same permission (line 10) and (2) the result of each location in array "_c_" is the sum of the two corresponding locations in arrays "_a_" and "_b_" (line 11). From the postcondition of the parallel block, we can derive the postcondition of the method using universal quantifier for all locations in the arrays (line 3-6). 
 
-## Parallel Block with Barrier  
+### Parallel Block with Barrier  
 Next we show an example of a parallel block which uses a barrier to synchronize threads:
 
 <!-- testMethod -->
@@ -70,7 +71,7 @@ As postcondition of the parallel block (1) first each thread has write permissio
 
 ## Complicated Parallel Blocks
 
-# Nested Parallel Blocks
+### Nested Parallel Blocks
 In the previous examples, we defined a parallel block of threads to work on one-dimensional arrays. It is also possible to define two-dimensional thread layouts to work on two-dimensional arrays. As an example we define a two-dimensional thread layout to transpose a matrix in parallel:
 
 <!-- testMethod -->
@@ -120,5 +121,5 @@ As we can see defining nested parallel blocks allow us to define thread layout i
 16 }
 ```
 
-# Simultaneous Parallel Blocks
+### Simultaneous Parallel Blocks
 There might be some scenarios that we have multiple parallel blocks and the threads in these parallel blocks are working in disjoint memory locations. In this case we can define these parallel blocks in such a way that the threads in these parallel blocks run simultaneously. That means, threads in each parallel block run independently of other threads in different parallel blocks. 
