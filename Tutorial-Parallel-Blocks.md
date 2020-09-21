@@ -1,4 +1,4 @@
-In this section we explain how to verify parallel algorithms by creating parallel blocks in PVL. First, we explain an example of a simple method included a parallel block. Then, we illustrate another example with a barrier inside the parallel block. A barrier is used to synchronize threads inside a parallel block.
+In this section we explain how to verify parallel algorithms by creating parallel blocks in PVL. First, we give an example of a simple method using parallel block. Then, we discuss a more complex example with a barrier inside the parallel block. A barrier is used to synchronize threads inside a parallel block.
 
 ## Parallel Block without Barrier
 This example shows a simple method that adds two arrays in parallel and stores the result in another array:
@@ -21,12 +21,12 @@ This example shows a simple method that adds two arrays in parallel and stores t
 14   }
 15 }
 ```
-In this method there is a parallel block (lines 9-14) named "_threads_". The keyword "_par_" is used to define a parallel block and an arbitrary name after that defines the name of that block. Moreover, we should define the number of threads in the parallel block and an arbitrary name as thread identifier. In this example, we have "_size_" threads in range 0 to "_size_-1" and "_tid_" is used to refer to each thread as thread identifier.
+In this method there is a parallel block (lines 9-14) named "_threads_". The keyword "_par_" is used to define a parallel block, followed by an arbitrary name after that defines the name of that block. Moreover, we define the number of threads in the parallel block as well as a name for the thread identifier. In this example, we have "_size_" threads in the range from 0 to "_size_-1" and "_tid_" is used as thread identifier to refer to each thread.
 
-In addition to the specification of the method (lines 1-6), we should add thread-level specification into the parallel block (lines 10-11). The precondition of the method indicates that we have read permission over all locations in arrays "_a_" and "_b_" and write permission in array "_c_" (lines 3-5). In the parallel block, we specify that each thread ("_tid_") has read permission to its own location in arrays "_a_" and "_b_" and write permission to its own location in array "_c_" (line 10). Then, after termination of the parallel block as postcondition (1) we have the same permission (line 10) and (2) the result of each location in array "_c_" is the addition of two corresponding locations in arrays "_a_" and "_b_" (line 11). From the postcondition of the parallel block, we can specify the postcondition of the method using universal quantifier for all locations in the arrays (line 3-6). 
+In addition to the specification of the method (lines 1-6), we add thread-level specification to the parallel block (lines 10-11). The precondition of the method indicates that we have read permission over all locations in arrays "_a_" and "_b_" and write permission for array "_c_" (lines 3-5). In the parallel block, we specify that each thread ("_tid_") has read permission to its own location in arrays "_a_" and "_b_" and write permission to its own location in array "_c_" (line 10). After termination of the parallel block as postcondition (1) we have the same permission (line 10) and (2) the result of each location in array "_c_" is the sum of the two corresponding locations in arrays "_a_" and "_b_" (line 11). From the postcondition of the parallel block, we can derive the postcondition of the method using universal quantifier for all locations in the arrays (line 3-6). 
 
 ## Parallel Block with Barrier  
-We demonstrate an example of a parallel block which needs barrier to synchronize threads:
+Next we show an example of a parallel block which uses a barrier to synchronize threads:
 
 <!-- testMethod -->
 ```pvl
@@ -62,9 +62,63 @@ We demonstrate an example of a parallel block which needs barrier to synchronize
 30   }
 31 }
 ```
-This example illustrates a method named "_leftRotation_" that rotates the elements of an array to the left. In this example, we also have "_size_" threads in range 0 to "_size_-1" and "_tid_" is used to refer to each thread as thread identifier. Inside the parallel block each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-20). Then each thread synchronizes in a barrier (line 22). The keyword "_barrier_" and the name of the parallel block as an argument (e.g., "_threads_" in the example) are used to define a barrier in PVL. After that, each thread writes the value read into its own location at index "_tid_" in the array (line 29).
+This example illustrates a method named "_leftRotation_" that rotates the elements of an array to the left. In this example, we also have "_size_" threads in the range from 0 to "_size_-1" and "_tid_" is used as thread identifier. Inside the parallel block each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-20). Then each thread synchronizes at the barrier (line 22). The keyword "_barrier_" and the name of the parallel block as an argument (e.g., "_threads_" in the example) are used to define a barrier in PVL. After that, each thread writes the value read into its own location at index "_tid_" in the array (line 29).
 
-To verify this method in VerCors, we should annotate barrier in addition to the the method and the parallel block. As precondition of the method, we have read permission over all locations in the array (line 2). At the beginning of the parallel block, each thread reads from its right neighbor, except thread "_size_-1" which reads from location 0 (lines 16-20). Therefore, we specify read permissions as precondition of the parallel block in lines 9-10. Since after the barrier each thread ("_tid_") writes into its own location at index ("_tid_"), we change the permissions in the barrier in such that each thread has write permissions into its own location (lines 24-26). When a thread reaches a barrier, it has to fulfill the barrier preconditions, and then it may assume the barrier postconditions. Thus barrier postconditions must follow from barrier preconditions.
+To verify this method in VerCors, we annotate the barrier, in addition to the method and the parallel block. As precondition of the method, we have read permission over all locations in the array (line 2). At the beginning of the parallel block, each thread reads from its right neighbor, except thread "_size_-1" which reads from location 0 (lines 16-20). Therefore, we specify read permissions as precondition of the parallel block in lines 9-10. Since after the barrier each thread ("_tid_") writes into its own location at index ("_tid_"), we change the permissions in the barrier in such that each thread has write permissions to its own location (lines 24-26). When a thread reaches the barrier, it has to fulfill the barrier preconditions, and then it may assume the barrier postconditions. Moreover, the barrier postconditions must follow from the barrier preconditions.
 
-As postcondition of the parallel block (1) first each thread has write permission to its own location (comes from the postcondition of the barrier) in line 11 and (2) the elements are truly shifted to the left (lines 12-13). From the postcondition of the parallel block, we can establish the same postcondition for the method (lines 3-5). Note that the keyword "\\_old_" is used for an expression to refer to
-the value of that expression before entering a method.
+As postcondition of the parallel block (1) first each thread has write permission to its own location (this comes from the postcondition of the barrier) in line 11 and (2) the elements are truly shifted to the left (lines 12-13). From the postcondition of the parallel block, we can establish the same postcondition for the method (lines 3-5). 
+
+## Complicated Parallel Blocks
+
+# Nested Parallel Blocks
+In the previous examples, we defined a parallel block of threads to work on one-dimensional arrays. It is also possible to define two-dimensional thread layouts to work on two-dimensional arrays. As an example we define a two-dimensional thread layout to transpose a matrix in parallel:
+
+<!-- testMethod -->
+```pvl
+1 context_everywhere inp != null && out == size;
+2 context_everywhere inp.length == size && out.length == size; 
+3 context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
+4 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
+5 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
+6 ensures (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+7 void transpose(int[][] inp, int[][] out, int size){
+8
+9    par threadX (int tidX = 0 .. size)
+10    context (\forall* int i; i >= 0 && i < size; Perm(inp[i][tidX], read));
+11    context (\forall* int i; i >= 0 && i < size; Perm(out[tidX][i], write));
+12    ensures (\forall int i; i >= 0 && i < size; out[tidX][i] == inp[i][tidX]);
+13   {
+14     par threadY (int tidY = 0 .. size)
+15      context Perm(inp[tidY][tidX], read);
+16      context Perm(out[tidX][tidY], write);
+17      ensures out[tidX][tidY] == inp[tidY][tidX];
+18     {
+19       out[tidX][tidY] = inp[tidY][tidX]; 
+20     } 
+21   }
+22 }
+```
+As we can see defining nested parallel blocks allow us to define thread layout in different dimensions. We can simplify the above example syntactically into one parallel block:
+
+<!-- testMethod -->
+```pvl
+1 context_everywhere inp != null && out == size;
+2 context_everywhere inp.length == size && out.length == size; 
+3 context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
+4 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
+5 context (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
+6 ensures (\forall* int i; 0 <= i && i < size; (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+7 void transpose(int[][] inp, int[][] out, int size){
+8
+9    par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
+10    context Perm(inp[tidY][tidX], read);
+11    context Perm(out[tidX][tidY], write);
+12    ensures out[tidX][tidY] == inp[tidY][tidX];
+13   {
+14     out[tidX][tidY] = inp[tidY][tidX]; 
+15   } 
+16 }
+```
+
+# Simultaneous Parallel Blocks
+There might be some scenarios that we have multiple parallel blocks and the threads in these parallel blocks are working in disjoint memory locations. In this case we can define these parallel blocks in such a way that the threads in these parallel blocks run simultaneously. That means, threads in each parallel block run independently of other threads in different parallel blocks. 
