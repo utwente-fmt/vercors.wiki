@@ -131,14 +131,15 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 3 context (\forall* int i; i >= 0 &&  i < size; Perm(a[i], write));
 4 context (\forall* int i; i >= 0 &&  i < size; Perm(b[i], write));
 5 context (\forall* int i; i >= 0 &&  i < size; Perm(c[i], write));
-6 ensures (\forall int i; i >= 0 &&  i < size; a[i] == \old(a[i]) + 1 && b[i] == \old(b[i]) + 1 && c[i] == \old(c[i]) + 1);
-7 void simPar(int[] a, int[] b, int[] c, int size){
-8
-9    par thread1 (int tid1 = 0 .. size)
-10    context Perm(a[tid1], write);
-11    ensures a[tid1] == \old(a[tid1]) + 1;
-12   {
-13     a[tid1] = a[tid1] + 1; 
+6 ensures (\forall int i; i >= 0 &&  i < size; a[i] == \old(a[i]) + 1 && b[i] == \old(b[i]) + 1 && 
+7                                              c[i] == \old(c[i]) + 1);
+8 void simPar(int[] a, int[] b, int[] c, int size){
+9
+10   par thread1 (int tid1 = 0 .. size)
+11    context Perm(a[tid1], write);
+12    ensures a[tid1] == \old(a[tid1]) + 1;
+13   {
+14     a[tid1] = a[tid1] + 1; 
 15   } and
 16   par thread2 (int tid2 = 0 .. size)
 17    context Perm(b[tid2], write);
