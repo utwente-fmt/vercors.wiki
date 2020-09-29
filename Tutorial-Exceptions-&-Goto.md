@@ -1,4 +1,9 @@
-This section discusses support for exceptions and goto in VerCors. First the support that is currently implemented and support that is still being worked on is listed. Then a brief summary of exceptions in Java is given. Then we discuss the `signals` contract clause, which models exceptions in VerCors. Finally, support for goto is discussed.
+This section discusses support for exceptions and goto in VerCors. The following topics are discussed:
+
+- The support that is currently implemented and support that is still being worked on is listed [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#support).
+- Then a brief summary of exceptions in Java is given [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#java-exceptions-example).
+- Then we discuss the `signals` contract clause [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#the-signals-clause), which models exceptions in VerCors.
+- Finally, support for goto is discussed [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#goto-and-labels).
 
 # Exceptions
 
@@ -56,20 +61,20 @@ class MyFind {
 }
 ```
 
-If the `find` method encounters a negative array element while searching, it throws an exception. The fact the method throws an exception at all is indicated by the `throws Exception` modifier when the `find` method is defined. Specifically, the exception is thrown by the `throw new Exception()` statement in the `find` method.
+If the `find` method encounters a negative array element while searching, it throws an exception. The fact that the method throws an exception at all is indicated by the `throws Exception` modifier when the `find` method is defined. Specifically, the exception is thrown by the `throw new Exception()` statement in the `find` method.
 
-The thrown exception is handled in the `main` method by wrapping the call to `find` in a `try-catch` block. Whenever an exception is thrown within a `try-catch` block, the exception is passed to the `catch` block of the type of the exception matches the type of the `catch` block. This catch block can then handle the exception to allow the program to continue, or perform cleanup such that the program can exit safely. If none of the catch blocks can handle the exception, it is passed further up the call stack, possibly terminating the program if it is not caught and handled.
+The thrown exception is handled in the `main` method by wrapping the call to `find` in a `try-catch` block. Whenever an exception is thrown within a `try-catch` block, the exception is passed to the `catch` block of the type of the exception that matches the type of the `catch` block. This catch block can then handle the exception to allow the program to continue, or perform cleanup such that the program can exit safely. If none of the catch blocks can handle the exception, it is passed further up the call stack, possibly terminating the program if it is not caught and handled.
 
 <!-- this should not be visible -->
 
 ## The signals clause
 
-The signals clause supported in VerCors is very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the post condition in case an exception is thrown. The declared post-condition holds when the thrown type matches the type stated in the `signals` clause. When an exception is thrown, normal `ensures` post-conditions never hold, and instead only relevant `signals` clauses hold.
+The signals clause supported in VerCors is very similar to the signals clauses supported in JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the postcondition in case an exception is thrown. The declared postcondition holds when the thrown type matches the type stated in the `signals` clause. When an exception is thrown, normal `ensures` post-conditions never hold, and instead only relevant `signals` clauses hold.
 
 As an artificial example, we can define a `signals` clause for a method that sums two numbers. The method throws an exception if one of the numers is equal to five.
 
 <!--
-Nice example would be overflowing addition here. But we do not have that yet in vercors
+TODO: Nice example would be overflowing addition here. But we do not have that yet in vercors
 -->
 
 <!-- standalone-snip plainSum
@@ -79,7 +84,7 @@ class C {
 ```java
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures \result == (a + b);
-void sum(int a, int b) {
+void sum(int a, int b) throws Exception {
     if (a == 5 || b == 5) {
         throw new Exception();
     } else {
@@ -95,7 +100,7 @@ Similar to the `throws` attribute, the `signals` clause can name both checked an
 
 #### Signals does not guarantee an exception
 
-A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause are sometimes misinterpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` below demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
+A frequently occurring use-case is to guarantee that an exception is thrown, if a certain condition occurs. Furthermore, this is also how the semantics of the `signals` clause is sometimes misinterpreted. Applying this line of though to the previous example, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` below demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
 
 <!-- standalone-snip pickySum
 class C {
@@ -118,9 +123,11 @@ void pickySum(int a, int b) {
 
 Instead, `pickySum` only throws an exception if one of the arguments equals five, _and_ today is tuesday. Would `pickySum` be called on a monday with 5 and 10, an exception would not be thrown, and instead 15 would be returned.
 
-This artificial example shows how a signals clause should be interpreted: when an exception of the appropriate type is thrown, the `signals` clause can be assumed to hold. It is _not_ guaranteed that an exception is thrown if a `signals` condition occurs.
+This artificial example shows how a signals clause should be interpreted: when an exception of the appropriate type is thrown, the `signals` clause can be assumed to hold. We call this the "reactive" semantics.
 
-While VerCors does not support the other `signals` semantics natively, there is a way to model it using an additional `ensures` clause. To do this, an `ensures` clause needs to be added that implies `false` when the `signals` condition occurs. For example, `pickySum` can be made consistent as follows:
+It is _not_ guaranteed that an exception is thrown if a `signals` condition occurs. We call this the "causal" semantics. VerCors does _not_ implement this currently.
+
+If needed, there is a way to model the causal semantics using an additional `ensures` clause. To do this, an `ensures` clause needs to be added that implies `false` when the `signals` condition occurs. For example, `pickySum` can be made consistent as follows:
 
 <!-- standalone-snip consistentSum
 class C {
@@ -142,15 +149,15 @@ void consistentSum(int a, int b) {
 }
 -->
 
-By ensuring that the method cannot terminate normally if one of the arguments equals 5, it is guaranteed that an exception is thrown when one of the arguments equals 5.
+By ensuring that the method cannot terminate normally if one of the arguments equals 5, it is guaranteed that an exception is thrown when one of the arguments equals 5. This encodes the causal semantics using the reactive semantics supported by VerCors.
 
 #### Exception guarantees
 
 Java guarantees that methods only throw checked exceptions if they are explicitly mentioned in the `throws` attribute. Unchecked exceptions can always be thrown.
 
-VerCors does not implement this exact semantics. Instead, it assumes that any exception that can be thrown is mentioned in either the `throws` attribute or in a `signals` clause. A downside of this is that the VerCors exception semantics do not 100% reflect the Java semantics. The upside is that VerCors can now guarantee that all specified exceptions are caught, as all relevant exceptions are stated explicitly. 
+VerCors does not implement this exact semantics. Instead, it assumes that any exception that can be thrown is mentioned in either the `throws` attribute or in a `signals` clause. In other words, if a method has no `throws` clauses, nor `signals` clauses, it is 100% exception safe according to VerCors. A downside of this is that the VerCors exception semantics does not 100% reflect the Java semantics. The upside is that VerCors can now guarantee that all specified exceptions are caught, as all relevant exceptions are stated explicitly. 
 
-In other words, if a method does not have a `signals` clause stating it throws a `RuntimeException`, VerCors assumes this exception will never be thrown by the method. Conversely, if a `throw new RuntimeException()` statement occurs in method M, VerCors will give an error if M does not have a `signals` clause for RuntimeException.
+For example, if a method does not have a `signals` clause stating it throws a `RuntimeException`, VerCors assumes this exception will never be thrown by the method. Another example, if a `throw new RuntimeException()` statement occurs in method M, VerCors will give an error if M does not have a `signals` clause for RuntimeException.
 
 In some situations it might be necessary to opt into the more realistic Java semantics of unchecked exceptions. VerCors does not support this directly, but it can be moddeled with an additional `signals` clause. To do this, an additional `signals` clause must be added with the condition `true`. For example, we can modify the contract of the earlier presented `sum` method to allow throwing a `RuntimeException` randomly:
 
