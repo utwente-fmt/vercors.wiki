@@ -407,6 +407,7 @@ Tail | `seq<T>` | `tail(s1)`<br>Denotes the sequence with the elements from `s1`
 Append | `seq<T>` | `xs ++ x`<br>Denotes the sequence with elements of `xs` appended with the element `x`
 Prepend | `seq<T>` | `x::xs`<br>Denotes the sequence with elements of `xs` prepended with the element `x`
 Slicing | `seq<T>` | `s1[i..j]`<br>Denotes the subsequence of sequence `s1` from index `i` until index `j` (exlusive)
+Updating | `seq<T>` | `s1[i -> v]`<br>Denotes the sequence with elements from `s1` where index `i` has been updated to value `v` 
 Summation | int | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements of a sequence of integers `s1` between the indices `low` and `up` (exclusive) 
 
 ## Set
