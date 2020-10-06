@@ -39,4 +39,4 @@ However, VerCors distinguishes itself by focussing on _different parallel and co
 Moreover, VerCors is not designed to be language-dependent, and instead focusses on verification techniques for _general_ concurrency patterns.
 
 Internally, VerCors uses the [Viper backend](https://www.pm.inf.ethz.ch/research/viper.html), which in turn uses the SMT solver [Z3](https://github.com/Z3Prover/z3).
-![VerCors architecture](https://github.com/utwente-fmt/vercors-web/blob/master/web/images/vct-arch-narrow_edit.png)
+![VerCors architecture](https://vercors.ewi.utwente.nl/images/vct-arch-narrow_edit.png)
