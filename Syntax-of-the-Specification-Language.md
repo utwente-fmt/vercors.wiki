@@ -243,6 +243,7 @@ You can use ghost code not only within methods but also to declare entire ghost 
 ```java
 /*@
 requires x > 0;
+ensures \result == (cond ? x+y : x);
 ghost static int cond_add(bool cond, int x, int y) {
   if (cond) {
     return x+y;
