@@ -3,6 +3,7 @@
 **Tutorial**
 _Please remove `~` when finished_
 * [Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)
+  * [Background](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Background)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
 * [Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * [Specifications](https://github.com/utwente-fmt/vercors/wiki/Syntax-of-the-Specification-Language)
