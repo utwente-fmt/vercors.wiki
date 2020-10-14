@@ -22,7 +22,7 @@ _Please remove `~` when finished_
   * ~[Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands)
   * ~[Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
 * Annex
-  * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/What-does-this-VerCors-error-message-mean%3F)
+  * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
   * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
 
 **Developing for VerCors**
