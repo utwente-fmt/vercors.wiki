@@ -187,7 +187,7 @@ A way to resolve this would be to catch the `RuntimeException` by wrapping the c
 
 ## The signals_only clause
 
-The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
+The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The `signals_only` clause in JML guarantees that the only types that will be thrown by the method are the types listed in the `signals_only` clause. To work around this, the clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
 
 <!-- header-snip TwoSignals -->
 <!-- standalone-snip TwoSignals 
