@@ -30,3 +30,6 @@ _Please remove `~` when finished_
 * [Project Structure](https://github.com/utwente-fmt/vercors/wiki/Project-Structure)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
 * [Wiki Code Snippet Testing Harness](https://github.com/utwente-fmt/vercors/wiki/Wiki-code-snippet-testing-harness)
+
+**Future research and current pitfalls**
+* [Clearer separation of real and ghost state](https://github.com/utwente-fmt/vercors/wiki/Clearer-separation-of-real-and-ghost-state)
