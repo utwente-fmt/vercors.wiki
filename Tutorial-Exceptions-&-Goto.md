@@ -187,14 +187,10 @@ A way to resolve this would be to catch the `RuntimeException` by wrapping the c
 
 ## The signals_only clause
 
-The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. The `signals_only` clause in JML guarantees that the only types that will be thrown by the method are the types listed in the `signals_only` clause. To work around this, the clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
+The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. It guarantees that the only types that will be thrown by the method are the types listed in the `signals_only` clause. 
 
-<!-- header-snip TwoSignals -->
-<!-- standalone-snip TwoSignals 
-class T1 extends Exception {}
-class T2 extends Exception {}
--->
-<!-- wrap-class-snip TwoSignals -->
+To simulate the functionality of `signals_only T1, ..., Tn`, a signals clause with the exceptional postcondition `true` can be added for each `Ti`. For example, the clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
+
 ```java
 //@ signals (T1 e) true;
 //@ signals (T2 e) true;
@@ -202,6 +198,8 @@ void m() {
     
 }
 ```
+
+Alternatively, the abbreviation of `signals_only` documented in [Section 9.9.5 of the JML reference manual](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110) can also be used to approximate the semantics of `signals_only` in VerCors.
 
 # Goto and labels
 
