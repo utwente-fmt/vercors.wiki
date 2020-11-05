@@ -248,11 +248,79 @@ See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-S
 
 ## Recursive predicates
 
+Predicates can directly and indirectly recurse without problems, provided they are not `inline`. This can be used to for example model permissions over data structures with a size that is cannot be known statically, such as a linked list. In the below code example, an instance of `state` predicate of the class `LinkedListNode` contains the permission for one field, as well as permissions for all fields of the tail of the list. Additionally, the argument of the `state` predicate reflects the numbers stored in the linked list.
+
+```java
+class LinkedListNode {
+  //@ resource state(seq<int> data) = Perm(v, write) ** v == data[0] ** (next != null ==> next.state(tail(data)));
+
+  int v;
+  LinkedListNode next;
+}
+```
+
 ## Scaling & splitting
+
+VerCors offers syntax to specify fractions of predicates, similar to how permissions can be specified in fractions. This can be useful to, for example, allow one half of a state predicate to be passed to one thread, and one to another. For a predicate `state(args)` on a variable `x`, the syntax for specifying a fraction `f` of the predicate is: `[f]x.state(args)`, where `f` is a fraction such as `1\2` or `3\4`. The code below shows an example of how scaling can be used.
+
+```java
+class Cell {
+  //@ resource state(int v) = Perm(x, write) ** v == x;
+  int x;
+}
+
+//@ requires [1\2]c.state(0);
+public void startThread(Cell c);
+
+public static void main() {
+  Cell c = new Cell();
+  // Constructing a cell yields a state predicate
+  //@ assert c.state(0);
+  // We can split this into fractions of a predicate
+  //@ assert [1\2]c.state(0) ** [1\2]c.state(0);
+
+  // startThread will claim half of the predicate
+  startThread(c);
+
+  // The other half can be used for something else
+  //@ assert [1\2]c.state(0);
+}
+```
 
 ## Inline predicates
 
+Predicates can be given the `inline` attribute:
+
+```java
+class C {
+  //@ inline resource state() = Perm(x, write);
+  int x;
+}
+```
+
+If the `inline` attribute is given to a predicate, VerCors will inline the definition of that predicate wherever the predicate occurs. This means that the following code snippet:
+
+```java
+//@ requires c.state();
+void foo(C c) {
+  //@ assert c.state();
+}
+```
+
+Is equal to:
+
+```java
+//@ requires Perm(c.x, write);
+void foo(C c) {
+  //@ assert Perm(c.x, write);
+}
+```
+
+Because of this inlining semantics, inline predicates cannot be recursive. However, besides that limitation they are equal to regular predicates, and hence support arguments and scaling.
+
 ## Inheritance
+
+Inheritance is not yet supported for predicates.
 
 # Known problems
 
