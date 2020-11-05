@@ -316,7 +316,7 @@ void foo(C c) {
 }
 ```
 
-Because of this inlining semantics, inline predicates cannot be recursive. However, besides that limitation they are equal to regular predicates, and hence support arguments and scaling.
+Because of this inlining semantics, `inline` predicates cannot be recursive. However, besides that limitation they are equal to regular predicates, and hence support arguments and scaling.
 
 ## Inheritance
 
