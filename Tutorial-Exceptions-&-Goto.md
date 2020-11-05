@@ -203,7 +203,7 @@ Alternatively, the abbreviation of `signals_only` documented in [Section 9.9.5 o
 
 # Goto and labels
 
-PVL has support for `goto` and `label`. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
+PVL has support for `goto` and `label`. They are useful for modeling control flow primitives not yet supported in VerCors. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
 
 <!-- header-snip GotoEx1 -->
 <!-- wrap-method-snip GotoEx1 -->
