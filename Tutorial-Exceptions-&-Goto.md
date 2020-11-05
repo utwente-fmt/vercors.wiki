@@ -189,7 +189,7 @@ A way to resolve this would be to catch the `RuntimeException` by wrapping the c
 
 The `signals_only` clause from JML (documented [here](http://www.eecs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. It guarantees that the only types that will be thrown by the method are the types listed in the `signals_only` clause. 
 
-To simulate the functionality of `signals_only T1, ..., Tn`, a signals clause with the exceptional postcondition `true` can be added for each `Ti`. For example, the clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
+To simulate the functionality of `signals_only T1, ..., Tn`, a signals clause with the condition `true` can be added for each `Ti`. For example, the clause `signals_only T1, T2;` can be simulated by adding two `signals` clauses to a method contract as follows:
 
 ```java
 //@ signals (T1 e) true;
