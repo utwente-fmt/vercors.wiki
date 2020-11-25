@@ -23,9 +23,9 @@ The steps below were testing with Ubuntu 18.04 and Intellij IDEA community editi
 When first installed, go to Configure > Plugins, or when already installed go to File > Settings > Plugins. Install the Scala plugin, and restart the IDE as suggested.
 
 ## Configuring the project
-1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. In the dialog "Import Project from sbt", you should tick "Use sbt shell: for imports" and "for builds"
+1. Go to Open when first installed, File > Open otherwise, and open vercors/build.sbt. Open it as a project as suggested. (_For older IDEA versions: in the dialog "Import Project from sbt", you should tick "Use sbt shell: for imports" and "for builds"_)
 2. Wait for the running process to complete, which configures the whole project.
-3. If IntelliJ did not present you with the option "Use sbt shell [] for imports [] for build"; open File > Settings, and tick the two options in Build, Execution, Deployment > Build Tools > sbt.
+3. Open File > Settings, go to Build, Execution, Deployment > Build Tools > sbt, select the "vercors" sbt project (likely the only one) and tick use for [x] project reload and [x] builds. (_Not needed in old versions of IDEA_)
 
 ## Running VerCors from IntelliJ IDEA
 Go to Run > Edit configurations, and add a Java application with the following settings:
@@ -46,4 +46,4 @@ Here is a collection of errors we encountered, with a solution. Is your problem 
  * _Only VerCors is detected as a project by eclipse._ Remember to tick "Search for nested projects".
  * _The run configuration only outputs NoClassDefFoundError: scala/Product._ For whatever reason, the scala runtime environment is not included in the run configuration. You should add manual dependencies in the run configuration, at Dependencies > Classpath Entries > Add External JARs. Add `scala-library.jar` and `scala-reflect.jar`, which should be present in the sbt configuration directory, `~/.sbt/boot/scala-x.x.x/` or similar. It seems to me that these libraries should be included from the project classpath, so please let me know if I'm misunderstanding!
  * _While IntelliJ is building, it encounters import errors in package `vct.antlr4.generated`_. When creating the project from `vercors/build.sbt`, do not forget to tick "Use sbt shell: for builds", do not tick imports, and untick "allow overriding sbt version". I only encountered this on initial setup of the project and sometimes "accidentally" fixed it, so please let me know if you did set these options, but got this result anyway.
- * _The run configuration says: "Warning: Main method not found in class vct.main.Main"_. You might not have compiled vercors for the first time yet, or forgot to tick "Use sbt shell: for builds, for reloads"
+ * _The run configuration says: "Warning: Main method not found in class vct.main.Main"_. You might not have compiled vercors for the first time yet, or forgot to tick "use sbt shell for project reload, builds".
