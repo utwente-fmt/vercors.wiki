@@ -19,7 +19,7 @@ _Please remove `~` when finished_
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto)
 * Advanced Concepts
   * ~[Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Rewriting-Rules)
-  * ~[Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands)
+  * [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands)
   * ~[Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
