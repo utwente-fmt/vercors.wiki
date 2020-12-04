@@ -411,6 +411,10 @@ A common usage is `requires x!=null ==> <some statement about fields of x>`.
 Note that the implication binds less than equality or conjunction, so `a==>b&&c` is equivalent to `a==>(b&&c)`. 
 You need to explicitly use parentheses if the operators shall associate differently.
 
+A related new operator is the single arrow `->`.
+It can be used as `expr->fun(args)`, which is a shorthand for `expr!=null ==> expr.fun(args)`.
+One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Resources and Predicates"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Resources-and-Predicates)).
+
 Two other new operators are `**` and `-*` from separation logic.
 `**` is the separating conjunct, while `-*` is the separating implication (or "magic wand").
 For more on this, see the chapters on [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions) and [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands).
@@ -426,7 +430,7 @@ VerCors uses concurrent separation logic (CSL) to manage the ownership and permi
 A permission is a value from the interval [0,1], and the type `frac` represents such a value.
 To give a value to a variable of type `frac`, the new operator of _fractional division_ can be used:
 While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
-For more on this topic, including some additional keywords for short-hand notations, see the chapter ["ermissions"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+For more on this topic, including some additional keywords for short-hand notations, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
 
 Sometimes, you might create complicated expressions and want to use helper variables to simplify them.
 However, certain constructs only allow for expressions, and not for statements such as variable declarations.
