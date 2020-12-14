@@ -363,7 +363,7 @@ option<int> o1 = None;
 option<int> o2 = Some(3);
 ```
 
-Option types can be compared to each other where two options `o3` and `04` are equivalent iff they both contain an element `e3` and `e4` respectively and `e3` equals `e4`.
+Option types can be compared to each other where two options `o3` and `o4` are equivalent iff they both contain an element `e3` and `e4` respectively and `e3` equals `e4`.
 
 <!-- testBlock Pass -->
 ```pvl
@@ -374,7 +374,7 @@ option<int> o6 = None;
 
 assert o3 == o4;
 assert o4 != o5;
-assert 05 != 06;
+assert o5 != o6;
 ```
 
 ## Examples
