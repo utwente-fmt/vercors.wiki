@@ -41,10 +41,10 @@ and this method shows the same example in CUDA:
 
 In both examples, first we should include the header files (i.g., opencl.h and cuda.h) as in line 1. Next we obtain thread identifiers and then each thread does the computation (lines 10-11 of OpenCL and 11-12 of CUDA examples). As we can see obtaining the global thread identifiers are different in OpenCL and CUDA. 
 
-In the specification of the methods, we specify read permission for each thread in arrays "_a_" and "_b_" and write permission in array "_c_" as pre- and postcondition. The keyword "\\_pointer_index_" is used with three arguments, array name, index and permission to indicate which thread has what permission to which location. Finally in line 7 we specify the result of the methods that each location in array "_c_" contains the sum of the values in the corresponding locations in arrays "_a_" and "_b_".
+In the specification of the methods, we specify read permission for each thread in arrays "_a_" and "_b_" and write permission in array "_c_" as pre- and postcondition. The keyword "\\_pointer_index_" is used with three arguments, array name, index and permission to indicate which thread has what permission to which location. Finally in line 7 we specify the result of the methods that each location in array "_c_" contains the sum of the values in the corresponding locations in arrays "_a_" and "_b_". Note that, we can use the short keyword "\\_gid_" instead of "_get_global_id(0)_" and "_blockIdx.x*blockDim.x + threadIdx.x_" in the tool. 
 
 ## OpenCL/CUDA with Barrier
-This example shows an OpenCL program that uses barrier to synchronize threads:
+In GPU programming, when there is only one thread block, there is a mechanism to sunchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
 
 <!-- testMethod -->
 ```opencl
@@ -85,7 +85,7 @@ And this is the CUDA version of the example:
 1   #include <cuda.h>
 2
 3   /*@
-4   //context_everywhere opencl_gcount == 1;
+4   context_everywhere opencl_gcount == 1;
 5   context_everywhere array.length == size;
 6   requires threadIdx.x != size-1 ==> \pointer_index(array, threadIdx.x+1, 1\2);
 7   requires threadIdx.x == size-1 ==> \pointer_index(array, 0, 1\2);
@@ -93,7 +93,7 @@ And this is the CUDA version of the example:
 9   ensures threadIdx.x != size-1 ==> array[threadIdx.x] == \old(array[threadIdx.x+1]);
 10  ensures threadIdx.x == size-1 ==> array[threadIdx.x] == \old(array[0]);
 11  @*/
-12  __kernel void openCLLeftRotation(int array[], int size) {
+12  __global__ void CUDALeftRotation(int array[], int size) {
 13     int tid = threadIdx.x;
 14     int temp;
 15     if(tid != size-1){
@@ -113,4 +113,6 @@ And this is the CUDA version of the example:
 29 }  
 ```
 
-This example illustrates a method named "_leftRotation_" that rotates the elements of an array to the left. In this example, we also have "_size_" threads in range 0 to "_size_-1" and "_tid_" is used to refer to each thread as thread identifier. Inside the parallel block each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-20). Then each thread synchronizes in a barrier (line 22). The keyword "_barrier_" and the name of the parallel block as an argument (e.g., "_threads_" in the example) are used to define a barrier in PVL. After that, each thread writes the value read into its own location at index "_tid_" in the array (line 29).    
+The above examples illustrate GPU programs that rotates the elements of an array to the left. Each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-19). Then each thread synchronizes in a barrier (line 26). After that, each thread writes the value read into its own location at index "_tid_" in the array (line 28).
+
+We specify that there is only one thread block in the specification of the programs using the keyword "_opencl_gcount_" (line 4). The precondition of the barrier follows from the precondition of the function and the computations before the barrier. If the precondition of the barrier holds, the postcondition can be assumed after the barrier. Then, the postcondition of the method can follow from the postcondition of the barrier.     
