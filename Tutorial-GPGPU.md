@@ -1,5 +1,3 @@
-TODO @Mohsen 
-
 This section explains how to verify GPGPU programs in VerCors. The tool supports both OpenCL and CUDA languages. The synchronization feature (i.e., barrier) in these languages is also supported by VerCors. To demonstrate GPGPU verification, we show two examples in both OpenCl and CUDA, one without barrier and the other one with barrier.
 
 ## OpenCL/CUDA without Barrier
