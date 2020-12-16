@@ -161,4 +161,33 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 27    }
 28 }
 ```
-As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks.
+As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Bellow is an example in this situation where "_a_", "_b_" and "_c_" are objects included a field "_val_":
+
+<!-- testMethod -->
+```pvl
+1  context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
+2  ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 && c.val == \old(c.val) + 1;                                            
+3  void IncPar(Object a, Object b, Object c){
+4
+5    par 
+6     context Perm(a.val, write);
+7     ensures a.val == \old(a.val) + 1;
+8    {
+9      a.val = a.val + 1; 
+10   } and
+11   par 
+12    context Perm(b.val, write);
+13    ensures b.val == \old(b.val) + 1;
+14   {
+15     b.val = b.val + 1;
+16   } and
+17   par 
+18    context Perm(c.val, write);
+19    ensures c.val == \old(c.val) + 1;
+20    {
+21      c.val = c.val + 1;
+22    }
+23 }
+```
+
+In the above example, for each object we increase its "_val_" by one in parallel. As we can see, thread blocks are without names and thread identifiers in this case. 
