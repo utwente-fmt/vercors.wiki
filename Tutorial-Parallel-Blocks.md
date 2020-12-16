@@ -161,7 +161,7 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 27    }
 28 }
 ```
-As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Bellow is an example in this situation where "_a_", "_b_" and "_c_" are objects included a field "_val_":
+As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where "_a_", "_b_" and "_c_" are objects included a field "_val_":
 
 <!-- testMethod -->
 ```pvl
@@ -184,9 +184,9 @@ As we can see we use "_and_" between each parallel block (lines 15 and 21) to de
 17   par 
 18    context Perm(c.val, write);
 19    ensures c.val == \old(c.val) + 1;
-20    {
-21      c.val = c.val + 1;
-22    }
+20   {
+21     c.val = c.val + 1;
+22   }
 23 }
 ```
 
