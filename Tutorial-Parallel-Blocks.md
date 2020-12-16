@@ -156,9 +156,9 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 22   par thread3 (int tid3 = 0 .. size)
 23    context Perm(c[tid3], write);
 24    ensures c[tid3] == \old(c[tid3]) + 1;
-25    {
-26      c[tid3] = c[tid3] + 1;
-27    }
+25   {
+26     c[tid3] = c[tid3] + 1;
+27   }
 28 }
 ```
 As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where "_a_", "_b_" and "_c_" are objects included a field "_val_":
