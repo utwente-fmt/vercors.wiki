@@ -497,12 +497,15 @@ void foo(int[] arr) {
   assert arr[3]>0;   // the trigger recognises "arr[3]" and instantiates the quantifier, setting i to 3
 }
 ```
+(Again, [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions) were omitted.)
+
 Note that the trigger must involve all quantified variables.
 So if you have a nested quantifier `(\forall int i; ... ; (\forall int j; ... ; expr))`, a trigger in `expr` must be about both `i` and `j`.
 Also note that you cannot use complex expressions like arithmetic expressions or relations as triggers. 
 For instance in the example above, `{: arr[i]>0 :}` would **not** be a valid trigger.
 
 **Warning** A wrong choice of triggers can lead to failed verifications of true statements:
+<!-- testMethod -->
 ```java
 /*@ pure @*/ int f(int a, int b);
     
