@@ -476,7 +476,7 @@ void foo(int[] arr) {/*...*/}
 Therefore, `\exists` quantifiers are more likely to cause problems with VerCors (e.g. non-termination of the analysis), and they should be **used with care**!
 
 #### Triggers
-_Note: this an advanced concept and new users may skip this section._
+_Note: This an advanced concept and new users may skip this section._
 
 A quantifier `(\forall int i = 0 .. arr.length ; arr[i]>0)` is a rather generic piece of knowledge; to apply it to a concrete case, for example when encountering `arr[1]`, the quantifier must be _instantiated_.
 This basically replaces the quantified variable(s), in this case `i`, with concrete values.
@@ -486,11 +486,35 @@ In those cases, VerCors might use heuristics, and even randomisation.
 This can lead to VerCors verifying a program successfully, and when you call it again with the exact same program, the analysis takes forever.
 So if you experience such behaviour, quantified expressions are a likely cause.
 
-To avoid that, you can explicitly tell VerCors what kind of expression should cause instantiating the quantifier.
+To avoid that, you can explicitly tell VerCors what kind of expression should cause instantiating the quantifier, disabling the internal heuristics.
 This is called a _trigger_ (or _pattern_, e.g. by Z3); for more information see the [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/?page=1&section=#quantifiers).
 In VerCors, to mark a part of an expression as a trigger, it is enclosed in `{:` and `:}`:
 <!-- testMethod -->
 ```java
+//@ requires arr!=null && arr.length>3;
 //@ requires (\forall int i ; 0<=i && i<arr.length ; {: arr[i] :} > 0);
-void foo(int[] arr) {...}
+void foo(int[] arr) {
+  assert arr[3]>0;   // the trigger recognises "arr[3]" and instantiates the quantifier, setting i to 3
+}
 ```
+Note that the trigger must involve all quantified variables.
+So if you have a nested quantifier `(\forall int i; ... ; (\forall int j; ... ; expr))`, a trigger in `expr` must be about both `i` and `j`.
+Also note that you cannot use complex expressions like arithmetic expressions or relations as triggers. 
+For instance in the example above, `{: arr[i]>0 :}` would **not** be a valid trigger.
+
+**Warning** A wrong choice of triggers can lead to failed verifications of true statements:
+```java
+/*@ pure @*/ int f(int a, int b);
+    
+//@ requires x>0;
+//@ requires (\forall int k ; 0<=k && k<=x ; {: f(k, y) :} == 0);
+//@ requires (\forall int k ; 0<=k && k<=x ; {: f(k, y) :} == 0 ==> f(k, z) == 0);
+void bar(int x, int y, int z) {
+    //@ assert f(x, y) == 0;     // this assertion verifies, because "f(x,y)" triggers the first quantifier
+    //@ assert f(x/2, z) == 0;   // this assertion fails, even though the quantifiers includes this knowledge
+}
+```
+In this example, the first quantifier asserts that `f(x/2, y) == 0`. 
+From that, the second quantifier could derive `f(x/2, z) == 0`, so the second assertion should hold.
+However, the second quantifier has no trigger for `f(k,z)`, so the quantifier does not get instantiated and the knowledge remains hidden.
+Removing the trigger around `f(k,y)` in the second quantifier leads to a successful verification, because without explicit triggers, VerCors' heuristics finds the correct trigger `f(k,z)` automatically.
