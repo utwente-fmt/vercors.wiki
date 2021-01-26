@@ -6,7 +6,7 @@ _Please remove `~` when finished_
   * [Background](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Background)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
 * [Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
-* [Specifications](https://github.com/utwente-fmt/vercors/wiki/Syntax-of-the-Specification-Language)
+* [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Syntax-of-the-Specification-Language)
 * [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
 * [OpenCL/CUDA/GPGPU](https://github.com/utwente-fmt/vercors/wiki/Tutorial-GPGPU)
 * [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
