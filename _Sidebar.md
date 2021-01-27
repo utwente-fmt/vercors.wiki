@@ -13,7 +13,7 @@ _Please remove `~` when finished_
 * [Arrays and Pointers](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Arrays-and-Pointers)
 * [Parallel Blocks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Parallel-Blocks)
 * ~[Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Atomics-and-Locks)
-* ~[Models](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Models)
+* ~[Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * ~[Resources and Predicates](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)
 * ~[Inheritance](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Inheritance)
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto)
