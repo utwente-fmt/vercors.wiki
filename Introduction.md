@@ -5,23 +5,23 @@ VerCors is a toolset for software verification.
 It can be used to reason about programs written in Java, C, OpenCL and PVL, which is a _Prototypal Verification Language_ that is developed alongside VerCors and often used to demonstrate and test the capabilities of VerCors.
 
 In this tutorial, we will first take a brief look at where VerCors fits into the bigger picture of software verification.
-As this is only a brief look, we recommend users that are unfamiliar with software verification to take a look at the chapter ["Background"](../Tutorial-Background) that gives more information on software verification and some of the terms used below.
-Then, we will discuss the syntax of [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and [Specifications in VerCors](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax).
-Once we have a basic idea of how things work, we look at several more advanced concepts, either of VerCors (e.g. [resources](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)) or of the input languages (e.g. [inheritance](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Inheritance)).
+As this is only a brief look, we recommend users that are unfamiliar with software verification to take a look at the chapter ["Background"](../Background) that gives more information on software verification and some of the terms used below.
+Then, we will discuss the syntax of [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and [Specifications in VerCors](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax).
+Once we have a basic idea of how things work, we look at several more advanced concepts, either of VerCors (e.g. [resources](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)) or of the input languages (e.g. [inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)).
 You can find an overview of the chapters on the right.
 
 
 # VerCors
 VerCors is a verification tool that uses _static analysis_ to prove _partial correctness_ of a given piece of code.
 It requires users (e.g. software developers) to add _annotations in the code_, which specify the expected behaviour.
-The chapter ["Specification Syntax"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Syntax) of this tutorial describes the syntax for these annotations.
+The chapter ["Specification Syntax"](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) of this tutorial describes the syntax for these annotations.
 VerCors particularly targets parallel and concurrent programs, using the permission-based _Concurrent Separation Logic (CSL)_ as its logical foundation. 
 CSL is a program logic that has a very strong notion of _ownership_ in the form of _(fractional) permissions_: 
 A thread can only read from, or write to, shared memory if it owns enough permission to do so. 
 An advantage of concurrent separation logic is that, due to the explicit handling of ownership, we get properties like data-race freedom and memory safety for free; these properties are consequences of the soundness argument of the logic. 
 A disadvange is that it causes significant overhead to always deal with permissions explicitly.
 Therefore, if you only wish to verify sequential algorithms, it may be worthwhile to look at alternative tools such as [OpenJML](http://www.openjml.org/) and [KeY](https://www.key-project.org/), which do not use CSL as their logical foundation.
-For more info on CSL, ownership and permissions, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+For more info on CSL, ownership and permissions, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
 VerCors' analysis is _modular_, proving each method in isolation: 
 Each method has a contract specifying the pre-conditions that must be met before calling the method, and the post-conditions that are certain when the method call finishes.
