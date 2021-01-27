@@ -1,7 +1,7 @@
 _This section describes the syntax of the specification language, which is independent of the target language. Thus, unless otherwise stated, all features are supported for all input languages._
 
 In this part of the tutorial, we will take a look at how specifications are expressed in VerCors.
-While this tutorial provides more detailed explanations of the various constructs, a concise list can be found in the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax) in the annex.
+While this tutorial provides more detailed explanations of the various constructs, a concise list can be found in the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) in the annex.
 The specification language is similar to [JML](http://www.eecs.ucf.edu/~leavens/JML/index.shtml).
 
 Depending on the input language, specification are embedded into the target code in two different ways:
@@ -86,7 +86,7 @@ In the example of the `add` method above, _if_ the input parameters are non-nega
 Note that the pre-condition `x>=0` is not actually required for executing the method body, but it is necessary to prove the post-condition.
 In contrast, in the example of `append`, the pre-condition `xs!=null` is actually needed for `\old(xs.length)` to be well-defined, and potentially to prove absence of null-pointer dereferences in the method body.
 Note that, to fully specify the correct behaviour of `append`, one would have to compare the values inside of `xs` and `\result`.
-Since these values are stored on the heap (and not on the stack like the reference `xs` itself), this would require access permissions, which will be introduced in the next chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+Since these values are stored on the heap (and not on the stack like the reference `xs` itself), this would require access permissions, which will be introduced in the next chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
 **Note** Method contracts must not have side effects, so for example calls to (non-pure) methods are forbidden inside contracts.
 Pre- and post-conditions are processed in-order, so for example swapping the order of two pre-conditions could result in a failed verification (e.g. you need to specify that an integer variable is within range before you can use it as an array index in another pre-condition).
@@ -357,7 +357,7 @@ Inline functions are declared using the `inline` keyword.
 ```java
 //@ pure inline int min(int x, int y) = (x<y ? x : y);
 ```
-Note that the `inline` keyword is also used for inline resources (see chapter ["Resources"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Resources-and-Predicates)), which are a similar concept.
+Note that the `inline` keyword is also used for inline resources (see chapter ["Resources"](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)), which are a similar concept.
 
 ### Ghost Parameters and Results
 You can extend the header of an existing method, by adding additional parameters and return values to a method.
@@ -388,7 +388,7 @@ void other_method() {
 There are several points of interest in this example:
 Note that the pre- and post-condition of `some_method` can reference the ghost parameter and result just like normal parameters. 
 However, as stated before, the method contract is processed in the order it is given, so the `given int x;` must appear before the `requires` that mentions `x`.
-If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see [following chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)).
+If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see [following chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
 There is no explicit `return` statement for the ghost result; instead, the ghost result is whatever value the variable has when the method returns.
 Therefore, make sure when your method returns that you always have a defined value assigned to your ghost result variable!
 In `other_method`, the `with` keyword is followed by a block of statements that assign values to the ghost parameters. 
@@ -413,11 +413,11 @@ You need to explicitly use parentheses if the operators shall associate differen
 
 A related new operator is the single arrow `->`.
 It can be used as `expr->fun(args)`, which is a shorthand for `expr!=null ==> expr.fun(args)`.
-One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Resources and Predicates"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Resources-and-Predicates)).
+One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Resources and Predicates"](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)).
 
 Two other new operators are `**` and `-*` from separation logic.
 `**` is the separating conjunct, while `-*` is the separating implication (or "magic wand").
-For more on this, see the chapters on [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions) and [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Magic-Wands).
+For more on this, see the chapters on [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions) and [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Magic-Wands).
 
 The target language is also extended to include new data types.
 A simple case is the boolean type `bool`, which can be useful in specifications if the target language has no boolean type (e.g. old C).
@@ -430,7 +430,7 @@ VerCors uses concurrent separation logic (CSL) to manage the ownership and permi
 A permission is a value from the interval [0,1], and the type `frac` represents such a value.
 To give a value to a variable of type `frac`, the new operator of _fractional division_ can be used:
 While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
-For more on this topic, including some additional keywords for short-hand notations, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+For more on this topic, including some additional keywords for short-hand notations, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
 Sometimes, you might create complicated expressions and want to use helper variables to simplify them.
 However, certain constructs only allow for expressions, and not for statements such as variable declarations.
@@ -458,7 +458,7 @@ Here is an example to specify that all elements in the given array are positive:
 void foo(int[] arr) {...}
 ```
 Note that in practice, you would also have to specify permissions to access the values in the array.
-More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions).
+More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
 **Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), use nesting: `(\forall int i; 0<=i && i<arr1.length; (\forall int j; 0<=j && j<arr2.length; arr1[i]!=arr2[j]))`.
 
@@ -497,7 +497,7 @@ void foo(int[] arr) {
   assert arr[3]>0;   // the trigger recognises "arr[3]" and instantiates the quantifier, setting i to 3
 }
 ```
-(Again, [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions) were omitted.)
+(Again, [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions) were omitted.)
 
 Note that the trigger must involve all quantified variables.
 So if you have a nested quantifier `(\forall int i; ... ; (\forall int j; ... ; expr))`, a trigger in `expr` must be about both `i` and `j`.
