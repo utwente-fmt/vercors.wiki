@@ -23,7 +23,7 @@ _Please remove `~` when finished_
   * ~[Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
-  * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax)
+  * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)
 
 **Developing for VerCors**
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
