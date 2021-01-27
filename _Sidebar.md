@@ -2,13 +2,13 @@
 
 **Tutorial**
 _Please remove `~` when finished_
-* [Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Introduction)
-  * [Background](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Background)
+* [Introduction](https://github.com/utwente-fmt/vercors/wiki/Introduction)
+  * [Background](https://github.com/utwente-fmt/vercors/wiki/Background)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
 * [Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax)
-* [Permissions](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)
-* [OpenCL/CUDA/GPGPU](https://github.com/utwente-fmt/vercors/wiki/Tutorial-GPGPU)
+* [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions)
+* [GPGPU Verification](https://github.com/utwente-fmt/vercors/wiki/GPGPU-Verification)
 * [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
 * [Arrays and Pointers](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Arrays-and-Pointers)
 * [Parallel Blocks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Parallel-Blocks)
