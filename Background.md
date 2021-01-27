@@ -28,7 +28,7 @@ Other tools require the user (meaning the software developer) to specify which v
 This requires much more effort by the user, who has to _annotate_ the code, i.e. provide additional information inside the program that is not needed to run the program, but only for analysing it.
 As a reward for the additional effort, the user can get more accurate results.
 VerCors follows this approach, requiring the user to provide specifications as annotations.
-The chapter ["Specifications"](https://github.com/utwente-fmt/vercors/wiki/Syntax-of-the-Specification-Language) of this tutorial describes the syntax for these annotations.
+The chapter ["Specification Syntax"](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) of this tutorial describes the syntax for these annotations.
 
 Annotations can have different purposes, and two are particularly relevant:
 _Assertions_ or _proof obligations_ are properties the user wants to be proven, for instance that a function computes the correct value.
@@ -58,7 +58,7 @@ To avoid one thread invalidating the properties and invariants maintained and ob
 PBSL is a program logic that has a very strong notion of _ownership_ in the form of _(fractional) permissions_: 
 A thread can only read from, or write to, shared memory if it owns enough permission to do so. 
 So just because a variable is on the heap, shared and technically accessible by everyone, that does not mean that just anyone can go ahead and use it; they need to coordinate with the others by getting permission first.
-The specification language of VerCors has constructs to deal with ownership and permissions (see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Permissions)). 
+The specification language of VerCors has constructs to deal with ownership and permissions (see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions)). 
 An advantage of this approach is that, due to the explicit handling of ownership, we get properties like data-race freedom and memory safety for free; these properties are consequences of the soundness argument of the logic. 
 You will notice that the handling of permissions makes up a significant part of the verification effort, and _"Insufficient Permissions"_ is a frequent complaint by VerCors in the beginning.
 And while VerCors can be used to analyse sequential programs, it always requires this overhead of managing permissions.
