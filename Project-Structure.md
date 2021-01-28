@@ -25,6 +25,8 @@ We aim to make a new VerCors release once per month, which is done via a tagged 
 VerCors is written in java and scala. Code is accepted in either language, but all things being equal scala is preferred. The build structure is defined in the scala build tool. We use the sbt-native-packager plugin to package the tool as a .deb and a .tar.gz (compiled). The sbt-buildinfo plugin supplies the tool with run-time access to versioning and build time information.
 
 # Project Structure
+_NB: this information quickly becomes out of date as vercors is refactored._
+
 ## `/`
 * `build.sbt` is the root build definition. It configures global plugin options, wires sub-project dependencies, configures run-time build information, denotes external dependencies, configures metadata about the project and configures compiler options.
 * `.travis.yml` sets up caching and parallelizes the build. The actual build steps are in `.travis/build.sh`.
