@@ -1,6 +1,6 @@
 ## Welcome to the VerCors wiki!
 
-This wiki acts as a tutorial how to use the VerCors verifier, and (to some extend) as a guide for VerCors developers.
+This wiki acts as a tutorial how to use the VerCors verifier, and (to some extent) as a guide for VerCors developers.
 You can find the chapters of the wiki in the Sidebar on the right. Below, we give a brief overview:
 
 ### Tutorial
