@@ -1,4 +1,4 @@
-The installation instructions can be found on the [Github homepage](https://github.com/utwente-fmt/vercors) of this project.
+The installation and running instructions can be found on the [Github homepage](https://github.com/utwente-fmt/vercors) of this project.
 
 # Syntax highlighting
 
