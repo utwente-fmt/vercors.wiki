@@ -65,7 +65,7 @@ The VerCors toolset can be used by running `vercors --silicon <filepath>`, with 
 
 # Syntax highlighting
 
-When writin a program in PVL, the Prototypal Verification Language of VerCors, syntax highlighting can be obtained in the following way:
+When writing a program in PVL, the Prototypal Verification Language of VerCors, syntax highlighting can be obtained in the following way:
 
 VerCors provides syntax highlighting support for PVL in [TextMate 2](https://macromates.com/download) (MacOS X) and [Sublime Text](https://www.sublimetext.com) (Linux and Windows) as a TextMate Bundle. The bundle is located at `./util/VercorsPVL.tmbundle`. On MacOS X for TextMate 2 you can simply double click the `.tmbundle` file to install it. Sublime Text requires you to copy the bundle content to some directory:
 
