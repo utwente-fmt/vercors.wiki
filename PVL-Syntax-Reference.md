@@ -55,6 +55,7 @@ For more information on sequences, sets, bags and options, have a look at the wi
 | `new T()` | Creates a new object of type `T`. |
 | `new T[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
 | `boolExpr ? exprA : exprB;` | Evaluates `boolExpr`, if this is true it will return `exprA` and otherwise `exprB`. |
+| `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurence of `t` with the result of evaluating`exprA`. The surrounding parens `(` `)` are required. |
 
 ## Quantified Expressions
 | Code | Description |
