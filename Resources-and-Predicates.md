@@ -254,9 +254,35 @@ See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-S
 
 # Advanced usage of predicates
 
-## \unfolding
+## Unfolding predicates within expressions using `\unfolding`
 
-**TODO**
+Sometimes it is necessary to briefly open a predicate within an expression, for example, to temporarily gain access to a field. This can be achieved using the `\unfolding` operator. It has the following concrete syntax:
+
+```
+\unfolding myPredicate(arg1, arg2, ...) \in expression
+```
+
+It takes the instance of the predicate that needs unfolding, followed by `\in`, and then an expression in which the predicate must be unfolded. After evaluating the internal expression, the predicate is folded again, without any changes to the predicate or the program state.
+
+Below is an example usage of `\unfolding` in a `Cell` class where the predicate does not have a parameter for the value inside the `Cell`. To work around this, `\unfolding` is used.
+
+```java
+class Cell {
+  //@ ensures state() ** \unfolding state() \in x == 0;
+  Cell() {
+    x = 0;
+    //@ fold state();
+  }
+
+  //@ resource state() = Perm(x, write);
+  int x;
+}
+
+public static void main() {
+  Cell c = new Cell();
+  //@ assert \unfolding c.state() \in c.x == 0;
+}
+```
 
 ## Recursive predicates
 
