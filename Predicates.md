@@ -469,9 +469,7 @@ void m() {
 }
 ```
 
-Alternatively, the condition can be lifted into its own boolean variable as in the example below. However, this 1) leads to verbose code, and 2) requires modification of non-ghost code.
-
-**This example needs a bit of revision, as `p` below changes, compared to the condition of the previous example**
+Alternatively, the condition can be lifted into its own boolean variable as in the example below. However, this 1) leads to verbose code, and 2) requires modification of non-ghost code. Note that, for presentation reasons, the loop condition `p` is also more strict than in the previous examples.
 
 <!-- testMethod Pass -->
 ```java
