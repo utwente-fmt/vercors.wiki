@@ -33,9 +33,7 @@
   * Using predicates in while loops
 -->
 
-**TODO: Clarify usage of "resource" and "predicates"**
-
-This section discusses syntax and semantics of resources and predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates and known problems.
+This section discusses syntax and semantics of predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates and known problems.
 
 In this section, the language used for the code examples is Java. However, the concepts presented apply to PVL as well.
 
@@ -102,6 +100,8 @@ A predicate is declared as follows:
 ```
 
 A predicate consists of the name of the predicate, zero or more arguments, and a body where arguments can be used. In Java, the declaration must be written as a verification annotation (e.g. using `//@`). In PVL, it is a plain declaration.
+
+One can think of a predicate as a function returning type `resource`, similar to how a permission (`Perm`) is a `resource`. Except that, predicates are never called, but created and destroyed using unfold and folds. We will explain this next.
 
 To create a predicate instance, the contents of the predicate body must be exchanged for a predicate instance. This is called "folding". Specifically, folding a predicate means any permissions present in the predicate body are removed from the program state. In return, an instance of the predicate is added to the state. In the following example folding is shown. The method `foo` receives a permission for the field `x`. At the end of the method, the permission for this field `x` has been exchanged for an instance of the predicate `state`. Note how the permission for `x` and the predicate `state` are mutually exclusive: both cannot be in the program state simultaneously.
 
