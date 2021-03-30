@@ -33,6 +33,8 @@
   * Using predicates in while loops
 -->
 
+**TODO: Clarify usage of "resource" and "predicates"**
+
 This section discusses syntax and semantics of resources and predicates. First a motivating example is given why predicates are needed. Then an overview is given of the syntax and semantics of predicates. The introductory example is then rewritten using predicates. Finally, we discuss some internal and reserved predicates, and finish this part of the tutorial with a brief overview of advanced usages of predicates and known problems.
 
 In this section, the language used for the code examples is Java. However, the concepts presented apply to PVL as well. In PVL, all ghost code delimiters (i.e. `//@` and `/*@`) can be left out.
@@ -47,7 +49,7 @@ class Counter {
   int count;
   
   //@ context Perm(count, write);
-  //@ ensures count == \old(count) + n
+  //@ ensures count == \old(count) + n;
   void increment(int n);
 }
 
@@ -63,7 +65,7 @@ class MyProgram {
 }
 ```
 
-It is clear from the contract that the `Counter` class modifies internal state to the client. Therefore, when the `Counter` changes its implementation, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will have to change. This is shown in the next example:
+It is clear from the contract of `increment` that it modifies the internal state of the `Counter` object. Therefore, when `Counter` changes its internal layout, client code will have to be modified as well. For example, if in the previous example `Counter` adds some internal field, the client code will also have to be changed. This is shown in the next example:
 
 <!-- test Pass -->
 ```java
@@ -89,7 +91,7 @@ class MyProgram {
 }
 ```
 
-It is desirable that permissions are managed such that client code does not depend on irrelevant details. Predicates help with this.
+It is desirable that permissions are managed such that client code does not depend on irrelevant details, to avoid this rippling effect of modifications. Predicates help with this.
 
 # Predicate syntax and usage
 
@@ -99,20 +101,22 @@ A predicate is declared as follows:
 //@ resource myPredicate(int a, bool b, ...) = body;
 ```
 
-A predicate consists of zero or more arguments, and a body where arguments can be used. In Java, the declaration must be placed in ghost code. In PVL, it is a plain declaration.
+A predicate consists of the name of the predicate, zero or more arguments, and a body where arguments can be used. In Java, the declaration must be written as a verification annotation (e.g. using `//@`). In PVL, it is a plain declaration.
 
-To create a predicate instance, the contents of the body must be exchanged for a predicate instance. This is called "folding". Specifically, folding a predicate means any permissions present in the predicate are removed from the program state. In return, an instance of the predicate is added to the state. In the following example folding is shown:
+To create a predicate instance, the contents of the predicate body must be exchanged for a predicate instance. This is called "folding". Specifically, folding a predicate means any permissions present in the predicate body are removed from the program state. In return, an instance of the predicate is added to the state. In the following example folding is shown. The method `foo` receives a permission for the field `x`. At the end of the method, the permission for this field `x` has been exchanged for an instance of the predicate `state`. Note how the permission for `x` and the predicate `state` are mutually exclusive: both cannot be in the program state simultaneously.
 
 <!-- testMethod Fail -->
 ```java
 int x;
 
-resource state(int val) = Perm(x, Write) ** x == val;
+//@ resource state(int val) = Perm(x, write) ** x == val;
 
 //@ requires Perm(x, write) ** x == n;
 //@ ensures state(n);
 void foo(int n) {
+    // Now we have Perm(x, write).
     //@ fold state(n);
+    // Now Perm(x, write) is gone, but state(n) is present.
 }
 ```
 
@@ -122,12 +126,14 @@ A predicate can also be "unfolded". This exchanges a predicate instance for its 
 ```java
 int x;
 
-//@ resource state(int val) = Perm(x, Write) ** x == val;
+//@ resource state(int val) = Perm(x, write) ** x == val;
 
 //@ requires state(n);
 //@ ensures Perm(x, write) ** x == n;
 void foo(int n) {
+    // Now we have state(n);
     //@ unfold state(n);
+    // Now state(n) is gone, but Perm(x, write) is present.
 }
 ```
 
@@ -163,6 +169,8 @@ class Cell {
 }
 ```
 
+Predicates can be used anywhere `Perm` can be used, and hence must also be composed using the separating conjunction (`**`) operator.
+
 # The `Counter` example, now with predicates
 
 In the next snippet we redefine the `Counter` class to use predicates, instead of plain permissions:
@@ -185,7 +193,7 @@ class MyProgram {
   //@ ensures c.state(2);
   void foo(Counter c) {
     //@ assert c.state(0);
-    c.increment(2) /* with { oldCount = 0 } */;
+    c.increment(2) /*@ with { oldCount = 0; } @*/;
     //@ assert c.state(2);
   }
 }
@@ -213,12 +221,12 @@ class CounterExtended {
 }
 
 class MyProgram {
-  //@ given int oldIncrements
+  //@ given int oldIncrements;
   //@ requires c != null ** c.state(0, oldIncrements);
   //@ ensures c.state(2, oldIncrements + 1);
   void foo(Counter c) {
     //@ assert c.state(0, oldIncrements);
-    c.increment(2) /* with { oldCount = 0; oldIncrements = oldIncrements; } */;
+    c.increment(2) /*@ with { oldCount = 0; oldIncrements = oldIncrements; } @*/;
     //@ assert c.state(2, oldIncrements + 1);
   }
 }
@@ -234,7 +242,7 @@ There are a few situations where VerCors attaches special meanings to certain pr
 
 For atomics and locks a predicate ```lock_invariant``` is defined. This predicate cannot be folded/unfolded, and has to be manipulated through locking and unlocking. 
 
-Additionally, it can be checked if a lock is currently held through the `held(x)` syntax. `held` is in this case effectively a predicate that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held` (such as splitting and scaling).
+Additionally, it can be checked if a lock is currently held through the `held(x)` syntax. `held` is in this case effectively a predicate that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held`, such as splitting and scaling, except for folding and unfolding.
 
 For more information, see the [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Atomics-and-Locks) section.
 
@@ -246,13 +254,17 @@ See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-S
 
 # Advanced usage of predicates
 
+## \unfolding
+
+**TODO**
+
 ## Recursive predicates
 
-Predicates can directly and indirectly recurse without problems, provided they are not `inline`. This can be used to for example model permissions over data structures with a size that is cannot be known statically, such as a linked list. In the below code example, an instance of `state` predicate of the class `LinkedListNode` contains the permission for one field, as well as permissions for all fields of the tail of the list. Additionally, the argument of the `state` predicate reflects the numbers stored in the linked list.
+Predicates can directly and indirectly recurse without problems, provided they are not `inline`. This can be used to for example model permissions over data structures with a size that cannot be known statically, such as a linked list. In the below code example, an instance of `state` predicate of the class `LinkedListNode` contains the permission for one field, as well as permissions for all fields of the tail of the list. Additionally, the argument of the `state` predicate reflects the numbers stored in the linked list.
 
 ```java
 class LinkedListNode {
-  //@ resource state(seq<int> data) = Perm(v, write) ** v == data[0] ** (next != null ==> next.state(tail(data)));
+  //@ resource state(seq<int> data) = Perm(v, write) ** Perm(next, write) ** v == data[0] ** (next != null ==> next.state(tail(data)));
 
   int v;
   LinkedListNode next;
@@ -261,10 +273,15 @@ class LinkedListNode {
 
 ## Scaling & splitting
 
-VerCors offers syntax to specify fractions of predicates, similar to how permissions can be specified in fractions. This can be useful to, for example, allow one half of a state predicate to be passed to one thread, and one to another. For a predicate `state(args)` on a variable `x`, the syntax for specifying a fraction `f` of the predicate is: `[f]x.state(args)`, where `f` is a fraction such as `1\2` or `3\4`. The code below shows an example of how scaling can be used.
+VerCors offers syntax to specify fractions of predicates, similar to how permissions can be specified in fractions. This can be useful to, for example, allow one half of a state predicate to be passed to one thread, and one to another. For a predicate `state(args)` on a variable `x`, the syntax for specifying a fraction `f` of the predicate is: `[f]x.state(args)`. The code below shows an example of how scaling can be used.
 
 ```java
 class Cell {
+  //@ ensures state(0);
+  Cell() {
+    //@ fold state(0);
+  }
+
   //@ resource state(int v) = Perm(x, write) ** v == x;
   int x;
 }
@@ -318,6 +335,8 @@ void foo(C c) {
 
 Because of this inlining semantics, `inline` predicates cannot be recursive. However, besides that limitation they are equal to regular predicates, and hence support arguments and scaling.
 
+Furthermore, because of this inlining semantics, folding and unfolding inline predicates do not change the program state. However, for the ease of flexibility, VerCors allows them, interpreting them as a check for whether or not the contents of a predicate is present.
+
 ## Inheritance
 
 Inheritance is not yet supported for predicates.
@@ -341,7 +360,7 @@ First, a predicate declaration can be marked as `final`. This ensures that the i
 ```java
 int x;
 
-//@ final resource state(int val) = Perm(x, Write) ** x == val;
+//@ final resource state(int val) = Perm(x, write) ** x == val;
 
 //@ requires Perm(x, write) ** x == n;
 //@ ensures state(n);
@@ -423,6 +442,8 @@ void m() {
 ```
 
 Alternatively, the condition can be lifted into its own boolean variable as in the example below. However, this 1) leads to verbose code, and 2) requires modification of non-ghost code.
+
+**This example needs a bit of revision, as `p` below changes, compared to the condition of the previous example**
 
 <!-- testMethod Pass -->
 ```java
