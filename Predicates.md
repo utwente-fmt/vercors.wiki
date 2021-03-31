@@ -256,7 +256,7 @@ See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-S
 
 ## Unfolding predicates within expressions using `\unfolding`
 
-**TODO: Discuss \unfolding in java syntax error, issue #485**
+**Note: use of `\unfolding` causes an error in the Java compiler. To work around this, VerCors will support the `\Unfolding` (notice the capital U) syntax instead of `\unfolding` for the Java frontend in the future. For progress, please see [the relevant issue](https://github.com/utwente-fmt/vercors/issues/485)**
 
 Sometimes it is necessary to briefly open a predicate within an expression, for example, to temporarily gain access to a field. This can be achieved using the `\unfolding` operator. It has the following concrete syntax:
 
