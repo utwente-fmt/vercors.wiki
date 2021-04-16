@@ -1,3 +1,11 @@
+Rough key:
+
+- Major refactor is 3+ days work
+- Medium refactor is 1 day work
+- Minor refactor is 1/2 day work, mostly trivial
+- ? needs further investigation or discussion
+- Obsolete can be removed, or what is left should be moved into a different pass.
+
 | Key | Description | Status | Notes |
 | --- | --- | --- | --- |
 | printPVL | print AST in PVL syntax | __Major refactor__
