@@ -357,7 +357,7 @@ Inline functions are declared using the `inline` keyword.
 ```java
 //@ pure inline int min(int x, int y) = (x<y ? x : y);
 ```
-Note that the `inline` keyword is also used for inline resources (see chapter ["Resources"](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)), which are a similar concept.
+Note that the `inline` keyword is also used for inline predicates (see chapter ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)), which are a similar concept.
 
 ### Ghost Parameters and Results
 You can extend the header of an existing method, by adding additional parameters and return values to a method.
@@ -413,7 +413,7 @@ You need to explicitly use parentheses if the operators shall associate differen
 
 A related new operator is the single arrow `->`.
 It can be used as `expr->fun(args)`, which is a shorthand for `expr!=null ==> expr.fun(args)`.
-One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Resources and Predicates"](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)).
+One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)).
 
 Two other new operators are `**` and `-*` from separation logic.
 `**` is the separating conjunct, while `-*` is the separating implication (or "magic wand").
