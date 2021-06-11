@@ -13,9 +13,8 @@ Here ```<filepath-to-global-program>``` is the input file you provide to VeyMont
 
 ## Using VeyMont to for verifying concurrent message-passing programs.
 
-Please read the [paper](https://petravdbos.nl/publications/FM2021SubmissionVandenBosJongmans.pdf) that has been submitted to FM2021. In particular section 2 "Overview of the approach" walks the reader through an example. This section elaborates each of the following steps.
+Please read the [paper](https://petravdbos.nl/publications/FM2021SubmissionVandenBosJongmans.pdf) that has been submitted to FM2021. In particular section 2 "Overview of the approach" walks the reader through an example. This section elaborates each of the following steps:
 
-To use VeyMont the following steps have to be taken:
 1. Write a global program in PVL (an input language of VerCors).
 2. Add annotations to the global program for proving memory safety and func-
 tional correctness.
@@ -25,6 +24,8 @@ back to step 1 (incorrect global program) or step 2 (incorrect annotations).
 Mont rejects, go back to step 1; if it accepts, it generates local programs.
 5. Provide the local programs to VerCors for additional verification of memory
 safety and thread safety (optional step).
+
+More details on the syntax requirements to global programs are given in section 4.1 "Global programs" of the paper. The global programs from ```examples/veymont-global-programs``` are discussed in section 5 "Case studies".
 
 # Developer documentation
 
