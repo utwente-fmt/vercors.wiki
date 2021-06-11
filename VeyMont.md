@@ -37,14 +37,19 @@ More details on the syntax requirements to global programs are given in section 
 
 VeyMont executes the following passes:
 * **VeyMontStructCheck**
-*  This pass checks whether the input file contains a global program of the required syntax, as described in section 4.1 "Global programs" of the paper. If a requirement is violated, the user gets a  VeyMont Fail message. Otherwise, VeyMont continues.
+This pass checks whether the input file contains a global program of the required syntax, as described in section 4.1 "Global programs" of the paper, and adheres to syntactical conditions of 'well-formedness' and 'sufficiency', see section 4.3 "Checking well-formedness, well-behavedness, and sufficiency". In case of violation, VeyMont aborts with a VeyMont Fail message.
 * **VeyMontTerminationCheck**
-*  This pass checks whether any recursive method calls are used in the Main class and in the other classes. If so, then deadlock-freedom might not hold. If the Main class contains recursion, a the user gets VeyMont Fail message, because the pass VeyMontLocalLTS cannot handle recursion in the Main class. In case of recursion in other classes, the user is informed via a warning that deadlock-freedom cannot be guaranteed.
+This pass checks whether any recursive method calls are used in the Main class and in the other classes. If so, then deadlock-freedom might not hold. If the Main class contains recursion, VeyMont aborts with a VeyMont Fail message, because the pass VeyMontLocalLTS cannot handle recursion in the Main class. In case of recursion in other classes, VeyMont issues a warning that deadlock-freedom cannot be guaranteed.
 * **VeyMontDecompose**
+This pass does most of the transformation of the actual decomposition of the global program into local programs, as given in section 4.2 "Local programs and decomposition", except for the addition of the barrier.await() calls that will be added by the pass VeyMontBarrier.
 * **VeyMontLocalLTS**
+This pass generates Labeled Transitions Systems (LTS) from the local programs (graph-representations of the control flow of the program), to check a well-behavedness condition, see section 4.3 "Checking well-formedness, well-behavedness, and sufficiency". If the condition does not hold, the decomposition was not valid, so VeyMont aborts with a VeyMont Fail message.
 * **removeTaus**
+This pass removes the occurences of TauAction in the local programs, as their only use was for checking  well-formedness in the previous pass.
 * **removeEmptyBlocks**
+This pass removes par-blocks that have no statements.
 * **VeyMontBarrier**
+This pass adds barrier.await() calls at if and while statements, as explained in section 4.2 "Local programs and decomposition"
 * **VeyMontLocalProgConstr**
 * **VeyMontAddChannelPerms**
 * **VeyMontAddStartThreads**
