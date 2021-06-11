@@ -55,4 +55,4 @@ This pass adds the initialization of the channel objects, and the accompanying a
 * **VeyMontAddChannelPerms**
 This pass adds the necessary (permission and != null) annotations for the channel objects to the pre-and post conditions and the loop invariants of all non-constructor methods.
 * **VeyMontAddStartThreads**
-This pass generates a class that initializes the barrier, channel and local program objects, and then forks and then joins the latter objects.
+This pass generates a class that initializes the barrier, channel and local program objects, and then forks and then joins the latter objects for executing the local programs in parallel.
