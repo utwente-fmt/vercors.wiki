@@ -1,4 +1,4 @@
-VeyMont is a tool for verification of concurrent message passing programs. VeyMont has been build on top of VerCors.
+VeyMont is a tool for verification of concurrent message passing programs. The tool has been build on top of VerCors.
 VeyMont decomposes the global program from the input files into several local programs that can be executed in parallel.
 The program from the input files has to adhere to the syntax of a 'global program'. Syntax violations result in VeyMont Fail messages.
 The decomposition preserves the behaviour of the global program.
