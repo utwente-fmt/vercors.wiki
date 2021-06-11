@@ -17,6 +17,7 @@ _Please remove `~` when finished_
 * [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)
 * ~[Inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto)
+* [VeyMont](https://github.com/utwente-fmt/vercors/wiki/VeyMont)
 * Advanced Concepts
   * ~[Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules)
   * [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Magic-Wands)
