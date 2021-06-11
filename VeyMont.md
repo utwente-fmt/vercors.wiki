@@ -16,7 +16,7 @@ Then run VeyMont by executing the following command:
 
 Here ```<filepath-to-global-program>``` is the input file you provide to VeyMont, and ```<filepath-to-output-file-for-local-programs>``` is the name of the file VeyMont should write to. Both files need to be ```.pvl``` files. Example global programs can be found in ```examples/veymont-global-programs```.
 
-## Using VeyMont to for verifying concurrent message-passing programs.
+## Using VeyMont for verifying concurrent message-passing programs
 
 Please read the [paper](https://petravdbos.nl/publications/FM2021SubmissionVandenBosJongmans.pdf) that has been submitted to FM2021. In particular section 2 "Overview of the approach" walks the reader through an example. This section elaborates each of the following steps:
 
