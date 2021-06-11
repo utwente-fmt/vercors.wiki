@@ -36,15 +36,15 @@ More details on the syntax requirements to global programs are given in section 
 # Developer documentation
 
 VeyMont executes the following passes:
-* VeyMontStructCheck
- This pass checks whether the input file contains a global program of the required syntax, as described in section 4.1 "Global programs" of the paper. If a requirement is violated, the user gets a  VeyMont Fail message. Otherwise, VeyMont continues.
-* VeyMontTerminationCheck
- This pass checks whether any recursive method calls are used in the Main class and in the other classes. If so, then deadlock-freedom might not hold. If the Main class contains recursion, a the user gets VeyMont Fail message, because the pass VeyMontLocalLTS cannot handle recursion in the Main class. In case of recursion in other classes, the user is informed via a warning that deadlock-freedom cannot be guaranteed.
-* VeyMontDecompose
-* VeyMontLocalLTS
-* removeTaus
-* removeEmptyBlocks
-* VeyMontBarrier
-* VeyMontLocalProgConstr
-* VeyMontAddChannelPerms
-* VeyMontAddStartThreads
+* **VeyMontStructCheck**
+*  This pass checks whether the input file contains a global program of the required syntax, as described in section 4.1 "Global programs" of the paper. If a requirement is violated, the user gets a  VeyMont Fail message. Otherwise, VeyMont continues.
+* **VeyMontTerminationCheck**
+*  This pass checks whether any recursive method calls are used in the Main class and in the other classes. If so, then deadlock-freedom might not hold. If the Main class contains recursion, a the user gets VeyMont Fail message, because the pass VeyMontLocalLTS cannot handle recursion in the Main class. In case of recursion in other classes, the user is informed via a warning that deadlock-freedom cannot be guaranteed.
+* **VeyMontDecompose**
+* **VeyMontLocalLTS**
+* **removeTaus**
+* **removeEmptyBlocks**
+* **VeyMontBarrier**
+* **VeyMontLocalProgConstr**
+* **VeyMontAddChannelPerms**
+* **VeyMontAddStartThreads**
