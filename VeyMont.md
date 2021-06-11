@@ -49,7 +49,10 @@ This pass removes the occurences of TauAction in the local programs, as their on
 * **removeEmptyBlocks**
 This pass removes par-blocks that have no statements.
 * **VeyMontBarrier**
-This pass adds barrier.await() calls at if and while statements, as explained in section 4.2 "Local programs and decomposition"
+This pass adds barrier.await() calls at if and while statements, initializes the barrier objects in the local program class constructors, and adds the necessary (permission and != null) annotations, as explained in section 4.2 "Local programs and decomposition".
 * **VeyMontLocalProgConstr**
+This pass adds the initialization of the channel objects, and the accompanying annotations to the pre-and post conditions of the local program class constructors.
 * **VeyMontAddChannelPerms**
+This pass adds the necessary (permission and != null) annotations for the channel objects to the pre-and post conditions and the loop invariants of all non-constructor methods.
 * **VeyMontAddStartThreads**
+This pass generates a class that initializes the barrier, channel and local program objects, and then forks and then joins the latter objects.
