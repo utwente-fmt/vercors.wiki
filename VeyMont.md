@@ -4,16 +4,27 @@ VeyMont is a tool for verification of concurrent message passing programs. VeyMo
 
 ## Installing and running VeyMont 
 
-First build VerCors from source, following the instructions of [README on GitHub](https://github.com/utwente-fmt/vercors).
+First build VerCors from source (as there has not been a release with VeyMont yet), following the instructions of [README on GitHub](https://github.com/utwente-fmt/vercors).
 Then run VeyMont by executing the following command:
 
 ```./bin/vct --veymont <filepath-to-output-file-for-local-programs> <filepath-to-global-program>```
 
 Here ```<filepath-to-global-program>``` is the input file you provide to VeyMont, and ```<filepath-to-output-file-for-local-programs>``` is the name of the file VeyMont should write to. Both files need to be ```.pvl``` files. Example global programs can be found in ```examples/veymont-global-programs```.
 
-## Constructing a global program
+## Using VeyMont to for verifying concurrent message-passing programs.
 
-See the [paper](https://petravdbos.nl/publications/FM2021SubmissionVandenBosJongmans.pdf) that has been submitted to FM2021.
+Please read the [paper](https://petravdbos.nl/publications/FM2021SubmissionVandenBosJongmans.pdf) that has been submitted to FM2021. In particular section 2 "Overview of the approach" walks the reader through an example. This section elaborates each of the following steps.
+
+To use VeyMont the following steps have to be taken:
+1. Write a global program in PVL (an input language of VerCors).
+2. Add annotations to the global program for proving memory safety and func-
+tional correctness.
+3. Provide the global program to VerCors for verification. If verification fails, go
+back to step 1 (incorrect global program) or step 2 (incorrect annotations).
+4. Provide the verified global program to VeyMont for decomposition. If Vey-
+Mont rejects, go back to step 1; if it accepts, it generates local programs.
+5. Provide the local programs to VerCors for additional verification of memory
+safety and thread safety (optional step).
 
 # Developer documentation
 
