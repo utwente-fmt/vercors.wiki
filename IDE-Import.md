@@ -38,6 +38,21 @@ Go to Run > Edit configurations, and add a Java application with the following s
 
 You should now be able to run and debug VerCors from within IntellJ IDEA! The first time the run configuration is used the project will be built in full, so that will take some time.
 
+## Configure SonarLint for VerCors in Intellij
+[SonarLint](https://www.sonarlint.org/) gives you warnings the same warnings as SonarCloud but now inside Intellij. SonarLint also supports Eclipse, Visual Studio and VS code however the installation steps will not be explained.
+
+ * Install SonarLint by following the installation instructions. https://plugins.jetbrains.com/plugin/7973-sonarlint
+ * Now we are going to add a connection which syncs the rules of SonarLint with that of SonarCloud.
+ * Go to Settings > Tools > SonarLint > Settings. Add a SonarQube / SonarCloud connection.
+ * Pick a name. Select SonarCloud. Click Next.
+ * Create a token. This requires you to be logged in to SonarCloud. Click Next.
+ * Select "University of Twente". Click Next.
+ * Deselect "Receive notifications". Click Next. (Expect if you would like to have notifications)
+ * Click Finish
+ * Go to Settings > Tools > SonarLint > Project Settings > Bind to SonarQube / SonarCloud.
+ * Select the connection in the dropdown menu of Project binding > Connections:
+ * Select the project in the dropdown menu of Project binding > Project: 
+
 # I encountered an error!
 Here is a collection of errors we encountered, with a solution. Is your problem not here? Please file an issue!
 
