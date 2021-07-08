@@ -30,4 +30,4 @@ This is a type error. You are using a symbol like ``&&`` that requires boolean v
 
 ### Verification aborted exceptionally: java.util.concurrent.ExecutionException: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
 
-See [VerCors crashes when predicates are unfolded](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates#vercors-crashes-when-predicates-are-unfolded).
+See [VerCors crashes when predicates are unfolded](https://github.com/utwente-fmt/vercors/wiki/Predicates#vercors-crashes-when-predicates-are-unfolded).
