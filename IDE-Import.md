@@ -38,20 +38,25 @@ Go to Run > Edit configurations, and add a Java application with the following s
 
 You should now be able to run and debug VerCors from within IntellJ IDEA! The first time the run configuration is used the project will be built in full, so that will take some time.
 
-## Configure SonarLint for VerCors in Intellij
-[SonarLint](https://www.sonarlint.org/) gives you warnings the same warnings as SonarCloud but now inside Intellij. SonarLint also supports Eclipse, Visual Studio and VS code however the installation steps will not be explained.
+## Configure SonarLint for VerCors in IntelliJ
+SonarCloud runs code quality checks e.g. when you merge a branch. [SonarLint](https://www.sonarlint.org/) gives you the same warnings as SonarCloud but now inside IntelliJ, while you work on the code. SonarLint also supports Eclipse, Visual Studio and VS code. While this instruction focusses on IntelliJ, the installation steps for other IDEs will likely be similar.
 
- * Install SonarLint by following the installation instructions. https://plugins.jetbrains.com/plugin/7973-sonarlint
- * Now we are going to add a connection which syncs the rules of SonarLint with that of SonarCloud.
- * Go to Settings > Tools > SonarLint > Settings. Add a SonarQube / SonarCloud connection.
- * Pick a name. Select SonarCloud. Click Next.
- * Create a token. This requires you to be logged in to SonarCloud. Click Next.
- * Select "University of Twente". Click Next.
- * Deselect "Receive notifications". Click Next. (Expect if you would like to have notifications)
- * Click Finish
- * Go to Settings > Tools > SonarLint > Project Settings > Bind to SonarQube / SonarCloud.
- * Select the connection in the dropdown menu of Project binding > Connections:
- * Select the project in the dropdown menu of Project binding > Project: 
+1. Install the [SonarLint Plugin](https://plugins.jetbrains.com/plugin/7973-sonarlint) by following the installation instructions. 
+    * E.g. in IntelliJ via File > Settings > Plugins.
+2. Add a connection which synchronises the rules of SonarLint with those of SonarCloud.
+    * Go to Settings > Tools > SonarLint > Settings. Add a SonarQube / SonarCloud connection.
+    * Pick a name. Select SonarCloud. Click Next.
+    * Create a token. This requires you to be logged in to SonarCloud. Click Next.
+      * Clicking "Generate Token" will direct you to the SonarCloud website. Log in with your GitHub account to connect to the VerCors project.
+      * When generating a token on the SonarCloud web interface, the token will only be displayed once. Make sure to copy it, and paste it into the respective field in IntelliJ.
+    * Select "University of Twente". Click Next.
+    * Deselect "Receive notifications" (except if you would like to have notifications). Click Next. 
+    * Click Finish
+3. Select a Sonarcloud project for SonarLint.
+    * Go to Settings > Tools > SonarLint > Project Settings > Bind to SonarQube / SonarCloud.
+    * In the dropdown menu of Project binding > Connections:, select the connection you set up in Step 2.
+    * In the dropdown menu of Project binding > Project:, select the VerCors project.
+    * Click Apply (to save the settings but keep the window open) or OK (to save the settings and close the dialogue).
 
 # I encountered an error!
 Here is a collection of errors we encountered, with a solution. Is your problem not here? Please file an issue!
