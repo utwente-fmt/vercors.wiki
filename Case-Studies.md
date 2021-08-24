@@ -7,7 +7,7 @@ This page lists all the case studies that have been done with VerCors.
 * **Permission-Based Verification of Red-Black Trees and Their Merging**. L. Armborst and M. Huisman (FormaliSE 2021).
     * Paper: https://research.utwente.nl/en/publications/permission-based-verification-of-red-black-trees-and-their-mergin
     * Code: https://data.4tu.nl/articles/software/_/13611578
-    * _This is a continuation of the master project by M. Nguyen_
+    * _This is a continuation of the master project by H.M. Nguyen_
 * **On the Industrial Application of Critical Software Verification with VerCors**. M. Huisman and R.E. Monti (ISoLA 2020).
     * Paper: https://doi.org/10.1007/978-3-030-61467-6_18
     * Code: _Not publicly available_
