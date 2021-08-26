@@ -13,7 +13,7 @@ Secondary maintained tooling:
 * [tool-server](#tool-server)
 * [ANTLR4 fork](#antlr4-fork)
 * [Docker Hub](#docker-hub)
-# [Phabricator](#phabricator)
+* [Phabricator](#phabricator)
 
 # VerCors (the tool)
 * Code at <https://github.com/utwente-fmt/vercors>
