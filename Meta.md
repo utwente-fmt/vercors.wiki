@@ -35,7 +35,8 @@ This simply makes the tool available to run on the internet.
 * Deployed at <https://rancher.utsp.utwente.nl/> (Ask Tom van Dijk)
 
 # GitLab Mirror
-TODO
+* Data at <https://gitlab.utwente.nl/fmt/vercors/vercors-back-up>
+* Contact Ömer Șakar for credentials
 
 # tool-server
 Minimal piece of software that makes a command line tool available to stream over a websocket. Not meant to be deployed directly.
