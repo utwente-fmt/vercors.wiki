@@ -1,4 +1,4 @@
-This page lists the software and deployments in the orbit of the VerCors project.
+This page lists the software, deployments, credentials and documentation in the orbit of the VerCors project.
 
 Primary projects:
 
