@@ -12,6 +12,7 @@ Secondary maintained tooling:
 
 * [tool-server](#tool-server)
 * [ANTLR4 fork](#antlr4-fork)
+* [Docker Hub](#docker-hub)
 
 # VerCors (the tool)
 * Code at <https://github.com/utwente-fmt/vercors>
@@ -47,3 +48,7 @@ Minimal piece of software that makes a command line tool available to stream ove
 # The Wiki
 * Viewable and code at <https://github.com/utwente-fmt/vercors/wiki>
 * Mirrored to <https://vercors.ewi.utwente.nl/wiki>
+
+# Docker Hub
+* Viewable at <https://hub.docker.com/u/utwentefmt>
+* Contact Tom van Dijk for credentials
