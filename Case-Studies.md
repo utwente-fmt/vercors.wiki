@@ -8,6 +8,12 @@ This page lists all the case studies that have been done with VerCors.
     * Paper: https://research.utwente.nl/en/publications/permission-based-verification-of-red-black-trees-and-their-mergin
     * Code: https://data.4tu.nl/articles/software/_/13611578
     * _This is a continuation of the master project by H.M. Nguyen_
+* **Formal Verification of Parallel Stream Compaction and Summed-Area Table Algorithms**. M. Safari and M. Huisman (ICTAC 2020).
+    * Paper: https://doi.org/10.1007/978-3-030-64276-1_10
+    * Code: https://github.com/Safari1991/Prefixsum-Applications
+* **A Generic Approach to the Verification of the Permutation Property of Sequential and Parallel Swap-Based Sorting Algorithms**. M. Safari and M. Huisman (IFM 2020).
+    * Paper: https://doi.org/10.1007/978-3-030-63461-2_14
+    * Code: https://github.com/Safari1991/Permutation
 * **On the Industrial Application of Critical Software Verification with VerCors**. M. Huisman and R.E. Monti (ISoLA 2020).
     * Paper: https://doi.org/10.1007/978-3-030-61467-6_18
     * Code: _Not publicly available_
@@ -16,12 +22,6 @@ This page lists all the case studies that have been done with VerCors.
 * **Formal Verification of Parallel Prefix Sum**. M Safari, W. Oortwijn, S. Joosten and M. Huisman (NFM 2020).
     * Paper: https://doi.org/10.1007/978-3-030-55754-6_10
     * Code: https://github.com/Safari1991/Prefixsum
-* **Formal Verification of Parallel Stream Compaction and Summed-Area Table Algorithms**. M. Safari and M. Huisman (ICTAC 2020).
-    * Paper: https://doi.org/10.1007/978-3-030-64276-1_10
-    * Code: https://github.com/Safari1991/Prefixsum-Applications
-* **A Generic Approach to the Verification of the Permutation Property of Sequential and Parallel Swap-Based Sorting Algorithms**. M. Safari and M. Huisman (IFM 2020).
-    * Paper: https://doi.org/10.1007/978-3-030-63461-2_14
-    * Code: https://github.com/Safari1991/Permutation
 * **Automated Verification of Parallel Nested DFS**. W. Oortwijn, M. Huisman, S.J.C. Joosten and J. van de Pol (TACAS 2020).
     * Paper: https://doi.org/10.1007/978-3-030-45190-5_14
     * Code: https://doi.org/10.4121/uuid:36c00955-5574-44d9-9b26-340f7a1ea03b
