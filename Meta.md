@@ -13,6 +13,7 @@ Secondary maintained tooling:
 * [tool-server](#tool-server)
 * [ANTLR4 fork](#antlr4-fork)
 * [Docker Hub](#docker-hub)
+# [Phabricator](#phabricator)
 
 # VerCors (the tool)
 * Code at <https://github.com/utwente-fmt/vercors>
@@ -52,3 +53,9 @@ Minimal piece of software that makes a command line tool available to stream ove
 # Docker Hub
 * Viewable at <https://hub.docker.com/u/utwentefmt>
 * Contact Tom van Dijk for credentials
+
+# Phabricator
+Maintained by UTwente, used for various projects
+
+* Projects viewable at <https://vcs.utwente.nl/diffusion/query/JmuTk5VR3rfI/>
+* Contact Marieke Huisman for access
