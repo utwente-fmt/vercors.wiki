@@ -27,6 +27,7 @@ _Please remove `~` when finished_
   * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)
 
 **Developing for VerCors**
+* [Meta](https://github.com/utwente-fmt/vercors/wiki/Meta)
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
 * [Project Structure](https://github.com/utwente-fmt/vercors/wiki/Project-Structure)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
