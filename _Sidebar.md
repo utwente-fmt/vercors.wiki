@@ -15,7 +15,7 @@ _Please remove `~` when finished_
 * ~[Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks)
 * ~[Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)
-* ~[Inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)
+* [Inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto)
 * [VeyMont](https://github.com/utwente-fmt/vercors/wiki/VeyMont)
 * Advanced Concepts
