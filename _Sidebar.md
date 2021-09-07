@@ -34,6 +34,7 @@ _Please remove `~` when finished_
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
 * [ScalaTest](https://github.com/utwente-fmt/vercors/wiki/ScalaTest)
 * [Wiki Code Snippet Testing Harness](https://github.com/utwente-fmt/vercors/wiki/Wiki-code-snippet-testing-harness)
+* [Feature Rainbow](https://github.com/utwente-fmt/vercors/wiki/Feature-Rainbow)
 * **Future research and current pitfalls**
   * [Clearer separation of real and ghost state](https://github.com/utwente-fmt/vercors/wiki/Clearer-separation-of-real-and-ghost-state)
   * [Distributing read permissions between threads](https://github.com/utwente-fmt/vercors/wiki/Distributing-read-permissions-between-threads)
