@@ -37,7 +37,7 @@ Be aware that not all student projects verify complete functional correctness!
 
 ## Master projects
 * **Verification of a model checking algorithm in VerCors**. H. Hollander (2021).
-    * Master thesis: https://essay.utwente.nl/88268/
+    * Master thesis: http://purl.utwente.nl/essays/88268
     * Code: https://github.com/HanHollander/SetBasedSCC
 * **Formal verification of a red-black tree data structure**. H.M. Nguyen (2019).
     * Master thesis: http://purl.utwente.nl/essays/77569
