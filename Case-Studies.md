@@ -36,8 +36,8 @@ This page lists all the case studies that have been done with VerCors.
 Be aware that not all student projects verify complete functional correctness!
 
 ## Master projects
-* **...** H. Hollander (2021).
-    * Master thesis: _Link to be added_
+* **Verification of a model checking algorithm in VerCors**. H. Hollander (2021).
+    * Master thesis: https://essay.utwente.nl/88268/
     * Code: https://github.com/HanHollander/SetBasedSCC
 * **Formal verification of a red-black tree data structure**. H.M. Nguyen (2019).
     * Master thesis: http://purl.utwente.nl/essays/77569
