@@ -4,6 +4,7 @@ This page lists all the case studies that have been done with VerCors.
 * **Automated Verification of the Parallel Bellman-Ford Algorithm**. M. Safari, W. Oortwijn and M. Huisman (SAS 2021).
     * Paper: _link to come_
     * Code: https://github.com/Safari1991/SSSP-Verification
+    * Builds on the student project by J. Smits
 * **Permission-Based Verification of Red-Black Trees and Their Merging**. L. Armborst and M. Huisman (FormaliSE 2021).
     * Paper: https://research.utwente.nl/en/publications/permission-based-verification-of-red-black-trees-and-their-mergin
     * Code: https://data.4tu.nl/articles/software/_/13611578
@@ -22,6 +23,7 @@ This page lists all the case studies that have been done with VerCors.
 * **Formal Verification of Parallel Prefix Sum**. M Safari, W. Oortwijn, S. Joosten and M. Huisman (NFM 2020).
     * Paper: https://doi.org/10.1007/978-3-030-55754-6_10
     * Code: https://github.com/Safari1991/Prefixsum
+    * Builds on the student project by T. Wiefferink
 * **Automated Verification of Parallel Nested DFS**. W. Oortwijn, M. Huisman, S.J.C. Joosten and J. van de Pol (TACAS 2020).
     * Paper: https://doi.org/10.1007/978-3-030-45190-5_14
     * Code: https://doi.org/10.4121/uuid:36c00955-5574-44d9-9b26-340f7a1ea03b
@@ -42,6 +44,7 @@ Be aware that not all student projects verify complete functional correctness!
 * **Formal verification of a red-black tree data structure**. H.M. Nguyen (2019).
     * Master thesis: http://purl.utwente.nl/essays/77569
     * Code: https://fmt.ewi.utwente.nl/media/rbt.zip
+    * This has been continued in [**Permission-Based Verification of Red-Black Trees and Their Merging**](https://research.utwente.nl/en/publications/permission-based-verification-of-red-black-trees-and-their-mergin) (more info in the published case studies list above)
 
 ## Bachelor projects
 * **Let's sort this out: GPGPU Verification of Radix Sort**. D.H.M.A. van Oorschot (2020).
