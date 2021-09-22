@@ -61,7 +61,7 @@ class C {
 
 Flags: `--show-before passName`, `--show-after passName`
 
-Show textual representation of internal AST before and after a pass.
+Show textual representation of internal AST before and after a pass. Pass names can be seen by running VerCors with `--progress`.
 
 ## VSCode plugin + flags needed
 
