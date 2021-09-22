@@ -26,6 +26,7 @@ _Please remove `~` when finished_
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
   * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)
   * [Case Studies](https://github.com/utwente-fmt/vercors/wiki/Case-Studies)
+  * [VerCors usage & debugging cheat sheet](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage-&-debugging-cheatsheet)
 
 **Developing for VerCors**
 * [Meta](https://github.com/utwente-fmt/vercors/wiki/Meta)
