@@ -2,7 +2,7 @@ This page lists all the case studies that have been done with VerCors.
 
 # Published case studies
 * **Automated Verification of the Parallel Bellman-Ford Algorithm**. M. Safari, W. Oortwijn and M. Huisman (SAS 2021).
-    * Paper: _link to come_
+    * Paper: https://doi.org/10.1007/978-3-030-88806-0_17
     * Code: https://github.com/Safari1991/SSSP-Verification
     * Builds on the student project by J. Smits
 * **Permission-Based Verification of Red-Black Trees and Their Merging**. L. Armborst and M. Huisman (FormaliSE 2021).
