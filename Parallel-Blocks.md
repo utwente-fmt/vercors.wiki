@@ -1,6 +1,31 @@
 In this section we explain how to verify parallel algorithms by creating parallel blocks in PVL. First, we give an example of a simple method using parallel block. Then, we discuss a more complex example with a barrier inside the parallel block. A barrier is used to synchronize threads inside a parallel block.
 
 ## Simple Parallel Blocks
+
+### Caution: barrier syntax
+
+In this chapter syntax is introduced for barriers. There is a caveat to using barriers, which we want to explain first so it is not missed. Barrier syntax in VerCors has two forms. Form 1:
+
+```c
+barrier(barrierName) {
+  requires P;
+  ensures Q;
+}
+```
+
+Form 2:
+
+```c
+barrier(barrierName)
+  requires P;
+  ensures Q;
+{ }
+```
+
+Notice how in form 1, the contract is inside the curly braces. In form 2, the contract resides between the barrier declaration and the curly braces.
+
+There is a *big* difference between these two syntaxes. In form 1, the contract of the barrier _is not actually checked_ by VerCors. This means that if you would add `ensures false;` to your barrier using the syntax of form 1, VerCors will not indicate this is a problematic contract. For form 2, however, the contract _is actually checked_. Therefore, when using barriers, form 2 should be preferred. Form 1 should only be used if there is a proof external to VerCors.
+
 ### Parallel Block without Barrier
 This example shows a simple method that adds two arrays in parallel and stores the result in another array:
 
