@@ -401,6 +401,7 @@ Constructor | `seq<T>` | `[ t: T ]`<br>Constructs an empty sequence with element
 Length | `int` | `\|s1\|` <br>Returns the length/cardinality of the sequence `s1` 
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
 Concatenation | `seq<T>` | `s1 + s2`<br>Denotes the sequence with elements from `s1` followed by the elements of `s2`
+Contains | `boolean` | `(e \memberof xs)`. True if `e` is in `xs`. Note that the parenthesis around the `\memberof` expression are mandatory.
 Indexing | `T` | `s1[i]`<br>Returns the element at index `i` of sequence `s1`
 Head | `T` | `head(s1)`<br>Returns the first element of sequence `s1`
 Tail | `seq<T>` | `tail(s1)`<br>Denotes the sequence with the elements from `s1` excluding the first element
