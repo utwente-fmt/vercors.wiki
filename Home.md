@@ -34,6 +34,7 @@ A few helpful resources for reference during the daily work with VerCors:
 
 
 ### Developing for VerCors
+
 While this wiki is mostly directed at users of VerCors, there are also some useful resources for developers:
 * [**Developing for VerCors**](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors) details the workflow when contributing to VerCors, e.g. reviewing of pull requests.
 * [**Project Structure**](https://github.com/utwente-fmt/vercors/wiki/Project-Structure) gives a brief overview of the concept behind VerCors and the directory structure of the VerCors source code.
