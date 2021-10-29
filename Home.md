@@ -32,7 +32,6 @@ A few helpful resources for reference during the daily work with VerCors:
   * [**PVL Syntax Reference**](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) provides a brief summary in tabular form of all the language constructs supported in PVL (many of which are also relevant for annotating programs in other languages). For a more detailed explanation, please refer to the chapters on [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and the [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) (see above).
   * [**Case Studies**](https://github.com/utwente-fmt/vercors/wiki/Case-Studies) provides a list of case studies that have been done with VerCors. 
 
-
 ### Developing for VerCors
 
 While this wiki is mostly directed at users of VerCors, there are also some useful resources for developers:
