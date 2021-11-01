@@ -141,15 +141,17 @@ This limitation is especially important in for example arrays of objects:
 class Box {
     int value;
 
-    requires a != null && (\forall* int i; 0 <= i && i < a.length; Perm(a[i], read));
-    requires (\forall* int i; 0 <= i && i < a.length; a[i] != null && Perm(a[i].value, write));
+    requires a != null ** (\forall* int i; 0 <= i && i < a.length; Perm(a[i], read));
+    requires (\forall* int i; 0 <= i && i < a.length; a[i] != null ** Perm(a[i].value, write));
     void test(Box[] a) {
         
     }
 
-    void use() {
+    void foo() {
         Box box = new Box();
-        Box[] boxes = new Box[]{box, box};
+        Box[] boxes = new Box[2];
+        boxes[0] = box;
+        boxes[1] = box;
         test(boxes); // fails
     }
 }
