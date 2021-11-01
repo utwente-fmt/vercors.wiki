@@ -31,21 +31,21 @@ This example shows a simple method that adds two arrays in parallel and stores t
 
 <!-- testMethod -->
 ```pvl
-1 context_everywhere a != null && b != null && c != null;
-2 context_everywhere a.length == size && b.length == size && c.length == size;
-3 context (\forall* int i; i >= 0 &&  i < size; Perm(a[i], 1\2));
-4 context (\forall* int i; i >= 0 &&  i < size; Perm(b[i], 1\2));
-5 context (\forall* int i; i >= 0 &&  i < size; Perm(c[i], 1));
-6 ensures (\forall int i; i >= 0 &&  i < size; c[i] == a[i] + b[i]);
-7 void Add(int[] a, int[] b, int[] c, int size){
-8
-9    par threads (int tid = 0 .. size)
-10    context Perm(a[tid], 1\2) ** Perm(b[tid], 1\2) ** Perm(c[tid], 1);
-11    ensures c[tid] == a[tid] + b[tid];
-12   {
-13      c[tid] = a[tid] + b[tid];
-14   }
-15 }
+/* 1  */ context_everywhere a != null && b != null && c != null;
+/* 2  */ context_everywhere a.length == size && b.length == size && c.length == size;
+/* 3  */ context (\forall* int i; i >= 0 &&  i < size; Perm(a[i], 1\2));
+/* 4  */ context (\forall* int i; i >= 0 &&  i < size; Perm(b[i], 1\2));
+/* 5  */ context (\forall* int i; i >= 0 &&  i < size; Perm(c[i], 1));
+/* 6  */ ensures (\forall int i; i >= 0 &&  i < size; c[i] == a[i] + b[i]);
+/* 7  */ void Add(int[] a, int[] b, int[] c, int size){
+/* 8  */
+/* 9  */    par threads (int tid = 0 .. size)
+/* 10 */     context Perm(a[tid], 1\2) ** Perm(b[tid], 1\2) ** Perm(c[tid], 1);
+/* 11 */     ensures c[tid] == a[tid] + b[tid];
+/* 12 */    {
+/* 13 */       c[tid] = a[tid] + b[tid];
+/* 14 */    }
+/* 15 */  }
 ```
 In this method there is a parallel block (lines 9-14) named "_threads_". The keyword "_par_" is used to define a parallel block, followed by an arbitrary name after that defines the name of that block. Moreover, we define the number of threads in the parallel block as well as a name for the thread identifier. In this example, we have "_size_" threads in the range from 0 to "_size_-1" and "_tid_" is used as thread identifier to refer to each thread.
 
@@ -56,37 +56,37 @@ Next we show an example of a parallel block which uses a barrier to synchronize 
 
 <!-- testMethod -->
 ```pvl
-1  context_everywhere array != null && array.length == size;
-2  requires (\forall* int i; i >= 0 &&  i < size; Perm(array[i], 1\2));
-3  ensures (\forall* int i; i >= 0 &&  i < size; Perm(array[i], 1));
-4  ensures (\forall int i; i >= 0 &&  i < size; (i != size-1 ==> array[i] == \old(array[i+1])) && 
-5                                               (i == size-1 ==> array[i] == \old(array[0])) );
-6  void leftRotation(int[] array, int size){
-7
-8    par threads (int tid = 0 .. size)
-9     requires tid != size-1 ==> Perm(array[tid+1], 1\2);
-10    requires tid == size-1 ==> Perm(array[0], 1\2);
-11    ensures Perm(array[tid], 1);
-12    ensures tid != size-1 ==> array[tid] == \old(array[tid+1]);
-13    ensures tid == size-1 ==> array[tid] == \old(array[0]);
-14   {
-15      int temp;
-16	if(tid != size-1){
-17	    temp = array[tid+1];
-18	}else{
-19	    temp = array[0];
-20	}
-21
-22      barrier(threads)
-23      {
-24        requires tid != size-1 ==> Perm(array[tid+1], 1\2);
-25	  requires tid == size-1 ==> Perm(array[0], 1\2);
-26	  ensures Perm(array[tid], 1);
-27      }
-28
-29      array[tid] = temp;
-30   }
-31 }
+/* 1  */ context_everywhere array != null && array.length == size;
+/* 2  */ requires (\forall* int i; i >= 0 &&  i < size; Perm(array[i], 1\2));
+/* 3  */ ensures (\forall* int i; i >= 0 &&  i < size; Perm(array[i], 1));
+/* 4  */ ensures (\forall int i; i >= 0 &&  i < size; (i != size-1 ==> array[i] == \old(array[i+1])) && 
+/* 5  */                                              (i == size-1 ==> array[i] == \old(array[0])) );
+/* 6  */ void leftRotation(int[] array, int size){
+/* 7  */
+/* 8  */   par threads (int tid = 0 .. size)
+/* 9  */    requires tid != size-1 ==> Perm(array[tid+1], 1\2);
+/* 10 */    requires tid == size-1 ==> Perm(array[0], 1\2);
+/* 11 */    ensures Perm(array[tid], 1);
+/* 12 */    ensures tid != size-1 ==> array[tid] == \old(array[tid+1]);
+/* 13 */    ensures tid == size-1 ==> array[tid] == \old(array[0]);
+/* 14 */   {
+/* 15 */      int temp;
+/* 16 */   if(tid != size-1){
+/* 17 */       temp = array[tid+1];
+/* 18 */   }else{
+/* 19 */       temp = array[0];
+/* 20 */   }
+/* 21 */
+/* 22 */      barrier(threads)
+/* 23 */      {
+/* 24 */        requires tid != size-1 ==> Perm(array[tid+1], 1\2);
+/* 25 */     requires tid == size-1 ==> Perm(array[0], 1\2);
+/* 26 */     ensures Perm(array[tid], 1);
+/* 27 */      }
+/* 28 */
+/* 29 */      array[tid] = temp;
+/* 30 */   }
+/* 31 */ }
 ```
 This example illustrates a method named "_leftRotation_" that rotates the elements of an array to the left. In this example, we also have "_size_" threads in the range from 0 to "_size_-1" and "_tid_" is used as thread identifier. Inside the parallel block each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-20). Then each thread synchronizes at the barrier (line 22). The keyword "_barrier_" and the name of the parallel block as an argument (e.g., "_threads_" in the example) are used to define a barrier in PVL. After that, each thread writes the value read into its own location at index "_tid_" in the array (line 29).
 
@@ -101,55 +101,55 @@ In the previous examples, we defined a parallel block of threads to work on one-
 
 <!-- testMethod -->
 ```pvl
-1  context_everywhere inp != null && out == size;
-2  context_everywhere inp.length == size && out.length == size; 
-3  context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
-4  context (\forall* int i; 0 <= i && i < size; 
-5           (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
-6  context (\forall* int i; 0 <= i && i < size; 
-7           (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-8  ensures (\forall int i; 0 <= i && i < size; 
-9           (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
-10 void transpose(int[][] inp, int[][] out, int size){
-11
-12   par threadX (int tidX = 0 .. size)
-13    context (\forall* int i; i >= 0 && i < size; Perm(inp[i][tidX], read));
-14    context (\forall* int i; i >= 0 && i < size; Perm(out[tidX][i], write));
-15    ensures (\forall int i; i >= 0 && i < size; out[tidX][i] == inp[i][tidX]);
-16   {
-17     par threadY (int tidY = 0 .. size)
-19      context Perm(inp[tidY][tidX], read);
-20      context Perm(out[tidX][tidY], write);
-21      ensures out[tidX][tidY] == inp[tidY][tidX];
-22     {
-23       out[tidX][tidY] = inp[tidY][tidX]; 
-24     } 
-25   }
-26 }
+context_everywhere inp != null && out == size;
+context_everywhere inp.length == size && out.length == size; 
+context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
+context (\forall* int i; 0 <= i && i < size; 
+         (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
+context (\forall* int i; 0 <= i && i < size; 
+         (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
+ensures (\forall int i; 0 <= i && i < size; 
+         (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+void transpose(int[][] inp, int[][] out, int size){
+
+  par threadX (int tidX = 0 .. size)
+   context (\forall* int i; i >= 0 && i < size; Perm(inp[i][tidX], read));
+   context (\forall* int i; i >= 0 && i < size; Perm(out[tidX][i], write));
+   ensures (\forall int i; i >= 0 && i < size; out[tidX][i] == inp[i][tidX]);
+  {
+    par threadY (int tidY = 0 .. size)
+     context Perm(inp[tidY][tidX], read);
+     context Perm(out[tidX][tidY], write);
+     ensures out[tidX][tidY] == inp[tidY][tidX];
+    {
+      out[tidX][tidY] = inp[tidY][tidX]; 
+    } 
+  }
+}
 ```
 As we can see defining nested parallel blocks allow us to define thread layout in different dimensions. We can simplify the above example syntactically into one parallel block:
 
 <!-- testMethod -->
 ```pvl
-/*1*/  context_everywhere inp != null && out != null;
-/*2*/  context_everywhere inp.length == size && out.length == size; 
-/*3*/  context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
-/*4*/  context (\forall* int i; 0 <= i && i < size; 
-/*5*/           (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
-/*6*/  context (\forall* int i; 0 <= i && i < size; 
-/*7*/           (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-/*8*/  ensures (\forall int i; 0 <= i && i < size; 
-/*9*/           (\forall int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
-/*10*/ void transpose(int[][] inp, int[][] out, int size){
-/*11*/
-/*12*/   par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
-/*13*/    context Perm(inp[tidY][tidX], read);
-/*14*/    context Perm(out[tidX][tidY], write);
-/*15*/    ensures out[tidX][tidY] == inp[tidY][tidX];
-/*16*/   {
-/*17*/     out[tidX][tidY] = inp[tidY][tidX]; 
-/*18*/   } 
-/*19*/ }
+context_everywhere inp != null && out != null;
+context_everywhere inp.length == size && out.length == size; 
+context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
+context (\forall* int i; 0 <= i && i < size; 
+         (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
+context (\forall* int i; 0 <= i && i < size; 
+         (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
+ensures (\forall int i; 0 <= i && i < size; 
+         (\forall int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+void transpose(int[][] inp, int[][] out, int size){
+
+  par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
+   context Perm(inp[tidY][tidX], read);
+   context Perm(out[tidX][tidY], write);
+   ensures out[tidX][tidY] == inp[tidY][tidX];
+  {
+    out[tidX][tidY] = inp[tidY][tidX]; 
+  } 
+}
 ```
 
 ### Simultaneous Parallel Blocks
@@ -157,62 +157,61 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 
 <!-- testMethod -->
 ```pvl
-1  context_everywhere a != null && b != null && c != null;
-2  context_everywhere a.length == size && b.length == size && c.length == size; 
-3  context (\forall* int i; i >= 0 &&  i < size; Perm(a[i], write));
-4  context (\forall* int i; i >= 0 &&  i < size; Perm(b[i], write));
-5  context (\forall* int i; i >= 0 &&  i < size; Perm(c[i], write));
-6  ensures (\forall int i; i >= 0 &&  i < size; a[i] == \old(a[i]) + 1 && b[i] == \old(b[i]) + 1 && 
-7                                               c[i] == \old(c[i]) + 1);
-8  void simPar(int[] a, int[] b, int[] c, int size){
-9
-10   par thread1 (int tid1 = 0 .. size)
-11    context Perm(a[tid1], write);
-12    ensures a[tid1] == \old(a[tid1]) + 1;
-13   {
-14     a[tid1] = a[tid1] + 1; 
-15   } and
-16   par thread2 (int tid2 = 0 .. size)
-17    context Perm(b[tid2], write);
-18    ensures b[tid2] == \old(b[tid2]) + 1;
-19   {
-20     b[tid2] = b[tid2] + 1;
-21   } and
-22   par thread3 (int tid3 = 0 .. size)
-23    context Perm(c[tid3], write);
-24    ensures c[tid3] == \old(c[tid3]) + 1;
-25   {
-26     c[tid3] = c[tid3] + 1;
-27   }
-28 }
+/* 1  */ context_everywhere a != null && b != null && c != null;
+/* 2  */ context_everywhere a.length == size && b.length == size && c.length == size; 
+/* 3  */ context (\forall* int i; i >= 0 &&  i < size; Perm(a[i], write));
+/* 4  */ context (\forall* int i; i >= 0 &&  i < size; Perm(b[i], write));
+/* 5  */ context (\forall* int i; i >= 0 &&  i < size; Perm(c[i], write));
+/* 6  */ ensures (\forall int i; i >= 0 &&  i < size; a[i] == \old(a[i]) + 1 && b[i] == \old(b[i]) + 1 && 
+/* 7  */                                              c[i] == \old(c[i]) + 1);
+/* 8  */ void simPar(int[] a, int[] b, int[] c, int size){
+/* 9  */
+/* 10 */   par thread1 (int tid1 = 0 .. size)
+/* 11 */    context Perm(a[tid1], write);
+/* 12 */    ensures a[tid1] == \old(a[tid1]) + 1;
+/* 13 */   {
+/* 14 */     a[tid1] = a[tid1] + 1; 
+/* 15 */   } and
+/* 16 */   par thread2 (int tid2 = 0 .. size)
+/* 17 */    context Perm(b[tid2], write);
+/* 18 */    ensures b[tid2] == \old(b[tid2]) + 1;
+/* 19 */   {
+/* 20 */     b[tid2] = b[tid2] + 1;
+/* 21 */   } and
+/* 22 */   par thread3 (int tid3 = 0 .. size)
+/* 23 */    context Perm(c[tid3], write);
+/* 24 */    ensures c[tid3] == \old(c[tid3]) + 1;
+/* 25 */   {
+/* 26 */     c[tid3] = c[tid3] + 1;
+/* 27 */   }
+/* 28 */ }
 ```
 As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where "_a_", "_b_" and "_c_" are objects included a field "_val_":
 
 <!-- testMethod -->
 ```pvl
-1  context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
-2  ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 && c.val == \old(c.val) + 1;                                            
-3  void IncPar(Object a, Object b, Object c){
-4
-5    par 
-6     context Perm(a.val, write);
-7     ensures a.val == \old(a.val) + 1;
-8    {
-9      a.val = a.val + 1; 
-10   } and
-11   par 
-12    context Perm(b.val, write);
-13    ensures b.val == \old(b.val) + 1;
-14   {
-15     b.val = b.val + 1;
-16   } and
-17   par 
-18    context Perm(c.val, write);
-19    ensures c.val == \old(c.val) + 1;
-20   {
-21     c.val = c.val + 1;
-22   }
-23 }
+context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
+ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 && c.val == \old(c.val) + 1;                                            
+void IncPar(Object a, Object b, Object c){
+  par 
+   context Perm(a.val, write);
+   ensures a.val == \old(a.val) + 1;
+  {
+    a.val = a.val + 1; 
+  } and
+  par 
+   context Perm(b.val, write);
+   ensures b.val == \old(b.val) + 1;
+  {
+    b.val = b.val + 1;
+  } and
+  par 
+   context Perm(c.val, write);
+   ensures c.val == \old(c.val) + 1;
+  {
+    c.val = c.val + 1;
+  }
+}
 ```
 
 In the above example, for each object we increase its "_val_" by one in parallel. As we can see, thread blocks are without names and thread identifiers in this case. 
