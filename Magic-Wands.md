@@ -6,7 +6,7 @@ Also take a look at the Viper tutorial for wands: http://viper.ethz.ch/tutorial/
 
 # What are Magic Wands?
 The "Magic Wand" or _separating implication_ is a connective in separation logic using the symbol `-*`. 
-It represents a part of a resource (see ["Resources and Predicates"](https://github.com/utwente-fmt/vercors/wiki/Resources-and-Predicates)) or "resource with a hole":
+It represents a part of a resource (see ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)) or "resource with a hole":
 `A -* B` means "if you give me an `A`, I can give you a `B` in return".
 Thus, it is similar to a logical implication `A ==> B`; however, it consumes the `A` when it is exchanged for a `B`.
 
