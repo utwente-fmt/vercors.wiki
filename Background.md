@@ -39,12 +39,13 @@ However, that means that the analysis results is only applicable if the respecti
 So users (particularly new users) should pay attention what facts were actually proven, and what was assumed, and be aware under which conditions the analysis result holds.
 
 As an example, consider the following code:
-<!-- testMethod -->
+
 ```java
 int foo(int arg) {
   return 10/arg;
 }
 ```
+
 If we _assume_ that the method is only invoked with arguments `arg>0`, then we can _assert_ (or _prove_) that no division by zero occurs, and even that the result is between 0 and 10. 
 Note that if the assumption is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then we can derive any boolean statement, because the implication "if assumption then statement" is trivially true. 
 Thus, users must be careful in their choice of assumptions.
