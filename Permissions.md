@@ -37,6 +37,7 @@ Observe that the clause `Perm(this.val, 1)` expresses write permission for `this
 Let us now go a bit deeper into the ownership system of VerCors. If one has a permission predicate `Perm(o.f, q)`, then this predicate can be _split_ into `Perm(o.f, q\2) ** Perm(o.f, q\2)`. Moreover, a formula of the form `Perm(o.f, q1) ** Perm(o.f, q2)` can be _merged_ back into `Perm(o.f, q1 + q2)`. For example, if we change the program annotations as shown below, the program still verifies successfully:
 <!-- standaloneSnip mergedPerm 
 //:: case MergedPermission
+//:: tools silicon
 //:: verdict Pass
 class Counter {
 public int val;
