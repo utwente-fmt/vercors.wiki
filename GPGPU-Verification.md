@@ -3,7 +3,7 @@ This section explains how to verify GPGPU programs in VerCors. The tool supports
 ## OpenCL/CUDA without Barrier
 This simple method shows an OpenCL program that adds two arrays and stores the result in another array:
 
-<!-- testMethod -->
+<!-- test -->
 ```opencl
 1   #include <opencl.h>
 2
@@ -20,7 +20,7 @@ This simple method shows an OpenCL program that adds two arrays and stores the r
 ```
 and this method shows the same example in CUDA:
 
-<!-- testMethod -->
+<!-- test -->
 ```cuda
 1   #include <cuda.h>
 2
@@ -44,7 +44,7 @@ In the specification of the methods, we specify read permission for each thread 
 ## OpenCL/CUDA with Barrier
 In GPU programming, when there is only one thread block, there is a mechanism to sunchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
 
-<!-- testMethod -->
+<!-- test -->
 ```opencl
 1   #include <opencl.h>
 2
@@ -78,7 +78,7 @@ In GPU programming, when there is only one thread block, there is a mechanism to
 ```
 And this is the CUDA version of the example:
 
-<!-- testMethod -->
+<!-- test -->
 ```cuda
 1   #include <cuda.h>
 2
