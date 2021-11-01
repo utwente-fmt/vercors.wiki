@@ -72,16 +72,16 @@ class CounterExtended {
   int numIncrements;
   
   //@ context Perm(count, write) ** Perm(numIncrements, write);
-  //@ ensures count == \old(count) + n
+  //@ ensures count == \old(count) + n;
   //@ ensures numIncrements == \old(numIncrements) + 1;
   void increment(int n);
 }
 
 class MyProgram {
   //@ requires c != null;
-  //@ requires Perm(c.count, write);
+  //@ requires Perm(c.count, write) ** Perm(c.numIncrements, write);
   //@ requires c.count == 0;
-  void foo(Counter c) {
+  void foo(CounterExtended c) {
     //@ assert c.count == 0;
     c.increment(2);
     //@ assert c.count == 2;
@@ -141,10 +141,10 @@ The previous two examples also show that fields of the current class can be used
 
 <!-- test Pass -->
 ```java
-class Cell {
+final class Cell {
     int x;
 
-    //@ resource state(int val) = Perm(x, Write) ** x == val;
+    //@ resource state(int val) = Perm(x, write) ** x == val;
 
     // "this" is implicit:
     //@ requires this.state(n);
@@ -157,7 +157,7 @@ class Cell {
     //@ given int n;
     //@ given int m;
     //@ context other.state(m);
-    //@ requires state(n)
+    //@ requires state(n);
     //@ ensures state(n+m);
     void combine(Cell other) {
         //@ unfold state(n);
@@ -210,7 +210,7 @@ class CounterExtended {
   int numIncrements;
 
   /*@ resource state(int val, int val2) = Perm(count, write) ** count == val 
-        ** Perm(numIncrements, write) ** numIncrements = val2;
+        ** Perm(numIncrements, write) ** numIncrements == val2;
     @*/
   
   //@ given int oldCount;
@@ -224,7 +224,7 @@ class MyProgram {
   //@ given int oldIncrements;
   //@ requires c != null ** c.state(0, oldIncrements);
   //@ ensures c.state(2, oldIncrements + 1);
-  void foo(Counter c) {
+  void foo(CounterExtended c) {
     //@ assert c.state(0, oldIncrements);
     c.increment(2) /*@ with { oldCount = 0; oldIncrements = oldIncrements; } @*/;
     //@ assert c.state(2, oldIncrements + 1);
