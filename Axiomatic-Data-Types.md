@@ -67,7 +67,7 @@ assert tail(s8) == s8[1..];
 ### Sortedness
 Sortedness is a property that is often used in the verification of sorting algorithms. The sortedness property for a sequence of integers could be defined as follows:
 
-<!-- testBlock Pass -->
+<!-- testMethod Pass -->
 ```pvl
 pure static boolean sorted(seq<int> xs) = (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
 ```
@@ -75,7 +75,7 @@ pure static boolean sorted(seq<int> xs) = (\forall int i ; 0 <= i && i < |xs|-1;
 ### Distinct Element
 Another property on sequences is the uniqueness of the elements. This property could be expressed for a sequence of integers as follows: 
 
-<!-- testBlock Pass -->
+<!-- testMethod Pass -->
 ```pvl
 pure boolean distinct(seq<int> s) =
     (\forall int i; 0 <= i && i < s.length; 
@@ -86,7 +86,7 @@ pure boolean distinct(seq<int> s) =
 ### Maximum element
 Recursive functions are often used to transform or reduce a sequence. The example below goes over a sequence to get its maximum value. This function could be defined for a sequence of integers as follows:
 
-<!-- testBlock Pass -->
+<!-- testMethod Pass -->
 ```pvl
 requires |xs| > 0;
 ensures (\forall int i; 0 <= i && i < |xs|; xs[i] <= \result);
@@ -175,7 +175,7 @@ set<int> {x | int x <- {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}; x % 2 == 0};
 
 To use more complex `main` expressions (i.e. non-identity functions), it is recommended to wrap the expression in a function and use that function in the `main` expression. For example, suppose we have a set of integers from 0 to 5 (inclusive) and we want to construct the set of integers where each element is doubled, we could use set comprehension as follows:
 
-<!-- testMethod Pass -->
+<!-- test Pass -->
 ```pvl
 class SetComp {
     requires 0 <= j && j < 5;
