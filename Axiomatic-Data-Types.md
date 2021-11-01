@@ -137,9 +137,9 @@ set<int> s5 = { 1, 2, 2, 3 };
 set<int> s6 = { 3, 4, 5, 6 };
 set<int> s7 = { 1, 2 };
 set<int> s8 = { 2, 3 };
-int e1 = 5;
+int e1 = 3;
 
-assert |s5| == 4;
+assert |s5| == 3;
 assert s6 != s7;
 assert e1 in s8;
 assert s8 < s5;
