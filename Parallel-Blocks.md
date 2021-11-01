@@ -131,25 +131,25 @@ As we can see defining nested parallel blocks allow us to define thread layout i
 
 <!-- testMethod -->
 ```pvl
-1  context_everywhere inp != null && out != null;
-2  context_everywhere inp.length == size && out.length == size; 
-3  context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
-4  context (\forall* int i; 0 <= i && i < size; 
-5           (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
-6  context (\forall* int i; 0 <= i && i < size; 
-7           (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-8  ensures (\forall int i; 0 <= i && i < size; 
-9           (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
-10 void transpose(int[][] inp, int[][] out, int size){
-11
-12   par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
-13    context Perm(inp[tidY][tidX], read);
-14    context Perm(out[tidX][tidY], write);
-15    ensures out[tidX][tidY] == inp[tidY][tidX];
-16   {
-17     out[tidX][tidY] = inp[tidY][tidX]; 
-18   } 
-19 }
+/*1*/  context_everywhere inp != null && out != null;
+/*2*/  context_everywhere inp.length == size && out.length == size; 
+/*3*/  context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
+/*4*/  context (\forall* int i; 0 <= i && i < size; 
+/*5*/           (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
+/*6*/  context (\forall* int i; 0 <= i && i < size; 
+/*7*/           (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
+/*8*/  ensures (\forall int i; 0 <= i && i < size; 
+/*9*/           (\forall int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+/*10*/ void transpose(int[][] inp, int[][] out, int size){
+/*11*/
+/*12*/   par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
+/*13*/    context Perm(inp[tidY][tidX], read);
+/*14*/    context Perm(out[tidX][tidY], write);
+/*15*/    ensures out[tidX][tidY] == inp[tidY][tidX];
+/*16*/   {
+/*17*/     out[tidX][tidY] = inp[tidY][tidX]; 
+/*18*/   } 
+/*19*/ }
 ```
 
 ### Simultaneous Parallel Blocks
