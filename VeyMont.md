@@ -15,7 +15,7 @@ Then run VeyMont by executing the following command:
 
 ```./bin/vct --veymont <filepath-to-output-file-for-local-programs> <filepath-to-global-program>```
 
-Here ```<filepath-to-global-program>``` is the input file you provide to VeyMont, and ```<filepath-to-output-file-for-local-programs>``` is the name of the file VeyMont should write to. Both files need to be ```.pvl``` files. Example global programs can be found in ```examples/veymont-global-programs```.
+Here ```<filepath-to-global-program>``` is the input file you provide to VeyMont, and ```<filepath-to-output-file-for-local-programs>``` is the name of the file VeyMont should write to. The global program files need to be ```.pvl``` files; the output file can be either an PVL or Java file. Example global programs can be found in ```examples/veymont-global-programs```.
 
 ## Using VeyMont for verifying concurrent message-passing programs
 
