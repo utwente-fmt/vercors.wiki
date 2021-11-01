@@ -4,7 +4,6 @@ The program from the input files has to adhere to the syntax of a 'global progra
 The decomposition preserves the behaviour of the global program.
 This implies that all functional properties proven (with VerCors) for the global program also hold for the local program.
 Also, both global programs and their decomposed local programs are deadlock-free by construction.
-Memory and thread safety can be checked by running VerCors on the file produced by VeyMont.
 
 # User documentation.
 
