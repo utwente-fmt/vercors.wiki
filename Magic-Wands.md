@@ -20,27 +20,33 @@ This joining is called _applying_ the wand.
 
 # Syntax in VerCors
 We will use the following binary tree as example:
-<!-- test -->
+
+<!-- standaloneSnip magicWandAndTree
+//:: cases magicWandAndTree
+//:: verdict Pass
+//:: tool silicon
+-->
+
+<!-- codeSnip magicWandAndTree -->
 ```java
-class Tree {
+final class Tree {
   int value;
   int priority;
   Tree left;
   Tree right;
 
   /*@
-  static resource tree(Tree t) 
-  = t != null ==> Perm(t.value, write) ** Perm(t.priority, write) ** Perm(t.left, write) ** Perm(t.right, write) 
-                  ** tree(t.left) ** tree(t.right);
+  resource tree() = Perm(value, write) ** Perm(priority, write) ** Perm(left, write) ** Perm(right, write) 
+    ** (left != null ==> left.tree()) ** (right != null ==> right.tree());
 
-  requires tree(t);
+  requires t.tree();
   static pure boolean sorted(Tree t) 
-  = t!=null ==> \unfolding tree(t) \in 
-    (t.left != null ==> sorted(t.left) && \unfolding tree(t.left) \in t.priority >= t.left.priority) 
-    && (t.right!= null ==> sorted(t.right) && \unfolding tree(t.right) \in t.priority >= t.right.priority);
+  = t != null ==> \unfolding t.tree() \in 
+    (t.left != null ==> sorted(t.left) && \unfolding t.left.tree() \in t.priority >= t.left.priority) 
+    && (t.right!= null ==> sorted(t.right) && \unfolding t.right.tree() \in t.priority >= t.right.priority);
   @*/
-}
 ```
+
 So a `Tree` contains a data item `value`, a priority and two references to the sub-trees; the `tree` resource contains write permissions for all those fields, as well as recursive permissions for the sub-trees; and the `sorted` function ensures that the priority in the root node is the largest in the `Tree` (like in a priority queue).
 
 ## Creating a Wand
@@ -60,24 +66,25 @@ The final statement within the curly braces of `create` has to be `qed A-*B;`, w
 
 **Note** that the wand operator `-*` has the precedence like an implication, thus it is less binding than the separating conjunct `**` and boolean connectives like `&&`.
 
-<!-- testMethod -->
+<!-- codeSnip magicWandAndTree -->
 ```java
 /*@
 requires t != null;
-requires tree(t);
-ensures tree(\result);
-ensures tree(\result) -* tree(t);
+requires t.tree();
+requires \unfolding t.tree() \in t.left != null;
+ensures \result != null ** \result.tree();
+ensures \result.tree() -* t.tree();
 @*/
 static Tree get_left(Tree t) {
-  //@ unfold tree(t);
+  //@ unfold t.tree();
   Tree res = t.left;
   /*@
   create {
     use Perm(t.value, write) ** Perm(t.priority, write) ** Perm(t.left, write) ** Perm(t.right, write);
-    use tree(t.right);
+    use t.right != null ==> t.right.tree();
     use res == t.left;
-    fold tree(t);
-    qed tree(res) -* tree(t);
+    fold t.tree();
+    qed res.tree() -* t.tree();
   }
   @*/
   return res;
@@ -91,21 +98,21 @@ Additionally, we had to provide the fact that `res` is the left sub-tree of `t`,
 To combine the "missing piece" with the wand and obtain the full resource, use the keyword `apply`.
 Since we already specified how the merging works when we created the wand, no further logic is needed now:
 
-<!-- testMethod -->
+<!-- codeSnip magicWandAndTree -->
 ```java
 /*@
 context t != null;
-context tree(t);
-requires \unfolding tree(t) \in t.left != null;
+context t.tree();
+requires \unfolding t.tree() \in t.left != null;
 @*/
 static boolean check_left_priority(Tree t, int max_priority) {
   Tree left = get_left(t);
   // now we have tree(left) and a wand tree(left) -* tree(t)
-  //@ unfold tree(left);
+  //@ unfold left.tree();
   boolean res = left.priority <= max_priority;
-  //@ fold tree(left);
-  //@ apply tree(left) -* tree(t);
-  // now tree(left) is no longer directly available, but tree(t) is back
+  //@ fold left.tree();
+  //@ apply left.tree() -* t.tree();
+  // now left.tree() is no longer directly available, but t.tree() is back
   return res;
 }
 ```
@@ -120,44 +127,44 @@ This stricter requirement is rewarded with the fact that we will get both the pe
 
 **Note** that VerCors currently only allows method calls as conjuncts in wands, so properties like an equality `a==b` must be wrapped in a function in order to be used.
 
-<!-- testMethod -->
+<!-- codeSnip magicWandAndTree -->
 ```java
 /*@
-requires tree(t) ** t != null;
+requires t != null ** t.tree();
 static boolean wand_helper(Tree t, int max_prio)
-  = \unfolding tree(t) \in t.priority <= max_prio;
+  = \unfolding t.tree() \in t.priority <= max_prio;
 @*/
 
 /*@
 yields int root_prio;
 requires t != null;
-requires tree(t) ** sorted(t);
-requires \unfolding tree(t) \in t.left != null;
-ensures \result != null ** tree(\result);
+requires t.tree() ** sorted(t);
+requires \unfolding t.tree() \in t.left != null;
+ensures \result != null ** \result.tree();
 ensures sorted(\result) && wand_helper(\result, root_prio);
-ensures tree(\result) ** sorted(\result) ** wand_helper(\result, root_prio) 
+ensures \result.tree() ** sorted(\result) ** wand_helper(\result, root_prio) 
         -* 
-        tree(t) ** sorted(t);
+        t.tree() ** sorted(t);
 @*/
 static Tree get_left_sorted(Tree t) {
-  //@ unfold tree(t);
+  //@ unfold t.tree();
   //@ ghost root_prio = t.priority;
   Tree res = t.left;
   /*@
   create {
-    // necessary parts for tree(t)
+    // necessary parts for t.tree()
     use Perm(t.value, write) ** Perm(t.priority, write) ** Perm(t.left, write) ** Perm(t.right, write);
-    use tree(t.right);
+    use t.right != null ==> t.right.tree();
     use res == t.left;
-    // necessary parts for sorted(t)
+    // necessary parts for t.sorted()
     use res != null;
     use t.priority == root_prio;
-    use t.right!= null ==> sorted(t.right) && \unfolding tree(t.right) \in t.priority >= t.right.priority;
+    use t.right != null ==> sorted(t.right) && \unfolding t.right.tree() \in t.priority >= t.right.priority;
     // assemble parts
-    fold tree(t);
-    qed tree(res) ** sorted(res) ** wand_helper(res, root_prio) 
+    fold t.tree();
+    qed res.tree() ** sorted(res) ** wand_helper(res, root_prio) 
         -* 
-        tree(t) ** sorted(t);
+        t.tree() ** sorted(t);
   }
   @*/
   return res;
@@ -165,21 +172,26 @@ static Tree get_left_sorted(Tree t) {
 
 /*@
 context t != null;
-context tree(t) ** sorted(t);
-requires \unfolding tree(t) \in t.left != null;
+context t.tree() ** sorted(t);
+requires \unfolding t.tree() \in t.left != null;
 @*/
 static boolean check_left_priority_sorted(Tree t, int max_priority) {
   //@ ghost int root_prio;
-  Tree left = get_left_sorted(t) /*@ then{root_prio = root_prio;} @*/;
-  // now we have tree(left), sorted(left) and wand_helper(left, root_prio), as well as the wand
-  //@ unfold tree(left);
+  Tree left = get_left_sorted(t) /*@ then { root_prio = root_prio; } @*/;
+  // now we have left.tree(), sorted(left) and wand_helper(left, root_prio), as well as the wand
+  //@ unfold left.tree();
   boolean res = left.priority <= max_priority;
-  //@ fold tree(left);
-  //@ apply (tree(left) ** sorted(left) ** wand_helper(left, root_prio)) -* (tree(t) ** sorted(t));
-  // now tree(left) is no longer directly available, but tree(t) is back and sorted
+  //@ fold left.tree();
+  //@ apply (left.tree() ** sorted(left) ** wand_helper(left, root_prio)) -* (t.tree() ** sorted(t));
+  // now left.tree() is no longer directly available, but t.tree() is back and sorted
   return res;
 }
 ```
+
+<!-- standaloneSnip magicWandAndTree
+} // Closing brace for class Tree, which started at the beginning of this chapter
+-->
+
 Now, when creating the wand, we need to `use` additional information in order to be able to ensure sortedness after the merger:
 The condition for the right side can simply be provided.
 The condition for the left side is part of the premise of the wand (in particular `sorted`).
