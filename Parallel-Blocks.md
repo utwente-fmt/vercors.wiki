@@ -101,14 +101,14 @@ In the previous examples, we defined a parallel block of threads to work on one-
 
 <!-- testMethod -->
 ```pvl
-context_everywhere inp != null && out == size;
+context_everywhere inp != null && out != null; /// && out == size;
 context_everywhere inp.length == size && out.length == size; 
 context_everywhere (\forall int i; 0 <= i && i < size; inp[i].length == size && out[i].length == size);
 context (\forall* int i; 0 <= i && i < size; 
          (\forall* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
 context (\forall* int i; 0 <= i && i < size; 
          (\forall* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-ensures (\forall int i; 0 <= i && i < size; 
+ensures (\forall* int i; 0 <= i && i < size; 
          (\forall* int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
 void transpose(int[][] inp, int[][] out, int size){
 
@@ -172,13 +172,13 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 /* 13 */   {
 /* 14 */     a[tid1] = a[tid1] + 1; 
 /* 15 */   } and
-/* 16 */   par thread2 (int tid2 = 0 .. size)
+/* 16 */   thread2 (int tid2 = 0 .. size)
 /* 17 */    context Perm(b[tid2], write);
 /* 18 */    ensures b[tid2] == \old(b[tid2]) + 1;
 /* 19 */   {
 /* 20 */     b[tid2] = b[tid2] + 1;
 /* 21 */   } and
-/* 22 */   par thread3 (int tid3 = 0 .. size)
+/* 22 */   thread3 (int tid3 = 0 .. size)
 /* 23 */    context Perm(c[tid3], write);
 /* 24 */    ensures c[tid3] == \old(c[tid3]) + 1;
 /* 25 */   {
@@ -188,29 +188,33 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 ```
 As we can see we use "_and_" between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where "_a_", "_b_" and "_c_" are objects included a field "_val_":
 
-<!-- testMethod -->
+<!-- test -->
 ```pvl
-context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
-ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 && c.val == \old(c.val) + 1;                                            
-void IncPar(Object a, Object b, Object c){
-  par 
-   context Perm(a.val, write);
-   ensures a.val == \old(a.val) + 1;
-  {
-    a.val = a.val + 1; 
-  } and
-  par 
-   context Perm(b.val, write);
-   ensures b.val == \old(b.val) + 1;
-  {
-    b.val = b.val + 1;
-  } and
-  par 
-   context Perm(c.val, write);
-   ensures c.val == \old(c.val) + 1;
-  {
-    c.val = c.val + 1;
-  }
+class HasVal {
+    int val;
+}
+
+class Main {
+    context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
+    ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 && c.val == \old(c.val) + 1;                                            
+    void IncPar(HasVal a, HasVal b, HasVal c){
+      par 
+       context Perm(a.val, write);
+       ensures a.val == \old(a.val) + 1;
+      {
+        a.val = a.val + 1; 
+      } and
+       context Perm(b.val, write);
+       ensures b.val == \old(b.val) + 1;
+      {
+        b.val = b.val + 1;
+      } and
+       context Perm(c.val, write);
+       ensures c.val == \old(c.val) + 1;
+      {
+        c.val = c.val + 1;
+      }
+    }
 }
 ```
 
