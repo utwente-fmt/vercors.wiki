@@ -59,6 +59,7 @@ Two useful keywords to define the post-state (i.e. the state after the method fi
 
 <!-- test -->
 ```java
+class Test {
   /*@
   requires x >= 0;
   requires y >= 0;
@@ -76,7 +77,9 @@ Two useful keywords to define the post-state (i.e. the state after the method fi
   ensures \result.length > 0;
   @*/
   public int[] append(int[] xs, int y) {
+    int[] xsCopy = new int[xs.length + 1];
     /* ... */
+    return xsCopy;
   }
 }
 ```
@@ -210,7 +213,7 @@ Here is an example for ghost code inside a method:
   requires x>=0 && y>=0;
   ensures \result == (x<y ? 5*x : 5*y);
 @*/
-public void minTimes5(int x, int y) {
+public int minTimes5(int x, int y) {
   //@ ghost int min = (x<y ? x : y);
   int res = 0;
   //@ loop_invariant i<=5;
@@ -330,8 +333,8 @@ public int mult(int a, int b);
 // commented out body for the sake of speeding up the analysis:
 //{
 //  int res = 0;
-//  //@ loop_invariant res == i*a;
-//  //@ loop_invariant i <= b;
+//  // loop_invariant res == i*a;
+//  // loop_invariant i <= b;
 //  for (int i=0; i<b; i++) {
 //    res += a;
 //  }
