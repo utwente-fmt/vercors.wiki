@@ -50,7 +50,7 @@ In GPU programming, when there is only one thread block, there is a mechanism to
 /* 2  */
 /* 3  */ /*@
          context_everywhere opencl_gcount == 1;
-         context_everywhere array.length == size;
+         context_everywhere array != null && array.length == size;
          requires get_local_id(0) != size-1 ==> \pointer_index(array, get_local_id(0)+1, 1\2);
          requires get_local_id(0) == size-1 ==> \pointer_index(array, 0, 1\2);
          ensures \pointer_index(array, get_local_id(0), 1);
