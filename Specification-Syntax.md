@@ -16,13 +16,13 @@ As an example, a method pre-condition (see following section) can look like this
 <!-- testMethod -->
 ```java
 //@ requires x>0;
-public int increment(int x) {...}
+public int increment(int x) { /* ... */ }
 
 /*@
 requires x>0;
 requires y>0;
 @*/
-public int add(int x, int y) {...}
+public int add(int x, int y) { /* ... */ }
 ```
 
 **Tip** Always remember to place the `@`! 
@@ -32,11 +32,11 @@ For PVL, the specifications are inserted directly into the code, _without_ the s
 <!-- testMethod -->
 ```pvl
 requires x>0;
-public int increment(int x) {...}
+int increment(int x) { /* ... */ }
 
 requires x>0;
 requires y>0;
-public int add(int x, int y) {...}
+int add(int x, int y) { /* ... */ }
 ```
 Given that the syntax is otherwise identical, we will use the commented version in the rest of the tutorial, to make the separation between specifications and target code more obvious.
 The examples in this chapter are in Java, but you can find the respective examples in other languages on the [website](https://vercors.ewi.utwente.nl/try_online/examples?ExampleSearch%5Bid%5D=&ExampleSearch%5Btitle%5D=&ExampleSearch%5Bfeature%5D=&ExampleSearch%5Bsource%5D=1&ExampleSearch%5Blanguagename%5D=) (as well as a Java file of all the examples below).
@@ -76,7 +76,7 @@ Two useful keywords to define the post-state (i.e. the state after the method fi
   ensures \result.length > 0;
   @*/
   public int[] append(int[] xs, int y) {
-    ...
+    /* ... */
   }
 }
 ```
@@ -374,9 +374,9 @@ ensures modified_x > 0;
 @*/
 int some_method(boolean real_arg) {
   int res = 0;
-  ...
+  /* ... */
   //@ ghost modified_x = x + 1;
-  ...
+  /* ... */
   return res;
 }
 
@@ -451,12 +451,25 @@ The syntax is similar to the header of a for loop:
 and `expr` is the boolean expression you are interested in, such as a statement you want to assert.
 Note that the parentheses are mandatory.
 Here is an example to specify that all elements in the given array are positive:
-<!-- testMethod -->
+
+<!-- standaloneSnip Quantifiers1
+//:: cases Quantifiers1
+//:: tools silicon
+//:: verdict Pass
+
+class Test {
+//@ requires arr != null;
+//@ requires Perm(arr[*], 1\2);
+-->
+<!-- codeSnip Quantifiers1 -->
 ```java
 //@ requires arr != null;
 //@ requires (\forall int i ; 0<=i && i<arr.length ; arr[i]>0);
-void foo(int[] arr) {...}
+void foo(int[] arr) { /* ... */ }
 ```
+<!-- standaloneSnip Quantifiers1
+}
+-->
 Note that in practice, you would also have to specify permissions to access the values in the array.
 More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
@@ -467,12 +480,27 @@ Note that, depending on the circumstances, spaces are necessary around the `..`.
 
 There also is an `\exists` quantifier analogous to the `forall` quantifier: `(\exists varDecl; cond; expr)`.
 For instance, we could use a similar example as above, but requiring that _at least one_ array element is positive:
-<!-- testMethod -->
+<!-- standaloneSnip Quantifiers2
+//:: cases Quantifiers2
+//:: tools silicon
+//:: verdict Pass
+
+class Test {
+//@ requires arr != null;
+//@ requires Perm(arr[*], 1\2);
+-->
+<!-- codeSnip Quantifiers2 -->
 ```java
+//@ requires arr != null;
 //@ requires (\exists int i ; 0<=i && i<arr.length ; arr[i]>0);
-void foo(int[] arr) {/*...*/}
+void foo(int[] arr) { /* ... */ }
 ```
-**Note** `\forall` quantifiers are more easy to reason about than `\exists`, because they can be applied indiscriminately whenever an element is encountered, while `\exists` needs to find the element to which it can be applied.
+<!-- standaloneSnip Quantifiers2
+}
+-->
+Again, note that in practice, you would also have to specify permissions to access the values in the array.
+
+**Note** `\forall` quantifiers are easier to reason about than `\exists`, because they can be applied indiscriminately whenever an element is encountered, while `\exists` needs to find the element to which it can be applied.
 Therefore, `\exists` quantifiers are more likely to cause problems with VerCors (e.g. non-termination of the analysis), and they should be **used with care**!
 
 #### Triggers
@@ -489,7 +517,16 @@ So if you experience such behaviour, quantified expressions are a likely cause.
 To avoid that, you can explicitly tell VerCors what kind of expression should cause instantiating the quantifier, disabling the internal heuristics.
 This is called a _trigger_ (or _pattern_, e.g. by Z3); for more information see the [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/?page=1&section=#quantifiers).
 In VerCors, to mark a part of an expression as a trigger, it is enclosed in `{:` and `:}`:
-<!-- testMethod -->
+<!-- standaloneSnip Triggers1
+//:: cases Triggers1
+//:: tools silicon
+//:: verdict Pass
+
+class Test {
+//@ requires arr != null;
+//@ requires Perm(arr[*], 1\2);
+-->
+<!-- codeSnip Triggers1 -->
 ```java
 //@ requires arr!=null && arr.length>3;
 //@ requires (\forall int i ; 0<=i && i<arr.length ; {: arr[i] :} > 0);
@@ -497,6 +534,9 @@ void foo(int[] arr) {
   assert arr[3]>0;   // the trigger recognises "arr[3]" and instantiates the quantifier, setting i to 3
 }
 ```
+<!-- standaloneSnip Triggers1
+}
+-->
 (Again, [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions) were omitted.)
 
 Note that the trigger must involve all quantified variables.
@@ -505,7 +545,7 @@ Also note that you cannot use complex expressions like arithmetic expressions or
 For instance in the example above, `{: arr[i]>0 :}` would **not** be a valid trigger.
 
 **Warning** A wrong choice of triggers can lead to failed verifications of true statements:
-<!-- testMethod -->
+<!-- testMethod Fail -->
 ```java
 /*@ pure @*/ int f(int a, int b);
     
