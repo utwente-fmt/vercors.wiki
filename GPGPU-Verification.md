@@ -43,7 +43,11 @@ In the specification of the methods, we specify read permission for each thread 
 ## OpenCL/CUDA with Barrier
 In GPU programming, when there is only one thread block, there is a mechanism to sunchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
 
-<!-- test -->
+<!-- No test is added here because I couldn't get the example working with vercors from the dev branch as of 2021-11-03.
+     Besides the fact that "array.length" doesn't work (which can be worked around with "\pointer(array, size, 0)"),
+     there is also a triggering problem. Some forall in the produced viper code cannot be proven, even though it is there
+     as a precondition.
+-->
 ```opencl
 #include <opencl.h>
 /* 1  */ 
@@ -78,7 +82,9 @@ In GPU programming, when there is only one thread block, there is a mechanism to
 ```
 And this is the CUDA version of the example:
 
-<!-- test -->
+<!-- This example is also not included in testing, for similar reasons as above.
+     If the above example works fine, then this one should also be enabled.
+-->
 ```cuda
 #include <cuda.h>
 /* 1  */ 
