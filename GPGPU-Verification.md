@@ -5,7 +5,8 @@ This simple method shows an OpenCL program that adds two arrays and stores the r
 
 <!-- test -->
 ```opencl
-/* 1  */ #include <opencl.h>
+#include <opencl.h>
+/* 1  */ 
 /* 2  */ 
 /* 3  */ /*@
          context \pointer_index(a, get_global_id(0), read);
@@ -22,7 +23,8 @@ and this method shows the same example in CUDA:
 
 <!-- test -->
 ```cuda
-/* 1  */  #include <cuda.h>
+#include <cuda.h>
+/* 1  */ 
 /* 2  */
 /* 3  */  /*@
           context \pointer_index(a, blockIdx.x*blockDim.x + threadIdx.x, read);
@@ -46,7 +48,8 @@ In GPU programming, when there is only one thread block, there is a mechanism to
 
 <!-- test -->
 ```opencl
-/* 1  */ #include <opencl.h>
+#include <opencl.h>
+/* 1  */ 
 /* 2  */
 /* 3  */ /*@
          context_everywhere opencl_gcount == 1;
@@ -80,7 +83,8 @@ And this is the CUDA version of the example:
 
 <!-- test -->
 ```cuda
-/* 1  */ #include <cuda.h>
+#include <cuda.h>
+/* 1  */ 
 /* 2  */
 /* 3  */ /*@
          context_everywhere opencl_gcount == 1;
