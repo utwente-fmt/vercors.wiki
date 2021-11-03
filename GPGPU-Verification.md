@@ -6,42 +6,39 @@ This simple method shows an OpenCL program that adds two arrays and stores the r
 <!-- test -->
 ```opencl
 #include <opencl.h>
-/* 1  */ 
-/* 2  */ 
-/* 3  */ /*@
+/* 1  */ /*@
          context \pointer_index(a, get_global_id(0), read);
          context \pointer_index(b, get_global_id(0), read);
          context \pointer_index(c, get_global_id(0), write);
          ensures c[get_global_id(0)] == a[get_global_id(0)] + b[get_global_id(0)];
          @*/
-/* 9  */ __kernel void openCLAdd(int a[], int b[], int c[]) {
-/* 10 */    int tid = get_global_id(0);
-/* 11 */    c[tid] = a[tid] + b[tid];
-/* 12 */ }  
+/* 7  */ __kernel void openCLAdd(int a[], int b[], int c[]) {
+/* 8  */    int tid = get_global_id(0);
+/* 9  */    c[tid] = a[tid] + b[tid];
+/* 10 */ }  
 ```
 and this method shows the same example in CUDA:
 
 <!-- test -->
 ```cuda
 #include <cuda.h>
-/* 1  */ 
-/* 2  */
-/* 3  */  /*@
-          context \pointer_index(a, blockIdx.x*blockDim.x + threadIdx.x, read);
-          context \pointer_index(b, blockIdx.x*blockDim.x + threadIdx.x, read);
-          context \pointer_index(c, blockIdx.x*blockDim.x + threadIdx.x, write);
-          ensures c[blockIdx.x*blockDim.x + threadIdx.x] == a[blockIdx.x*blockDim.x + threadIdx.x)] + 
-                                                            b[blockIdx.x*blockDim.x + threadIdx.x];
+/* 1  */  /*@
+          context \pointer_index(a, threadIdx.x, read);
+          context \pointer_index(b, threadIdx.x, read);
+          context \pointer_index(c, threadIdx.x, write);
+          ensures c[threadIdx.x] == a[threadIdx.x] + b[threadIdx.x];
           @*/
-/* 10 */  __global__ void CUDAAdd(int a[], int b[], int c[]) {
-/* 11 */     int tid = blockIdx.x*blockDim.x + threadIdx.x;
-/* 12 */     c[tid] = a[tid] + b[tid];
-/* 13 */  }  
+/* 7  */  __global__ void CUDAAdd(int a[], int b[], int c[]) {
+/* 8  */     int tid = threadIdx.x;
+/* 9  */     c[tid] = a[tid] + b[tid];
+/* 10 */  }  
 ```
 
-In both examples, first we should include the header files (i.g., opencl.h and cuda.h) as in line 1. Next we obtain thread identifiers and then each thread does the computation (lines 10-11 of OpenCL and 11-12 of CUDA examples). As we can see obtaining the global thread identifiers are different in OpenCL and CUDA. 
+In both examples, first we should include the header files (i.g., opencl.h and cuda.h). Next we obtain thread identifiers and then each thread does the computation (lines 8-9 of OpenCL and 8-9 of CUDA examples). As we can see obtaining the global thread identifiers are different in OpenCL and CUDA. 
 
-In the specification of the methods, we specify read permission for each thread in arrays "_a_" and "_b_" and write permission in array "_c_" as pre- and postcondition. The keyword "\\_pointer_index_" is used with three arguments, array name, index and permission to indicate which thread has what permission to which location. Finally in the last postcondition we specify the result of the methods that each location in array "_c_" contains the sum of the values in the corresponding locations in arrays "_a_" and "_b_". Note that in the specification we can use the shorthand keyword "\\_gid_" instead of "_get_global_id(0)_" and "_blockIdx.x*blockDim.x + threadIdx.x_" in the tool. 
+In the specification of the methods, we specify read permission for each thread in arrays "_a_" and "_b_" and write permission in array "_c_" as pre- and postcondition. The keyword "\\_pointer_index_" is used with three arguments, array name, index and permission to indicate which thread has what permission to which location. Finally in the last postcondition we specify the result of the methods that each location in array "_c_" contains the sum of the values in the corresponding locations in arrays "_a_" and "_b_". Note that in the specification we can use the shorthand keyword "\\_gid_" instead of "_get_global_id(0)_" and "_threadIdx.x_" in the tool. 
+
+*Note:* In CUDA, to compute the global id, normally `threadIdx` is combined with `blockDim`. Unfortunately, `blockDim` is not yet supported in VerCors, so the examples in this chapter only use `threadIdx`.
 
 ## OpenCL/CUDA with Barrier
 In GPU programming, when there is only one thread block, there is a mechanism to sunchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
