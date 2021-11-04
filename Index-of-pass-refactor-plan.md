@@ -16,7 +16,7 @@ Rough key:
 | ✅ | importADTsAndRefEncode | reduce classes to single Ref class | __Major Refactor__ | The task of this pass should be to import ADTs. Encoding  `this` and fields should be a different pass altogether.
 | ☒ | encodeParallelBlocks | Encoded the proof obligations for parallel blocks | __Major refactor__
 | ✅ | simplifyQuantifiedIntegerRelations | simplify quantified relational expressions | __Medium refactor__
-| ☒ | applyRewriteSystem | Apply a term rewrite system | __Medium refactor__ | Should be implementable with a few dozen lines, but we'll see.
+| ✅ | applyRewriteSystem | Apply a term rewrite system | __Medium refactor__ | Should be implementable with a few dozen lines, but we'll see.
 | ☒ | encodeMagicWands | Encode magic wand proofs with abstract predicates | __Medium refactor__ | Consider restricting the syntax in magic wand proofs. I vote to drop the label syntax for naming wands, making a special syntax for wands instead.
 | ☒ | inlineParallelAtomics | Inlines atomic blocks into inhales/exhales | __Medium refactor__ | Atomic itself is quite trivial, but investigation is needed for csl_invariant stuff. There is an issue for it I think.
 | ☒ | kernelInvocationToMethodInvocation | Translate CUDA kernel invocation to regular method invocations | __Medium refactor__ | This should be joined with KernelBodyRewriter
