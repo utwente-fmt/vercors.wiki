@@ -2,30 +2,6 @@ In this section we explain how to verify parallel algorithms by creating paralle
 
 ## Simple Parallel Blocks
 
-### Caution: barrier syntax
-
-In this chapter syntax is introduced for barriers. There is a caveat to using barriers, which we want to explain first so it is not missed. Barrier syntax in VerCors has two forms. Form 1:
-
-```c
-barrier(barrierName) {
-  requires P;
-  ensures Q;
-}
-```
-
-Form 2:
-
-```c
-barrier(barrierName)
-  requires P;
-  ensures Q;
-{ }
-```
-
-Notice how in form 1, the contract is inside the curly braces. In form 2, the contract resides between the barrier declaration and the curly braces.
-
-There is a *big* difference between these two syntaxes. In form 1, the contract of the barrier _is not actually checked_ by VerCors. This means that if you would add `ensures false;` to your barrier using the syntax of form 1, VerCors will not indicate this is a problematic contract. For form 2, however, the contract _is actually checked_. Therefore, when using barriers, form 2 should be preferred. Form 1 should only be used if there is a proof external to VerCors.
-
 ### Parallel Block without Barrier
 This example shows a simple method that adds two arrays in parallel and stores the result in another array:
 
@@ -92,6 +68,30 @@ This example illustrates a method named "_leftRotation_" that rotates the elemen
 To verify this method in VerCors, we annotate the barrier, in addition to the method and the parallel block. As precondition of the method, we have read permission over all locations in the array (line 2). At the beginning of the parallel block, each thread reads from its right neighbor, except thread "_size_-1" which reads from location 0 (lines 16-20). Therefore, we specify read permissions as precondition of the parallel block in lines 9-10. Since after the barrier each thread ("_tid_") writes into its own location at index ("_tid_"), we change the permissions in the barrier in such that each thread has write permissions to its own location (lines 23-25). When a thread reaches the barrier, it has to fulfill the barrier preconditions, and then it may assume the barrier postconditions. Moreover, the barrier postconditions must follow from the barrier preconditions.
 
 As postcondition of the parallel block (1) first each thread has write permission to its own location (this comes from the postcondition of the barrier) in line 11 and (2) the elements are truly shifted to the left (lines 12-13). From the postcondition of the parallel block, we can establish the same postcondition for the method (lines 3-5). 
+
+### Caution: barrier syntax
+
+In this chapter syntax is introduced for barriers. There is a caveat to using barriers, which we want to explain first so it is not missed. Barrier syntax in VerCors has two forms. Form 1:
+
+```c
+barrier(barrierName) {
+  requires P;
+  ensures Q;
+}
+```
+
+Form 2:
+
+```c
+barrier(barrierName)
+  requires P;
+  ensures Q;
+{ }
+```
+
+Notice how in form 1, the contract is inside the curly braces. In form 2, the contract resides between the barrier declaration and the curly braces.
+
+There is a *big* difference between these two syntaxes. In form 1, the contract of the barrier _is not actually checked_ by VerCors. This means that if you would add `ensures false;` to your barrier using the syntax of form 1, VerCors will not indicate this is a problematic contract. For form 2, however, the contract _is actually checked_. Therefore, when using barriers, form 2 should be preferred. Form 1 should only be used if there is a proof external to VerCors.
 
 ## Complicated Parallel Blocks
 
