@@ -14,7 +14,7 @@ Rough key:
 | ☒ | checkHistory | rewrite process algebra class to check if history axioms are correct | __Major refactor__ | We should encode all proof obligations, with the ability to skip some if desired. Most importantly, we should be able to encode them together.
 | ✅ | checkDefined | rewrite process algebra class to check if defined process match their contracts | __Major refactor__
 | ✅ | importADTsAndRefEncode | reduce classes to single Ref class | __Major Refactor__ | The task of this pass should be to import ADTs. Encoding  `this` and fields should be a different pass altogether.
-| ☒ | encodeParallelBlocks | Encoded the proof obligations for parallel blocks | __Major refactor__
+| ✅ | encodeParallelBlocks | Encoded the proof obligations for parallel blocks | __Major refactor__
 | ✅ | simplifyQuantifiedIntegerRelations | simplify quantified relational expressions | __Medium refactor__
 | ✅ | applyRewriteSystem | Apply a term rewrite system | __Medium refactor__ | Should be implementable with a few dozen lines, but we'll see.
 | ☒ | encodeMagicWands | Encode magic wand proofs with abstract predicates | __Medium refactor__ | Consider restricting the syntax in magic wand proofs. I vote to drop the label syntax for naming wands, making a special syntax for wands instead.
@@ -26,7 +26,7 @@ Rough key:
 | ✅ | pointersToArraysLifted | rewrite pointers to arrays | Minor refactor | Consider making a separate ADT for pointers
 | ☒ | checkAssignInPar | Ascertain that parallel regions do not have multiple threads assigning to the same local | Minor refactor | Consider moving to type check
 | ☒ | stringClassToPrimitive | Translate the java String class to its internal type | Minor refactor
-| ☒ | liftGhostCode | Lift ghost code to real code | Minor refactor | Consider splitting out with/then in before/after and given/yields syntactically
+| ✅ | liftGhostCode | Lift ghost code to real code | Minor refactor | Consider splitting out with/then in before/after and given/yields syntactically
 | ✅ | continueToBreak | Convert continues into breaks | Minor refactor
 | ✅ | encodeCurrentThread | Encode references to current thread. | Minor refactor
 | ✅ | desugarValidPointer | rewrite \array, \matrix, \pointer and \pointer_index | Minor refactor
@@ -74,15 +74,15 @@ Rough key:
 | ☒ | encodeKernelClass | Split kernels into main, thread and barrier. | ? | I don't know about this part of VerCors
 | ☒ | removeConstructorsForChalice | ??? | ~Obsolete~
 | ☒ | wrapTopLevelDeclarations | Move top-level declarations into a class | ~Obsolete~
-| ☒ | sortWithThen | Put with/then statements in the correct place | ~Obsolete~ | If we agree to split out given/yields and before/after
-| ☒ | flattenNestedExpressions | remove nesting of expression | ~Obsolete~ | Most operators are dropped, other functionality should be split out, and we should take a look at what we really need to do to get to Silver.
-| ☒ | standardize | Standardize representation | ~Obsolete~ | Other than Empty perhaps, but that can live in some other pass.
+| ✅ | sortWithThen | Put with/then statements in the correct place | ~Obsolete~ | If we agree to split out given/yields and before/after
+| ✅ | flattenNestedExpressions | remove nesting of expression | ~Obsolete~ | Most operators are dropped, other functionality should be split out, and we should take a look at what we really need to do to get to Silver.
+| ✅ | standardize | Standardize representation | ~Obsolete~ | Other than Empty perhaps, but that can live in some other pass.
 | ☒ | generateQuantifierTriggersOld | Add triggers to quantifiers if possible | ~Obsolete~
 | ☒ | dsinherit | rewrite contracts to reflect inheritance, predicate chaining | ~Obsolete~
-| ☒ | checkTypes | run a basic type check | ~Obsolete~
+| ✅ | checkTypes | run a basic type check | ~Obsolete~
 | ☒ | checkAxioms | rewrite process algebra class to check if history axioms are correct | ~Obsolete~ | Should be folded into one pass, rather than a mutually exclusive one.
 | ☒ | scaleAllPredicateApplications | scale every predicate invokation | ~Obsolete~ | There should be a pass that resolves minor syntactic differences between COL and Silver, see also the silver specific nodes.
-| ☒ | checkTypesJava | run a Java-aware type check | ~Obsolete~
+| ✅ | checkTypesJava | run a Java-aware type check | ~Obsolete~
 | ☒ | resolveTypeExpressions | Resolve type expressions | ~Obsolete~
 | ☒ | optimizeForSilver | Optimize expressions for Silver | ~Obsolete~ | Should see where this is moved, maybe ADTOperators or so.
 | ☒ | optimizeForChalice | Optimize expressions for Chalice | ~Obsolete~
