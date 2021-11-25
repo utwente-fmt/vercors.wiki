@@ -31,11 +31,11 @@ Rough key:
 | ✅ | encodeCurrentThread | Encode references to current thread. | Minor refactor
 | ✅ | desugarValidPointer | rewrite \array, \matrix, \pointer and \pointer_index | Minor refactor
 | ✅ | desugarArrayOps | rewrite arrays to sequences of cells | Minor refactor | Array should be the nullable type of a disjoint sequence of cells, not something inbetween with Opt[Arr[Cell]].
-| ☒ | encodeLockInvariantProof | Add the proof of the lock invariant to the end of every constructor | Minor refactor | Consider making the lock invariant of a class a separate syntactic element (I don't think you should be able to fold/unfold it manually)
+| ✅ | encodeLockInvariantProof | Add the proof of the lock invariant to the end of every constructor | Minor refactor | Consider making the lock invariant of a class a separate syntactic element (I don't think you should be able to fold/unfold it manually)
 | ✅ | adtOperatorsToFunctions | rewrite standard operators on sequences to function definitions/calls | Minor refactor
 | ☒ | finalizeArguments | Make all method arguments final, i.e. not assigned to | Minor refactor
 | ☒ | synchronizedToTryFinally | Convert synchronized to try-finally | Minor refactor
-| ☒ | encodeForkLockWait | Encode PVL builtins for verification. | Minor refactor
+| ✅ | encodeForkLockWait | Encode PVL builtins for verification. | Minor refactor
 | ✅ | inferADTElementTypes | Transform typeless collection constructors by inferring their types. | Minor refactor | At time of writing this syntax does not exist yet, but it should be able to leverage Type.leastCommonSupertype, so the logic for the type is already there.
 | ✅ | inline | inlineInlineMethods | Minor refactor | IMO this should include the logic for pure methods. We can also consider expanding this to support inline processes.
 | ☒ | stackLocationsToHeapLocations | lift declarations to cell of the declared types, to treat locals as heap locations. | Minor refactor | Should be easy to implement now. Consider the semantics of Havoc: I'm guessing that the heap location of havoced variables does not change in most languages.
