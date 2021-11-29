@@ -22,7 +22,7 @@ Rough key:
 | ☒ | kernelInvocationToMethodInvocation | Translate CUDA kernel invocation to regular method invocations | __Medium refactor__ | This should be joined with KernelBodyRewriter
 | ☒ | openMPToParallelBlocks | Compile OpenMP pragmas to PVL | __Medium refactor__
 | ✅ | loadExternalClasses | Resolve the library dependencies of a java program | __Medium refactor__ | Should be within the initial resolution of names somehow? Or should we allow unresolved names temporarily even after initial resolution?
-| ☒ | tryThrowSignalsToGoto | Encodes exceptional control flow into gotos and exceptional contracts into regular contracts | __Medium refactor__
+| ✅ | tryThrowSignalsToGoto | Encodes exceptional control flow into gotos and exceptional contracts into regular contracts | __Medium refactor__
 | ✅ | pointersToArraysLifted | rewrite pointers to arrays | Minor refactor | Consider making a separate ADT for pointers
 | ☒ | checkAssignInPar | Ascertain that parallel regions do not have multiple threads assigning to the same local | Minor refactor | Consider moving to type check
 | ☒ | stringClassToPrimitive | Translate the java String class to its internal type | Minor refactor
@@ -34,7 +34,7 @@ Rough key:
 | ✅ | encodeLockInvariantProof | Add the proof of the lock invariant to the end of every constructor | Minor refactor | Consider making the lock invariant of a class a separate syntactic element (I don't think you should be able to fold/unfold it manually)
 | ✅ | adtOperatorsToFunctions | rewrite standard operators on sequences to function definitions/calls | Minor refactor
 | ☒ | finalizeArguments | Make all method arguments final, i.e. not assigned to | Minor refactor
-| ☒ | synchronizedToTryFinally | Convert synchronized to try-finally | Minor refactor
+| ✅ | synchronizedToTryFinally | Convert synchronized to try-finally | Minor refactor
 | ✅ | encodeForkLockWait | Encode PVL builtins for verification. | Minor refactor
 | ✅ | inferADTElementTypes | Transform typeless collection constructors by inferring their types. | Minor refactor | At time of writing this syntax does not exist yet, but it should be able to leverage Type.leastCommonSupertype, so the logic for the type is already there.
 | ✅ | inline | inlineInlineMethods | Minor refactor | IMO this should include the logic for pure methods. We can also consider expanding this to support inline processes.
@@ -43,11 +43,11 @@ Rough key:
 | ☒ | reduceQuantifierNesting | Removes nesting of quantifiers in chains of forall/starall and implies | Minor refactor | We could take a look at the set of passes that does stuff with quantifiers (and to what degree they want exactly one vs. all bindings).
 | ✅ | inlineWithThenHints | move before/after instructions | Minor refactor | Merge with inlineAssignmentToStatement
 | ☒ | introExcVar | Introduces the auxiliary sys__exc variable for use by exceptional control flow | Minor refactor
-| ☒ | breakReturnToGoto | Rewrite break, return into jumps | Minor refactor
+| ✅ | breakReturnToGoto | Rewrite break, return into jumps | Minor refactor
 | ☒ | addRequirementSatCheck | insert satisfyability checks for all methods | Minor refactor
 | ✅ | simplify | Simplify quantifications | Minor refactor | See the pass for rewrite system
 | ☒ | printJavaToFile | Generate code | Minor refactor
-| ☒ | switchToIfChain | Unfold switch to chain of if-statements that jump to sections. | Minor refactor
+| ✅ | switchToIfChain | Unfold switch to chain of if-statements that jump to sections. | Minor refactor
 | ✅ | specifyImplicitLoopLabels | Insert explicit labels for break statements in while loops. | Minor refactor
 | ☒ | propagateAbstractMethodContracts | Encode Java overloading and inheritance | Minor refactor
 | ☒ | generateQuantifierTriggers | Specify trigger sets for quantifiers using simple heuristics | Minor refactor
@@ -57,7 +57,7 @@ Rough key:
 | ☒ | applySilicon | verify input with Silicon | Minor refactor
 | ✅ | desugarADTOperators | rewrite PVL-specific ADT operators | Minor refactor
 | ☒ | returnTypeToOutParameter | Replace return value by out parameter. | Minor refactor
-| ☒ | breakReturnToExceptions | Rewrite break, return into exceptions | Minor refactor
+| ✅ | breakReturnToExceptions | Rewrite break, return into exceptions | Minor refactor
 | ✅ | collectDeclarations | reorder statements (e.g. all declarations at the start of a block | Minor refactor | Should be trivial (or a no-op?) with Scope
 | ✅ | collectInnerDeclarations | move declarations from inside if-then-else blocks to top | Minor refactor | Consider moving everything to top level and using more Havoc.
 | ☒ | actionHeaderToActionBlock | Translate an action block with a header to its dedicated node | Minor refactor
