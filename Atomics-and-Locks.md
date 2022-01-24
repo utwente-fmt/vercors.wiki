@@ -79,7 +79,7 @@ Intrinsic locking in PVL consists of three parts:
 
 A lock invariant can be defined within a class with the following syntax:
 
-```
+```pvl
 class C {
     ...
     resource lock_invariant() = /* resource expression involving permissions and boolean assertions */ ;
@@ -92,7 +92,7 @@ This syntax is very similar to the syntax used for defining predicates. You can 
 Because a lock invariant is defined in a class, it is always related to a specific class instance. Therefore, it is possible to make assertions about instance fields in the lock invariant. For example, a lock invariant could be specified that contains the permissions for a field, and also the fact that that field must have a value greater than 10, using the following syntax:
 
 <!-- test Pass -->
-```
+```pvl
 class C {
     int f;
 
