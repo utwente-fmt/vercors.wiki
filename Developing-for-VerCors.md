@@ -12,13 +12,3 @@ _Below you can find a description of what a typical workflow looks like._
 9. Navigate to the main GitHub page of VerCors (https://github.com/utwente-fmt/vercors/).
 10. Create a new pull request (see also: https://help.github.com/articles/creating-a-pull-request-from-a-fork/).
 11. As soon as this pull request has been reviewed by at least one person, and is accepted, then your fix can be merged into the master branch. _Congratulations you're done with this PR (Pull Request)!_
-
-# Review guidelines
-_Below you can find a list of things to take into account when reviewing a pull request. Note that these are also things that you can take into account __before__ submitting a pull request._
-
-* Are all newly added pieces of code/methods documented?
-* Are there no hardcoded Strings/integers/etc.?
-* Are pieces of code not repeated? 
-* Can all (correct) examples (in the examples directory) still be verified without errors?
-
-All questions above should typically be answered with "Yes". If not, then you may want to request changes on the pull request before accepting the changes.
