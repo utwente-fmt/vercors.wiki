@@ -1,9 +1,9 @@
 This section discusses support for exceptions and goto in VerCors. The following topics are discussed:
 
-- The support that is currently implemented and support that is still being worked on is listed [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#support).
-- Then a brief summary of exceptions in Java is given [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#java-exceptions-example).
-- Then we discuss the `signals` contract clause [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#the-signals-clause), which models exceptions in VerCors.
-- Finally, support for goto is discussed [here](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Exceptions-&-Goto#goto-and-labels).
+- The support that is currently implemented and support that is still being worked on is listed [here](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto#support).
+- Then a brief summary of exceptions in Java is given [here](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto#java-exceptions-example).
+- Then we discuss the `signals` contract clause [here](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto#the-signals-clause), which models exceptions in VerCors.
+- Finally, support for goto is discussed [here](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto#goto-and-labels).
 
 # Exceptions
 
