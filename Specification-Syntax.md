@@ -564,3 +564,12 @@ In this example, the first quantifier asserts that `f(x/2, y) == 0`.
 From that, the second quantifier could derive `f(x/2, z) == 0`, so the second assertion should hold.
 However, the second quantifier has no trigger for `f(k,z)`, so the quantifier does not get instantiated and the knowledge remains hidden.
 Removing the trigger around `f(k,y)` in the second quantifier leads to a successful verification, because without explicit triggers, VerCors' heuristics finds the correct trigger `f(k,z)` automatically.
+
+##### Other trigger sources
+
+We recommend the following sources for more examples and explanations of how triggers work.
+
+- [Dafny FAQ: How does Dafny handle quantifiers? I've heard about "triggers", what are those?](https://github.com/dafny-lang/dafny/wiki/FAQ#how-does-dafny-handle-quantifiers-ive-heard-about-triggers-what-are-those)
+- [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/?page=1&section=#quantifiers)
+- [Stack Overflow: quantifiers - What are triggers in Dafny/Boogie?](https://stackoverflow.com/questions/50668693/what-are-triggers-in-dafny-boogie)
+- [Extending Support for Axiomatic Datatypes in VerCors, Section 2.3](http://purl.utwente.nl/essays/80892). Masters thesis by Ömer Şakar. Includes a visual explanation of the workings of triggers using Axiom Profiler, a quantifier instantiation debugging tool.
