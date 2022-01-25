@@ -244,7 +244,7 @@ For atomics and locks a predicate ```lock_invariant``` is defined. This predicat
 
 Additionally, it can be checked if a lock is currently held through the `held(x)` syntax. `held` is in this case effectively a predicate that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held`, such as splitting and scaling, except for folding and unfolding.
 
-For more information, see the [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Atomics-and-Locks) section.
+For more information, see the [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks) section.
 
 ## Threads
 
