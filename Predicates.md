@@ -250,7 +250,7 @@ For more information, see the [Atomics and Locks](https://github.com/utwente-fmt
 
 A thread can be in several states, such as idle and running. The syntax for this is `idle(thread)` and `running(thread)`. `idle` and `running` are effectively predicates that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held` (such as splitting and scaling).
 
-See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax) section for more details.
+See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) section for more details.
 
 # Advanced usage of predicates
 
