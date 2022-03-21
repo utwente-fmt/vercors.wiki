@@ -48,10 +48,11 @@ Nothing is the type that is empty. A program that claims to produce a value of t
 
 ### `set<+T>`
 By subset we mean to include equality. (_Note to developers: this is opposite in the node naming, e.g. SubSet/SubSetEq mirrors Greater/GreaterEq_)
+
 | Notation | Alternative | |
 | --- | --- | --- |
-| `s.size` | <code>&#124;s&#124;</code> | Size of the sequence, e.g. `[1, 2, 3].size == 3`
-| `s.isEmpty` | | Whether the sequence is empty, e.g. `![1, 2, 3].isEmpty`
+| `s.size` | <code>&#124;s&#124;</code> | Size of the sequence, e.g. `{1, 2, 3}.size == 3`
+| `s.isEmpty` | | Whether the sequence is empty, e.g. `!{1, 2, 3}.isEmpty`
 | `s.contains(v)` | `v \in s` | Whether `s` contains the value `v`, e.g. `2 \in {1, 2, 3}`
 | `s.subsetOf(t)` | `s <= t` `t >= s` | Whether `s` is a subset of `t`, e.g. `{1} <= {1, 2, 3}`
 | `s.strictSubsetOf(t)` | `s < t` `t > s` | Whether `s` is a proper subset of `t`, e.g. `!({1, 2} < {1, 2})`
@@ -60,3 +61,15 @@ By subset we mean to include equality. (_Note to developers: this is opposite in
 | `s.union(t)` | `s + t` | The union of `s` and `t`, e.g. `{1, 2, 3} + {2, 3, 4} == {1, 2, 3, 4}`
 
 ### `bag<+T>`
+A `bag` is also referred to as a `multiset`, and allows for multiple occurrences of an element. It is also equivalent to a list without an order. `b` is a subbag of `c` when each element in `b` occurs at least as many times in `c`.
+
+| Notation | Alternative | |
+| --- | --- | --- |
+| `b.size` | <code>&#124;b&#124;</code> | Size of the sequence, e.g. `b{1, 2, 2}.size == 3`
+| `b.isEmpty` | | Whether the sequence is empty, e.g. `!b{1, 2, 2}.isEmpty`
+| `b.count(v)` | `v \in b` | The number of occurrences of `v` in `b`, e.g. `b{1, 2, 2}.count(2) == 2`. (Note that `v \in b` is also an integer)
+| `b.sum(c)` | `b + c` | The concatenation of `b` and `c`, e.g. `b.size + c.size == (b+c).size`
+| `b.intersect(c)` | `b * c` | The largest bag that is a subbag of both `b` and `c`, e.g. `v \in (b*c) ==> (b*c).count(v) == min(b.count(v), c.count(v))`
+| `b.difference(c)` | `b - c` | `b` with the elements of `c` removed, taking into account multiplicity, e.g. `b{1, 1, 1} - b{1, 1, 2} == b{1}`
+| `b.subbagOf(c)` | `b <= c` `c >= b` | each element of `b` has lower count than in `c`, e.g. `b{1, 1, 2} <= b{1, 1, 1, 2, 3}`
+| `b.strictSubbagOf(c)` | `b < c` `c > b` | idem, but `b` and `c` are inequal
