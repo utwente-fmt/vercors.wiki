@@ -1,6 +1,10 @@
 # Transition Guide
 ## Breaking syntactical changes
-
+* **static** can no longer be used for specification constructs, or at all in PVL. Instead, declare them to the global scope:
+  ```java
+  //@ pure boolean eq(Test x, Object y) = x.equals(y);
+  class Test { /*@ ensures \result == eq(this, other); @*/ boolean equals(Object other); }
+  ```
 * **lock invariants** are declared as a contract clause to the class:
   ```java
   //@ lock_invariant Perm(x, 1\2);
