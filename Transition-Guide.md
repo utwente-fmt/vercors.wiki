@@ -30,6 +30,26 @@ The type system has become a bit more powerful. In particular, a lot of the immu
 ### `nothing`
 Nothing is the type that is empty. A program that claims to produce a value of type `nothing` can be used to produce `false`: the program must complete abruptly or not terminate. This type is very useful for deriving a type for empty collections, e.g. `{} : seq<nothing>`, `None : option<nothing>`, etc.
 
+### `option<+T>`
+| Notation | Alternative | |
+| --- | --- | --- |
+| `opt.get` | | Get the option (this induces a proof obligation that `opt != None`)
+| `opt.getOrElse(v)` | | Get the option, but use `v` when it is empty
+
+### `tuple<+T, +U>`
+| Notation | Alternative | |
+| --- | --- | --- |
+| `tup.fst` | | The first element of a 2-tuple, of type `T`
+| `tup.snd` | | The second element of a 2-tuple, of type `U`
+
+### `either<+T, +U>`
+| Notation | Alternative | |
+| --- | --- | --- |
+| `e.isLeft` | | Whether `e` contains the left alternative of type `T`
+| `e.isRight` | | Whether `e` contains the right alternative of type `U`
+| `e.left` | | Get the left alternative of `e` (requires `e.isLeft`)
+| `e.right` | | Get the right alternative of `e` (requires `e.isRight`)
+
 ### `seq<+T>`
 | Notation | Alternative | |
 | --- | --- | --- |
@@ -42,7 +62,7 @@ Nothing is the type that is empty. A program that claims to produce a value of t
 | `s.slice(start, end)` | `s[start..end]` | The elements from index `start` up to but not including `end`, e.g. `s.slice(s, e) == s.take(e).drop(s)`|
 | `s.removeAt(idx)` | `s[..idx] + s[idx+1..]` | Copy of the sequence with the element at `idx` dropped, e.g. `[1, 2, 3].removeAt(1) == [1, 3]`
 | `s.concat(t)` | `s + t` | Concatenation of sequences `s` and `t`, e.g. `[1] + [2, 3] == [1, 2, 3]`
-| `s.prepend(v)` | `v :: s` | Concatenation of sequences `[v]` and `[s], e.g. `1 :: [2, 3] == [1, 2, 3]`
+| `s.prepend(v)` | `v :: s` | Concatenation of sequences `[v]` and `[s]`, e.g. `1 :: [2, 3] == [1, 2, 3]`
 | `s.update(idx, v)` | `s[..idx] + [v] + s[idx+1..]` | The value at index `idx` is replaced with `v`, e.g. `[1, 2, 3].update(1, 38) == [1, 38, 3]`
 | `s.contains(v)` | `v \in s` | Whether `s` contains the value `v`, e.g. `[1, 2, 3].contains(2)` (TODO: explain slow, existential)
 
@@ -73,3 +93,20 @@ A `bag` is also referred to as a `multiset`, and allows for multiple occurrences
 | `b.difference(c)` | `b - c` | `b` with the elements of `c` removed, taking into account multiplicity, e.g. `b{1, 1, 1} - b{1, 1, 2} == b{1}`
 | `b.subbagOf(c)` | `b <= c` `c >= b` | each element of `b` has lower count than in `c`, e.g. `b{1, 1, 2} <= b{1, 1, 1, 2, 3}`
 | `b.strictSubbagOf(c)` | `b < c` `c > b` | idem, but `b` and `c` are inequal
+
+### `map<K, +V>`
+Map is not covariant in its key type.
+
+| Notation | Alternative | |
+| --- | --- | --- |
+| `m.size` | <code>&#124;m&#124;</code> | Size of the map, e.g. `map<int, int>{1 -> 2}.size == 1`
+| `m.isEmpty` | | Whether the map is empty, e.g. `!map<int, int>{1 -> 2}.isEmpty`
+| `m.values` | | The set of values in the map
+| `m.keys` | | The set of keys in the map
+| `m.items` | | The set of mappings (2-tuples) in the map
+| | `k \in m` | Whether map `m` contains the key `k`
+| `m.get(k)` | `m[k]` | The value at key `k` in map `m` (requires `k \in m`)
+| `m.add(k, v)` | | `m` with mapping `k -> v` added or replaced
+| `m.remove(k)` | | `m` with mapping `k -> _` removed (does not require `k \in m`)
+| `m.equals(n)` | | Whether `m` equals `n` (Logically equivalent to `m == n`)
+| `m.disjoint(n)` | | Whether `m` does not contain any keys in `n`
