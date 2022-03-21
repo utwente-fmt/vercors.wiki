@@ -28,7 +28,7 @@
 The type system has become a bit more powerful. In particular, a lot of the immutable collection types are now covariant in their argument type (e.g. a `seq<Cat>` is a `seq<Animal>` is a `seq<any>`). This is denoted with a `+` in the heading.
 
 ### `nothing`
-Nothing is the type that is empty. A program that claims to produce a value of type `nothing` can be used to produce `false`: the program must complete abruptly or not terminate. This type is very useful for deriving a type for empty collections, e.g. `{} : seq<nothing>`, `None : option<nothing>`, etc.
+Nothing is the type that is empty. It is a subtype of every other type. A program that claims to produce a value of type `nothing` can be used to produce `false`: the program must complete abruptly or not terminate. This type is very useful for deriving a type for empty collections, e.g. `{} : seq<nothing>`, `None : option<nothing>`, etc.
 
 ### `any`
 The type above all other types. This can be used as a concrete type as well, e.g. `seq<any> stuff = [1, null, [2, 3]];` (_Note to developers: while resolving types `TNotAValue` is used for dereferences that are actually namespaces, which are technically unrelated to `any`_)
@@ -36,7 +36,17 @@ The type above all other types. This can be used as a concrete type as well, e.g
 ### numerical
 * All integers types of all input languages are the unbounded `int` type.
 * `rational` contains all rational numbers and is the supertype of all numeric types (You may also consider this the set of real numbers, since all computable real numbers are rationals :upside_down_face:)
+* `frac` is the rationals constrained to the range `(0..1]`
+* `zfrac` is the rationals constrained to the range `[0..1]`
+* Internally, integer constants are of a special type so that they have a concrete bound.
 
+The relations are then:
+* `int` is a subtype of `rational`
+* `frac` is a subtype of `zfrac`
+* `zfrac` is a subtype of `rational`
+* `int` and `zfrac`, `frac` are unrelated, but:
+* `\type(0) = \type(none)` is a subtype of `zfrac`
+* `\type(1) = \type(write)` is a subtype of `frac`, `zfrac`
 
 ### `option<+T>`
 | Notation | Alternative | |
