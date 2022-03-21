@@ -1,0 +1,62 @@
+# Transition Guide
+## Breaking syntactical changes
+
+* **lock invariants** are declared as a contract clause to the class:
+  ```java
+  //@ lock_invariant Perm(x, 1\2);
+  class Test { int x; }
+  ```
+* (pvl) **constructors** no longer have a name, but use the keyword `constructor`:
+  ```pvl
+  class Test { constructor(int i) { this.i = i; } } 
+  ```
+* **with/then** is not used for ghost parameters anymore, instead we use **given/yields** symmetrically:
+  ```java
+  class Test {
+    //@ given int in;
+    //@ yields int out;
+    void declare(){}
+
+    void use() { int recv; declare /*@ given { in = 3 } @*/ () /*@ yields { recv = out } @*/;
+  }
+  ```
+* (pvl) assume all **specification-level operators** are no longer special-cased in PVL: they are uniform with other languages.
+* (pvl) TODO: new-style parallel/sequential regions
+* **create** is renamed to **wand_create**
+
+## Specification types overview
+The type system has become a bit more powerful. In particular, a lot of the immutable collection types are now covariant in their argument type (e.g. a `seq<Cat>` is a `seq<Animal>` is a `seq<any>`). This is denoted with a `+` in the heading.
+
+### `nothing`
+Nothing is the type that is empty. A program that claims to produce a value of type `nothing` can be used to produce `false`: the program must complete abruptly or not terminate. This type is very useful for deriving a type for empty collections, e.g. `{} : seq<nothing>`, `None : option<nothing>`, etc.
+
+### `seq<+T>`
+| Notation | Alternative | |
+| --- | --- | --- |
+| `s.size` | <code>&#124;s&#124;</code> | Size of the sequence, e.g. `[1, 2, 3].size == 3`
+| `s.isEmpty` | | Whether the sequence is empty, e.g. `![1, 2, 3].isEmpty`
+| `s.head` | `s[0]` | First element of the sequence, e.g. `[1, 2, 3].head == 1`
+| `s.tail` | `s[1..]` | All but first elements of the sequence, e.g. `[1, 2, 3].tail == [2, 3]`
+| `s.drop(n)` | `s[n..]` | Sequence without the first `n` elements, e.g. `[1, 2, 3].drop(2) == [3]`
+| `s.take(n)` | `s[..n]` | Sequence up to the first `n` elements, e.g. `[1, 2, 3].take(2) == [1, 2]`
+| `s.slice(start, end)` | `s[start..end]` | The elements from index `start` up to but not including `end`, e.g. `s.slice(s, e) == s.take(e).drop(s)`|
+| `s.removeAt(idx)` | `s[..idx] + s[idx+1..]` | Copy of the sequence with the element at `idx` dropped, e.g. `[1, 2, 3].removeAt(1) == [1, 3]`
+| `s.concat(t)` | `s + t` | Concatenation of sequences `s` and `t`, e.g. `[1] + [2, 3] == [1, 2, 3]`
+| `s.prepend(v)` | `v :: s` | Concatenation of sequences `[v]` and `[s], e.g. `1 :: [2, 3] == [1, 2, 3]`
+| `s.update(idx, v)` | `s[..idx] + [v] + s[idx+1..]` | The value at index `idx` is replaced with `v`, e.g. `[1, 2, 3].update(1, 38) == [1, 38, 3]`
+| `s.contains(v)` | `v \in s` | Whether `s` contains the value `v`, e.g. `[1, 2, 3].contains(2)` (TODO: explain slow, existential)
+
+### `set<+T>`
+By subset we mean to include equality. (_Note to developers: this is opposite in the node naming, e.g. SubSet/SubSetEq mirrors Greater/GreaterEq_)
+| Notation | Alternative | |
+| --- | --- | --- |
+| `s.size` | <code>&#124;s&#124;</code> | Size of the sequence, e.g. `[1, 2, 3].size == 3`
+| `s.isEmpty` | | Whether the sequence is empty, e.g. `![1, 2, 3].isEmpty`
+| `s.contains(v)` | `v \in s` | Whether `s` contains the value `v`, e.g. `2 \in {1, 2, 3}`
+| `s.subsetOf(t)` | `s <= t` `t >= s` | Whether `s` is a subset of `t`, e.g. `{1} <= {1, 2, 3}`
+| `s.strictSubsetOf(t)` | `s < t` `t > s` | Whether `s` is a proper subset of `t`, e.g. `!({1, 2} < {1, 2})`
+| `s.intersect(t)` | `s * t` | The greatest set that is a subset of both `s` and `t`, e.g. `{1, 2, 3} * {2, 3, 4} == {2, 3}`
+| `s.difference(t)` | `s - t` | The set difference of `s` to `t`: all elements in `s` that are not in `t`. E.g. `{1, 2, 3} - {2, 3} == {1}`
+| `s.union(t)` | `s + t` | The union of `s` and `t`, e.g. `{1, 2, 3} + {2, 3, 4} == {1, 2, 3, 4}`
+
+### `bag<+T>`
