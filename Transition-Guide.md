@@ -49,8 +49,8 @@ The relations are then:
 * `frac` is a subtype of `zfrac`
 * `zfrac` is a subtype of `rational`
 * `int` and `zfrac`, `frac` are unrelated, but:
-* `\type(0) = \type(none)` is a subtype of `zfrac`
-* `\type(1) = \type(write)` is a subtype of `frac`, `zfrac`
+* `\typeof(0) = \typeof(none)` is a subtype of `zfrac`
+* `\typeof(1) = \typeof(write)` is a subtype of `frac`, `zfrac`
 
 ### `option<+T>`
 | Notation | Alternative | |
