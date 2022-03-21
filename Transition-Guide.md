@@ -30,6 +30,14 @@ The type system has become a bit more powerful. In particular, a lot of the immu
 ### `nothing`
 Nothing is the type that is empty. A program that claims to produce a value of type `nothing` can be used to produce `false`: the program must complete abruptly or not terminate. This type is very useful for deriving a type for empty collections, e.g. `{} : seq<nothing>`, `None : option<nothing>`, etc.
 
+### `any`
+The type above all other types. This can be used as a concrete type as well, e.g. `seq<any> stuff = [1, null, [2, 3]];` (_Note to developers: while resolving types `TNotAValue` is used for dereferences that are actually namespaces, which are technically unrelated to `any`_)
+
+### numerical
+* All integers types of all input languages are the unbounded `int` type.
+* `rational` contains all rational numbers and is the supertype of all numeric types (You may also consider this the set of real numbers, since all computable real numbers are rationals :upside_down_face:)
+
+
 ### `option<+T>`
 | Notation | Alternative | |
 | --- | --- | --- |
