@@ -79,11 +79,12 @@ Intrinsic locking in PVL consists of three parts:
 
 A lock invariant can be defined within a class with the following syntax:
 
+<!-- test Pass -->
 ```pvl
 class C {
-    ...
+    // ... 
     resource lock_invariant() = /* resource expression involving permissions and boolean assertions */ ;
-    ...
+    // ...
 }
 ```
 
@@ -100,7 +101,40 @@ class C {
 }
 ```
 
-A lock 
+Using Java terminology, in the above example the field `f` is "guarded" by the intrinsic lock of the object that has the field `f`. That is, to write permission for `this.f`, and hence access to `this.f`, first the lock on `this` needs to be acquired. This is done using the `lock` statement, which is described in the next section.
+
+## The `lock` statement
+
+The lock statement has the following syntax:
+
+```pvl
+lock o;
+```
+
+Where `o` can be an arbitrary expression. The only constraint is that `o` must be of a class type, where the specific class must also have a `lock_invariant`. This can be the trivial lock invariant `true`, but it must still be explicitly declared.
+
+The lock statement ensures that only one thread at a time can lock on an object. Once the lock has been acquired, the lock invariant of the object `o` may be assumed. For example, after the `lock` statement, often fields of the object `o` can be accessed. For example, consider the code snippet below. It is similar to the previous example, with the addition of an increment method:
+
+```pvl
+class C {
+    int f;
+
+    resource lock_invariant() = Perm(f, write);
+
+    void increment() {
+        lock this;
+        assert Perm(f, write);
+        f = f + 1;
+    }
+}
+```
+
+Notice how the lock is acquired before `f` is incremented. Because the lock statement provides the lock invariant, this ensures the thread that is executing `increment` has `write` permission for `f`, which in turn allows reading and writing to `f`. Additionally, this excludes any data races on `f`, as the thread that has the lock will be the only thread currently incrementing `f`.
+
+There is one part missing in the above example: when `f` has been incremented, the lock should be unlocked again. This is done with the `unlock` statement, which we describe next.
+
+## The `unlock` statement
+
 
 
 # PVL: Atomics
