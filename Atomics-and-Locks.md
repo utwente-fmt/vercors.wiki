@@ -72,11 +72,11 @@ VerCors supports three forms of synchronization primitives. Two can only be used
 
 Intrinsic locking in PVL consists of three parts:
 
-- Lock invariants
+- Lock invariant
 - The `lock` statement
 - The `unlock` statement
 
-## Lock invariants
+## Lock invariant
 
 A lock invariant can be defined within a class with the following syntax:
 
@@ -111,7 +111,7 @@ The lock invariant must hold at the end of the constructor. If VerCors cannot pr
 
 Using Java terminology, in the above example the field `f` is "guarded" by the intrinsic lock of the object that has the field `f`. That is, to write permission for `this.f`, and hence access to `this.f`, first the lock on `this` needs to be acquired. This is done using the `lock` statement, which is described in the next section.
 
-## The `lock` statement
+## `lock` statement
 
 The lock statement has the following syntax:
 
@@ -142,7 +142,7 @@ Notice how the lock is acquired before `f` is incremented. Because after lock st
 
 The above example is still incomplete: when `f` has been incremented, the lock should be unlocked again. This is done with the `unlock` statement, which we describe next.
 
-## The `unlock` statement
+## `unlock` statement
 
 The unlock statement has the following syntax:
 
@@ -181,7 +181,6 @@ Because the only thing we did between `lock` and `unlock` was increment `f`, the
     - locks cannot be locked in the constructor, but vercors does not check for this
     - non-reentrant: deadlock if acquired twice
     - some interleavings might deadlock; vercors does not check for this either
-    - VerCors does not require unlocking
 -->
 
 There are several caveats to look out for when using intrinsic locks in PVL.
@@ -217,5 +216,23 @@ PVL locks are non-reentrant: locking a lock twice, without unlocking the lock in
 Deadlocks can occur when using multiple locks. For example, consider a situation with two locks, `l1` and `l2`. Process A first locks `l1`, and then tries to acquire `l2`. Process B locks `l2`, and then tries to acquire `l1`. Since intrinsic locks in PVL are blocking, this interleaving will deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur, because it can otherwise allow unsoundness to occur.
 
 # PVL: Atomics
+
+<!--
+- Assume you have read, intrinsic locks
+- Two statements:
+    - invariant invName(expr) { ... }
+    - atomic(invName) { ... }
+- Caveats:
+    - Local variables can only be read from if they appear in the atomic invariant
+    - (?) Do not nest atomic blocks
+-->
+
+For this section, we assume you are familiar with the concept of "lock invariant", as introduced int the previous section.
+
+Atomics in PVL are used through two statements: the `invariant` statement and the `atomic` statement. We will discuss them separately.
+
+### `invariant` statement
+
+### `atomic` statement
 
 # Java: Synchronized
