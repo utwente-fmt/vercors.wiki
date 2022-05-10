@@ -102,12 +102,12 @@ class C {
 
     C() {
         f = 11;
-        // Lock invariant is established here!
+        // Lock invariant must hold here!
     }
 }
 ```
         
-Additionally, the lock invariant must hold after the constructor has finished executing. If VerCors cannot prove this, the program will be rejected. 
+The lock invariant must hold at the end of the constructor. If VerCors cannot prove this, the program will be rejected. 
 
 Using Java terminology, in the above example the field `f` is "guarded" by the intrinsic lock of the object that has the field `f`. That is, to write permission for `this.f`, and hence access to `this.f`, first the lock on `this` needs to be acquired. This is done using the `lock` statement, which is described in the next section.
 
@@ -184,7 +184,37 @@ Because the only thing we did between `lock` and `unlock` was increment `f`, the
     - VerCors does not require unlocking
 -->
 
-### Locking in the constructor
+There are several caveats to look out for when using intrinsic locks in PVL.
+
+### Avoid: locking in the constructor
+
+Since the lock invariant is established at the end of the constructor, it is of vital importance that the object being constructed is not locked before that. This could otherwise lead to unsoundness. Consider the following example:
+
+<!-- test Pass -->
+```pvl
+class C {
+    int f;
+
+    resource lock_invariant() = Perm(f, write);
+
+    C() {
+        assert Perm(f, write);
+        lock this;
+        assert Perm(f, write) ** Perm(f, write);
+        assert false;
+    }
+}
+```
+
+Since the lock invariant is not yet established, we still have a write permission to `f`. Additionally, because we lock on `this`, we may also assume the lock invariant after the lock statement. This leads to having two write permissions, which is not allowed by VerCors, and hence allows proving `false`. Note that this can also happen if a method that locks on its argument is called in the constructor. Therefore, care needs to be taken when calling methods from constructors.
+
+### Avoid: locking a lock twice
+
+PVL locks are non-reentrant: locking a lock twice, without unlocking the lock inbetween, will result in a deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur.
+
+### Avoid: deadlocking interleavings
+
+Deadlocks can occur when using multiple locks. For example, consider a situation with two locks, `l1` and `l2`. Process A first locks `l1`, and then tries to acquire `l2`. Process B locks `l2`, and then tries to acquire `l1`. Since intrinsic locks in PVL are blocking, this interleaving will deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur, because it can otherwise allow unsoundness to occur.
 
 # PVL: Atomics
 
