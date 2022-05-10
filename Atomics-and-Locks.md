@@ -39,7 +39,7 @@
 
 -->
 
-VerCors supports three forms of synchronization primitives. Two can only be used in PVL, one can only be used in Java. Each form will be discussed individually.
+VerCors supports three forms of synchronization primitives. Two can only be used in PVL: intrinsic locks, and atomics. One can only be used in Java: the `synchronized` block. Each form will be discussed individually in the next sections.
 
 # PVL: Intrinsic locks
 
@@ -66,6 +66,7 @@ VerCors supports three forms of synchronization primitives. Two can only be used
     - locks cannot be locked in the constructor, but vercors does not check for this
     - non-reentrant: deadlock if acquired twice
     - some interleavings might deadlock; vercors does not check for this either
+    - VerCors does not require unlocking
 
 -->
 
@@ -98,8 +99,15 @@ class C {
     int f;
 
     resource lock_invariant() = Perm(f, write) ** f > 10;
+
+    C() {
+        f = 11;
+        // Lock invariant is established here!
+    }
 }
 ```
+        
+Additionally, the lock invariant must hold after the constructor has finished executing. If VerCors cannot prove this, the program will be rejected. 
 
 Using Java terminology, in the above example the field `f` is "guarded" by the intrinsic lock of the object that has the field `f`. That is, to write permission for `this.f`, and hence access to `this.f`, first the lock on `this` needs to be acquired. This is done using the `lock` statement, which is described in the next section.
 
@@ -111,10 +119,11 @@ The lock statement has the following syntax:
 lock o;
 ```
 
-Where `o` can be an arbitrary expression. The only constraint is that `o` must be of a class type, where the specific class must also have a `lock_invariant`. This can be the trivial lock invariant `true`, but it must still be explicitly declared.
+Where `o` can be an arbitrary expression. The only constraints are that `o` is not nullable and must be of a class type, where the specific class must also have a `lock_invariant`. This can be the trivial lock invariant `true`, but it must still be explicitly declared.
 
 The lock statement ensures that only one thread at a time can lock on an object. Once the lock has been acquired, the lock invariant of the object `o` may be assumed. For example, after the `lock` statement, often fields of the object `o` can be accessed. For example, consider the code snippet below. It is similar to the previous example, with the addition of an increment method:
 
+<!-- test Pass -->
 ```pvl
 class C {
     int f;
@@ -129,13 +138,53 @@ class C {
 }
 ```
 
-Notice how the lock is acquired before `f` is incremented. Because the lock statement provides the lock invariant, this ensures the thread that is executing `increment` has `write` permission for `f`, which in turn allows reading and writing to `f`. Additionally, this excludes any data races on `f`, as the thread that has the lock will be the only thread currently incrementing `f`.
+Notice how the lock is acquired before `f` is incremented. Because after lock statement the lock invariant may be assumed, this ensures the thread that is executing `increment` has `write` permission for `f`, which in turn allows reading and writing to `f`. Additionally, this excludes any data races on `f`, as the thread that has the lock will be the only thread currently incrementing `f`.
 
-There is one part missing in the above example: when `f` has been incremented, the lock should be unlocked again. This is done with the `unlock` statement, which we describe next.
+The above example is still incomplete: when `f` has been incremented, the lock should be unlocked again. This is done with the `unlock` statement, which we describe next.
 
 ## The `unlock` statement
 
+The unlock statement has the following syntax:
 
+```pvl
+unlock o;
+```
+
+Similar to the `lock` statement, `o` must be non-null and of a class type that has the `lock_invariant` predicate defined.
+
+The `unlock` statement behaves as the inverse of the `lock` statement. For the program to progress beyond `unlock`, the lock invariant must be re-established. If this is not possible, VerCors will reject the program. If the lock invariant can be re-established, the lock is unlocked, and the program proceeds. Because the lock is now unlocked, other threads can lock it, and gain access to the resources protected by the lock.
+
+In the code snippet, the previous code snippet is completed with the missing `unlock` statement:
+
+<!-- test Pass -->
+```pvl
+class C {
+    int f;
+
+    resource lock_invariant() = Perm(f, write);
+
+    void increment() {
+        lock this;
+        assert Perm(f, write);
+        f = f + 1;
+        unlock this;
+    }
+}
+```
+
+Because the only thing we did between `lock` and `unlock` was increment `f`, the write permission for `f` is still available, and hence VerCors can trivially prove that the lock invariant can be re-established. Hence, this example verifies.
+
+## Intrinsic locks: caveats
+
+<!--
+- caveats:
+    - locks cannot be locked in the constructor, but vercors does not check for this
+    - non-reentrant: deadlock if acquired twice
+    - some interleavings might deadlock; vercors does not check for this either
+    - VerCors does not require unlocking
+-->
+
+### Locking in the constructor
 
 # PVL: Atomics
 
