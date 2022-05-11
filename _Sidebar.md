@@ -12,7 +12,7 @@ _Please remove `~` when finished_
 * [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
 * [Arrays and Pointers](https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers)
 * [Parallel Blocks](https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks)
-* ~[Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks)
+* [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks)
 * ~[Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)
 * [Inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)
