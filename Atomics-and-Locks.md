@@ -309,5 +309,40 @@ The lock invariant has to hold at the end of a constructor, otherwise verificati
 
 ## Java: synchronized block
 
+VerCors supports Java's syntax for synchronized blocks. The syntax is as follows:
 
+<!-- standaloneSnip onlySynchronizedBlock
+class C {
+    //@ resource lock_invariant() = true;
+    void m() {
+        Object expr = this;
+-->
+<!-- codeSnip onlySynchronizedBlock -->
+```pvl
+synchronized(expr) {
+    // ...
+}
+```
+<!-- standaloneSnip onlySynchronizedBlock
+} } }
+-->
 
+Note the similarity to the `atomic` block statement. The only requirement is that `expr` is non-null and of type class. If no lock invariant is specified on the class, the default invariant `true` will be used.
+
+The only additional behaviour of the `synchronized` expr is that it accounts for exceptions. That is, when an exception is thrown before the end of the synchronized block, the lock is still closed, and hence the lock invariant still needs to be re-established.
+
+## Caveats
+
+There are some caveats to verifygin Java locks in VerCors.
+
+### Avoid: locking in the constructor
+
+Similar to PVL, VerCors does not allow locking on an object before the lock invariant is established. However, VerCors does not check for this, so the user must manually ensure that this does not occur.
+
+### Avoid: locking on an object twice
+
+Similar to PVL, VerCors models Java's locks as single-entrant locks. This is inaccurate, as Java's locks are actually re-entrant. We are working on improving this, but this is currently not yet implemented. Therefore, users have to take care that locking twice on a single object does not occur. If it does occur, it might cause unsoundness.
+
+### Avoid: deadlocking interleavings
+
+Some interleaving of `synchronized` locking sequences might deadlock. VerCors does not warn, nor check for this. Therefore, it is the user's responsibility to ensure that this does not occur.
