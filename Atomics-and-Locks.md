@@ -84,7 +84,7 @@ A lock invariant can be defined within a class with the following syntax:
 ```pvl
 class C {
     // ... 
-    resource lock_invariant() = /* resource expression involving permissions and boolean assertions */ ;
+    resource lock_invariant() = true /* or: resource expression involving permissions and boolean assertions */ ;
     // ...
 }
 ```
@@ -115,9 +115,19 @@ Using Java terminology, in the above example the field `f` is "guarded" by the i
 
 The lock statement has the following syntax:
 
+<!-- standaloneSnip onlyLockStatement
+class C {
+    resource lock_invariant() = true;
+    void m(C o) {
+-->
+<!-- codeSnip onlyLockStatement -->
 ```pvl
 lock o;
 ```
+<!-- standaloneSnip onlyLockStatement
+} }
+-->
+
 
 Where `o` can be an arbitrary expression. The only constraints are that `o` is not nullable and must be of a class type, where the specific class must also have a `lock_invariant`. This can be the trivial lock invariant `true`, but it must still be explicitly declared.
 
@@ -231,8 +241,73 @@ For this section, we assume you are familiar with the concept of "lock invariant
 
 Atomics in PVL are used through two statements: the `invariant` statement and the `atomic` statement. We will discuss them separately.
 
-### `invariant` statement
+### `invariant` block
 
-### `atomic` statement
+The syntax of the `invariant` block is as follows:
 
-# Java: Synchronized
+<!-- testBlock Pass -->
+```pvl
+invariant invName(true) {
+    // ...
+}
+```
+
+An invariant block consists of the keyword `invariant`, then a name, and finally an expression that is the atomic invariant of the block. The invariant block may only occur in methods or procedures, and may be nested, provided that the names of each invariant block are unique. 
+
+The invariant block will ensure that the atomic invariant holds at the beginning of the block. Inside the invariant block, you will not have access to the atomic invariant, as it is removed from the state at the beginning of the invariant block. You can get access to the atomic invariant using the `atomic` block, which is explained in the next section. After the invariant block, the atomic invariant may be assumed again.
+
+### `atomic` block
+
+The syntax of the `atomic` block is as follows:
+
+<!-- standaloneSnip onlyAtomicBlock
+class C {
+    void m() {
+        invariant invName(true) {
+-->
+<!-- codeSnip onlyAtomicBlock -->
+```pvl
+atomic(invName) {
+    // ...
+}
+```
+<!-- standaloneSnip onlyAtomicBlock
+} } }
+-->
+
+The atomic block consists of the keyword `atomic`, followed by the name of the invariant the atomic block synchronizes on. The atomic block may only occur in methods or procedures, may not be nested, and the invariant that is referred to must enclose the atomic block.
+
+The atomic block will ensure only one thread at a time will synchronize on the invariant. At the beginning of the atomic block, the atomic invariant is assumed. At any point in the atomic block, this atomic invariant can be used and broken. Finally, when the program exits the atomic block, the atomic invariant needs to be re-established. If VerCors cannot prove that this is always possible, VerCors will reject the program and verification will fail.
+
+The atomic block is similar to the lock invariant and `lock`/`unlock` statements, with two subtle differences:
+
+1. The synchronization done by the atomic block is scoped, so unlocking is done automatically.
+2. Declaration of the invariant is done at the method level, instead of at the class level.
+
+# Java: synchronized
+
+The `synchronized` statement allows you to work with lock invariants in Java. It is a combination of intrinsic locks from PVL, and atomics from PVL, which are both explained in previous sections. Specifically, VerCors supports the lock invariant syntax for Java classes, and `synchronized` blocks work almost identically to atomic blocks. Both concepts will be discussed in the next sections.
+
+## Java: lock invariants
+
+VerCors supports the lock invariant syntax for Java classes. The syntax is as follows:
+
+<!-- test Pass -->
+```java
+class C  {
+    //@ resource lock_invariant() = true;
+
+    C() {
+        // Lock invariant is established here!
+    }
+}
+```
+
+Notice how the syntax is identical to the PVL syntax, except that it must now be placed in ghost code, as indicated by the `//@` marker. In the above example the trivial lock invariant `true` is used, but in principle the lock invariant can contain the same things as in PVL: permissions about fields, arrays, and properties about those fields and arrays.
+
+The lock invariant has to hold at the end of a constructor, otherwise verification will fail. The lock invariant is assumed at the beginning of `synchronized` blocks, and has to be re-established at the end of synchronized blocks. If it cannot be re-established, VerCors will reject the program and verification will fail.
+
+## Java: synchronized block
+
+
+
