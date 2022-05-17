@@ -1,7 +1,6 @@
 **[Home](https://github.com/utwente-fmt/vercors/wiki)**
 
 **Tutorial**
-_Please remove `~` when finished_
 * [Introduction](https://github.com/utwente-fmt/vercors/wiki/Introduction)
   * [Background](https://github.com/utwente-fmt/vercors/wiki/Background)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
@@ -19,12 +18,12 @@ _Please remove `~` when finished_
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto)
 * [VeyMont](https://github.com/utwente-fmt/vercors/wiki/VeyMont)
 * Advanced Concepts
-  * ~[Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules)
+  * [Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules)
   * [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Magic-Wands)
-  * ~[Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
+  * [Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
-  * ~[PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)
+  * [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)
   * [VerCors usage & debugging cheat sheet](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage-&-debugging-cheatsheet)
 * [Case Studies](https://github.com/utwente-fmt/vercors/wiki/Case-Studies)
 
