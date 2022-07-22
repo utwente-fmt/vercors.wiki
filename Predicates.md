@@ -369,6 +369,18 @@ Furthermore, because of this inlining semantics, folding and unfolding inline pr
 
 Inheritance is not yet supported for predicates.
 
+## Thread-local predicates
+
+There is informal & incomplete support for predicates with thread-dependent resources. For this, the predicate must be defined with the `thread_local` modifier. The `\current_thread` keyword can be used inside `thread_local` predicates to get the integer identifier of the current thread. This can be useful to assign e.g. array indices to individual threads in a global manner.
+
+To restrict the number of threads, and hence the possible values of `\current_thread`, assumptions can be made. This can be done either in preconditions, or in predicate bodies. For example, for some `N`:
+
+```silver
+requires 0 <= \current_thread && \current_thread < N;
+```
+
+
+
 # Known problems
 
 ## VerCors crashes when predicates are unfolded
