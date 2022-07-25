@@ -28,6 +28,12 @@
 * (pvl) TODO: new-style parallel/sequential regions
 * **create** is renamed to **wand_create**
 
+## Breaking semantical changes
+
+An incomplete and yet to be confirmed list:
+
+* Using `\old` in par block contracts no longer refers to the pre-state of the par blocks, but to the pre-state of the method the par-block is in. Workaround: assign values to variables before the par block. In the near future: labeled old.
+
 ## Specification types overview
 The type system has become a bit more powerful. In particular, a lot of the immutable collection types are now covariant in their argument type (e.g. a `seq<Cat>` is a `seq<Animal>` is a `seq<any>`). This is denoted with a `+` in the heading.
 
