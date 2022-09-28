@@ -360,19 +360,21 @@ The tables below are a reference for all the functions/operations that are defin
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the sequence is not initialized, an empty sequence is constructed.
-Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the sequence to be initiliazed.
+Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the sequence to be initialized.
 Constructor | `seq<T>` | `[t: T ]`<br>Constructs an empty sequence with element of type `T`
-Length | `int` | `\|s1\|` <br>Returns the length/cardinality of the sequence `s1` 
+Length | `int` | `\|s1\|` or `s1.size` <br>Returns the length/cardinality of the sequence `s1` 
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
-Concatenation | `seq<T>` | `s1 + s2`<br>Denotes the sequence with elements from `s1` followed by the elements of `s2`
-Contains | `boolean` | `(e \memberof xs)`. True if `e` is in `xs`. Note that the parenthesis around the `\memberof` expression are mandatory.
+Concatenation | `seq<T>` | `s1 + s2` or `s1.concat(s2)`<br>Denotes the sequence with elements from `s1` followed by the elements of `s2`
+Contains | `boolean` | `e \in xs`. True if `e` is in `xs`. 
 Indexing | `T` | `s1[i]`<br>Returns the element at index `i` of sequence `s1`
-Head | `T` | `head(s1)`<br>Returns the first element of sequence `s1`
-Tail | `seq<T>` | `tail(s1)`<br>Denotes the sequence with the elements from `s1` excluding the first element
-Append | `seq<T>` | `xs ++ x`<br>Denotes the sequence with elements of `xs` appended with the element `x`
-Prepend | `seq<T>` | `x::xs`<br>Denotes the sequence with elements of `xs` prepended with the element `x`
-Slicing | `seq<T>` | `s1[i..j]`<br>Denotes the subsequence of sequence `s1` from index `i` until index `j` (exlusive)
+Head | `T` | `s1.head`<br>Returns the first element of sequence `s1`
+Tail | `seq<T>` | `s1.tail`<br>Denotes the sequence with the elements from `s1` excluding the first element
+Prepend | `seq<T>` | `x::xs` or `xs.prepend(x)`<br>Denotes the sequence with elements of `xs` prepended with the element `x`
+Slicing | `seq<T>` | `s1[i..j]` or `s1.slice(i, j)`<br>Denotes the subsequence of sequence `s1` from index `i` until index `j` (exclusive)
+Dropping | `seq<T>` | `s1[i..]` or `s1.drop(i)`<br>Denotes the subsequence starting at `i`
+Taking | `seq`<T>` | `s1[..j]` or `s1.take(j)`<br>Denotes the subsequence of the first `j` elements
 Updating | `seq<T>` | `s1[i -> v]`<br>Denotes the sequence with elements from `s1` where index `i` has been updated to value `v` 
+Removing | `seq`<T> | `s1.removeAt(i)`<br>Denotes the sequence where the element at index `i` is removed. Equivalent to `s1[..i] + s1[i+1..]`
 Summation | int | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements of a sequence of integers `s1` between the indices `low` and `up` (exclusive) 
 
 ## Set
