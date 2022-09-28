@@ -362,10 +362,11 @@ Short Description | Return type | Syntax
 Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the sequence is not initialized, an empty sequence is constructed.
 Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the sequence to be initialized.
 Constructor | `seq<T>` | `[t: T ]`<br>Constructs an empty sequence with element of type `T`
-Length | `int` | `\|s1\|` or `s1.size` <br>Returns the length/cardinality of the sequence `s1` 
+Length | `int` | `\|s1\|` or `s1.size` <br>Returns the length/cardinality of the sequence `s1`
+Empty | `boolean` | `s1.isEmpty`<br>Returns whether `|s1| == 0`
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
 Concatenation | `seq<T>` | `s1 + s2` or `s1.concat(s2)`<br>Denotes the sequence with elements from `s1` followed by the elements of `s2`
-Contains | `boolean` | `e \in xs`. True if `e` is in `xs`. 
+Contains | `boolean` | `e \in xs` or `xs.contains(e)`. True if `e` is in `xs`. 
 Indexing | `T` | `s1[i]`<br>Returns the element at index `i` of sequence `s1`
 Head | `T` | `s1.head`<br>Returns the first element of sequence `s1`
 Tail | `seq<T>` | `s1.tail`<br>Denotes the sequence with the elements from `s1` excluding the first element
@@ -373,7 +374,7 @@ Prepend | `seq<T>` | `x::xs` or `xs.prepend(x)`<br>Denotes the sequence with ele
 Slicing | `seq<T>` | `s1[i..j]` or `s1.slice(i, j)`<br>Denotes the subsequence of sequence `s1` from index `i` until index `j` (exclusive)
 Dropping | `seq<T>` | `s1[i..]` or `s1.drop(i)`<br>Denotes the subsequence starting at `i`
 Taking | `seq`<T>` | `s1[..j]` or `s1.take(j)`<br>Denotes the subsequence of the first `j` elements
-Updating | `seq<T>` | `s1[i -> v]`<br>Denotes the sequence with elements from `s1` where index `i` has been updated to value `v` 
+Updating | `seq<T>` | `s1[i -> v]` or `s1.update(i, v)`<br>Denotes the sequence with elements from `s1` where index `i` has been updated to value `v` 
 Removing | `seq`<T> | `s1.removeAt(i)`<br>Denotes the sequence where the element at index `i` is removed. Equivalent to `s1[..i] + s1[i+1..]`
 Summation | int | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements of a sequence of integers `s1` between the indices `low` and `up` (exclusive) 
 
@@ -383,14 +384,15 @@ Short Description | Return type | Syntax
 Constructor | `set<T>` | `set<T> { e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the set is not initialized, an empty set is constructed.
 Constructor | `set<T>` | `{ e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the set to be initiliazed.
 Constructor | `set<T>` | `{t: T }`<br>Constructs an empty set with element of type `T`
-Length | `int` | `\|s1\|`<br>Returns the length/cardinality of the set `s1` 
+Length | `int` | `\|s1\|` or `s1.size`<br>Returns the length/cardinality of the set `s1` 
+Empty | `boolean` | `s1.isEmpty`<br>Returns whether `|s1| == 0`
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
-Membership | `boolean` | `e in s1`<br>Returns `true` if the value `e` is in the set `s1`
-Set Union | `set<T>` | `s1 + s2`<br>Denotes the set of all elements from sets `s1` and `s2` of the same type `T`
-Set Difference | `set<T>` | `s1 - s2`<br>Denotes the set of all elements from set `s1` that are not in set `s2`
-Subset | `boolean` | `s1 <= s2`<br>Returns `true` if set `s1` is a subset of set `s2`
-Strict Subset | `boolean` | `s1 < s2` <br>Returns `true` if set `s1` is a strict subset of set `s2`
-Intersection |`set<T>` | `s1 * s2`<br>Denotes the set of all elements that are both in sets `s1` and `s2`
+Membership | `boolean` | `e \in s1` or `s1.contains(e)`<br>Returns `true` if the value `e` is in the set `s1`
+Set Union | `set<T>` | `s1 + s2` or `s1.union(s2)`<br>Denotes the set of all elements from sets `s1` and `s2` of the same type `T`
+Set Difference | `set<T>` | `s1 - s2` or `s1.difference(s2)`<br>Denotes the set of all elements from set `s1` that are not in set `s2`
+Subset | `boolean` | `s1 <= s2` or `s1.subsetOf(s2)`<br>Returns `true` if set `s1` is a subset of set `s2`
+Strict Subset | `boolean` | `s1 < s2` or `s1.strictSubsetOf(s2)`<br>Returns `true` if set `s1` is a strict subset of set `s2`
+Intersection |`set<T>` | `s1 * s2` or `s1.intersect(s2)`<br>Denotes the set of all elements that are both in sets `s1` and `s2`
 Set Comprehension | `set<T>` | `set<T> { main \| variables; selector }`<br>Constructs a set of elements of the form `main` over the quantified variables in `variables` that match `selector`
 
 
@@ -400,14 +402,15 @@ Short Description | Return type | Syntax
 Constructor | `bag<T>` | `bag<T> { e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the bag is not initialized, an empty bag is constructed.
 Constructor | `bag<T>` | `b{ e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the bag to be initiliazed.
 Constructor | `bag<T>` | `b{t: T }`<br>Constructs an empty bag with element of type `T`
-Length | `int` | `\|b1\|`<br>Returns the length/cardinality of the bag `b1` 
-Multiplicity | `int` | `e in b1`<br>Returns the number of occurrences of value `e` in bag `b1`
+Length | `int` | `\|b1\|` or `b1.size`<br>Returns the length/cardinality of the bag `b1` 
+Empty | `boolean` | `b1.isEmpty`<br>Returns whether `|b1| == 0`
+Multiplicity | `int` | `e \in b1` or `b1.count(e)`<br>Returns the number of occurrences of value `e` in bag `b1`
 Comparison | `boolean` | `b1 == b2`<br>Returns `true` if `b1` and `b2` are equivalent
-Bag Union | `bag<T>` | `b1 + b2`<br>Denotes the bag of all elements from bags `b1` and `b2` of the same type `T`
-Bag Difference | `bag<T>` | `b1 - b2`<br>Denotes the bag of all elements from bag `b1` that are not in bag `b2`
-Subset | `boolean` | `b1 <= b2`<br>Returns `true` if bag `b1` is a subset of bag `b2`
-Strict Subset | `boolean` | `b1 < b2` <br>Returns `true` if bag `b1` is a strict subset of bag `b2`
-Intersection |`bag<T>` | `b1 * b2`<br>Denotes the bag of all elements that are both in bags `b1` and `b2`
+Bag Union | `bag<T>` | `b1 + b2` or `b1.sum(b2)`<br>Denotes the bag of all elements from bags `b1` and `b2` of the same type `T`
+Bag Difference | `bag<T>` | `b1 - b2` or `b1.difference(b2)`<br>Denotes the bag of all elements from bag `b1` that are not in bag `b2`
+Subset | `boolean` | `b1 <= b2` or `b1.subbagOf(b2)`<br>Returns `true` if bag `b1` is a subset of bag `b2`
+Strict Subset | `boolean` | `b1 < b2` or `b1.strictSubbagOf(b2)`<br>Returns `true` if bag `b1` is a strict subset of bag `b2`
+Intersection |`bag<T>` | `b1 * b2` or `b1.intersect(b2)`<br>Denotes the bag of all elements that are both in bags `b1` and `b2`
 
 
 ## Map
@@ -429,12 +432,14 @@ Disjoint | `boolean` | `disjointMap(m1, m2)`<br>Returns `true` if no key is in b
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `tuple<F,S>` | `tuple<F,S> {fst, snd}`<br>Construct a tuple with first element `fst` (of type `F`) and second element `snd` (of type `S`)
-Get First Element | `F` | `getFst(t)`<br> Get the first element of the tuple `t` (of type `tuple<F,S>`)
-Get Second Element | `S` | `getSnd(t)`<br> Get the second element of the tuple `t` (of type `tuple<F,S>`)
+Get First Element | `F` | `t.fst`<br> Get the first element of the tuple `t` (of type `tuple<F,S>`)
+Get Second Element | `S` | `t.snd`<br> Get the second element of the tuple `t` (of type `tuple<F,S>`)
 
 ## Option
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `option<T>` | `Some(e)`<br> Constructs an option which contains the element `e` of type `T`
 Constructor | `option<T>` | `None`<br> Returns the option `None`
-Comparison | `boolean` | `o1 == o2` <br> Returns `true` if the element contained in the option `o1` is equivalent to the element wrapped in the option `o2`
+Getter | `T` | `e.get`<br>Returns the value contained in the option if it is filled
+Getter | `T` | `e.getOrElse(t)`<br>Returns the value contained in the option, `t` otherwise
+Comparison | `boolean` | `o1 == o2` <br> Returns `true` if the element contained in the option `o1` is equivalent to the element wrapped in the option `o2`, or both are empty
