@@ -1,11 +1,11 @@
 *This section discusses axiomatic data types supported by VerCors.*
 
 
-Axiomatic data types are data types that are defined by a set of uninterpreted functions and axioms that define the behavior of these functions. This is in contrast to concrete data types which are defined by their implementation in a programming language such as Java or C++.
+Axiomatic data types are data types that are defined by a set of uninterpreted functions and axioms that define the behavior of these functions. This is in contrast to concrete data types which are defined by their implementation in a programming language such as Java or C++. Axiomatic datatypes are not to be confused with _algebraic_ datatypes.
 
 In the sections below, we are going to go over all ADTs supported by VerCors, give the definition of each, and show examples of common operations defined on them. A reference table can be found at the end showing all the operations defined on the ADTs.
 
-The axiomatizations used by VerCors and its back end Viper can be found [here](https://github.com/viperproject/silicon/tree/master/src/main/resources/dafny_axioms) (for sequences sets and bags) and [here](https://github.com/utwente-fmt/vercors/blob/dev/src/main/universal/res/config/prelude.sil) (for the other ADTs).
+The axiomatizations used by VerCors and its back end Viper can be found [here](https://github.com/viperproject/silicon/tree/master/src/main/resources/dafny_axioms) (for sequences sets and bags) and [here](https://github.com/utwente-fmt/vercors/tree/dev/src/main/universal/res/adt) (for the other ADTs).
 
 # Sequence 
 Sequences are an ordered/enumerated collection also commonly referred to as lists. Sequences are finite and immutable (i.e. once created they cannot be altered).
@@ -27,7 +27,7 @@ seq<int> s4 = [t: int ];
 ```
 <br>
 
-Once we have a sequence, we can query different properties of that sequence. The syntax `s5[i]` can be used to retrieve the element at index `i` from sequence `s5`. The function `head(s5)` is shorthand for `s5[0]`. The length of a sequence `s5` can be obtained by using the notation `|s5|`. Two sequences can be compared using the `==` operator where they are equal iff they are of the same length and the elements at the same indices are equal.
+Once we have a sequence, we can query different properties of that sequence. The syntax `s5[i]` can be used to retrieve the element at index `i` from sequence `s5`. The notation `s5.head` is shorthand for `s5[0]`. The length of a sequence `s5` can be obtained by using the notation `|s5|`. Two sequences can be compared using the `==` operator where they are equal iff they are of the same length and the elements at the same indices are equal.
 
 <!-- testBlock Pass -->
 ```pvl
@@ -41,26 +41,25 @@ assert s5 == seq<int> { 1, 2, 4, 8, 16 };
 ## Constructing sequences from existing sequences
 As mentioned above sequences are immutable, however it is possible to construct a new sequence from an existing sequence.
 
-Elements can be added to a sequence in two ways. The first way is by concatenating two sequences `s6 + s7`. This expression represents a new sequence with the elements of `s6` followed by the elements of `s7`. The second way is to add a single value to either the front or the back of a sequence. The syntax `e::s6` is used to prepend `e` at the front of `s6` and the syntax `s6 ++ e` is used to append `e` at the end of `s6`.
+Elements can be added to a sequence in two ways. The first way is by concatenating two sequences `s6 + s7`. This expression represents a new sequence with the elements of `s6` followed by the elements of `s7`. The second way is to add a single value to the front of a sequence. The syntax `e::s6` is used to prepend `e` at the front of `s6`.
 
 <!-- testBlock Pass -->
 ```pvl
 seq<int> s6 = [ 1, 2, 4, 8, 16 ];
 assert 0::s6 == [ 0, 1, 2, 4, 8, 16 ];
-assert s6 ++ 32 == [ 1, 2, 4, 8, 16, 32 ];
 
 seq<int> s7 = [ 32, 64, 128 ];
 assert s6 + s7 == [ 1, 2, 4, 8, 16, 32, 64, 128 ];
 ```
 
-It is also possible to take a subsequence from an existing sequence. The syntax `s8[i..j]` is used to take the elements from `s8` from index `i` to index `j` (exclusive). By omitting either the lower bound or upper bound, one can take or drop from a sequence. The function `tail(s8)` can be used as a shorthand for `s8[1..]`.
+It is also possible to take a subsequence from an existing sequence. The syntax `s8[i..j]` is used to take the elements from `s8` from index `i` to index `j` (exclusive). By omitting either the lower bound or upper bound, one can take or drop from a sequence. The notation `s8.tail` can be used as a shorthand for `s8[1..]`.
 
 <!-- testBlock Pass -->
 ```pvl
 seq<int> s8 = [ 1, 2, 4, 8, 16 ];
 assert s8[1..4] == [ 2, 4, 8 ];
 assert s8[..2] == [ 1, 2 ];
-assert tail(s8) == s8[1..]; 
+assert s8.tail == s8[1..]; 
 ```
 
 ## Examples
@@ -69,7 +68,7 @@ Sortedness is a property that is often used in the verification of sorting algor
 
 <!-- testMethod Pass -->
 ```pvl
-pure static boolean sorted(seq<int> xs) = (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
+pure boolean sorted(seq<int> xs) = (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
 ```
 
 ### Distinct Element
@@ -100,16 +99,6 @@ pure static int max(seq<int> xs) =
 );
 ```
 
-
-
-
-
-
-
-
-
-
-
 # Set 
 Sets are an unordered collection with unique values. Sets are finite and immutable (i.e. once created they cannot be altered).
 
@@ -129,7 +118,7 @@ set<int> s3 = { 1, 2, 2, 3 };
 set<int> s4 = {t: int };
 ```
 
-Once we have a set, we can query different properties of that set. The length of a set `s5` can be obtained by using the notation `|s5|`. Two set `s6` and `s7` can be compared using the `==` operator where they are equal iff all elements of `s6` are in `s7` and all elements of `s7` are in `s6`. The syntax `e1 in s8` is used to check if set `s8` contains the element `e1`. The `<` and `<=` operators denote the strict subset and subset operators respectively.
+Once we have a set, we can query different properties of that set. The length of a set `s5` can be obtained by using the notation `|s5|`. Two set `s6` and `s7` can be compared using the `==` operator where they are equal iff all elements of `s6` are in `s7` and all elements of `s7` are in `s6`. The syntax `e1 \in s8` is used to check if set `s8` contains the element `e1`. The `<` and `<=` operators denote the strict subset and subset operators respectively.
 
 <!-- testBlock Pass -->
 ```pvl
@@ -141,7 +130,7 @@ int e1 = 3;
 
 assert |s5| == 3;
 assert s6 != s7;
-assert e1 in s8;
+assert e1 \in s8;
 assert s8 < s5;
 ```
 
@@ -191,19 +180,8 @@ class SetComp {
 
 Here we define a function `plus` to wrap the expression `a+b` and use an invokation of the `plus` function as the `main` of our set comprehension.
 
-
-
-
-
-
-
-
-
-
-
-
 # Bag
-Bags are an unordered collection. Bags are finite and immutable (i.e. once created they cannot be altered).
+A bag (also called a multiset) is an unordered collection. They are equivalent to sequences without order, or sets with duplicates. Bags are finite and immutable (i.e. once created they cannot be altered).
 
 Similar to sequences and sets, there are two ways to construct a bag: the explicit syntax and the implicit syntax. The explicit syntax requires the type of the bag explicitly defined. For example, `b1` is a bag of integers initialized with the values 1, 2, 2 and 3 and `b2` is an empty bag of integers.
 
@@ -221,7 +199,7 @@ bag<int> b3 = b{ 1, 2, 2, 3 };
 bag<int> b4 = b{t: int };
 ```
 
-Once we have a bag, we can query different properties of that bag. The length of a bag `b5` can be obtained by using the notation `|b5|`. The syntax `e1 in b6` is used to get the multiplicity (or number of occurrences) of an element `e1` in the bag `b6`. Two bags `b7` and `b8` can be compared using the `==` operator where they are equal iff for all elements `e2`, the multiplicity of `e2` in `b7` and `b8` are equal. The `<` and `<=` operators denote the strict subset and subset operators respectively.
+Once we have a bag, we can query different properties of that bag. The length of a bag `b5` can be obtained by using the notation `|b5|`. The syntax `e1 \in b6` is used to get the multiplicity (or number of occurrences) of an element `e1` in the bag `b6`. Two bags `b7` and `b8` can be compared using the `==` operator where they are equal iff for all elements `e2`, the multiplicity of `e2` in `b7` and `b8` are equal. The `<` and `<=` operators denote the strict subset and subset operators respectively.
 
 <!-- testBlock Pass -->
 ```pvl
@@ -233,12 +211,10 @@ int e1 = 5;
 
 
 assert |b5| == 4;
-assert (e1 in b6) == 2;
+assert (e1 \in b6) == 2;
 assert b5 <= b7 && b5 < b8;
 assert b7 == b8;
 ```
-
-
 
 ## Constructing bags from existing bags
 As mentioned above bags are immutable, however it is possible to construct a new bag from an existing bag.
@@ -263,18 +239,6 @@ assert b13 * b14 == bag<int> { 2, 3 };
 ## Examples
 `TODO`
 
-
-
-
-
-
-
-
-
-
-
-
-
 # Map 
 Maps are an unordered, collection of key/value pairs with unique keys. Maps are finite and immutable (i.e. once created they cannot be altered).
 
@@ -287,7 +251,7 @@ map<int, boolean> m2 = map<int,boolean>{1 -> true, 2 -> true, 0 -> false, 1 -> f
 assert m1 == m2;
 ```
 
-Once we have a map, we can query different properties of that map. Given a key `k1`, we can get its associated value in map `m1` using the syntax `map[k1]` or `getFromMap(m1, k1)`. The cardinality/size of the map can be queried using the syntax `|m1|` or `cardMap(m1)`. The size of a map is equivalent to the size of its key set. The key, value and key/value pair sets can be obtained using the functions `keysMap(m1)`, `valuesMap(m1)` and `itemsMap(m1)` respectively.
+Once we have a map, we can query different properties of that map. Given a key `k1`, we can get its associated value in map `m1` using the syntax `m1[k1]` or `m1.get(k1)`. The cardinality/size of the map can be queried using the syntax `|m1|` or `m1.size`. The size of a map is equivalent to the size of its key set. The key, value and key/value pair sets can be obtained using the notations `m1.keys`, `m1.values` and `m1.items` respectively.
 
 <!-- testBlock Pass -->
 ```pvl
@@ -298,28 +262,28 @@ assert m1[0] == false;
 assert m1[1] == true;
 assert m1[2] == true;
 
-assert keysMap(m1) == { 1, 2, 0 };
-assert valuesMap(m1) == { true, false };
-assert tuple<int, boolean> { 0, false } in itemsMap(m1);
-assert tuple<int, boolean> { 1, true } in itemsMap(m1);
-assert tuple<int, boolean> { 2, true } in itemsMap(m1);
+assert m1.keys == { 1, 2, 0 };
+assert m1.values == { true, false };
+assert tuple<int, boolean> { 0, false } \in m1.items;
+assert tuple<int, boolean> { 1, true } \in m1.items;
+assert tuple<int, boolean> { 2, true } \in m1.items;
 ```
 
-We can add a key/value pair `(k4, v4)` to the map `m4` using the syntax `m4 + (k4, v4)` or `buildMap(m4, k4, v4)`. If the key was already present in `m4`, its value gets updated. We can also remove a key `k5` from a map `m5` using the function `removeFromMap(m1, k1)`.
+We can add a key/value pair `(k4, v4)` to the map `m4` using the syntax `m4.add(k4, v4)`. If the key was already present in `m4`, its value gets updated. We can also remove a key `k5` from a map `m5` using the function `m5.remove(k5)`.
 
 <!-- testBlock Pass -->
 ```pvl
 map<int, int> m1 = map<int,int>{};
-map<int, int> m2 = m1 ++ (1, 1) ++ (2, 4) ++ (3, 9);
-map<int, int> m3 = removeFromMap(m2, 2);
-map<int, int> m4 = removeFromMap(removeFromMap(m3, 3), 1);
+map<int, int> m2 = m1.add(1, 1).add(2, 4).add(3, 9);
+map<int, int> m3 = m2.remove(2);
+map<int, int> m4 = m3.remove(3).remove(1);
 
 assert |m1| == 0;
 assert m2[1] == 1;
 assert m2[2] == 4;
 assert m2[3] == 9;
 
-assert !(2 in keysMap(m3));
+assert !(2 \in m3.keys);
 assert m3[1] == 1;
 assert m3[3] == 9;
 
@@ -334,13 +298,13 @@ assert |m4| == 0;
 # Tuple
 A tuple is an ordered, immutable collection containing exactly two elements.
 
-A tuple can be constructed using the syntax `tuple<F,S> { fst, snd }`. This syntax constructs a tuple with the first value `fst` of type `F` and the second value `snd` of type `S`. A tuple can also be deconstructed into its first and second value by using the functions `getFst(t2)` and `getSnd(t2)` respectively. For example, a tuple `t1` with values `(1, false)` is constructed as:
+A tuple can be constructed using the syntax `tuple<F,S> { fst, snd }`. This syntax constructs a tuple with the first value `fst` of type `F` and the second value `snd` of type `S`. A tuple can also be deconstructed into its first and second value by using the functions `t2.fst` and `t2.snd` respectively. For example, a tuple `t1` with values `(1, false)` is constructed as:
 
 <!-- testBlock Pass -->
 ```pvl
 tuple<int, boolean> t1 = tuple<int, boolean> { 1, false };
-assert getFst(t1) == 1;
-assert getSnd(t1) == false;
+assert t1.fst == 1;
+assert t1.snd == false;
 ```
 
 ## Examples
@@ -363,7 +327,7 @@ option<int> o1 = None;
 option<int> o2 = Some(3);
 ```
 
-Option types can be compared to each other where two options `o3` and `o4` are equivalent iff they both contain an element `e3` and `e4` respectively and `e3` equals `e4`.
+Option types can be compared to each other where two options `o3` and `o4` are equivalent iff they both contain an element `e3` and `e4` respectively and `e3` equals `e4`, or both are empty.
 
 <!-- testBlock Pass -->
 ```pvl
