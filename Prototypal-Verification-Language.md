@@ -4,7 +4,7 @@ This page discusses the language features of PVL, the Prototypal Verification La
 
 Currently, VerCors supports the types ```int```, ```boolean```, and ```void``` (for return types of methods). Identifiers, e.g. variables and method names, can consist of the characters a-z, A-Z, 0-9 and \_. However, they must start with a letter (a-z, A-Z). The following words are reserved and can therefore not be used as identifiers: 
 
-```create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty, current_thread```
+`inline`, `assert`, `package`, `class`, `kernel`, `barrier`, `invariant`, `constructor`, `run`, `if`, `else`, `while`, `for`, `goto`, `return`, `vec`, `par`, `and`, `parallel`, `sequential`, `block`, `lock`, `unlock`, `wait`, `notify`, `fork`, `join`, `this`, `null`, `true`, `false`, `current_thread`, `global`, `local`, `static`, `unfolding`, `in`, `new`, `id`, `boolean`, `void`, `int`, `string`, `resource`, `process`, `frac`, `zfrac`, `bool`, `ref`, `rational`, `seq`, `set`, `bag`, `pointer`, `map`, `option`, `either`, `tuple`, `type`, `any`, `nothing`, `pure`, `thread_local`, `with`, `then`, `given`, `yields`, `axiom`, `model`, `adt`, `modifies`, `accessible`, `requires`, `ensures`, `context_everywhere`, `context`, `loop_invariant`, `kernel_invariant`, `lock_invariant`, `signals`, `decreases`, `apply`, `fold`, `unfold`, `open`, `close`, `assume`, `inhale`, `exhale`, `label`, `refute`, `witness`, `ghost`, `send`, `to`, `recv`, `from`, `transfer`, `csl_subject`, `spec_ignore`, `action`, `atomic`, `Reducible`, `AddsTo`, `APerm`, `ArrayPerm`, `Contribution`, `held`, `HPerm`, `idle`, `perm`, `Perm`, `PointsTo`, `running`, `Some`, `Left`, `Right`, `Value`, `none`, `None`, `write`, `read`, `empty`.
 
 Standard operators can be used to form expressions from values and variables of type ```int``` or ```boolean```:
 * boolean operators: ```&&, ||, !, ==>, ==, !=, <, <=, >, >=```
@@ -32,7 +32,7 @@ class MyForest {
 }
 ```
 
-The keyword `this` can be used to refer to the current object. The modifier ```static``` can be added to methods that do not change any fields or call any non-static methods.
+The keyword `this` can be used to refer to the current object. Methods and functions may also be declared outside any class, mimicking the behavior of static methods in Java.
 
 ## Control flow: return, if, while, for
 
