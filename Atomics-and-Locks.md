@@ -78,27 +78,23 @@ Intrinsic locking in PVL consists of three parts:
 
 ## Lock invariant
 
-A lock invariant can be defined within a class with the following syntax:
+A lock invariant can be defined for a class with the following syntax:
 
 <!-- test Pass -->
 ```pvl
+lock_invariant true /* or: resource expression involving permissions and boolean assertions */;
 class C {
-    // ... 
-    resource lock_invariant() = true /* or: resource expression involving permissions and boolean assertions */ ;
-    // ...
+
 }
 ```
 
-This syntax is very similar to the syntax used for defining predicates. You can find more info about predicates [here](https://github.com/utwente-fmt/vercors/wiki/Predicates). However, knowledge of predicates is not needed to understand and use locks in VerCors.
-
-Because a lock invariant is defined in a class, it is always related to a specific class instance. Therefore, it is possible to make assertions about instance fields in the lock invariant. For example, a lock invariant could be specified that contains the permissions for a field, and also the fact that that field must have a value greater than 10, using the following syntax:
+Because a lock invariant is defined for a class, it is always related to a specific class instance. Therefore, it is possible to make assertions about instance fields in the lock invariant. For example, a lock invariant could be specified that contains the permissions for a field, and also the fact that that field must have a value greater than 10, using the following syntax:
 
 <!-- test Pass -->
 ```pvl
+lock_invariant Perm(f, write) ** f > 10;
 class C {
     int f;
-
-    resource lock_invariant() = Perm(f, write) ** f > 10;
 
     C() {
         f = 11;
@@ -116,8 +112,8 @@ Using Java terminology, in the above example the field `f` is "guarded" by the i
 The lock statement has the following syntax:
 
 <!-- standaloneSnip onlyLockStatement
+lock_invariant true;
 class C {
-    resource lock_invariant() = true;
     void m(C o) {
 -->
 <!-- codeSnip onlyLockStatement -->
@@ -129,16 +125,15 @@ lock o;
 -->
 
 
-Where `o` can be an arbitrary expression. The only constraints are that `o` is not nullable and must be of a class type, where the specific class must also have a `lock_invariant`. This can be the trivial lock invariant `true`, but it must still be explicitly declared.
+Where `o` can be an arbitrary expression. The only constraint is that `o` is not `null`. The default lock invariant for a class is `true`, so by default `lock o` does not give you extra information, until a `lock_invariant` is specified.
 
-The lock statement ensures that only one thread at a time can lock on an object. Once the lock has been acquired, the lock invariant of the object `o` may be assumed. For example, after the `lock` statement, often fields of the object `o` can be accessed. For example, consider the code snippet below. It is similar to the previous example, with the addition of an increment method:
+The lock statement ensures that only one thread at a time can lock on an object. Once the lock has been acquired, the lock invariant of the object `o` may be assumed. For example, after the `lock` statement, often fields of the object `o` can be accessed or written to. For example, consider the code snippet below. It is similar to the previous example, with the addition of an increment method:
 
 <!-- test Pass -->
 ```pvl
+lock_invariant Perm(f, write);
 class C {
     int f;
-
-    resource lock_invariant() = Perm(f, write);
 
     void increment() {
         lock this;
@@ -160,7 +155,7 @@ The unlock statement has the following syntax:
 unlock o;
 ```
 
-Similar to the `lock` statement, `o` must be non-null and of a class type that has the `lock_invariant` predicate defined.
+Similar to the `lock` statement, `o` must be non-null.
 
 The `unlock` statement behaves as the inverse of the `lock` statement. For the program to progress beyond `unlock`, the lock invariant must be re-established. If this is not possible, VerCors will reject the program. If the lock invariant can be re-established, the lock is unlocked, and the program proceeds. Because the lock is now unlocked, other threads can lock it, and gain access to the resources protected by the lock.
 
@@ -168,10 +163,9 @@ In the code snippet, the previous code snippet is completed with the missing `un
 
 <!-- test Pass -->
 ```pvl
+lock_invariant Perm(f, write);
 class C {
     int f;
-
-    resource lock_invariant() = Perm(f, write);
 
     void increment() {
         lock this;
@@ -294,9 +288,8 @@ VerCors supports the lock invariant syntax for Java classes. The syntax is as fo
 
 <!-- test Pass -->
 ```java
+//@ lock_invariant true;
 class C  {
-    //@ resource lock_invariant() = true;
-
     C() {
         // Lock invariant is established here!
     }
@@ -312,8 +305,8 @@ The lock invariant has to hold at the end of a constructor, otherwise verificati
 VerCors supports Java's syntax for synchronized blocks. The syntax is as follows:
 
 <!-- standaloneSnip onlySynchronizedBlock
+//@ lock_invariant true;
 class C {
-    //@ resource lock_invariant() = true;
     void m() {
         Object expr = this;
 -->
@@ -333,7 +326,7 @@ The only additional behaviour of the `synchronized` expr is that it accounts for
 
 ## Caveats
 
-There are some caveats to verifygin Java locks in VerCors.
+There are some caveats to verifying Java locks in VerCors.
 
 ### Avoid: locking in the constructor
 
