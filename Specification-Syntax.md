@@ -245,9 +245,10 @@ You can use ghost code not only within methods but also to declare entire ghost 
 <!-- testMethod -->
 ```java
 /*@
+ghost
 requires x > 0;
 ensures \result == (cond ? x+y : x);
-ghost static int cond_add(bool cond, int x, int y) {
+static int cond_add(bool cond, int x, int y) {
   if (cond) {
     return x+y;
   } else {
@@ -365,7 +366,7 @@ Note that the `inline` keyword is also used for inline predicates (see chapter [
 ### Ghost Parameters and Results
 You can extend the header of an existing method, by adding additional parameters and return values to a method.
 This is done by using the `given` and `yields` keywords in the method contract, respectively.
-To assign and retrieve the values when calling the method, use `with` and `then`, respectively:
+To assign and retrieve the values when calling the method, use `given` and `yields` symmetrically:
 <!-- testMethod -->
 ```java
 /*@
@@ -385,22 +386,21 @@ int some_method(boolean real_arg) {
 
 void other_method() {
   //@ ghost int some_ghost;
-  int some_result = some_method(true) /*@ with {y=3; x=2;} then {some_ghost=modified_x;} @*/;
+  int some_result = some_method(true) /*@ given {y=3, x=2} @*/ /*@ yields {some_ghost=modified_x} @*/;
 }
 ```
 There are several points of interest in this example:
 Note that the pre- and post-condition of `some_method` can reference the ghost parameter and result just like normal parameters. 
-However, as stated before, the method contract is processed in the order it is given, so the `given int x;` must appear before the `requires` that mentions `x`.
 If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see [following chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
 There is no explicit `return` statement for the ghost result; instead, the ghost result is whatever value the variable has when the method returns.
 Therefore, make sure when your method returns that you always have a defined value assigned to your ghost result variable!
-In `other_method`, the `with` keyword is followed by a block of statements that assign values to the ghost parameters. 
+In `other_method`, the `given` keyword is followed by a list of bindings to the ghost parameters. 
 The parameters are named, so the assignment can be in any order, and need not adhere to the order in which the ghost parameters are defined. 
 Make sure to assign a value to each ghost parameter!
 Otherwise, the method will be missing a parameter, just as if you called a method `void foo(int x)` as `foo();`.
-Similarly, the `then` keyword is followed by a block of statements that can use the ghost result, in particular storing their value in local variables.
-The respective local variable, `some_ghost`, must be a ghost variable, otherwise you would affect the "real" program state from inside an annotation.
-Both the `with` and the `then` are placed in a specification comment between the method call and the respective semicolon.
+Similarly, the `yields` keyword is followed by a block of bindings that retrieve the yielded values. The yielded values may only be immediately assigned to a local variable.
+The respective local variable, `some_ghost`, must be a ghost variable, otherwise you would affect the "real" program state from inside an annotation. Note that it is not required to have an output for every yielded value.
+Both the `given` and the `yields` are placed in a specification comment between the method call and the respective semicolon.
 
 
 ## Expressions
@@ -414,8 +414,8 @@ A common usage is `requires x!=null ==> <some statement about fields of x>`.
 Note that the implication binds less than equality or conjunction, so `a==>b&&c` is equivalent to `a==>(b&&c)`. 
 You need to explicitly use parentheses if the operators shall associate differently.
 
-A related new operator is the single arrow `->`.
-It can be used as `expr->fun(args)`, which is a shorthand for `expr!=null ==> expr.fun(args)`.
+A related new operator is the null-coalescing operator `?.`.
+It can be used as `expr?.fun(args)`, which is a shorthand for `expr!=null ==> expr.fun(args)`.
 One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)).
 
 Two other new operators are `**` and `-*` from separation logic.
@@ -430,7 +430,7 @@ For more information on them and their supported operations (such as getting the
 
 An important new type are fractions, `frac`. 
 VerCors uses concurrent separation logic (CSL) to manage the ownership and permissions to access heap locations.
-A permission is a value from the interval [0,1], and the type `frac` represents such a value.
+A permission is a value from the interval (0,1], and the type `frac` represents such a value.
 To give a value to a variable of type `frac`, the new operator of _fractional division_ can be used:
 While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
 For more on this topic, including some additional keywords for short-hand notations, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions).
@@ -447,7 +447,7 @@ Example:
 ### Quantifiers
 Note that most target languages, such as Java and C, support array types, such as `int[]`.
 Sometimes, you might want to reason about all elements of the array.
-To do that, VerCors supports using _quantifiers_ in the specifications: `(\forall varDecl; cond; expr)`.
+To do that, VerCors supports using _quantifiers_ in the specifications: `(\forall varDecl, varDecl...; cond; expr)`.
 The syntax is similar to the header of a for loop:
 `varDecl` declares a variable (e.g. `int i`);
 `cond` is a boolean expression describing a boundary condition, restricting the declared variable to the applicable cases (e.g. defining the range of the integer `0<=i && i<arr.length`);
@@ -476,12 +476,12 @@ void foo(int[] arr) { /* ... */ }
 Note that in practice, you would also have to specify permissions to access the values in the array.
 More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
-**Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), use nesting: `(\forall int i; 0<=i && i<arr1.length; (\forall int j; 0<=j && j<arr2.length; arr1[i]!=arr2[j]))`.
+**Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), do _not_ use nesting, this commonly hurts proof performance. Instead, use a list of bindings: `(\forall int i, int j; 0<=i && i<arr1.length && 0<=j && j<arr2.length; arr1[i]!=arr2[j])`.
 
 If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` is a type that supports comparison with `<` (e.g. integer, fraction), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`.
 Note that, depending on the circumstances, spaces are necessary around the `..`.
 
-There also is an `\exists` quantifier analogous to the `forall` quantifier: `(\exists varDecl; cond; expr)`.
+There also is an `\exists` quantifier analogous to the `forall` quantifier: `(\exists varDecl, ...; cond; expr)`.
 For instance, we could use a similar example as above, but requiring that _at least one_ array element is positive:
 <!-- standaloneSnip Quantifiers2
 //:: cases Quantifiers2
@@ -506,9 +506,17 @@ Again, note that in practice, you would also have to specify permissions to acce
 **Note** `\forall` quantifiers are easier to reason about than `\exists`, because they can be applied indiscriminately whenever an element is encountered, while `\exists` needs to find the element to which it can be applied.
 Therefore, `\exists` quantifiers are more likely to cause problems with VerCors (e.g. non-termination of the analysis), and they should be **used with care**!
 
-#### Triggers
-_Note: This an advanced concept and new users may skip this section._
+_Note: Further sections explain advanced concepts: new users may want to skip those._
 
+#### Alternative quantifier syntax
+In case a condition is not needed and brevity is needed for readability, you can use the appropriate unicode symbols instead of `\forall` and `\exists`:
+
+* `(∀varDecl; expr)`
+* `(∃varDecl; expr)`
+
+Note the absence of a condition. The IntelliJ plugin [Spec & Math Symbols](https://plugins.jetbrains.com/plugin/14267-spec--math-symbols) may be useful to type these symbols.
+
+#### Triggers
 A quantifier `(\forall int i = 0 .. arr.length ; arr[i]>0)` is a rather generic piece of knowledge; to apply it to a concrete case, for example when encountering `arr[1]`, the quantifier must be _instantiated_.
 This basically replaces the quantified variable(s), in this case `i`, with concrete values.
 But this is only done when necessary, so when the concrete case `arr[1]` is actually encountered.
@@ -543,8 +551,8 @@ void foo(int[] arr) {
 (Again, [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions) were omitted.)
 
 Note that the trigger must involve all quantified variables.
-So if you have a nested quantifier `(\forall int i; ... ; (\forall int j; ... ; expr))`, a trigger in `expr` must be about both `i` and `j`.
-Also note that you cannot use complex expressions like arithmetic expressions or relations as triggers. 
+So if you have a quantifier with multiple bindings `(\forall int i, int j; ... ; expr)`, a trigger in `expr` must be about both `i` and `j`.
+Also note that you cannot use arithmetic expressions or relations as triggers. Most other operators e.g. about sequences and sets may appear in triggers.
 For instance in the example above, `{: arr[i]>0 :}` would **not** be a valid trigger.
 
 **Warning** A wrong choice of triggers can lead to failed verifications of true statements:
@@ -564,6 +572,31 @@ In this example, the first quantifier asserts that `f(x/2, y) == 0`.
 From that, the second quantifier could derive `f(x/2, z) == 0`, so the second assertion should hold.
 However, the second quantifier has no trigger for `f(k,z)`, so the quantifier does not get instantiated and the knowledge remains hidden.
 Removing the trigger around `f(k,y)` in the second quantifier leads to a successful verification, because without explicit triggers, VerCors' heuristics finds the correct trigger `f(k,z)` automatically.
+
+
+##### Advanced trigger syntax
+It is possible to specify multiple triggers for a single quantifier. In this case, the solver requires all triggers to be present before instantiating the quantifier. This also relaxes the requirement that all bindings must occur in a trigger: instead they must collectively occur in the set of all triggers. For example, a quantifier might state a pairwise equality:
+
+```
+(forall int i, int j; 0 <= i && i < |xs| && 0 <= j && j < |ys|; {:xs[i]:} + {:ys[j]:} == i + j)
+```
+
+This quantifier is only instantiated when both a term of the shape `xs[?]` and a term of the shape `ys[?]` is encountered by the solver. `{xs[i], ys[i]}` is also referred to as a trigger set.
+
+In some cases it is useful to specify multiple trigger sets. In that case, _all_ terms must be matched of _any_ of the trigger sets. By default, a trigger is part of trigger set `0`. For example:
+
+```
+(∀`seq`<T> xs, int i, T t;
+    0 <= i && i < seq_length(xs) ==> {:1:seq_length({:2:seq_update(xs, i, t):}):} == {:2:seq_length(xs):})
+```
+
+This quantifier is instantiated when a term of the shape `seq_length(seq_update(xs, i, t))` is encountered, _or_ both a term of the shape `seq_update(xs, i, t)` _and_ `seq_length(xs)`. In such a case, it is required that the `xs` appearing in both patterns are equal before the quantifier is instantiated.
+
+Finally, nested quantifiers are essentially instantiated separately: in principle the inner quantifier is never instantiated, unless the outer quantifier is instantiated. When specifying a trigger that is not meant for the innermost quantifier, you can use some number of `<` symbols to indicate the trigger belongs to the quantifier that many levels up. For example:
+
+```
+(∀int i; (∀int j; {:<:xs[i]:} == {:xs[j]:}))
+```
 
 ##### Other trigger sources
 
