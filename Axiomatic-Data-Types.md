@@ -417,15 +417,16 @@ Intersection |`bag<T>` | `b1 * b2` or `b1.intersect(b2)`<br>Denotes the bag of a
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
 Constructor | `map<K,V>` | `map<K,V> { k1 -> v1, k2 -> v2, ...}`<br>Constructs a map with key-value pairs of type `K` and `V` respectively initiliazed with pairs `k1,v1`, `k2,v2`, etc. 
-Build/Add | `map<K,V>` | `buildMap(m1, k1, v1)`or `m1 + (k1, v1)`<br>Adds the key/value pair `(k1,v1)` to the map `m1`. If the key is already present in `m1`, update the value of the key.
-GetByKey | `V` | `getFromMap(m1, k1)` or `map[k1]`<br>Gets the value mapped by the key `k1` from the map `m1`.
-Remove | `map<K,V>` | `removeFromMap(m1, k1)`<br>Removes the key `k1` and its associated value from the map `m1`.
-Length | `int` | `cardMap(m1)` or `\|m1\|`<br>Returns the length/cardinality of the map `m1` 
-Comparison | `boolean` | `equalsMap(m1, m2)` or `m1 == m2`<br>Returns `true` if the keysets of `m1` and `m2` are equivalent and the keys map to the same values.
-Key Set | `set<K>` | `keysMap(m1)`<br>Returns a set of keys in map `m1`
-Value Set | `set<V>` | `valuesMap(m1)`<br>Returns a set of the values in map `m1`
-Item Set | `set<tuple<K,V>>` | `itemsMap(m1)`<br>Returns a set of tuples corresponding to the key-value pairs in map `m1`
-Disjoint | `boolean` | `disjointMap(m1, m2)`<br>Returns `true` if no key is in both the key set of `m1` and the key set of `m2`.
+Build/Add | `map<K,V>` | `m1.add(k1, v1)`<br>Adds the key/value pair `(k1,v1)` to the map `m1`. If the key is already present in `m1`, update the value of the key.
+GetByKey | `V` | `m1.get(k1)` or `map[k1]`<br>Gets the value mapped by the key `k1` from the map `m1`.
+Remove | `map<K,V>` | `m1.remove(k1)`<br>Removes the key `k1` and its associated value from the map `m1`.
+Length | `int` | `m1.size` or `\|m1\|`<br>Returns the length/cardinality of the map `m1` 
+Empty | `boolean` | `m1.isEmpty`<br>Returns whether `|m1| == 0`
+Comparison | `boolean` | `m1.equals(m2)` or `m1 == m2`<br>Returns `true` if the keysets of `m1` and `m2` are equivalent and the keys map to the same values.
+Key Set | `set<K>` | `m1.keys`<br>Returns a set of keys in map `m1`
+Value Set | `set<V>` | `m1.values`<br>Returns a set of the values in map `m1`
+Item Set | `set<tuple<K,V>>` | `m1.items`<br>Returns a set of tuples corresponding to the key-value pairs in map `m1`
+Disjoint | `boolean` | `m1.disjoint(m2)`<br>Returns `true` if no key is in both the key set of `m1` and the key set of `m2`.
 
 
 ## Tuple
