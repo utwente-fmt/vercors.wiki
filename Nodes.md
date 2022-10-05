@@ -25,3 +25,6 @@ All nodes are defined in one file, `Node.scala`. This is because we want `Node` 
 Node families and declaration kinds act very similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an expression node is always rewritten to an expression node, a statement node always to a statement node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects global declarations (but not class declarations), a class collects class declarations (but not variables), etc.
 
 From the other side, there is also a restriction on the types you may mention in nodes. If a node contains further node, the type used may only be one of the node families or declaration kinds. E.g. we cannot have a `case class Addition[G](inner: Plus[G])...`, since `Plus` is part of the node family `Expr`, and it may be rewritten to a different kind of `Expr`.
+
+# Adding a node
+**TL;DR**: Copy a similar node in `Node.scala`, edit `CoercingRewriter`, implement `CoercionUtils.getCoercion` and `Types.leastCommonSuperType` for types, edit `ColDefs` for new declaration kinds, edit `Printer`.
