@@ -42,6 +42,9 @@ All nodes have to have their definition in `Node.scala` to inherit `Node`. Since
   * The optional second parameter list is `val blame: Blame[_]`, where `_` is a descendant of `VerificationFailure`.
   * The last parameter list is the origin, and must be exactly `(implicit val o: Origin)`. Types have the default value `DiagnosticOrigin` for types.
 * Nodes must be a member of exactly one `NodeFamily`, or one kind of declaration. Nodes may be a `NodeFamily` or declaration kind all by themselves, see e.g. `ApplicableContract`, `Variable`.
+
+Furthermore, consider:
+
 * Nodes are not implemented in `Node.scala`, other that mutable fields for resolution. Instead:
   * For a node `T`, make a trait `TImpl` in an appropriate package.
   * The trait must read `trait TImpl[G] { this: T[G] => /* body */ }`
