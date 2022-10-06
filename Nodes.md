@@ -22,9 +22,19 @@ All nodes are defined in one file, `Node.scala`. This is because we want `Node` 
 * `NodeFamily`: A marker trait. Its immediate descendants constitute the "node families".
 * `Declaration`: The declarations are all nodes that can be referred to. Its immediate descendants constitute the "declaration kinds".
 
-Node families and declaration kinds act very similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an expression node is always rewritten to an expression node, a statement node always to a statement node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects global declarations (but not class declarations), a class collects class declarations (but not variables), etc.
-
-From the other side, there is also a restriction on the types you may mention in nodes. If a node contains further node, the type used may only be one of the node families or declaration kinds. E.g. we cannot have a `case class Addition[G](inner: Plus[G])...`, since `Plus` is part of the node family `Expr`, and it may be rewritten to a different kind of `Expr`.
+Node families and declaration kinds act very similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an `Expr` node is always rewritten to an `Expr` node, a `Statement` node always to a `Statement` node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects `GlobalDeclaration`s (but not `ClassDeclaration`s), a class collects `ClassDeclaration`s (but not `Variable`s), etc.
 
 # Adding a node
 **TL;DR**: Copy a similar node in `Node.scala`, edit `CoercingRewriter`, implement `CoercionUtils.getCoercion` and `Types.leastCommonSuperType` for types, edit `ColDefs` for new declaration kinds, edit `Printer`.
+
+All nodes have to have their definition in `Node.scala` to inherit `Node`. Since helpers are generated based on the structure of this file, you have to take into account:
+
+* Only `class`es and `case class`es are considered concrete nodes, other declarations (traits, abstract classes) are only considered for the inheritance hierarchy.
+* Nodes must have one unbounded type parameter named `G`, and either two or three parameter lists:
+  * The first parameter list defines the syntax tree. For non-case classes, these parameters must be marked with `val`. The allowed types are:
+    * One of the declaration kinds (see `ColDefs.DECLARATION_KINDS`)
+    * One of the node families (direct descendants of `NodeFamily` in `Node.scala`). No other (category of) node is allowed.
+    * A `Ref` to a declaration. Contrary to other positions, Ref's may be to a more narrow category of declaration than a kind.
+    * Primitive types (`Int`, `String`, `Boolean`, `BigInt`, `BigDecimal`)
+    * The special types `Referrable[G]` and `ExpectedError`
+    * `Seq[_]`, `Set[_]`, `Option[_]`, `(_, _)` and `(_, _, _)` of supported types.
