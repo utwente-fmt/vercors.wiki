@@ -31,10 +31,24 @@ All nodes have to have their definition in `Node.scala` to inherit `Node`. Since
 
 * Only `class`es and `case class`es are considered concrete nodes, other declarations (traits, abstract classes) are only considered for the inheritance hierarchy.
 * Nodes must have one unbounded type parameter named `G`, and either two or three parameter lists:
+  * The type parameter must be named `G`, must have no type bounds, and must be exactly propagated into all node types.
   * The first parameter list defines the syntax tree. For non-case classes, these parameters must be marked with `val`. The allowed types are:
     * One of the declaration kinds (see `ColDefs.DECLARATION_KINDS`)
     * One of the node families (direct descendants of `NodeFamily` in `Node.scala`). No other (category of) node is allowed.
     * A `Ref` to a declaration. Contrary to other positions, Ref's may be to a more narrow category of declaration than a kind.
     * Primitive types (`Int`, `String`, `Boolean`, `BigInt`, `BigDecimal`)
-    * The special types `Referrable[G]` and `ExpectedError`
+    * The special type `ExpectedError`
     * `Seq[_]`, `Set[_]`, `Option[_]`, `(_, _)` and `(_, _, _)` of supported types.
+  * The optional second parameter list is `val blame: Blame[_]`, where `_` is a descendant of `VerificationFailure`.
+  * The last parameter list is the origin, and must be exactly `(implicit val o: Origin)`. Types have the default value `DiagnosticOrigin` for types.
+* Nodes must be a member of exactly one `NodeFamily`, or one kind of declaration. Nodes may be a `NodeFamily` or declaration kind all by themselves, see e.g. `ApplicableContract`, `Variable`.
+* Nodes are not implemented in `Node.scala`, other that mutable fields for resolution. Instead:
+  * For a node `T`, make a trait `TImpl` in an appropriate package.
+  * The trait must read `trait TImpl[G] { this: T[G] => /* body */ }`
+* Make sure the node is typeset in `Printer`
+* Define the typing rule for the node in `CoercingRewriter`
+* **Expr**s must define a method `def t: Type[G]` in their implementation trait
+* **Type**s must consider both `Types.leastCommonSupertype` and `CoercionUtils.getCoercion`
+* **Coercion**s must have a default implementation in `CoercingRewriter.applyCoercion`
+
+
