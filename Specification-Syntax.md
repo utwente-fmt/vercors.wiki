@@ -478,8 +478,13 @@ More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/P
 
 **Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), do _not_ use nesting, this commonly hurts proof performance. Instead, use a list of bindings: `(\forall int i, int j; 0<=i && i<arr1.length && 0<=j && j<arr2.length; arr1[i]!=arr2[j])`.
 
-If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` is a type that supports comparison with `<` (e.g. integer, fraction), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`.
-Note that, depending on the circumstances, spaces are necessary around the `..`.
+If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` must be an integral type (e.g. `int`), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`. Note that, depending on the circumstances, spaces are necessary around the `..`. 
+
+You may freely mix normal bindings and range bindings, and omit the condition as you like. For example, all these quantifiers are equivalent:
+
+* `(\forall int i, int j; 0 <= i && i < n && i < j && j < n ==> xs[i] < xs[j])`
+* `(\forall int i=0..n, int j; i < j && j < n; xs[i] < xs[j])`
+* `(\forall int i=0..n, int j=i+1..n; xs[i] < xs[j])`
 
 There also is an `\exists` quantifier analogous to the `forall` quantifier: `(\exists varDecl, ...; cond; expr)`.
 For instance, we could use a similar example as above, but requiring that _at least one_ array element is positive:
@@ -509,12 +514,13 @@ Therefore, `\exists` quantifiers are more likely to cause problems with VerCors 
 _Note: Further sections explain advanced concepts: new users may want to skip those._
 
 #### Alternative quantifier syntax
-In case a condition is not needed and brevity is needed for readability, you can use the appropriate unicode symbols instead of `\forall` and `\exists`:
+In case brevity is needed for readability, you can use the appropriate unicode symbols instead of `\forall` and `\exists`:
 
-* `(∀varDecl; expr)`
-* `(∃varDecl; expr)`
+* `(∀varDecl+; (cond ;)? expr)`
+* `(∀*varDecl+; (cond ;)? expr)`
+* `(∃varDecl+; (cond ;)? expr)`
 
-Note the absence of a condition. The IntelliJ plugin [Spec & Math Symbols](https://plugins.jetbrains.com/plugin/14267-spec--math-symbols) may be useful to type these symbols.
+The IntelliJ plugin [Spec & Math Symbols](https://plugins.jetbrains.com/plugin/14267-spec--math-symbols) may be useful to type these symbols.
 
 #### Triggers
 A quantifier `(\forall int i = 0 .. arr.length ; arr[i]>0)` is a rather generic piece of knowledge; to apply it to a concrete case, for example when encountering `arr[1]`, the quantifier must be _instantiated_.
