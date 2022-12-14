@@ -7,6 +7,8 @@ In the sections below, we are going to go over all ADTs supported by VerCors, gi
 
 The axiomatizations used by VerCors and its back end Viper can be found [here](https://github.com/viperproject/silicon/tree/master/src/main/resources/dafny_axioms) (for sequences sets and bags) and [here](https://github.com/utwente-fmt/vercors/tree/dev/src/main/universal/res/adt) (for the other ADTs).
 
+Finally, it is also possible to create custom ADTs, though with limited syntax support. This is discussed at the end of this section.
+
 # Sequence 
 Sequences are an ordered/enumerated collection also commonly referred to as lists. Sequences are finite and immutable (i.e. once created they cannot be altered).
 
@@ -444,3 +446,30 @@ Constructor | `option<T>` | `None`<br> Returns the option `None`
 Getter | `T` | `e.get`<br>Returns the value contained in the option if it is filled
 Getter | `T` | `e.getOrElse(t)`<br>Returns the value contained in the option, `t` otherwise
 Comparison | `boolean` | `o1 == o2` <br> Returns `true` if the element contained in the option `o1` is equivalent to the element wrapped in the option `o2`, or both are empty
+
+# Custom ADTs
+
+ADTs can be useful to provide VerCors with domain-specific assumptions. For example, a custom int-tuple ADT can be defined in PVL as follows:
+
+```java
+
+adt MyTuple {
+  pure MyTuple cons(int l, int r);
+  pure int left(MyTuple t);
+  pure int right(MyTuple t);
+
+  axiom (\forall int l, int r; left(cons(l, r)) == l);
+  axiom (\forall int l, int r; right(cons(l, r)) == r);
+  axiom (\forall int l1, int l2, int r1, int r2; 
+    (cons(l1, r1) == cons(l2, r2)) ==> (l1 == l2 && r1 == r2));
+}
+
+void testTuple(MyTuple t) {
+  assert MyTuple.cons(1, 2) == MyTuple.cons(1, 2);
+  assert MyTuple.cons(1, 2) != MyTuple.cons(3, 4);
+}
+```
+
+Note however that it is easy to make mistakes and define axioms from which false can be derived. If this happens, and your custom ADT is used in your code or contracts, from that point on VerCors assumes false, which makes every proof obligation after that point trivial to prove. Furthermore, when writing quantifiers in ADTs it is important to also define triggers. VerCors and its backend can often infer some trigger, but these are usually suboptimal.
+
+Custom ADTs are supported in all frontends.
