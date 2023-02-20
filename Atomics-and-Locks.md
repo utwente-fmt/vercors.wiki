@@ -41,6 +41,8 @@
 
 VerCors supports three forms of synchronization primitives. Two can only be used in PVL: intrinsic locks, and atomics. One can only be used in Java: the `synchronized` block. Each form will be discussed individually in the next sections.
 
+Warning: at the time of writing, VerCors supports only non-reentrant locks. This means locking twice in a row is unsound, which could have implications for code that uses Java's `synchronized`. See the caveats section at the end of this document for more info.
+
 # PVL: Intrinsic locks
 
 <!-- 
