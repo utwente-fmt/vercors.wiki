@@ -22,7 +22,7 @@ The profile contains several different samples, listed under "Sample":
 * **wall**: The amount of real time a task took (as though you looked at a clock on the wall). Under parallelism this measurement does not aggregate nicely
 * **(...)User**: The amount of time spent on the CPU. Under parallelism the time is summed up, i.e. it can go considerably faster that wall time.
 * **(...)Sys**: The amount of time spent in the kernel, as requested by the process. Indicative of file i/o etc.
-* **child(...)**: Measures the time spent in child processes. For VerCors this is strictly the SMT backend, usually z3.
+* **child(...)**: Measures the time spent in child processes. For VerCors this is strictly the SMT backend, usually z3. It is only populated once an entire child process has completed, hence in practice the entire z3 time is accounted under "Verification" without further specifying.
 * **self(...)**: Measures the time spent in our own process, excluding any child processes
 * **agg(...)**: aggregate of child and self usage.
 * **agg**: all child and self usage, both system time and user time, all summed.
