@@ -1,8 +1,9 @@
 This document gives instructions on how to configure a development environment for VerCors, using either Intellij IDEA or Visual Studio Code. Most VerCors developers use Intellij IDEA. Although VerCors supports Windows, MacOs and other unixen, most developers use a Linux distribution, so the development experience is tested more thoroughly on Linux.
 
-# Shared setup
-This section describes how to install the prerequisites in more detail. The instructions after the shared setup were however tested only under these conditions:
+# Basic setup
+This section describes how to install the prerequisites in more detail and how to build and run VerCors from a terminal. The instructions after the basic setup were however tested only under these conditions:
 - A fresh installation of Ubuntu 22.04
+- IntelliJ IDEA Community Edition 2023.1.1
 
 ## Ubuntu
 Install required dependencies:
@@ -106,3 +107,62 @@ If the build error is not clear, it may be helpful to run mill directly from a t
 ```bash
 ./mill -j 0 vercors.compile
 ```
+
+## Running the IntelliJ build from a terminal
+IntelliJ communicates with the mill build system to build VerCors. The scripts at `./bin/vct` and `bin\vct.cmd` will ask mill how to run VerCors. Consequently, you can always run the most recent VerCors build from a terminal with this script.
+
+
+# VSCode
+> The author does not use VSCode, so apologies for any awkward instructions. Corrections are appreciated.
+
+Install VSCode if you do not have it yet:
+
+```bash
+snap install --classic code
+```
+
+Install the Metals plugin by going to `Ctrl+Shift+X > Scala (Metals) > Install`
+
+![image](https://user-images.githubusercontent.com/901022/235708408-50f14cb9-c376-4334-b1be-2160238ec63f.png)
+
+This will add a Metals symbol in the left tray.
+
+Open the VerCors project from the root of the repository (i.e. the `vercors` directory) at `File > Open Folder`. When prompted by the Metals extension, click `Import build`.
+
+> If you hid the notification, it may be in your notifications on the bottom right. Alternatively you can click `Import build` from the Metals pane on the left.
+
+To build VerCors, click `Metals > Cascade compile`.
+
+## Running and Debugging VerCors
+Go to `Run and Debug > Create a launch.json file`. Then:
+
+* Type "Scala" in the configurations array, and select `Scala: run main class` from the suggestions;
+* Set `mainClass` to `vct.main.Main`;
+* Specifically for the Debug Console you need to force enable progress messages with the program argument `-p`;
+* Set the arguments, for example `["-p", "examples/concepts/arrays/array.pvl"]`;
+* Set the JVM options to `["-Xss20m"]`.
+
+Your launch configuration should look something like this:
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [{
+        "type": "scala",
+        "request": "launch",
+        "name": "VerCors",
+        "mainClass": "vct.main.Main",
+        "args": ["-p", "examples/concepts/arrays/array.pvl"],
+        "jvmOptions": ["-Xss20m"],
+        "env": {}
+    }]
+}
+```
+
+## Running the test suite
+The test suite takes approximately 45 minutes to run on a modern machine. You may wish to push your changes to your branch at the main repository instead, so that the CI can run chunks of the test suite in parallel. This currently takes approximately 15 minutes instead.
+
+You can simply run tests yourself from the Test pane on the left (the ⚗ symbol).
+
+## Running the Metals build from a terminal
+VSCode communicates with the mill build system to build VerCors. The scripts at `./bin/vct` and `bin\vct.cmd` will ask mill how to run VerCors. Consequently, you can always run the most recent VerCors build from a terminal with this script.
