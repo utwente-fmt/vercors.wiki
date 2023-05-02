@@ -58,6 +58,8 @@ Yet to be written...
 Yet to be written...
 
 # IntelliJ IDEA
+> Requires **[⌃Basic Setup](#basic-setup)**
+
 Install IntelliJ IDEA if you do not have it yet:
 
 ```bash
@@ -114,6 +116,8 @@ IntelliJ communicates with the mill build system to build VerCors. The scripts a
 
 # VSCode
 > The author does not use VSCode, so apologies for any awkward instructions. Corrections are appreciated.
+
+> Requires **[⌃Basic Setup](#basic-setup)**
 
 Install VSCode if you do not have it yet:
 
