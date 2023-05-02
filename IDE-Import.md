@@ -17,7 +17,7 @@ Clone the VerCors repository (~500MB):
 git clone ssh://git@github.com/utwente-fmt/vercors.git
 ```
 
-> **Note**
+> **Warning**
 > If you get an error about access rights, please ensure:
 > * `~/.ssh/id_rsa.pub` or another public key exists. If not, run `ssh-keygen`;
 > * The key in `~/.ssh/id_rsa.pub` is associated to your github account. If not, visit <https://github.com/settings/keys>;
