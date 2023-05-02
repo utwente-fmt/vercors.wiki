@@ -1,4 +1,4 @@
-This document gives instructions on how to configure a development environment for VerCors, using either **[Intellij IDEA ⌄](#intellij-idea)** or **[Visual Studio Code ⌄](#vscode)**. Most VerCors developers use Intellij IDEA. Although VerCors supports Windows, MacOs and other unixen, most developers use a Linux distribution, so the development experience is tested more thoroughly on Linux.
+This document gives instructions on how to configure a development environment for VerCors, using either **[⌄Intellij IDEA](#intellij-idea)** or **[⌄Visual Studio Code](#vscode)**. Most VerCors developers use Intellij IDEA. Although VerCors supports Windows, MacOs and other unixen, most developers use a Linux distribution, so the development experience is tested more thoroughly on Linux.
 
 # Basic setup
 This section describes how to install the prerequisites in more detail and how to build and run VerCors from a terminal. The instructions after the basic setup were however tested only under these conditions:
