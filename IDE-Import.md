@@ -91,5 +91,18 @@ Set the JDK to version 17 or later in `File > Project Structure > Project Settin
 * Specifically for the IntelliJ Console you need to force enable progress messages with the program argument `-p`
 * You can be asked to specify a file every time by adding `$Prompt$` to the program arguments, or just append a file path relative to the `vercors` root directory.
 
+In the end your configuration should look something like this:
+
 ![image](https://user-images.githubusercontent.com/901022/235703710-f63b6d1c-4d82-4db2-bb05-42019a13aac4.png)
 
+## Running the test suite
+The test suite takes approximately 45 minutes to run on a modern machine. You may wish to push your changes to your branch at the main repository instead, so that the CI can run chunks of the test suite in parallel. This currently takes approximately 15 minutes instead.
+
+You can create a `ScalaTest` run configuration automatically by right-clicking a directory or file containing tests, and then clicking `Run 'ScalaTests in <directory or file>'`. We currently do not have a way of running a single test in a file that contains multiple tests from within IntelliJ IDEA.
+
+## Unclear build errors
+If the build error is not clear, it may be helpful to run mill directly from a terminal, e.g.:
+
+```bash
+./mill -j 0 vercors.compile
+```
