@@ -65,3 +65,31 @@ snap install --classic intellij-idea-community
 
 > Note: intellij-idea-ultimate is free for educational use. See e.g. [here](https://education.github.com/pack). It includes features that are useful to us, such as a profiler.
 
+Install the Scala plugin, e.g. from the splash screen:
+
+![image](https://user-images.githubusercontent.com/901022/235698934-8ca0d01a-17dd-44f6-83ab-cfe32d7784cf.png)
+
+Open or import the VerCors project from the root of the repository (i.e. the `vercors` directory).
+
+> If you have not yet compiled VerCors at this point, importing may take approximately 5 minutes. It is also possible that importing fails with an error. In that case, let the synchronization finish fully, then go to `Build > Reload BSP project` (the ⟲ symbol).
+
+**Important**: VerCors requires more stack memory than normal applications. It is recommended to increase it before adding any configurations
+
+* Go to `Run > Edit Configurations > Edit Configuration Templates`
+* Edit the `Application` template
+* Go to `Modidify options > Add VM options`
+* Enter `-Xss20m` in the `VM options` field
+* Edit the `ScalaTest` template
+* Enter `-Xss20m` in the `VM options` field
+
+Set the JDK to version 17 or later in `File > Project Structure > Project Settings > Project > SDK`.
+
+## Running and Debugging VerCors
+* Go to `Run > Edit Configurations` and add an `Application` configuration
+* Set the classpath `-cp` to `vercors`
+* Set the `Main class` to `vct.main.Main` (and not `vct.main.Main$`)
+* Specifically for the IntelliJ Console you need to force enable progress messages with the program argument `-p`
+* You can be asked to specify a file every time by adding `$Prompt$` to the program arguments, or just append a file path relative to the `vercors` root directory.
+
+![image](https://user-images.githubusercontent.com/901022/235703710-f63b6d1c-4d82-4db2-bb05-42019a13aac4.png)
+
