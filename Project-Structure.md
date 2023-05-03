@@ -100,3 +100,48 @@ Contains debug output from VerCors, Viper, Boogie, and Z3 when configured to out
 * `stupidUnsatCore`: Removes line from an `smt2` script until the result is no longer `unsat`.
 * `wiki`: Utility script that parses the wiki into `pdf`, `html`, the website navigation menu for `html`, a test suite of the examples.
 
+# Project Structure by Package
+* `.`: in `colhelper`: Utilities to generate helper classes for the Node definitions, such as rewriters, comparators, subnode recursors, etc.
+* `antlr4`: Grammar definitions.
+* `hre`: General utilities not necessarily specific to VerCors
+* `hre/cache`: Generates a cache directory in an appropriate place keyed on customizable values (such as application version)
+* `vct/cache`: Uses the cache directory to store verification results, keyed on the vercors and viper versions.
+* `hre/debug`: Debugging utilities, 
+* `hre/io`: I/O utilities. `Readable` and `Writeable` are the canonical way to describe a resource that can be opened for reading/writing in VerCors, with the default implementation for files `RWFile`
+* `hre/perf`: Platform-independent profiling utilities, measuring time usages and resource usage
+* `hre/platform`: Detects the current platform (Windows/Unix/Mac), mostly used to determine executable format (PE/ELF/Mach-O)
+* `hre/progress`: Utilities to maintain a tree of tasks currently executing across threads, for accounting profiling information and display.
+* `hre/resource`: Utility to locate platform-approriate resources.
+* `hre/stages`: Named functions, with an input and output type that can be chained, and catch `VerificationError`s by default.
+* `hre/unix`: Unix-specific utilities, currently only `getrusage` (where MacOS here _does_ count as unix)
+* `hre/util`: misc
+* `viper`: The Viper backend
+* `viper.api`: Utilities to interface between VerCors and the Viper backend
+* `viper.api.transform`: Translate between the Viper language (historically referred to as "Silver") and the VerCors intermediate language "COL"
+* `viper.api.backend`: Implements the interface for Carbon and Silicon, the two Viper implementations.
+* `vct/result`: `VerificationError` may be thrown, which is either a `SystemError` (always a bug, need not be informational) or a `UserError` (sometimes a bug, but must describe the situation well)
+* `vct/importer`: Load library files from resources and other paths.
+* `vct/main`: Wires up command line options into executable vercors runs, assembled of `Stage`s.
+* `vct/modes`: A VerCors run is determined by exactly one mode, the default being verification.
+* `vct/stages`: The pieces of VerCors that can be chained together. Might as well be plain functions, the primary difference being these use the progress framework.
+* `vct/stages/Stages.scala::ofOptions`: the meat and potatoes: defines the actual components of VerCors from the command line options. Each stage is `_.run(_)` in turn.
+* `vct/main/Main.scala`: defines `public static void main(String[] args)` - the actual entry point.
+* `vct/options`: The command line options.
+* `vct/resources`: Defines the default location for various resources.
+* `vct/parsers`: Uses ANTLR to transform various input sources to a COL tree.
+* `vct/parsers/transform`: Defines how to transform an ANTLR tree to a COL tree.
+* `vct/rewrite`: Transformations on COL ASTs - the most important part of VerCors.
+* `vct/col`: All things related to the internal COL language
+* `vct/col/ast`: Definitions of all nodes in COL. All definitions live in `Node.scala`, but all implementations are moved into separate subpackages and files.
+* `vct/col/check`: Check errors and utilities to check them, for any kind of error that is not a type error.
+* `vct/col/debug`: Debug utility for checking the lifecycle of declarations.
+* `vct/col/err`: Verification errors related to col
+* `vct/col/feature`: Segments nodes into features, where there is approximately one rewriter per feature. Currently not used for anything useful. (PB: I would prefer to move this out of the `col` module)
+* `vct/col/origin`: Contains `Origin`, which explains how a node came to be (e.g. from the user input), and `Blame`, which explains how to translate errors from the backend to more pointed errors on the input.
+* `vct/col/print`: An implementation of ["A prettier printer"](https://homepages.inf.ed.ac.uk/wadler/papers/prettier/prettier.pdf) that works well with COL. (PB: I would prefer to move this out of the `col` module)
+* `vct/col/ref`: Implements cross-references in the AST. Rewriters by default make `LazyRef` such that declarations can be made later than that they are referenced.
+* `vct/col/resolve`: Resolves names and types in the AST according to the semantics of Java, C, PVL and the specification language. (PB: I would prefer to move this out of the `col` module)
+* `vct/col/rewrite`: Utilities that build on the generated `AbstractRewriter`.
+* `vct/col/typerules`: Defines the typing rules for the COL language. Transformations can be applied along applications of type rules using `CoercingRewriter`.
+* `vct/col/util`: General AST utilities, such as a comparator, factory helpers, a subtitutor for expressions and types, and more.
+
