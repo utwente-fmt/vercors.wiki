@@ -54,8 +54,57 @@ That's it! 🥳
 ## MacOs
 Yet to be written...
 
+
 ## Windows
-Yet to be written...
+
+Install required dependencies(Git and OpenJDK17)
+>Skip this step if you already have them installed:
+
+Run a command prompt with administrator privileges:
+```bash
+winget install Git.git
+winget install ms-openjdk-17
+```
+> Note that VerCors will also work with later jdks – it is not necessary to install an older one.
+
+Restart the command prompt, navigate to the directory where you want to install VerCors and clone the VerCors repository (~500MB):
+
+```
+git clone ssh://git@github.com/utwente-fmt/vercors.git
+```
+> If you get an error about access rights, please ensure:
+> * `~/.ssh/id_rsa.pub` or another public key exists. If not, run `ssh-keygen`;
+> * The key in `~/.ssh/id_rsa.pub` is associated to your github account. If not, visit <https://github.com/settings/keys>;
+> * You have push access to the VerCors repository. If not, contact a member of the team.
+> 
+> You can also simply clone VerCors as read-only:
+> 
+> ```
+> git clone https://github.com/utwente-fmt/vercors.git
+> ```
+
+Move into the repository:
+
+```bash
+cd vercors
+```
+
+> To be able to properly view the compilation messages hereafter, it is useful to enable colors for the terminal. To do this, first type "regedit" in the windows search bar and open the application. Then navigate to Computer\HKEY_CURRENT_USER\Console. Right-click the folder "Console" and click on `New > Create DWORD (32-bit) Value` and name it `VirtualTerminalLevel`. Click on the new DWORD value and set its value to `1`.
+
+
+Compile VerCors:
+
+```bash
+mill.bat -j 0 vercors.compile
+```
+
+Run an example to verify your setup works:
+
+```bash
+.\bin\vct examples\concepts\arrays\array.pvl
+```
+
+That's it! 🥳
 
 # IntelliJ IDEA
 > Requires **[⌃Basic Setup](#basic-setup)**
