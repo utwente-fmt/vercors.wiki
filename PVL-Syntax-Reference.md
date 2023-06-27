@@ -15,7 +15,7 @@ class ClassName {
     // Here you can add any constructors, class variables and method declarations
 }
 ```
-* The keyword `this` is used to refer to the current object.
+* The keyword `this` is used to refer to the current object, `null` for the null reference ("pointer to nothing").
 * You can write single-line or multi-line comments as follows:
 ```
 // This is a single-line comment
@@ -40,7 +40,10 @@ The following table lists the basic and composed data types supported in the spe
 | `map<T1, T2>` | Defines an immutable orderless collection of key/value pairs (map, record or dictionary) that does not allow duplicate keys. `T1` and `T2` should be replaced by Types. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. Options cannot be unpacked at the moment. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `tuple<T1,T2>` | Defines a pair, where the first entry is of type `T1` and the second of type `T2`. Can be nested to create larger tuples. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
-| `T` | A type from the base language, e.g. Java, can also be used in the specifications for that language. This usually provides basic types like `int`. |
+| `pointer<T>` | Defines the type of a pointer to an element of type `T`. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
+| `type<T>` | // unclear. TODO |
+| `either<T1, T2>` | Defines the type of an object `o` that is either of type `T1` or of type `T2`. See TODO |
+| language type | A type from the base language, e.g. Java, can also be used in the specifications for that language. This usually provides basic types like `int`. |
 
 
 ## PVL
@@ -54,36 +57,85 @@ In PVL, the specification types above can also be used in the regular program. A
 
 
 # Expressions
-## Infix Operators
+## Operators
+| Code | Description |
+| --- | --- |
+| `\` | Division that creates a `frac`, rather than integer rounding. |
+| `==>` | Logical implication. The left side should be boolean-typed, the right side boolean or resource. Lower precedence than `\|\|`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
+| `**` | Separating conjunction. `a ** b` denotes that `a` and `b` point to different variables on the heap and that both expressions must evaluate to true. This is used to reason about multiple resources. Same precedence as `&&`. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
+| `-*`| Magic wand or separating implication. Same precedence as `==>`. See https://github.com/utwente-fmt/vercors/wiki/Magic-Wands |
+| `[p]pred(<args>)` | `[p]` before a predicate invocation scales all permissions in `pred` by a factor of `p`. See https://github.com/utwente-fmt/vercors/wiki/Predicates |
+| `::` | `x :: xs` prepends element `x` to the front of sequence `xs`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `++` | `xs ++ x` appends element `x` to the end of sequence `xs`. // Note: Discouraged, support may get removed. |
+| `e[l .. r]` | Range indexing of sequence `e`. Creates a new sequence with the elements of `e` between indices `l` (incl.) and `r`(excl.). One of `l` or `r` may be omitted. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `e[k -> v]` | Updating of map `e` at index `k` to new value `v` (**not** in-place). See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `|xs|` | Cardinality of collection `xs`, e.g. length of sequence, size of set. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `\values(e1, e2, e3)` | // unclear. Probably creating a sequence that stores the values from array `e1` between indices `e2` and `e3`. |
+| `Some(e)` | Turns expression `e` of type `T` into an expression of type `option<T>` containing `e`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `Left(e)` | // unclear. Seems related to type "either" TODO |
+| `Right(e)` | // unclear. Seems related to type "either" TODO |
+| `?.` | `o?.m(<args>)` is a conditional invocation of method `m`, equivalent to `o!=null ==> o.m(<args>)`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
+| `m() given {a=b, c=d}` | Invokes method `m` with expression `b` as value of ghost parameter `a` and similar for `c` and `d`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax  |
+| `m() yields {a=b, c=d}` | Invokes method `m`, and storing ghost return value `b`  in `a` and similar for `c` and `d`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax  |
+| `with` | // unclear. Legacy syntax? TODO |
+| `then` | // unclear. Legacy syntax? TODO |
+| `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
+
+### ADTs
+Axiomatic Data types have several dedicated operators. Some also have corresponding functions, e.g. `s1.subsetOf(s2)` for `s1 <= s2`. There are also functions that do not have an operator equivalence, e.g. `xs.removeAt(i)`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types for the full list.
+| Code | Description |
+| --- | --- |
+| `+` | Sequence concatenation, Set union, Bag union |
+| `-` | Set difference, Bag difference |
+| `*` | Set intersection, Bag intersection |
+| `<`, `<=` | strict subset, or subset-or-equal, respectively (also for bags) |
+| `+` | Sequence concatenation, Set union, Bag union |
+| `xs[k]` | Sequence indexing: `i`th element of sequence `xs`; Map indexing: value associated with key `k` |
+| `::` | `x :: xs` prepends element `x` to the front of sequence `xs`. |
+| `++` | `xs ++ x` appends element `x` to the end of sequence `xs`. // Note: Discouraged, support may get removed. |
+| `e[l .. r]` | Range indexing of sequence `e` (slicing). Creates a new sequence with the elements of `e` between indices `l` (incl.) and `r`(excl.). One of `l` or `r` may be omitted. |
+| `e[k -> v]` | Updating of map `e` at index `k` to new value `v` (**not** in-place). |
+| `|xs|` | Cardinality of collection `xs`, e.g. length of sequence, size of set. |
+| `\values(e1, e2, e3)` | // unclear. Probably creating a sequence that stores the values from array `e1` between indices `e2` and `e3`. TODO |
+| `Some(e)` | Turns expression `e` of type `T` into an expression of type `option<T>` containing `e`. |
+| `seq<T>{vals}` or `[vals]` | sequence literal containing values `vals` (of type `T`). |
+| `set<T>{vals}` or `{vals}` | set literal containing values `vals` (of type `T`). |
+| `bag<T>{vals}` or `b{vals}` | bag literal containing values `vals` (of type `T`). |
+| `map<T1, T2>{k1->v1, k2->v2,...}` | map literal mapping `k1` (of type `T1`) to `v1`  (of type `T2`), etc. |
+| `tuple<T1, T2>{v1, v2}` | tuple literal containing the two values `v1` (of type `T1`) and `v2` (of type `T2`). |
+| `[t: T]`, `{t: T}`, `b{t: T}` | literal describing the empty `seq<T>`, `set<T>` and `bag<T>`, respectively. |
+| `{l .. r}` | Literal of type `seq<int>` describing the integer range from `l` (incl) to `r` (excl). |
+| `set<T>{ e | selectors ; filter }` | Set comprehension, creating set that contains expressions of the form `e` (of type `T`), based on the variables defined in `selectors` if they match filter expression `filter`. |
+| `x \in xs` | Membership check if element `x` is contained in collection `xs`. Note: For bags, it returns the number of occurrences, **not** a boolean. |
+| `(\sum int idx; range; e)` | Sequence summation: sum expression `e` (which depends on the index `idx`) for all indices within the given range. |
+
+### PVL
 
 | Code | Description |
 | --- | --- |
 | `==`, `!=` | Equals and not equals for reasoning about the equality of expressions |
 | `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean variables. |
 | `<`, `<=`, `>`, `>=` | Smaller than, smaller than equals, greater than and greater than equals respectively. They are used to compare integers. |
-| `+`, `-`, `*`, `/`, `\` | Addition, subtraction, multiplication, integer division and fractional division respectively. |
-| `++`, `--`| Increase by 1 and decrease by 1 respectively. Unlike the other operators, this only requires an variable on the left-hand side. |
-| `==>` | Implication. This statement evaluates to true unless the statement before the arrow evaluates to true and the statement after the arrow evaluates to false.|
-| `**` | Separating conjunction. `a ** b` denotes that `a` and `b`point to different variables on the heap and that both expressions mus tevaluate to true. This is used to reason about multiple resources.|
-| `-*`| Magic wand or separating implication. This is used to reason about resources. //TODO: investigate what is supported. |
-| `new T()` | Creates a new object of type `T`. |
+| `+`, `-`, `*`, `/`, `%`, `^^` | Addition, subtraction, multiplication, integer division, modulo and power/exponentiation respectively. |
+| `++`, `--` | As a postfix operator `i++`, increase `i` by 1 (resp. decrease for `--`). Also note the `++` binary operator above. |
+| `new T(<args>)` | Creates a new object of type `T`. |
 | `new T[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
 | `boolExpr ? exprA : exprB;` | Evaluates `boolExpr`, if this is true it will return `exprA` and otherwise `exprB`. |
-| `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurence of `t` with the result of evaluating`exprA`. The surrounding parens `(` `)` are required. |
 
 ## Quantified Expressions
 | Code | Description |
 | --- | --- |
-| `(\forall vars; range; boolExpr)` | Construct that allows you to repeat a certain expression for several variables. For example, `(\forall int j; j >= 0 && j < n; array[j] >= 0)` denotes that all elements in `array` nonnegative. It is equal to the following statement: `array[0] >= 0 && array[1] >= 0 && ... && array[n-1] >= 0`. `vars` should declare the variables over which we will reason. `range` can be any boolean expression, often used to describe the range of `vars`. `boolExpr` is some expression that should evaluate to a boolean for all variables in the given range.|
-| `(\forall* vars; range; expr)`| Similar construct to the `\forall` except that the expressions are separated by `**` instead of `&&`. One can for example write `(\forall* int j; j >= 0 && j < array.length; Perm(array[j], write)` which denotes that the thread has writing access to all elements in `array`.|
-| `(\exists Type id; range; expr)` | Evaluates to true if there exists an element, called `id`, such that the final expression evaluates to true. |
-| `array[*]` | This is a simplified `\forall*` expression that ranges over all elements in the array `array`. Instead of the example mentioned above for `\forall*`, you can then write `Perm(array[*], write)`. This __cannot__ be used within nested `\forall*` expressions.
+| `(\forall vars; cond; boolExpr)` | Universal quantifier: For all specified variables, if they fulfil the given condition, they must fulfil the boolean expression. `vars` should declare one or more variables over which we will reason. For integer variables, it can also directly specify their range. `cond` can be any boolean expression, often used to describe the range of `vars` (if not already defined in `vars` itself). `cond` and the subsequent semicolon can be omitted. `boolExpr` is some expression that should evaluate to a boolean for all variables in the given range. Example: `(\forall int i=0 .. a.length; a[i]>0)`, which means `a[0]>0 && a[1]>0 && ...` Note: the outer parentheses are required. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
+| `(\forall* vars; cond; expr)`| Similar construct to the `\forall` except that the expressions are separated by `**` instead of `&&`. One can for example write `(\forall* int j=0 .. a.length; Perm(a[j], write))` which denotes that the thread has writing access to all elements in `a`. Note: the outer parentheses are required. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
+| `(\exists vars; cond; expr)` | Evaluates to true if `expr` evaluates to true for at least one of the possible assignments to the variables in `vars`, where the assignment also satisfies the condition `cond`. The latter and the respective semicolon can be omitted. Note: the outer parentheses are required. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
+| `array[*]` | This is syntactic sugar for a `\forall*` expression that ranges over all elements in the array `array`, typically used in a `Perm` expression. Instead of the example above for `\forall*`, you can then write `Perm(array[*], write)`. This __cannot__ be used within nested `\forall*` expressions. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
+| `(\forperm T1 o1, ..., Tn on \in col; expr)` | Universal quantifier over accessible locations: `expr` has to hold for all variables `o1` of type `T1`, ..., `on` of type `Tn` in collection `col`(? TODO), for which we currently have at least read permission. Note: the outer parentheses are required. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax  |
 
 ## Specification-only Expressions
 | Code | Description |
 | --- | --- |
-| `\result` | Keyword that refers to the object that the method returns
-| `\old(expr)` | Refers to the value of the specified expression in the pre-state. This can be used in a postcondition (ensures) or loop invariant in which case the pre-state is when the method was called.
+| `\result` | The value that the method returns, only allowed in postconditions. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax  |
+| `\old(expr)` | Refers to the value of `expr` based on the heap when the method was called. This expression is typically used in postconditions (ensures) or loop invariants, but can also occur e.g. in `assert` statements. Note: local variables are evaluated to their current value, **not** their old value. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
 | `held(x)`| Check whether you are holding a non-reentrant lock. `x` should refer to the lock invariant.  See also: [Queue.pvl](https://github.com/utwente-fmt/vercors/blob/dev/examples/waitnotify/Queue.pvl).|
 | `idle(t)` | Returns true if thread `t` is idle (before calling `t.fork()` or after calling `t.join()`). Overall a thread starts as idle, if the thread is forked, it goes to a 'runnning' state. If join is called on a running thread, then it goes back to an 'idle' state. |
 | `running(t)` | Returns true if thread `t` is running. Overall a thread can go through the following states: idle --[t.fork()]--> running --[t.join()]--> idle|
@@ -92,9 +144,21 @@ In PVL, the specification types above can also be used in the regular program. A
 
 | Code | Description |
 | --- | --- |
-| `Perm(var, p)` | Defines permissions for variable `var`. If `p` is `1` or `write` then it denotes write permission, anything between 0 and 1 or `read` denotes read permission. Be aware that you cannot use arithmetic when using `read` such as `read/2` or dividing `read` among multiple threads! `Perm()` is of the type Resource. |
-| `PointsTo(var, p, val)` | Denotes permissions `p` for variable `var` similar to `Perm()`. Moreover, variable `var` points to the value `val`. `PointsTo()` is of the type Resource. |
-| `Value(var)`| Defines a read-only permission on the given variable. This read-only permission cannot become a write permission and it can duplicate as often as necessary. |
+| `Perm(var, p)` | Defines permissions for variable `var`. If `p` is `1` or `write` then it denotes write permission, anything between 0 and 1 or `read` denotes read permission. Be aware that you cannot use arithmetic when using `read` such as `read/2` or dividing `read` among multiple threads! `Perm()` is of the type Resource. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
+| `perm(var)` | The amount of permission currently held for variable `var`. **Do not confuse with capitalised `Perm` above!** `perm()` is of the type frac. See TODO |
+| `PointsTo(var, p, val)` | Denotes permissions `p` for variable `var` similar to `Perm()`. Moreover, variable `var` points to the value `val`. `PointsTo()` is of the type Resource. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
+| `Value(var)`| Defines a read-only permission on the given variable. This read-only permission cannot become a write permission and it can duplicate as often as necessary. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
+| `HPerm(var, p)` | History permission, related to process algebra models. See https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models |
+| `APerm(var, p)` | Action permission, related to process algebra models. See https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models |
+| `ArrayPerm(langExpr, langExpr, langExpr, langExpr, langExpr)` | TODO |
+| `\array(arr, len)` | Shortcut for `arr != null && arr.length == len`. Does **not** specify permissions. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
+| `\matrix(mat, m, n)` | Indicates that `mat` is an `m` by `n` matrix, i.e. an array of pairwise-distinct arrays. Contains `read` permissions for the outer array, but no permissions for the matrix elements. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
+| `\pointer(x, size, p)` | Indicates that `x` is a pointer, like an array in C. Elements `x[0]` to `x[size-1]` are not `NULL` and can be dereferenced. For each of them, we have permission `p`.  See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
+| `\pointer_index(x, idx, p)` | Indicates that `x` is a pointer or array in C, which is not NULL. For `x[idx]`, we have permission `p` (no statement about other array elements).  See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
+| `\pointer_block_length(langExpr)` | TODO |
+| `\pointer_block_offset(langExpr)` | TODO |
+| `\pointer_length(langExpr)` | TODO |
+| `\polarity_dependent(langExpr, langExpr)` | TODO |
 
 
 # Control flow constructs
