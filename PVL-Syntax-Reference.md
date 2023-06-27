@@ -65,13 +65,6 @@ In PVL, the specification types above can also be used in the regular program. A
 | `**` | Separating conjunction. `a ** b` denotes that `a` and `b` point to different variables on the heap and that both expressions must evaluate to true. This is used to reason about multiple resources. Same precedence as `&&`. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
 | `-*`| Magic wand or separating implication. Same precedence as `==>`. See https://github.com/utwente-fmt/vercors/wiki/Magic-Wands |
 | `[p]pred(<args>)` | `[p]` before a predicate invocation scales all permissions in `pred` by a factor of `p`. See https://github.com/utwente-fmt/vercors/wiki/Predicates |
-| `::` | `x :: xs` prepends element `x` to the front of sequence `xs`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
-| `++` | `xs ++ x` appends element `x` to the end of sequence `xs`. // Note: Discouraged, support may get removed. |
-| `e[l .. r]` | Range indexing of sequence `e`. Creates a new sequence with the elements of `e` between indices `l` (incl.) and `r`(excl.). One of `l` or `r` may be omitted. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
-| `e[k -> v]` | Updating of map `e` at index `k` to new value `v` (**not** in-place). See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
-| `|xs|` | Cardinality of collection `xs`, e.g. length of sequence, size of set. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
-| `\values(e1, e2, e3)` | // unclear. Probably creating a sequence that stores the values from array `e1` between indices `e2` and `e3`. |
-| `Some(e)` | Turns expression `e` of type `T` into an expression of type `option<T>` containing `e`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `Left(e)` | // unclear. Seems related to type "either" TODO |
 | `Right(e)` | // unclear. Seems related to type "either" TODO |
 | `?.` | `o?.m(<args>)` is a conditional invocation of method `m`, equivalent to `o!=null ==> o.m(<args>)`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
@@ -95,7 +88,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `++` | `xs ++ x` appends element `x` to the end of sequence `xs`. // Note: Discouraged, support may get removed. |
 | `e[l .. r]` | Range indexing of sequence `e` (slicing). Creates a new sequence with the elements of `e` between indices `l` (incl.) and `r`(excl.). One of `l` or `r` may be omitted. |
 | `e[k -> v]` | Updating of map `e` at index `k` to new value `v` (**not** in-place). |
-| `|xs|` | Cardinality of collection `xs`, e.g. length of sequence, size of set. |
+| `\|xs\|` | Cardinality of collection `xs`, e.g. length of sequence, size of set. |
 | `\values(e1, e2, e3)` | // unclear. Probably creating a sequence that stores the values from array `e1` between indices `e2` and `e3`. TODO |
 | `Some(e)` | Turns expression `e` of type `T` into an expression of type `option<T>` containing `e`. |
 | `seq<T>{vals}` or `[vals]` | sequence literal containing values `vals` (of type `T`). |
