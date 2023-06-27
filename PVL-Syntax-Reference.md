@@ -1,14 +1,21 @@
-On this page you can find a description of the syntax of PVL, Prototypal Verification Language; one of the languages for which VerCors supports verification.
+On this page you can find a description of the specification language of VerCors.
+In general, the specification language extends the language that is verified, like Java. That means that all types, (pure) operators, etc. from the source language can also be used in the specifications, together with the specification-only constructs described below.
+
+Additionally, this page describes PVL, the Prototypal Verification Language. It can be verified like Java or C, so the same specification constructs are available. However, it is developed specifically for VerCors, so we also provide the information that is usually found in the language documentation, like the C standard.
 
 # General
 * **Identifiers** can consist of the characters a-z, A-Z, 0-9 and \_. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread.
-* The keyword `this` is used to refer to the current object.
-* A program is typically defined within a `class`:
+* Specification-only elements are usually embedded in JML-like comments: `/*@ spec @*/` or `//@ spec line`. **Exception**: In PVL, specifications are **not** embedded in comments, instead they are written into the code directly.
+* Most specification constructs are self-contained statements, like preconditions, loop invariants or ghost assignments. Those end with a semicolon `;`. However, a few elements. like `with` side conditions, are parts of another statement, and do not have their own semicolon.
+
+## PVL
+* At the top level of a program, there can be methods directly (like in C). But more commonly, those are defined within a `class`:
 ```
 class ClassName {
     // Here you can add any constructors, class variables and method declarations
 }
 ```
+* The keyword `this` is used to refer to the current object.
 * You can write single-line or multi-line comments as follows:
 ```
 // This is a single-line comment
@@ -17,8 +24,7 @@ class ClassName {
     multi-line comment 
 */
 ```
-* Lines in PVL should end with a semi-colon `;`.
-* Unlike JML, PVL specifications are __not__ written in comments!
+* Like in C or Java, statements in PVL should end with a semi-colon `;`.
 
 # Types and Data Structures
 | Type | Description |
