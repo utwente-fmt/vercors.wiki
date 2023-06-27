@@ -27,22 +27,30 @@ class ClassName {
 * Like in C or Java, statements in PVL should end with a semi-colon `;`.
 
 # Types and Data Structures
+The following table lists the basic and composed data types supported in the specification language.
+| Type | Description |
+| --- | --- |
+| `resource` | Boolean-like type that also allows reasoning about permissions. See https://github.com/utwente-fmt/vercors/wiki/Predicates |
+| `frac` | Fraction, used for permission amounts. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
+| `zfrac` | Fraction that can also be zero. |
+| `process` | Type of actions and defined processes in process algebra models. See https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models | 
+| `seq<T>` | Defines an immutable ordered list (sequence). `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `set<T>` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `bag<T>` | Defines an immutable orderless collection (bag or multiset) that does allow duplicates. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `map<T1, T2>` | Defines an immutable orderless collection of key/value pairs (map, record or dictionary) that does not allow duplicate keys. `T1` and `T2` should be replaced by Types. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. Options cannot be unpacked at the moment. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `tuple<T1,T2>` | Defines a pair, where the first entry is of type `T1` and the second of type `T2`. Can be nested to create larger tuples. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
+| `T` | A type from the base language, e.g. Java, can also be used in the specifications for that language. This usually provides basic types like `int`. |
+
+
+## PVL
+In PVL, the specification types above can also be used in the regular program. Additionally, the following types are available:
 | Type | Description |
 | --- | --- |
 | `int` | Integer |
 | `boolean` | `true` or `false` | 
 | `void` | Used when a method does not return anything | 
-| `resource` | Boolean-like type that also allows reasoning about permissions |
-| `frac` | Fraction |
-| `zfrac` | Fraction that can also be zero. |
-| `process` | Type of actions and defined processes in histories. For more information on histories & futures, have a look at the section on [Histories & Futures](#historiesAndFutures). | 
 | `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. Note that when you initialize a new array, you should always define the length of the array, e.g. `new int[3]` instead of `new int[]`. |
-| `seq<T> var` | Defines an immutable ordered list (sequence) named `var`. `T` should be replaced by a type. |
-| `set<T> var` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. |
-| `bag<T> var`| Defines an immutable orderless collection (bag) that does allow duplicates. `T` should be replaced by a type. |
-| `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. Options cannot be unpacked at the moment. |
-
-For more information on sequences, sets, bags and options, have a look at the wiki page on [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types).
 
 
 # Expressions
