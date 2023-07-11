@@ -13,19 +13,19 @@ Secondary maintained tooling:
 * [tool-server](#tool-server)
 * [ANTLR4 fork](#antlr4-fork)
 * [Docker Hub](#docker-hub)
-* [Phabricator](#phabricator)
 
 # VerCors (the tool)
 * Code at <https://github.com/utwente-fmt/vercors>
 
 # VerCors Website
 * Code at <https://github.com/utwente-fmt/vercors-web>
+* Auto-rendered via Github Actions to <https://github.com/utwente-fmt/vercors-web-build>
 * Viewable at <https://vercors.ewi.utwente.nl/>
 * Redirect at <https://utwente.nl/vercors> (Maintained by M&C UTwente)
-* Backoffice at <https://vercors.ewi.utwente.nl/backoffice> (Ask Raul Monti for credentials)
 * Deployed at <https://webservice.utwente.nl:8443> (Ask Pieter Bos for credentials)
+    * Auto-pulled from <https://github.com/utwente-fmt/vercors-web-build>
+    * Webhook setup at <https://github.com/utwente-fmt/vercors-web-build/settings/hooks>
     * Separate credentials for FTPS access (Ask Pieter Bos)
-    * Also deploys database (Ask Pieter Bos for credentials)
 
 # VerCors Server (online tool runner)
 This simply makes the tool available to run on the internet.
@@ -55,9 +55,3 @@ Minimal piece of software that makes a command line tool available to stream ove
 # Docker Hub
 * Viewable at <https://hub.docker.com/u/utwentefmt>
 * Contact Tom van Dijk for credentials
-
-# Phabricator
-Maintained by UTwente, used for various projects
-
-* Projects viewable at <https://vcs.utwente.nl/diffusion/query/JmuTk5VR3rfI/>
-* Contact Marieke Huisman for access
