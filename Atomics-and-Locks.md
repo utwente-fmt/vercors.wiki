@@ -117,7 +117,7 @@ Because the only thing we did between `lock` and `unlock` was increment `f`, the
 
 Before a lock can be locked, it must be initialized. In VerCors, a lock is initialized when it is "committed". This is done using the `commit e;` statement. The lock must be committed before the end of the constructor. After any `commit e;` statement, the expression `committed(e)` is guaranteed to be true. 
 
-In the following example, the lock invariant of `C` requires permission for the field `f`, and that `f` has value 3. The constructor writes 3 to `f`, and then commits the invariant. This ensures that the `tryLock` method can lock on a newly created object of type `C`. Without the `commit` statement, an error would occur. In addition, the postcondition contains `committed(this)`, to indicate that after the constructor the new object lockable.
+In the following example, the lock invariant of `C` requires permission for the field `f`, and that `f` has value 3. The constructor writes 3 to `f`, and then commits the invariant. This ensures that the `tryLock` method can lock on a newly created object of type `C`. Without the `commit` statement, an error would occur. In addition, the postcondition contains `committed(this)`, to indicate that after the constructor the new object is lockable.
 
 <!-- testBlock Pass -->
 ```
