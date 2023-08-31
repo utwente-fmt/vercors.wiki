@@ -120,7 +120,7 @@ Before a lock can be locked, it must be initialized. In VerCors, a lock is initi
 In the following example, the lock invariant of `C` requires permission for the field `f`, and that `f` has value 3. The constructor writes 3 to `f`, and then commits the invariant. This ensures that the `tryLock` method can lock on a newly created object of type `C`. Without the `commit` statement, an error would occur. In addition, the postcondition contains `committed(this)`, to indicate that after the constructor the new object is lockable.
 
 <!-- testBlock Pass -->
-```
+```pvl
 lock_invariant Perm(f, 1) ** f == 3;
 class C {
   int f;
