@@ -4,11 +4,12 @@ Warning: at the time of writing, VerCors supports only non-reentrant locks. This
 
 # PVL: Built-in locks
 
-Using built-in locks in PVL consists of three parts:
+Using built-in locks in PVL consists of the following parts:
 
-- Lock invariant
+- Lock invariant, which describes the resources that the lock guards
 - The `lock` statement
 - The `unlock` statement
+- The `commit` statement and `committed(l)` expression, which indicate whether or not a lock is initialized.
 
 ## Lock invariant
 
@@ -112,38 +113,36 @@ class C {
 
 Because the only thing we did between `lock` and `unlock` was increment `f`, the write permission for `f` is still available, and hence VerCors can trivially prove that the lock invariant can be re-established. Hence, this example verifies.
 
-## Built-in lock: caveats
+## `commit` statement
 
-<!--
-- caveats:
-    - locks cannot be locked in the constructor, but vercors does not check for this
-    - non-reentrant: deadlock if acquired twice
-    - some interleavings might deadlock; vercors does not check for this either
--->
+Before a lock can be locked, it must be initialized. In VerCors, a lock is initialized when it is "committed". This is done using the `commit e;` statement. The lock must be committed before the end of the constructor. After any `commit e;` statement, the expression `committed(e)` is guaranteed to be true. 
 
-There are several caveats to look out for when using built-in locks in PVL.
+In the following example, the lock invariant of `C` requires permission for the field `f`, and that `f` has value 3. The constructor writes 3 to `f`, and then commits the invariant. This ensures that the `tryLock` method can lock on a newly created object of type `C`. Without the `commit` statement, an error would occur. In addition, the postcondition contains `committed(this)`, to indicate that after the constructor the new object lockable.
 
-### Avoid: locking in the constructor
-
-Since the lock invariant is established at the end of the constructor, it is of vital importance that the object being constructed is not locked before that. This could otherwise lead to unsoundness. Consider the following example:
-
-<!-- test Pass -->
-```pvl
+<!-- testBlock Pass -->
+```
+lock_invariant Perm(f, 1) ** f == 3;
 class C {
-    int f;
+  int f;
 
-    resource lock_invariant() = Perm(f, write);
+  ensures committed(this);
+  constructor() {
+    f = 3;
+    commit this;
+    assert committed(this);
+  }
+}
 
-    C() {
-        assert Perm(f, write);
-        lock this;
-        assert Perm(f, write) ** Perm(f, write);
-        assert false;
-    }
+void tryLock() {
+  C c = new C();
+  lock c;
+  assert Perm(c.f, 1) ** c.f == 3;
 }
 ```
 
-Since the lock invariant is not yet established, we still have a write permission to `f`. Additionally, because we lock on `this`, we may also assume the lock invariant after the lock statement. This leads to having two write permissions, which is not allowed by VerCors, and hence allows proving `false`. Note that this can also happen if a method that locks on its argument is called in the constructor. Therefore, care needs to be taken when calling methods from constructors.
+## Built-in lock: caveats
+
+There are several caveats to look out for when using built-in locks in PVL.
 
 ### Avoid: locking a lock twice
 
