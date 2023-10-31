@@ -268,9 +268,9 @@ Otherwise, it looks like any normal method, including having a method contract (
 Note that the precondition is not wrapped in the special comment `//@`, like the precondition of `some_method` is, because the entire ghost method already is inside a special comment `/*@`.
 We then use this ghost method in the body of `some_method` (but only inside annotations!). 
 
-#### Pure Functions and Methods
-_Pure functions_ are, in a way, a special kind of ghost methods.
-They look like any method, but have an additional keyword `pure` in the method head and their body is a single expression following an `=`, rather than a block of statements:
+#### Functions and Pure Methods
+_Functions_ are, in a way, a special kind of ghost methods.
+They look like any method, but they are pure by design (as signified by the keyword `pure`) and their body is a single expression following an `=`, rather than a block of statements:
 <!-- testMethod -->
 ```java
 /*@
@@ -280,9 +280,9 @@ static pure int cond_add(bool cond, int x, int y)
 @*/
 ```
 Note that the `ghost` keyword is not used:
-It is only required when using a construct from the target language (e.g. `if`, variable declarations, etc), _not_ for specification-internal constructs like defining a pure function.
+It is only required when using a construct from the target language (e.g. `if`, variable declarations, etc), _not_ for specification-internal constructs like defining a function.
 However, using a stand-alone call statement to call the function (e.g. invoke a lemma directly and not in an `assert`) still needs the `ghost` keyword, as method calls are constructs from the target language: `//@ ghost myLemma();`.
-The important distinction to normal methods, apart from the fact that they have just one expression, is that pure functions _must be without side-effects_, even on the ghost state.
+The important distinction to normal methods, apart from the fact that they have just one expression, is that functions _must be pure, i.e. must be without side-effects_, even on the ghost state.
 Thus, the body cannot contain for instance calls to non-pure methods.
 
 Remember that in VerCors, only the contract of a method is used to reason about the behaviour of a method call, the actual behaviour of the method body is not taken into account at this point.
