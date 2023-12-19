@@ -1,12 +1,16 @@
 On this page you can find a description of the specification language of VerCors.
 In general, the specification language extends the language that is verified, like Java. That means that all types, (pure) operators, etc. from the source language can also be used in the specifications, together with the specification-only constructs described below.
 
-Additionally, this page describes PVL, the Prototypal Verification Language. It can be verified like Java or C, so the same specification constructs are available. However, it is developed specifically for VerCors, so we also provide the information that is usually found in the language documentation, like the C standard.
+Additionally, this page describes PVL, the Prototypal Verification Language. It is a language similar to Java or C and can be verified like them, so the same specification constructs are available. However, it is developed specifically for VerCors, so we also provide the information that is usually found in the language documentation, like the C standard.
 
 # General
-* **Identifiers** can consist of the characters a-z, A-Z, 0-9 and \_. However, they must **start** with a letter (a-z, A-Z). Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread.
+* In PVL, **identifiers** can consist of the characters a-z, A-Z, 0-9 and \_. However, they must **start** with an underscore or letter (a-z, A-Z). 
+
+  In specifications, the same rules apply for identifiers as in the language that is specified, e.g. Java identifiers in specifications of Java. 
+
+  Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread. However, keywords can be wrapped in backticks, to turn them into identifiers, e.g. `create` cannot be used as an identifier, but `` `create` `` is an identifier.
 * Specification-only elements are usually embedded in JML-like comments: `/*@ spec @*/` or `//@ spec line`. **Exception**: In PVL, specifications are **not** embedded in comments, instead they are written into the code directly.
-* Most specification constructs are self-contained statements, like preconditions, loop invariants or ghost assignments. Those end with a semicolon `;`. However, a few elements. like `with` side conditions, are parts of another statement, and do not have their own semicolon.
+* Most specification constructs are self-contained statements, like preconditions, loop invariants or ghost assignments. Those end with a semicolon `;`. However, a few elements, like `with` side conditions, are parts of another statement, and do not have their own semicolon.
 
 ## PVL
 * At the top level of a program, there can be methods directly (like in C). But more commonly, those are defined within a `class`:
@@ -25,6 +29,7 @@ class ClassName {
 */
 ```
 * Like in C or Java, statements in PVL should end with a semi-colon `;`.
+* For a more detailed description, see https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language
 
 # Types and Data Structures
 The following table lists the basic and composed data types supported in the specification language.
@@ -33,7 +38,13 @@ The following table lists the basic and composed data types supported in the spe
 | `resource` | Boolean-like type that also allows reasoning about permissions. See https://github.com/utwente-fmt/vercors/wiki/Predicates |
 | `frac` | Fraction, used for permission amounts. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
 | `zfrac` | Fraction that can also be zero. |
+| `rational` | Unbounded rational number |
+| `bool` | Boolean value that is either `true` or `false` |
+| `string` | Text, i.e. a string of characters |
+| `ref` | Reference to an object, similar to Viper's `Ref` type. Mostly for internal usage, e.g. ADT definitions. |
 | `process` | Type of actions and defined processes in process algebra models. See https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models | 
+| `any` | Artificial type that is a supertype of any other type. Mostly for internal usage, e.g. rewrite rules. |
+| `nothing` | Artificial type that is a subtype of any other type. Mostly for internal usage, e.g. rewrite rules. |
 | `seq<T>` | Defines an immutable ordered list (sequence). `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `set<T>` | Defines an immutable orderless collection (set) that does not allow duplicates. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `bag<T>` | Defines an immutable orderless collection (bag or multiset) that does allow duplicates. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
@@ -41,7 +52,7 @@ The following table lists the basic and composed data types supported in the spe
 | `option<T>` | Extends type `T` with an extra element `None`. Each element is then either of the type `None` or of the type `Some(e)` where `e` is of type `T`. `T` should be replaced by a type. Options cannot be unpacked at the moment. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `tuple<T1,T2>` | Defines a pair, where the first entry is of type `T1` and the second of type `T2`. Can be nested to create larger tuples. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `pointer<T>` | Defines the type of a pointer to an element of type `T`. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
-| `type<T>` | // unclear. TODO |
+| `type<T>` | Used to define type variables that are subtype of `T`. Mostly used for rewrite rules, e.g. `(\forall type<any> T; (\forall T t; expr))` See TODO |
 | `either<T1, T2>` | Defines the type of an object `o` that is either of type `T1` or of type `T2`. See TODO |
 | language type | A type from the base language, e.g. Java, can also be used in the specifications for that language. This usually provides basic types like `int`. |
 
@@ -53,6 +64,9 @@ In PVL, the specification types above can also be used in the regular program. A
 | `int` | Integer |
 | `boolean` | `true` or `false` | 
 | `void` | Used when a method does not return anything | 
+| `float32` | 32-bit floating point number (Note: support still limited) | 
+| `float64` | 64-bit floating point number (Note: support still limited) | 
+| `char` | Character | 
 | `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. Note that when you initialize a new array, you should always define the length of the array, e.g. `new int[3]` instead of `new int[]`. |
 
 
@@ -98,7 +112,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `tuple<T1, T2>{v1, v2}` | tuple literal containing the two values `v1` (of type `T1`) and `v2` (of type `T2`). |
 | `[t: T]`, `{t: T}`, `b{t: T}` | literal describing the empty `seq<T>`, `set<T>` and `bag<T>`, respectively. |
 | `{l .. r}` | Literal of type `seq<int>` describing the integer range from `l` (incl) to `r` (excl). |
-| `set<T>{ e | selectors ; filter }` | Set comprehension, creating set that contains expressions of the form `e` (of type `T`), based on the variables defined in `selectors` if they match filter expression `filter`. |
+| `set<T>{ e \| selectors ; filter }` | Set comprehension, creating set that contains expressions of the form `e` (of type `T`), based on the variables defined in `selectors` if they match filter expression `filter`. |
 | `x \in xs` | Membership check if element `x` is contained in collection `xs`. Note: For bags, it returns the number of occurrences, **not** a boolean. |
 | `(\sum int idx; range; e)` | Sequence summation: sum expression `e` (which depends on the index `idx`) for all indices within the given range. |
 
