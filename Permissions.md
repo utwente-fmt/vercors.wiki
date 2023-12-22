@@ -12,7 +12,7 @@ class Counter {
   }
 }
 ```
-If you wish, you can store this file as, say, `counter.java`, and try to run VerCors on this file by running `vct --silicon counter.java` in a console (assuming you have VerCors installed). This program currently does not contain any annotations, but we will eventually annotate the program to verify the following simple property: after calling the `incr` function, the value of `val` has been increased by an amount `n`. This can be expressed as a postcondition for the `incr` method: `ensures this.val == \old(this.val) + n`.
+If you wish, you can store this file as, say, `counter.java`, and try to run VerCors on this file by running `vct --silicon counter.java` in a console (assuming you have VerCors installed). This program currently does not contain any annotations, but we will eventually annotate the program to verify the following simple property: after calling the `incr` function, the value of `val` has been increased by an amount `n`. This can be expressed as a postcondition for the `incr` method: `ensures this.val == \old(this.val) + n`. The `\old(_)` expression is used to evaluate an expression in an earlier state. By default this is in the state as it was just after the precondition. This is explained further [later on](#old-heap-state). 
 
 However, if you run VerCors on this example, as it is now, you will see that VerCors fails to verify the correctness of the program and reports an 'AssignmentFailed: InsufficientPermission' error, since the caller of the method has insufficient permission to access `this.val`. First observe that `this.val` is shared-memory; there may be other threads that also access the `val` field, since the field is public. In order to prevent other threads from accessing `this.val` while the calling thread is executing `incr`, we need to specify that threads may only call `c.incr` (on any object `c` that is an instance of `Counter`) when they have _write permission_ for `c.val`:
 <!-- test -->
@@ -132,7 +132,7 @@ void incr2(int n) {
 In the `incr2` method, the first call `incr(n)` will consume write permission for `this.val`, but only produce read permission in return. Therefore, the requirements of the second call `incr(n)` cannot be satisfied, which causes the verification to be unsuccessful.
 
 # Some extra notation
-We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`. 
+We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`.
 
 Similarly, one can write `Perm(o.f, read)` to express a non-zero read permission. Note that if this is used in a pre- and postcondition, it is not guaranteed to be the same amount of permissions. The underlying amount of permissions is an unspecified fraction and can therefore not be merged back into a write permission. This can be observed in the following program where the `assert` fails:
 ```
@@ -160,10 +160,119 @@ class Counter {
 	}
 }
 ```
-`read` is mostly useful for specifying immutable data structures. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely. 
+`read` is mostly useful for specifying immutable data structures. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely.
 
-If you want to express that a thread has no ownership over a certain heap element, then one can use the keyword `none`, e.g. `Perm(o.f, none)`.
+If you want to express that a thread has no ownership over a certain heap element, then one can use the keyword `none`, e.g. `Perm(o.f, none)`. This is equivalent to writing `true`. It can be useful in situations where the amount of permission is conditional, e.g. `Perm(o.f, cond ? 1\2 : none)`.
 
 If you want to express permissions to multiple locations, one may use `\forall* vars; range; expr`. For example, `(\forall* int j; j >= 0 && j < array.length; Perm(array[j], write)` denotes that the thread has write access to all elements in `array`. It is equivalent to writing `Perm(array[0], write) ** Perm(array[1], write) ** … ** Perm(array[array.length-1], write)`. Another way to specify permissions of all array elements is to use `Perm(array[*], write)` which is equivalent to the previous expression.
 
 If you want to reason about the value that the variable refers to as well then you can use `PointsTo(var, p, val)` which denotes that you have permission `p`for variable `var` which has value `val`. It is similar to saying `Perm(var, p)` and `var == val`.
+
+## Old Heap State
+As mentioned earlier, you can use `\old(_)` to evaluate an expression in an older state. By state here we mean strictly the heap, and not any local variables. By default, the `\old` predicate uses the heap just after the precondition as the heap to evaluate the expression in. You can specify a different heap with `\old[l](_)`, where `l` is either a ghost label (`//@ ghost label l`) or a regular label in your input language.
+
+As an example, consider the following method:
+
+<!-- test -->
+```pvl
+class Obj { int f; }
+
+context Perm(x.f, write) ** Perm(y.f, write);
+void test(Obj x, Obj y) {
+    Obj z = x;
+    
+    y.f = 2;
+    label a;
+    
+    z.f = 30;
+    label b;
+    
+    z.f = 400;
+    label c;
+    
+    z = y;
+    z.f = 3000;
+    label d;
+    
+    assert
+        z.f + // (1)
+        \old[a](
+            z.f + // (2) 
+            \old[b](
+                z.f + // (3) 
+                \old[c](
+                    z.f + // (4)
+                    \old[d](
+                        z.f // (5)
+                    )
+                )
+            )
+        ) == 6006;
+}
+```
+
+Any time that an expression uses the heap to evaluate itself, we look where the nearest `\old` expression is. For us, that is:
+
+- (1) has no `\old` above it, so it is simply the current heap.
+- (2) has `\old[a]` as its closest parent `\old`, so it is evaluated in the heap at label `a`
+- (3) is evaluated in the heap at label `b`
+- (4) is evaluated at label `c`
+- (5) is evaluated at label `d`, which is the same heap that (1) is evaluated with
+
+Now, why is the answer `6006`? This is because the expression `z.f` is evaluated with an old heap, but *not* with an older value of the variable `z`. Thus: it only counts that `z` aliases the same object as `y` when we enter the assertion. The value for `y.f` at all our heaps are, repspectively:
+
+- (1) `y.f == 2`, since we just assigned it
+- (2) `y.f == 2`, since an assignment to `x` has no effect on `y`
+- (3) `y.f == 2`, idem
+- (4) `y.f == 3000`, since we just assigned it
+- (5) `y.f == 3000` still, since the heap at (1) is the same heap as at label `d`
+
+> [!NOTE]
+> This is just an illustrative example, and as a matter of style you should try to keep the expression you evaluate in an `\old` as small as possible. Certainly it should not be necessary to nest them.
+
+Another important detail is how `\old` interacts with `\unfolding`. (In case you are reading this tutorial in order, you can come back to this section after reading about predicates). The intuition is that `\unfolding` takes the current heap, and temporarily unfolds a predicate while its body is evaluated, whereas `\old` discards the current heap and replaces it with a different one. The consequence of this is that nesting them can lead to unexpected effects:
+
+* An `\unfolding` nested in an `\old`: first the `\old` has replaced the current heap, after which the `\unfolding` unfolds a predicate in the old heap
+* An `\old` nested in an `\unfolding`: first the `\unfolding` unfolds a predicate in the current heap, but this action is thrown away by `\old`, since it replaces the entire heap.
+
+An example of the second situation is a program like this:
+
+<!-- test -->
+```pvl
+class Problem {  
+  int x;
+  resource state() = Perm(x, 1);
+
+  requires state();
+  //                                                   [-
+  ensures state() ** (\unfolding state() \in (x == \old(x) + 1));
+  //                                                    -]
+  // ERROR: There may be insufficient permission to access this field here
+  void inc() {
+    unfold state();
+    x++;
+    fold state();
+  }
+}
+```
+
+It is clear what the intended behaviour is: we simply want to relate the value of `x` between the pre- and postcondition, so we temporarily unfold it and compare the values. This does not work, because the `\old` nested under `\unfolding` replaces the whole heap with a heap as it was just past the precondition. In this heap, we can derive from the precondition that it just contains `state()`, so we do not have permission to `x`.
+
+The solution is to unfold twice: once in the current heap, and once in the old heap. We first have to enter the old heap before we unfold its state. 
+
+<!-- test -->
+```pvl
+class Solution {  
+  int x;
+  resource state() = Perm(x, 1);
+
+  requires state();
+  ensures state() ** (\unfolding state() \in x) == \old((\unfolding state() \in x)) + 1;
+  // Verified
+  void inc() {
+    unfold state();
+    x++;
+    fold state();
+  }
+}
+```
