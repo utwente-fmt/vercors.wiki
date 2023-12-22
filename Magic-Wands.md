@@ -4,6 +4,9 @@ For further reading, see e.g. _"Witnessing the elimination of magic wands". Blom
 Also take a look at the Viper tutorial for wands: http://viper.ethz.ch/tutorial/?page=1&section=#magic-wands
 
 
+<!-- PB: note to editor: if VerCors starts supporting "\applying" in contracts, please edit the section about \old where it is explained how \old interacts with \unfolding -->
+
+
 # What are Magic Wands?
 The "Magic Wand" or _separating implication_ is a connective in separation logic using the symbol `-*`. 
 It represents a part of a resource (see ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)) or "resource with a hole":
