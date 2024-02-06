@@ -4,7 +4,7 @@ This wiki acts as a tutorial how to use the VerCors verifier, and (to some exten
 You can find the chapters of the wiki in the Sidebar on the right. Below, we give a brief overview:
 
 ### Tutorial
-* [**Introduction**](https://github.com/utwente-fmt/vercors/wiki/Introduction) describes how the VerCors verifier fits into the vast field of software verification.
+* [**Introduction**](https://github.com/utwente-fmt/vercors/wiki/Tutorial) describes how the VerCors verifier fits into the vast field of software verification.
   * [**Background**](https://github.com/utwente-fmt/vercors/wiki/Background) is intended for people who are new to software verification (e.g. students) and explains what it is about. Advanced users can skip this.
 * [**Installing and Running VerCors**](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors) provides the practical details how to install or build VerCors and execute it afterwards (e.g. dependencies).
 * [**Prototypal Verification Language**](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) gives an introduction to the features and syntax of VerCors' own language *PVL*, which is similar to Java and which is used to test and develop VerCors' capabilities. This chapter is more explanatory than the table in the [Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) (see below).
