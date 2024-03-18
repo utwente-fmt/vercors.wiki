@@ -40,7 +40,7 @@ cd vercors
 Compile VerCors:
 
 ```bash
-./mill -j 0 vercors.compile
+./mill -j 0 vercors.main.compile
 ```
 
 Run an example to verify your setup works:
@@ -95,7 +95,7 @@ cd vercors
 Compile VerCors:
 
 ```bash
-mill.bat -j 0 vercors.compile
+mill.bat -j 0 vercors.main.compile
 ```
 
 Run an example to verify your setup works:
