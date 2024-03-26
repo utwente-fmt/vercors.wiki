@@ -64,7 +64,19 @@ int myExampleMethod(int nr) {
 }
 ```
 
+## Proof helpers: frame, if(*)
+Proof helpers do not have an equivalent in regular programming languages, but can be used to instruct the solver to take a certain path.
 
+You can use `if(*)` to encode a non-deterministic branch. Exactly one branch of the `if` is chosen, but it is not known to the solver which one. The syntax is as a normal if, but with the condition `*`:
 
-
-
+```
+void test() {
+    if(*) {
+        x[0] = 3;
+    } else if(*) {
+        x[1] = 8;
+    } else {
+        return;
+    }
+}
+```
