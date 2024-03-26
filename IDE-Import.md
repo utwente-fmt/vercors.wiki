@@ -140,6 +140,7 @@ Set the JDK to version 17 or later in `File > Project Structure > Project Settin
 * Go to `Run > Edit Configurations` and add an `Application` configuration
 * Set the classpath `-cp` to `vercors`
 * Set the `Main class` to `vct.main.Main` (and not `vct.main.Main$`)
+* If IntelliJ complains that it cannot find `BuildInfo.buildinfo.properties`, you may have to go to `Modify Options > Add before launch task` and activate `Use BSP Environment`. In the pop-up, you can just click `ok` (the target can be blank or filled, doesn't matter).
 * Specifically for the IntelliJ Console you need to force enable progress messages with the program argument `-p`
 * You can be asked to specify a file every time by adding `$Prompt$` to the program arguments, or just append a file path relative to the `vercors` root directory.
 
