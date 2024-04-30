@@ -6,5 +6,5 @@ The anchors (<a id='..'></a>) refer to the error codes in the VerCors source. Li
 GitHub transforms the anchor in a particular way: this does not matter to us, because we link to the website version of the tutorial. There the fragment is rendered exactly as it is written in this source.
 -->
 
-## Assertion failed: expression may be false
 <a id='assertFailed:false'></a>
+## Assertion failed: expression may be false
