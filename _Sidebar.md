@@ -34,4 +34,5 @@
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
 * [ScalaTest](https://github.com/utwente-fmt/vercors/wiki/ScalaTest)
 * [Wiki Code Snippet Testing Harness](https://github.com/utwente-fmt/vercors/wiki/Wiki-code-snippet-testing-harness)
+* [Parser Analysis](https://github.com/utwente-fmt/vercors/wiki/Parser-Analysis)
 * [Meta](https://github.com/utwente-fmt/vercors/wiki/Meta)
