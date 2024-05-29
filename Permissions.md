@@ -135,7 +135,7 @@ In the `incr2` method, the first call `incr(n)` will consume write permission fo
 We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`.
 
 Similarly, one can write `Perm(o.f, read)` to express a non-zero read permission. Note that if this is used in a pre- and postcondition, it is not guaranteed to be the same amount of permissions. The underlying amount of permissions is an unspecified fraction and can therefore not be merged back into a write permission. This can be observed in the following program where the `assert` fails:
-```
+```java
 class Counter {
 	int val;
 
@@ -161,6 +161,37 @@ class Counter {
 }
 ```
 `read` is mostly useful for specifying immutable data structures. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely.
+
+If you instead want to express that you require some non-zero amount of read permission and that the same amount of permission is returned you an either add a ghost parameter of type `frac` which must be provided at every call site to specify the amount of available read permission, or you can use `AutoValue(o.f)`. Similarly to `Value`, `AutoValue` expresses that some amount of read permission is required. However, unlike `Value` no amount of read permission is removed when `AutoValue` is exhaled, it merely checks that there exists some amount of read permission. When the `AutoValue` in a precondition is inhaled you gain a symbolic non-zero, non-write amount of read permission which must be exhaled at the end of the context again. If the same `AutoValue` expression does not appear in the postcondition an automatic leak check is added. Usage looks like this (unlike the previous example the assert now passes):
+
+```java
+class Counter {
+	int val;
+
+	/*@
+	requires Perm(this.val, write);
+	ensures Perm(this.val, write);
+	ensures this.val == \old(this.val) + n;
+	*/
+	void incr(int n) {
+		int oldValue = getValue();
+		//@ assert Perm(this.val, write);
+		this.val = oldValue + n;
+	}
+	
+	/*@
+	requires AutoValue(this.val);
+	ensures AutoValue(this.val);
+	ensures \result == this.val;
+	*/
+	int getValue() {
+		return this.val;
+	}
+}
+```
+
+> [!NOTE]
+> Note that `AutoValue` may only be used in combination with `**`, `==>`, `\let .. in ..`, and `.. ? .. : ..`. For the implication, let, and ternary expressions the `AutoValue` may only appear on the right-hand side and in the postcondition the left-hand side will automatically be wrapped in `\old(_)` because the leak check must always occur at the end of the scope to prevent unsoundness.
 
 If you want to express that a thread has no ownership over a certain heap element, then one can use the keyword `none`, e.g. `Perm(o.f, none)`. This is equivalent to writing `true`. It can be useful in situations where the amount of permission is conditional, e.g. `Perm(o.f, cond ? 1\2 : none)`.
 
