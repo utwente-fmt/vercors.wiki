@@ -20,6 +20,7 @@ You can find the chapters of the wiki in the Sidebar on the right. Below, we giv
 * [**Inheritance**](https://github.com/utwente-fmt/vercors/wiki/Inheritance) explains how VerCors supports inheritance, in particular for Java classes.
 * [**Exceptions & Goto**](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto) describes how to verify the non-linear control flow when using `goto` or (Java) exceptions, and what VerCors supports in that regard. 
 * [**VerCors by Error**](https://github.com/utwente-fmt/vercors/wiki/VerCors-by-Error) lists all the errors that VerCors can return, and potential causes for it.
+* [**VeyMont**](https://github.com/utwente-fmt/vercors/wiki/VeyMont) describes the VeyMont mode allows specification, verification, and code generation for choreographies.
 
 #### Advanced Concepts
 Some features of VerCors are only relevant for advanced users:
