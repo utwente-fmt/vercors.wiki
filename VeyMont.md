@@ -240,19 +240,10 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
 #### Channel invariant expressions
 
- Syntax  Description
----------------------
- `\msg`  Refers to the message being sent.
- `\sender`, `\receiver`  Refer to the sender and receiver of the communicate statement.
+- `\msg`
 
-- endpoint
-- owned permission short syntax
-- chor
-- channel\_inv
-- msg sender receiver
-- communicate
-- choreography
-- run
-- choreographic assignment
+  Refers to the message being sent.
+- `\sender`, `\receiver`
 
-TODO: Some double slashes are ugly
+  Refer to the sender and receiver of the communicate statement.
+
