@@ -69,7 +69,7 @@ This command executes several steps:
 - Permissions are generated according to the single-owner policy. This means that each endpoint owns its own fields, and is not allowed to read or write fields of other endpoints.
 - The choreography is verified. This succeeds, as the program is memory safe: each endpoint only reads and writes its own fields.
 - An implementation is generated using the endpoint projection. All generated permissions are projected to the endpoint that contains the field referenced in the permissions. As the `--veymont-output` is also present, the implementation is also written to the path given.
-- The generated implementation is verified. This again verifies, as expected for this simple example, because the choreography verified as well. This is not always the case, as we will show in a later section.
+- The generated implementation is verified. This again verifies, as expected for this simple example, because the choreography verified as well. This is not always the case, as we will show in the next section.
 
 If you want to use only one of these steps, you can use the `--choreography`, `--generate`, and `--implementation` flags, respectively, to make veymont skip the other steps.
 
