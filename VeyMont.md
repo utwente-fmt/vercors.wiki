@@ -118,7 +118,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a very simple inference rule, which allows us to omit the `\\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferrable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
+Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a very simple inference rule, which allows us to omit the `\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferrable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
 
 ```
 choreography Example(int x, int y) {
@@ -163,7 +163,7 @@ choreography Example(int x, int y) {
 
 However, this is not enough to verify the choreography. VeyMont actually reports an error on the postcondition of the above choreograpy, reporting that alex.v and bob.v might not be negative and positive, respectively. Note that this error is discovered only after the choreography is verified! Summarizing, VeyMont can verify that this property holds for the choreography, but the annotations are not complete enough to also verify this at the implementation level. This shows an interesting aspect of VeyMont: at the choreography level, the reasoning power of VeyMont is stronger than at the verification level. That is the case because at the choreography level, VeyMont can make a safe inference that the final values of `alex.v` and `bobby.v` are indeed negative and positive, respectively. The essence of this power is that at the choreography level, properties over the values that are transferred are automatically transferred as well. While this is only matters for primitive values like integers, it is useful occasionally.
 
-We will now finish verifying the implementation as well by adding a property over the message that is sent. This type of property is specified using a channel invariant. Channel invariants are defined using the `channel\_invariant` keyword, followed by an expression. Channel invariants must directly precede the communicate statement they apply to. Within a channel invariant, the special expressions `\\msg`, `\\sender` and `\\receiver` are available. They refer to the message being sent, the sending and the receiving endpoint, respectively. Within a channel invariant, there can be no endpoint ownership expressions, as the owners are implictly determined by the sending and receiving endpoint.
+We will now finish verifying the implementation as well by adding a property over the message that is sent. This type of property is specified using a channel invariant. Channel invariants are defined using the `channel\_invariant` keyword, followed by an expression. Channel invariants must directly precede the communicate statement they apply to. Within a channel invariant, the special expressions `\msg`, `\sender` and `\receiver` are available. They refer to the message being sent, the sending and the receiving endpoint, respectively. Within a channel invariant, there can be no endpoint ownership expressions, as the owners are implictly determined by the sending and receiving endpoint.
 
 Adding the constraints as channel invariants results in the following choreography:
 
@@ -208,8 +208,8 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
 | Syntax | Description |
 |--------|-------------|
-| `(\\endpoint a; expr)` | Specifies that expression `expr` belongs to endpoint `a`. This means that expression `expr` will be evaluated as in the context of `a`, using memory only available to `a`. The endpoint projection also uses this to decide where to project an expression to.
-| `(\\chor expr)` | Specifies that expression `expr` belongs to no endpoint in particular. It will be included when verifying the choreography, but when generating an implementation this expression is discarded and replaced with `true`. This means that the generated implementation might not verify. Essentially, `\\chor` is a debugging construct, similar to the `assume` statement. It is useful to verify properties at the choreographic while they cannot be verified at the generated implementation level. |
+| `(\endpoint a; expr)` | Specifies that expression `expr` belongs to endpoint `a`. This means that expression `expr` will be evaluated as in the context of `a`, using memory only available to `a`. The endpoint projection also uses this to decide where to project an expression to.
+| `(\chor expr)` | Specifies that expression `expr` belongs to no endpoint in particular. It will be included when verifying the choreography, but when generating an implementation this expression is discarded and replaced with `true`. This means that the generated implementation might not verify. Essentially, `\chor` is a debugging construct, similar to the `assume` statement. It is useful to verify properties at the choreographic while they cannot be verified at the generated implementation level. |
 | `Perm[a](obj.f, p)` | This is shorthand syntax for `(\endpoint a; Perm(obj.f, p))`.
 
 #### Choreographic statements
