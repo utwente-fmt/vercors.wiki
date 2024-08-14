@@ -9,7 +9,18 @@ VeyMont generates an implementation from a choreography using the endpoint proje
 - The second tool paper, introducing the contract- and permission-preserving endpoint projection: _(published at iFM 2024, DOI pending)_
   - The artefact: https://doi.org/10.4121/93f68b2c-5f85-4afd-9679-5e92c634a1b0
 
-# Choreographies
+# VeyMont CLI interface summary
+
+```
+Usage: vercors --veymont
+  [--choreography] [--implementation] [--generate]
+  [--veymont-skip-choreography-verification]
+  [--veymont-skip-implementation-verification]
+  [--veymont-output <path>]
+  [<path>...]
+```
+
+# Writing choreographies
 
 Choreographies are defined using the `choreography` keyword. They have a name, arguments, and a body. For example, the next code snippet defines a choreography named `Example`, and has two parameters, the integers `x` and `y`.
 
@@ -19,23 +30,45 @@ choreography Example(int x, int y) {
 }
 ```
 
-The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class, that stores a single integer, and create two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
+The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class, that stores a single integer, and also an additional field for scratch space, and create two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
 
 
 ```
 class Store {
+  int v;
+  int temp;
 
+  constructor(int init) {
+    v = init;
+  }
 }
 
 choreography Example(int x, int y) {
-
+  endpoint alex = Store(x);
+  endpoint bobby = Store(y);
 }
 ```
 
-The `Store` class is a regular PVL class, for more information we refer the reader to the PVL documentation [here](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference).
+The `Store` class is a regular PVL class, for more information we refer the reader to the PVL documentation [here](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference). It is sometimes omitted in this documentation, but it should be included when verifying the choreography, as otherwise the program cannot be typechecked.
+
+The run definition of a choreography contains the logic of the choreography, and determines the interactions between the endpoints. It is defined using the `run` keyword and a block of choreographic statements. The next example exchanges the two values using choreographic statements. First, each endpoint sends their `v` value to the `temp` field of the other endpoint using the `communicate` statement. Then, each endpoint copies the value in their `temp` fields to their `v` fields using `:=`, the choreographic assignment statement. The difference between choreographic assignment and regular assignment, is that a choreographic assignment may only read and write to memory that is owned by the endpoint being assigned to.
+
+```
+choreography Example(int x, int y) {
+  endpoint alex = Store(x);
+  endpoint bobby = Store(y);
+
+  run {
+    communicate alex.v -> bobby.temp;
+    communicate bobby.v -> alex.temp;
+    alex.v := alex.temp;
+    bobby.v := alex.temp;
+  }
+}
+```
+
+
 
 - base choreography syntax
 - contract expressions
 - channel\_invariant expressions
-
-# Using VeyMont
