@@ -153,7 +153,7 @@ choreography Example(int x, int y) {
 
 This version does not yet verify. VeyMont reports an error on the postcondition of the above choreograpy, reporting that `alex.v` and `bob.v` might not be negative and positive, respectively. Note that this error is discovered only after the choreography is verified! This shows an interesting aspect of VeyMont: at the choreography level, properties over the transferred values are included in the reasoning of VeyMont. While this is only matters for primitive values like integers, it is ocasionally useful for verifying choreographies. Note that, while the generated implementation would not verify, it is not because of a bug: there are simply some annotations missing.
 
-We will now finish verifying the implementation as well by adding a property over the message that is sent. This type of property is specified using a channel invariant. Channel invariants are defined using the `channel\_invariant` keyword, followed by an expression. Channel invariants must directly precede the communicate statement they apply to. Within a channel invariant, the special expressions `\msg`, `\sender` and `\receiver` are available. They refer to the message being sent, the sending and the receiving endpoint, respectively. Within a channel invariant, there can be no endpoint ownership expressions, as the owners are implictly determined by the sending and receiving endpoint.
+We will now finish verifying the implementation as well by adding a property over the message that is sent. This type of property is specified using a channel invariant. Channel invariants are defined using the `channel_invariant` keyword, followed by an expression. Channel invariants must directly precede the communicate statement they apply to. Within a channel invariant, the special expressions `\msg`, `\sender` and `\receiver` are available. They refer to the message being sent, the sending and the receiving endpoint, respectively. Within a channel invariant, there can be no endpoint ownership expressions, as the owners are implictly determined by the sending and receiving endpoint.
 
 Adding the constraints as channel invariants results in the following choreography:
 
@@ -220,7 +220,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
 #### Choreographic statements
 
-- `channel\_invariant expr;`
+- `channel_invariant expr;`
 
   Specifies a property over a message being sent. Must directly precede a communicate statement.
 - `communicate a.f -> b.f;`
