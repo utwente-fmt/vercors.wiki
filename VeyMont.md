@@ -215,7 +215,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
   Specifies that expression `expr` belongs to endpoint `a`. This means that expression `expr` will be evaluated in the context of `a`, using memory only available to `a`. The endpoint projection also uses this to decide where to project an expression to.
 - `(\chor expr)`
 
-  Specifies that expression `expr` belongs to no endpoint in particular. It will be included when verifying the choreography, but when generating an implementation this expression is discarded and replaced with `true`. This means that the generated implementation might not verify. Essentially, `\chor` is a debugging construct, similar to the `assume` statement. It is useful to verify properties at the choreographic while they cannot be verified at the generated implementation level.
+  Specifies that expression `expr` belongs to no endpoint in particular. It will be included when verifying the choreography, but when generating an implementation this expression is discarded and replaced with `true`. This means that the generated implementation might not verify. Essentially, `\chor` is a debugging construct, similar to the `assume` statement. It is useful to verify properties at the choreographic while they cannot be verified at the generated implementation level yet.
 - `Perm[a](obj.f, p)`
 
   This is shorthand syntax for `(\endpoint a; Perm(obj.f, p))`.
