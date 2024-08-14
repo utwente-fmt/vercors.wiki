@@ -198,7 +198,8 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
 #### Choreography declarations
 
-- `[contract] choreography Name(parameters...) { choreographic declarations... }` - Defines a choreography named "Name", with zero or more parameters and a body of choreographic declarations. The choreography declaration may be preceded with a contract, which can be used to constrain the arguments. |
+- `[contract] choreography Name(parameters...) { choreographic declarations... }`
+  Defines a choreography named "Name", with zero or more parameters and a body of choreographic declarations. The choreography declaration may be preceded with a contract, which can be used to constrain the arguments. |
 - `endpoint a = ClassType(args...);` - Defines an endpoint named `a` of type `ClassType`. When `a` is initialized, the constructor of `ClassType` will be called with arguments `args...`. |
 - `[contract] run { choreographic statements... }` - The `run` declaration defines the interactions between endpoints. It contains zero or more choreographic statements. |
 
