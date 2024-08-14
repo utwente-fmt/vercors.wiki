@@ -190,12 +190,23 @@ choreography Example(int x, int y) {
 
 The generated implementation of this final version of the choreography verifies.
 
+# What next?
+
+More choreographies can be found in the test suite of VeyMont, as well as in the tool papers.
+
 # VeyMont syntax overview
+
+###### Choreography declarations
 
 | Syntax | Description |
 |--------|-------------|
+| `[contract] choreography Name(parameters...) { choreographic declarations... }` | Defines a choreography named "Name", with zero or more parameters and a body of choreographic declarations. The choreography declaration may be preceded with a contract, which can be used to constrain the arguments. |
+| `endpoint a = ClassType(args...);` | Defines an endpoint named `a` of type `ClassType`. When `a` is initialized, the constructor of `ClassType` will be called with arguments `args...`. |
+| `[contract] run { choreographic statements... }` | The `run` declaration defines the interactions between endpoints. It contains zero or more choreographic statements. |
 | `channel\_invariant expr;` | Specifies a property over a message being sent. |
-| `\msg` | abc |
+| `\msg` | Refers to the message being sent. |
+| `\sender`, `\receiver` | Refer to the sender and receiver of the communicate statement. |
+| `communicate a.f -> b.f` | Indicates that a message is exchanged between endpoint `a` and `b`, the value being the `f` field of `a`, the destination being the `f` field of `b`. |
 
 - endpoint
 - owned permission short syntax
