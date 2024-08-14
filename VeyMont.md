@@ -69,11 +69,11 @@ This command executes several steps:
 - Permissions are generated according to the single-owner policy. This means that each endpoint owns its own fields, and is not allowed to read or write fields of other endpoints.
 - The choreography is verified. This succeeds, as the program is memory safe: each endpoint only reads and writes its own fields.
 - An implementation is generated using the endpoint projection. All generated permissions are projected to the endpoint that contains the field referenced in the permissions. As the `--veymont-output` is also present, the implementation is also written to the path given.
-- The generated implementation is verified. This again verifies, as expected for this simple example, because the choreography verified as well. This is not always the case, as we will show in the next section.
+- The generated implementation is verified. This again verifies, as expected for this simple example, because the choreography verified as well. This is not always the case, as we will show in a later section.
 
 If you want to use only one of these steps, you can use the `--choreography`, `--generate`, and `--implementation` flags, respectively, to make veymont skip the other steps.
 
-# Channel invariants & choreographic contracts
+# Choreographic contracts
 
 Channel invariants & choreographic contracts can be used to specify & verify functional correctness and memory safety. Using choreographic contracts, we can manually specify the permissions that VeyMont generated for us with the `--generate-permissions` flag:
 
@@ -127,6 +127,8 @@ choreography Example(int x, int y) {
 ```
 
 VeyMont verifies the above two examples successfully.
+
+# Channel invariants & functional correctness
 
 We will now go one step further and specify functional correctness of the above example. Specifically, we will verify that, if `x` and `y` are positive and negative respectively, the fields `bobby.v` and `alex.v` will also be positive and negative, respectively, after executing the choreography. We do this by adding a contract to the main choreography as well, to constrain `x` and `y`. We also enhance the contract of `run` by adding this requirement. This results in the following choreography:
 
