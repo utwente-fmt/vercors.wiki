@@ -1,7 +1,7 @@
 VeyMont is a tool for verification of concurrent message passing programs, also called choreographies. It is implemented as an extension of VerCors.
 VeyMont generates an implementation from a choreography using the endpoint projection. In this implementation, each endpoint is executed as a thread, and is responsible for a part of the choreography. When executed in parallel, the behaviour of the generated implementation is the same as the choreography. Essentially, this projection preserves functional correctness, which is proven with VerCors on the choreography, and guarantees deadlock-freedom. In addition, contracts written in proper form are preserved and projected to the proper endpoint. This allows re-verification of the generated implementation, decreasing the need to trust the implementation of VeyMont, as well as allowing modifications to the generated implementation.
 
-In this section we will introduce the syntax of choreographies through a simple example. Then we will show how to verify it using the permission generation capabilities of VeyMont. Finally, we will introduce the syntax for choreographi contracts & permissions, and channel invariants. Using these, we will verify a property of the example.
+In this section we will introduce the syntax of choreographies through a simple example. Then we will show how to verify it using the permission generation capabilities of VeyMont. Finally, we will introduce the syntax for choreographi contracts & permissions, and channel invariants. Using these, we will verify a property of the example. We will assume the reader is familiar with PVL concepts such as permissions, the separation conjunction, conctracts and classes.
 
 # Publications
 
@@ -53,7 +53,7 @@ choreography Example(int x, int y) {
     communicate alex.v -> bobby.temp;
     communicate bobby.v -> alex.temp;
     alex.v := alex.temp;
-    bobby.v := alex.temp;
+    bobby.v := bobby.temp;
   }
 }
 ```
@@ -64,6 +64,12 @@ This example lacks contracts and permissions. However, it can still be verified,
 
 ```
 $ vercors --veymont example.pvl --generate-permissions --veymont-output example_output.pvl
+[INFO] Start: VeyMont (at 10:52:56)
+[INFO] Choreography verified successfully (duration: 00:00:10)
+[INFO] Writing unknown.pvl to example_output.pvl
+[INFO] Implementation generated successfully
+[INFO] Implementation verified successfully (duration: 00:00:07)
+[INFO] Done: VeyMont (at 10:53:14, duration: 00:00:17
 ```
 
 This command executes several steps:
@@ -76,3 +82,127 @@ This command executes several steps:
 If you want to use only one of these steps, you can use the `--choreography`, `--generate`, and `--implementation` flags, respectively, to make veymont skip the other steps.
 
 # Channel invariants & choreographic contracts
+
+Channel invariants & choreographic contracts can be used to specify & verify functional correctness and memory safety.
+
+Using choreographic contracts, we can specify the permissions that VeyMont generated for us with the `--generate-permissions` flag:
+
+```
+class Store {
+  int v;
+  int temp;
+
+  ensures Perm(v, 1) ** v == init;
+  ensures Perm(temp, 1);
+  constructor(int init) {
+    v = init;
+  }
+}
+
+choreography Example(int x, int y) {
+  endpoint alex = Store(x);
+  endpoint bobby = Store(y);
+
+  requires (\endpoint alex;
+    Perm(alex.v, 1) **
+    Perm(alex.temp, 1));
+  requires (\endpoint bobby;
+    Perm(bobby.v, 1) **
+    Perm(bobby.temp, 1));
+  run {
+    communicate alex.v -> bobby.temp;
+    communicate bobby.v -> alex.temp;
+    alex.v := alex.temp;
+    bobby.v := bobby.temp;
+  }
+}
+```
+
+Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a very simple inference rule, which allows us to omit the `\\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferrable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
+
+```
+choreography Example(int x, int y) {
+  endpoint alex = Store(x);
+  endpoint bobby = Store(y);
+
+  requires Perm(alex.v, 1) ** Perm(alex.temp, 1);
+  requires Perm(bobby.v, 1) ** Perm(bobby.temp, 1);
+  run {
+    communicate alex.v -> bobby.temp;
+    communicate bobby.v -> alex.temp;
+    alex.v := alex.temp;
+    bobby.v := bobby.temp;
+  }
+}
+```
+
+VeyMont verifies the above two examples successfully.
+
+We will now go one step further and specify functional correctness of the above example. Specifically, we will verify that, if `x` and `y` are positive and negative respectively, the fields `bobby.v` and `alex.v` will also be positive and negative, respectively, after executing the choreography. We do this by adding a contract to the main choreography as well, to constrain `x` and `y`. We also enhance the contract of `run` by adding this requirement. This results in the following choreography:
+
+```
+requires x > 0 && y < 0;
+choreography Example(int x, int y) {
+  endpoint alex = Store(x);
+  endpoint bobby = Store(y);
+
+  requires Perm(alex.v, 1) ** Perm(alex.temp, 1) ** alex.v > 0;
+  requires Perm(bobby.v, 1) ** Perm(bobby.temp, 1) ** bobby.v < 0;
+  ensures Perm(alex.v, 1) ** alex.v < 0;
+  ensures Perm(bobby.v, 1) ** bobby.v > 0;
+  run {
+    communicate alex.v -> bobby.temp;
+    communicate bobby.v -> alex.temp;
+    alex.v := alex.temp;
+    bobby.v := bobby.temp;
+  }
+}
+```
+
+> !!! TODO: rewrite the next paragraph a bit later !!!
+
+However, this is not enough to verify the choreography. VeyMont actually reports an error on the postcondition of the above choreograpy, reporting that alex.v and bob.v might not be negative and positive, respectively. Note that this error is discovered only after the choreography is verified! Summarizing, VeyMont can verify that this property holds for the choreography, but the annotations are not complete enough to also verify this at the implementation level. This shows an interesting aspect of VeyMont: at the choreography level, the reasoning power of VeyMont is stronger than at the verification level. That is the case because at the choreography level, VeyMont can make a safe inference that the final values of `alex.v` and `bobby.v` are indeed negative and positive, respectively. The essence of this power is that at the choreography level, properties over the values that are transferred are automatically transferred as well. While this is only matters for primitive values like integers, it is useful occasionally.
+
+We will now finish verifying the implementation as well by adding a property over the message that is sent. This type of property is specified using a channel invariant. Channel invariants are defined using the `channel\_invariant` keyword, followed by an expression. Channel invariants must directly precede the communicate statement they apply to. Within a channel invariant, the special expressions `\\msg`, `\\sender` and `\\receiver` are available. They refer to the message being sent, the sending and the receiving endpoint, respectively. Within a channel invariant, there can be no endpoint ownership expressions, as the owners are implictly determined by the sending and receiving endpoint.
+
+Adding the constraints as channel invariants results in the following choreography:
+
+```
+requires x > 0 && y < 0;
+choreography Example(int x, int y) {
+  endpoint alex = Store(x);
+  endpoint bobby = Store(y);
+
+  requires Perm(alex.v, 1) ** Perm(alex.temp, 1) ** alex.v > 0;
+  requires Perm(bobby.v, 1) ** Perm(bobby.temp, 1) ** bobby.v < 0;
+  ensures Perm(alex.v, 1) ** alex.v < 0;
+  ensures Perm(bobby.v, 1) ** bobby.v > 0;
+  run {
+    channel_invariant \msg > 0;
+    communicate alex.v -> bobby.temp;
+    channel_invariant \msg < 0;
+    communicate bobby.v -> alex.temp;
+    alex.v := alex.temp;
+    bobby.v := bobby.temp;
+  }
+}
+```
+
+The generated implementation of this final version of the choreography verifies.
+
+# VeyMont syntax overview
+
+| Syntax | Description |
+|--------|-------------|
+| `channel\_invariant expr;` | Specifies a property over a message being sent. |
+| `\msg` | abc |
+
+- endpoint
+- owned permission short syntax
+- chor
+- channel\_inv
+- msg sender receiver
+- communicate
+- choreography
+- run
+- choreographic assignment
