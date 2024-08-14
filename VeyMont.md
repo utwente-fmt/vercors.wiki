@@ -8,3 +8,34 @@ VeyMont generates an implementation from a choreography using the endpoint proje
   - The artefact: https://doi.org/10.5281/zenodo.7410640
 - The second tool paper, introducing the contract- and permission-preserving endpoint projection: _(published at iFM 2024, DOI pending)_
   - The artefact: https://doi.org/10.4121/93f68b2c-5f85-4afd-9679-5e92c634a1b0
+
+# Choreographies
+
+Choreographies are defined using the `choreography` keyword. They have a name, arguments, and a body. For example, the next code snippet defines a choreography named `Example`, and has two parameters, the integers `x` and `y`.
+
+```
+choreography Example(int x, int y) {
+  // Empty body
+}
+```
+
+The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class, that stores a single integer, and create two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
+
+
+```
+class Store {
+
+}
+
+choreography Example(int x, int y) {
+
+}
+```
+
+The `Store` class is a regular PVL class, for more information we refer the reader to the PVL documentation [here](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference).
+
+- base choreography syntax
+- contract expressions
+- channel\_invariant expressions
+
+# Using VeyMont
