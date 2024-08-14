@@ -130,7 +130,7 @@ VeyMont verifies the above two examples successfully.
 
 # Channel invariants & functional correctness
 
-We will now go one step further and specify functional correctness of the above example. Specifically, we will verify that, if `x` and `y` are positive and negative respectively, the fields `bobby.v` and `alex.v` will also be positive and negative, respectively, after executing the choreography. We do this by adding a contract to the main choreography as well, to constrain `x` and `y`. We also enhance the contract of `run` by adding this requirement. This results in the following choreography:
+We will now go one step further and specify functional correctness of the above example. Specifically, we will verify that, if `x` and `y` are positive and negative respectively, the fields `bobby.v` and `alex.v` will also be positive and negative, respectively, after executing the choreography. We do this by adding a contract to the main choreography, to constrain `x` and `y`. We also enhance the contract of `run` by adding this requirement. This results in the following choreography:
 
 ```
 requires x > 0 && y < 0;
