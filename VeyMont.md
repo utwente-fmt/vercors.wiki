@@ -196,7 +196,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
 # VeyMont syntax overview
 
-###### Choreography declarations
+#### Choreography declarations
 
 | Syntax | Description |
 |--------|-------------|
