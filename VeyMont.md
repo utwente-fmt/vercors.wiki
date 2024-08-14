@@ -69,7 +69,7 @@ This command executes several steps:
 - Permissions are generated according to the single-owner policy. This means that each endpoint owns its own fields, and is not allowed to read or write fields of other endpoints.
 - The choreography is verified. This succeeds, as the program is memory safe: each endpoint only reads and writes its own fields.
 - An implementation is generated using the endpoint projection. All generated permissions are projected to the endpoint that contains the field referenced in the permissions. As the `--veymont-output` is also present, the implementation is also written to the path given.
-- The generated implementation is verified. This again verifies, as expected, because the choreography verified as well.
+- The generated implementation is verified. This again verifies, as expected for this simple example, because the choreography verified as well. This is not always the case, as we will show in a later section.
 
 If you want to use only one of these steps, you can use the `--choreography`, `--generate`, and `--implementation` flags, respectively, to make veymont skip the other steps.
 
@@ -152,6 +152,8 @@ choreography Example(int x, int y) {
 ```
 
 This version does not yet verify. VeyMont reports an error on the postcondition of the above choreograpy, reporting that `alex.v` and `bob.v` might not be negative and positive, respectively. Note that this error is discovered only after the choreography is verified! This shows an interesting aspect of VeyMont: at the choreography level, properties over the transferred values are included in the reasoning of VeyMont. While this is only matters for primitive values like integers, it is ocasionally useful for verifying choreographies. Note that, while the generated implementation would not verify, it is not because of a bug: there are simply some annotations missing.
+
+> In deductive program verification terms, there is a modularity boundary at the communicate statement, in the sense of modular verification. When verifying the choreography, this modularity boundary is transparent. When verifying the implementation, this modularity boundary is opaque.
 
 We will now finish verifying the implementation as well by adding a property over the message that is sent. This type of property is specified using a channel invariant. Channel invariants are defined using the `channel_invariant` keyword, followed by an expression. Channel invariants must directly precede the communicate statement they apply to. Within a channel invariant, the special expressions `\msg`, `\sender` and `\receiver` are available. They refer to the message being sent, the sending and the receiving endpoint, respectively. Within a channel invariant, there can be no endpoint ownership expressions, as the owners are implictly determined by the sending and receiving endpoint.
 
