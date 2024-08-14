@@ -203,10 +203,31 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 | `[contract] choreography Name(parameters...) { choreographic declarations... }` | Defines a choreography named "Name", with zero or more parameters and a body of choreographic declarations. The choreography declaration may be preceded with a contract, which can be used to constrain the arguments. |
 | `endpoint a = ClassType(args...);` | Defines an endpoint named `a` of type `ClassType`. When `a` is initialized, the constructor of `ClassType` will be called with arguments `args...`. |
 | `[contract] run { choreographic statements... }` | The `run` declaration defines the interactions between endpoints. It contains zero or more choreographic statements. |
-| `channel\_invariant expr;` | Specifies a property over a message being sent. |
+
+#### Choreographic contract expressions
+
+| Syntax | Description |
+|--------|-------------|
+| `(\\endpoint a; expr)` | Specifies that expression `expr` belongs to endpoint `a`. This means that expression `expr` will be evaluated as in the context of `a`, using memory only available to `a`. The endpoint projection also uses this to decide where to project an expression to.
+| `(\\chor expr)` | Specifies that expression `expr` belongs to no endpoint in particular. It will be included when verifying the choreography, but when generating an implementation this expression is discarded and replaced with `true`. This means that the generated implementation might not verify. Essentially, `\\chor` is a debugging construct, similar to the `assume` statement. It is useful to verify properties at the choreographic while they cannot be verified at the generated implementation level. |
+| `Perm[a](obj.f, p)` | This is shorthand syntax for `(\endpoint a; Perm(obj.f, p))`.
+
+#### Choreographic statements
+
+| Syntax | Description |
+|--------|-------------|
+| `channel\_invariant expr;` | Specifies a property over a message being sent. Must directly precede a communicate statement. |
+| `communicate a.f -> b.f;` | Indicates that a message is exchanged between endpoint `a` and `b`, the value being the `f` field of `a`, the destination being the `f` field of `b`. |
+| `communicate a: message -> b: target;` | Extended form of the communicate statement, with `a` and `b` being endpoints, `message` being the expression of the message to be sent, and `target` an assignable memory location for which `b` has write permission.
+| `a.f := expr;` | Assigns `expr` to `a.f`, in the context of endpoint `a`. This means VeyMont will report an error if `expr` tries to read memory that `a` does not own.
+| `a: target := expr;` | Assigns `expr` to `target` in the context of endpoint `a`. Used as a fallback when VeyMont cannot infer the endpoint context directly from `target`.
+
+#### Channel invariant expressions
+
+| Syntax | Description |
+|--------|-------------|
 | `\msg` | Refers to the message being sent. |
 | `\sender`, `\receiver` | Refer to the sender and receiver of the communicate statement. |
-| `communicate a.f -> b.f` | Indicates that a message is exchanged between endpoint `a` and `b`, the value being the `f` field of `a`, the destination being the `f` field of `b`. |
 
 - endpoint
 - owned permission short syntax
