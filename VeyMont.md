@@ -75,9 +75,7 @@ If you want to use only one of these steps, you can use the `--choreography`, `-
 
 # Channel invariants & choreographic contracts
 
-Channel invariants & choreographic contracts can be used to specify & verify functional correctness and memory safety.
-
-Using choreographic contracts, we can specify the permissions that VeyMont generated for us with the `--generate-permissions` flag:
+Channel invariants & choreographic contracts can be used to specify & verify functional correctness and memory safety. Using choreographic contracts, we can specify the permissions that VeyMont generated for us with the `--generate-permissions` flag:
 
 ```
 class Store {
