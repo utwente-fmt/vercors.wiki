@@ -238,3 +238,5 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 - choreography
 - run
 - choreographic assignment
+
+TODO: Some double slashes are ugly
