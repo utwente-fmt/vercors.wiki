@@ -13,7 +13,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class, that stores a single integer, and also an additional field for scratch space, and create two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
+The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class with two integer fields. We then define two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
 
 
 ```
