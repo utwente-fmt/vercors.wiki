@@ -1,3 +1,10 @@
+In Summer 2024, Pieter wrote this developer's guide: https://pieter-bos.github.io/vercors-doc/
+
+It provides some useful background on the setup of the project, and how to do certain tasks. 
+
+
+
+
 # Workflow
 _Below you can find a description of what a typical workflow looks like._
 
