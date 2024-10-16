@@ -33,6 +33,7 @@ class ClassName {
 
 # Types and Data Structures
 The following table lists the basic and composed data types supported in the specification language.
+
 | Type | Description |
 | --- | --- |
 | `resource` | Boolean-like type that also allows reasoning about permissions. See https://github.com/utwente-fmt/vercors/wiki/Predicates |
@@ -59,6 +60,7 @@ The following table lists the basic and composed data types supported in the spe
 
 ## PVL
 In PVL, the specification types above can also be used in the regular program. Additionally, the following types are available:
+
 | Type | Description |
 | --- | --- |
 | `int` | Integer |
@@ -90,6 +92,7 @@ In PVL, the specification types above can also be used in the regular program. A
 
 ### ADTs
 Axiomatic Data types have several dedicated operators. Some also have corresponding functions, e.g. `s1.subsetOf(s2)` for `s1 <= s2`. There are also functions that do not have an operator equivalence, e.g. `xs.removeAt(i)`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types for the full list.
+
 | Code | Description |
 | --- | --- |
 | `+` | Sequence concatenation, Set union, Bag union |
