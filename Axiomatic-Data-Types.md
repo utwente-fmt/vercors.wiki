@@ -154,6 +154,8 @@ assert s5 * s6 == { 3 };
 
 ## Set comprehension
 
+*Please note that set comprehensions are [currently not supported](https://github.com/utwente-fmt/vercors/discussions/1068).*
+
 An advanced way to create a set is using *set comprehension*. The syntax is `set<T> { main | variables; selector }` and consists of three parts: the `main`, the `variables` and the `selector`.
 
 The `variables` are the variables that are quantified over and these variables can be bound or unbound. From the quantified variables, we can select specific values by using the `selector` expression. This is a Boolean expression that selects (a part of) the quantified variables. With the selected set of variables to quantify over, we express the value that is going to be part of the resulting set using the `main` expression.
