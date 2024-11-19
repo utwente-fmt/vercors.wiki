@@ -10,6 +10,7 @@ Some general guidelines/notes to take into account when developing for VerCors:
 - **Branch naming:** we don't really have a guideline for this, proposals welcome. For now: if it's for a specific subsystem (VeyMont, VeSUV, Pallas), include that. If relevant, feel free to include the issue number.
 - **VerCors repo or fork:** obviously, you may open PRs that propose to merge a branch from a VerCors fork. We try to support this workflow in our CI, as long as it doesn't take too much effort. If you're a UT student, FMT employee, or research collaborator, get in touch with us so you can do your development directly in the VerCors repo, if you prefer.
 - **Branch cleanup:** delete your branch after its PR has been merged, unless you plan on continuing development on it. Don't leave it lying around unused.
+- **Quality control:** on the dev & master branch, all tests (except flaky ones) should pass, and all files should be formatted using the auto formatter. On your own branch you can pretty much do whatever you want.
 
 
 # Example workflow
