@@ -1,11 +1,18 @@
-In Summer 2024, Pieter wrote this developer's guide: https://pieter-bos.github.io/vercors-doc/
+In Summer 2024, Pieter wrote this developer's guide on the internals of VerCors: <https://pieter-bos.github.io/vercors-doc/>. It provides some useful background on the setup of the project, and how to do certain tasks. 
 
-It provides some useful background on the setup of the project, and how to do certain tasks. 
+# PR/Branch management
+
+Some general guidelines/notes to take into account when developing for VerCors:
+
+- **Draft PRs:** while a PR is unfinished, mark it as "draft". Once it is ready for merging, unmark it as draft. Please do this even for short-lived PRs, so there is a definitive signal that work on a PR has finished.
+- **Branches & PRs:** if you do work on a branch, it **must** have a PR. This way we keep track of what everyone is working on.
+- **PR size:** try to keep your PRs small. If it has been open for longer than a month, consider bringing the PR in a state where it can be merged, even though your work might not be finished yet. This ensures we can still try to do bigger refactorings, while keeping churn in long-standing branches minimal.
+- **Branch naming:** we don't really have a guideline for this, proposals welcome. For now: if it's for a specific subsystem (VeyMont, VeSUV, Pallas), include that. If relevant, feel free to include the issue number.
+- **VerCors repo or fork:** obviously, you may open PRs that propose to merge a branch from a VerCors fork. We try to support this workflow in our CI, as long as it doesn't take too much effort. If you're a UT student, FMT employee, or research collaborator, get in touch with us so you can do your development directly in the VerCors repo, if you prefer.
+- **Branch cleanup:** delete your branch after its PR has been merged, unless you plan on continuing development on it. Don't leave it lying around unused.
 
 
-
-
-# Workflow
+# Example workflow
 _Below you can find a description of what a typical workflow looks like._
 
 1. Determine what you want to fix.
