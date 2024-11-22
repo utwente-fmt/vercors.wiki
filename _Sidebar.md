@@ -33,6 +33,7 @@
 * [Project Structure](https://github.com/utwente-fmt/vercors/wiki/Project-Structure)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)
 * [ScalaTest](https://github.com/utwente-fmt/vercors/wiki/ScalaTest)
+* [Profiling](https://github.com/utwente-fmt/vercors/wiki/Profiling)
 * [Wiki Code Snippet Testing Harness](https://github.com/utwente-fmt/vercors/wiki/Wiki-code-snippet-testing-harness)
 * [Parser Analysis](https://github.com/utwente-fmt/vercors/wiki/Parser-Analysis)
 * [Git Hooks](https://github.com/utwente-fmt/vercors/wiki/Git-Hooks)
