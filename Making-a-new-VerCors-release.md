@@ -10,7 +10,7 @@ Follow these steps:
 
 3. **Upload a docker image**
 
-   Build a docker image locally of the commit that you just tagged with the new version. This is done using the `docker` target the build system. Push that to one of the following docker registries:
+   Build a docker image locally of the commit that you just tagged with the new version. This is done using the `docker` target the build system. Push that to one of the following docker registries. Also update the `latest` tag in the respective registry.
 
    1. The container registry in a VerCors repo located on the University of Twente gitlab. (At the time of writing, this repo does not yet exist. E.g. <https://gitlab.utwente.nl/fmt/vercors/vercors-back-up/container_registry>)
    2. <https://hub.docker.com/r/utwentefmt/vercors/tags>
