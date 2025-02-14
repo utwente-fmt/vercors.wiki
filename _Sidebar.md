@@ -38,3 +38,4 @@
 * [Parser Analysis](https://github.com/utwente-fmt/vercors/wiki/Parser-Analysis)
 * [Git Hooks](https://github.com/utwente-fmt/vercors/wiki/Git-Hooks)
 * [Meta](https://github.com/utwente-fmt/vercors/wiki/Meta)
+  * [Making a new VerCors release](https://github.com/utwente-fmt/vercors/wiki/Making-a-new-VerCors-release)
