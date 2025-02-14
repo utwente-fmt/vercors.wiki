@@ -16,7 +16,7 @@ Follow these steps:
    2. The container registry in a VerCors repo located on the University of Twente gitlab. (At the time of writing, this repo does not yet exist)
    3. <https://hub.docker.com/r/utwentefmt/vercors/tags>
 
-   We don't have a policy for which registry to use. Historically speaking, we've been using dockerhub because it's standard and there's a utwente-fmt organization. Probably in the long term we should move to either the UT gitlab or harbor.
+   We don't have a policy for which registry to use. Historically speaking, we've been using dockerhub because it's standard and there's a utwente-fmt organization. Probably in the long term we should move to either the UT gitlab or harbor, although harbor seems more like a compliance service.
 
 4. **Add an announcement**
 
