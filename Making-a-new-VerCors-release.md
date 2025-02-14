@@ -2,7 +2,7 @@ Follow these steps:
 
 1. **Add an auto-generated release to the github repo**
 
-   This is managed by the [`release`](https://github.com/utwente-fmt/vercors/blob/dev/.github/workflows/release.yml) workflow. It is executed for any commit tagged with a version.
+   This is managed by the [`release`](https://github.com/utwente-fmt/vercors/blob/dev/.github/workflows/release.yml) workflow. It is executed for any commit tagged with a version. So pick the commit you want to make a release for, tag it, and let the workflow run.
 
 2. **Add a changelog to the release**
 
