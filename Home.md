@@ -43,3 +43,4 @@ While this wiki is mostly directed at users of VerCors, there are also some usef
 * [**Project Structure**](https://github.com/utwente-fmt/vercors/wiki/Project-Structure) gives a brief overview of the concept behind VerCors and the directory structure of the VerCors source code.
 * [**IDE Import**](https://github.com/utwente-fmt/vercors/wiki/IDE-Import) explains how to set up the Vercors project in Eclipse or IntelliJ.
 * [**Wiki Code Snippet Testing Harness**](https://github.com/utwente-fmt/vercors/wiki/Wiki-code-snippet-testing-harness) is pretty meta: It explains how to write the VerCors wiki, in particular how to write code examples in a way that they are executable on the [VerCors website](https://vercors.ewi.utwente.nl/wiki).
+* [**Making a new VerCors release**](https://github.com/utwente-fmt/vercors/wiki/Making-a-new-VerCors-release) describes all the moving parts involving a VerCors release.
