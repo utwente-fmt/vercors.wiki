@@ -13,7 +13,7 @@ Follow these steps:
    Build a docker image locally of the commit that you just tagged with the new version. This is done using the `docker` target the build system. Push that to one of the following docker registries:
 
    1. <http://harbor.utsp.utwente.nl>
-   2. The container registry in a VerCors repo located on the University of Twente gitlab. (At the time of writing, this repo does not yet exist)
+   2. The container registry in a VerCors repo located on the University of Twente gitlab. (At the time of writing, this repo does not yet exist. E.g. <https://gitlab.utwente.nl/fmt/vercors/vercors-back-up/container_registry>)
    3. <https://hub.docker.com/r/utwentefmt/vercors/tags>
 
    We don't have a policy for which registry to use. Historically speaking, we've been using dockerhub because it's standard and there's a utwente-fmt organization. Probably in the long term we should move to either the UT gitlab or harbor, although harbor seems more like a compliance service.
