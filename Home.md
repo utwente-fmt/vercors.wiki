@@ -21,6 +21,7 @@ You can find the chapters of the wiki in the Sidebar on the right. Below, we giv
 * [**Exceptions & Goto**](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto) describes how to verify the non-linear control flow when using `goto` or (Java) exceptions, and what VerCors supports in that regard. 
 * [**VerCors by Error**](https://github.com/utwente-fmt/vercors/wiki/VerCors-by-Error) lists all the errors that VerCors can return, and potential causes for it.
 * [**VeyMont**](https://github.com/utwente-fmt/vercors/wiki/VeyMont) describes the VeyMont mode allows specification, verification, and code generation for choreographies.
+* [**Platform-Dependent Verification**](https://github.com/utwente-fmt/vercors/wiki/Platform-Dependent-Verification) describes how to verify a program that depends on platform specifics such as the size of an integer
 
 #### Advanced Concepts
 Some features of VerCors are only relevant for advanced users:
