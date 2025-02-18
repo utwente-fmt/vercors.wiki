@@ -166,9 +166,10 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `\matrix(mat, m, n)` | Indicates that `mat` is an `m` by `n` matrix, i.e. an array of pairwise-distinct arrays. Contains `read` permissions for the outer array, but no permissions for the matrix elements. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
 | `\pointer(x, size, p)` | Indicates that `x` is a pointer, like an array in C. Elements `x[0]` to `x[size-1]` are not `NULL` and can be dereferenced. For each of them, we have permission `p`.  See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
 | `\pointer_index(x, idx, p)` | Indicates that `x` is a pointer or array in C, which is not NULL. For `x[idx]`, we have permission `p` (no statement about other array elements).  See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
-| `\pointer_block_length(x)` | The length of the pointer block (i.e. C array) that `x` is part of. TODO |
-| `\pointer_block_offset(x)` | The offset of `x` within the pointer block (i.e. C array). TODO |
-| `\pointer_length(x)` | TODO |
+| `\pointer_block_length(x)` | The length of the pointer block (i.e. C array) that `x` is part of. This is the size (in the amount of elements) of the allocation that `x` is a part of. |
+| `\pointer_block_offset(x)` | The offset of `x` within the pointer block (i.e. C array). This is the offset (in the amount of elements) of the pointer `x` compared to the start of the allocation that `x` is a part of. |
+| `\pointer_block(x)` | The block which contains the location `x`. You may need to assume that a pointer originates from the same block as another pointer if VerCors cannot figure out that the two pointers have the same provenance. (i.e. they originate from the same allocation) |
+| `\pointer_length(x)` | The remaining length of the pointer block (i.e. C array) that `x` is a part of starting at `x`. This is the amount of locations for elements (including this one) between `x` and the end of the allocation. |
 
 
 # Control flow constructs (PVL)
