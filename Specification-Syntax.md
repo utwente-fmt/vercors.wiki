@@ -275,7 +275,7 @@ They look like any method, but they are pure by design (as signified by the keyw
 ```java
 /*@
 requires x > 0;
-static pure int cond_add(bool cond, int x, int y) 
+pure int cond_add(bool cond, int x, int y) 
   = cond ? x+y : x;
 @*/
 ```
@@ -343,8 +343,9 @@ public int mult(int a, int b);
 //}
 
 /*@
-requires a>0 && b>0;
-ensures \result == a+b;
+  
+  requires a>0 && b>0;
+  ensures \result == a+b;
 public pure int add(int a, int b);
 @*/
 ```
@@ -359,7 +360,7 @@ However, inline functions are only possible if the body of the function is simpl
 Inline functions are declared using the `inline` keyword.
 <!-- testMethod -->
 ```java
-//@ pure inline int min(int x, int y) = (x<y ? x : y);
+//@ inline pure int min(int x, int y) = (x<y ? x : y);
 ```
 Note that the `inline` keyword is also used for inline predicates (see chapter ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)), which are a similar concept.
 
