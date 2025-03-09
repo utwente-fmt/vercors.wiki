@@ -343,7 +343,7 @@ public int mult(int a, int b);
 //}
 
 /*@
-  
+  ghost
   requires a>0 && b>0;
   ensures \result == a+b;
 public pure int add(int a, int b);
