@@ -31,7 +31,7 @@ lock_invariant Perm(f, write) ** f > 10;
 class C {
     int f;
 
-    C() {
+    constructor() {
         f = 11;
         // Lock invariant must hold here!
     }
@@ -70,6 +70,7 @@ lock_invariant Perm(f, write);
 class C {
     int f;
 
+    requires committed(this);
     void increment() {
         lock this;
         assert Perm(f, write);
@@ -78,7 +79,7 @@ class C {
 }
 ```
 
-Notice how the lock is acquired before `f` is incremented. Because after lock statement the lock invariant may be assumed, this ensures the thread that is executing `increment` has `write` permission for `f`, which in turn allows reading and writing to `f`. Additionally, this excludes any data races on `f`, as the thread that has the lock will be the only thread currently incrementing `f`.
+Notice how the lock is acquired before `f` is incremented. Because after lock statement the lock invariant may be assumed, this ensures the thread that is executing `increment` has `write` permission for `f`, which in turn allows reading and writing to `f`. Additionally, this excludes any data races on `f`, as the thread that has the lock will be the only thread currently incrementing `f`. We will explain the `committed` annotation shortly.
 
 The above example is still incomplete: when `f` has been incremented, the lock should be unlocked again. This is done with the `unlock` statement, which we describe next.
 
@@ -102,6 +103,7 @@ lock_invariant Perm(f, write);
 class C {
     int f;
 
+    requires committed(this);
     void increment() {
         lock this;
         assert Perm(f, write);
@@ -119,7 +121,7 @@ Before a lock can be locked, it must be initialized. In VerCors, a lock is initi
 
 In the following example, the lock invariant of `C` requires permission for the field `f`, and that `f` has value 3. The constructor writes 3 to `f`, and then commits the invariant. This ensures that the `tryLock` method can lock on a newly created object of type `C`. Without the `commit` statement, an error would occur. In addition, the postcondition contains `committed(this)`, to indicate that after the constructor the new object is lockable.
 
-<!-- testBlock Pass -->
+<!-- test Pass -->
 ```pvl
 lock_invariant Perm(f, 1) ** f == 3;
 class C {
@@ -234,13 +236,13 @@ class C {
         Object expr = this;
 -->
 <!-- codeSnip onlySynchronizedBlock -->
-```pvl
-synchronized(expr) {
+```java
+synchronized (expr) {
     // ...
 }
 ```
 <!-- standaloneSnip onlySynchronizedBlock
-} } }
+} }
 -->
 
 Note the similarity to the `atomic` block statement. The only requirement is that `expr` is non-null and of type class. If no lock invariant is specified on the class, the default invariant `true` will be used.
