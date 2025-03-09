@@ -248,7 +248,7 @@ You can use ghost code not only within methods but also to declare entire ghost 
 ghost
 requires x > 0;
 ensures \result == (cond ? x+y : x);
-static int cond_add(bool cond, int x, int y) {
+static int cond_add(boolean cond, int x, int y) {
   if (cond) {
     return x+y;
   } else {
@@ -275,7 +275,7 @@ They look like any method, but they are pure by design (as signified by the keyw
 ```java
 /*@
 requires x > 0;
-pure int cond_add(bool cond, int x, int y) 
+pure int cond_add(boolean cond, int x, int y) 
   = cond ? x+y : x;
 @*/
 ```
