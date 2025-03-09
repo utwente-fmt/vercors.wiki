@@ -91,7 +91,7 @@ Recursive functions are often used to transform or reduce a sequence. The exampl
 ```pvl
 requires |xs| > 0;
 ensures (\forall int i; 0 <= i && i < |xs|; xs[i] <= \result);
-pure static int max(seq<int> xs) =
+pure int max(seq<int> xs) =
     1 == |xs| ?
         xs[0]:
         (xs[0] > max(xs[1..]) ?
@@ -178,7 +178,7 @@ class SetComp {
        assert plus(j, j) in a; 
     }
 
-    pure static int plus(int a, int b) = a+b;
+    pure int plus(int a, int b) = a+b;
 }
 ```
 
