@@ -5,7 +5,7 @@ Axiomatic data types are data types that are defined by a set of uninterpreted f
 
 In the sections below, we are going to go over all ADTs supported by VerCors, give the definition of each, and show examples of common operations defined on them. A reference table can be found at the end showing all the operations defined on the ADTs.
 
-The axiomatizations used by VerCors and its back end Viper can be found [here](https://github.com/viperproject/silicon/tree/master/src/main/resources/dafny_axioms) (for sequences sets and bags) and [here](https://github.com/utwente-fmt/vercors/tree/dev/src/main/universal/res/adt) (for the other ADTs).
+The axiomatizations used by VerCors and its back end Viper can be found [here](https://github.com/viperproject/silicon/tree/master/src/main/resources/dafny_axioms) (for sequences sets and bags) and [here](https://github.com/utwente-fmt/vercors/tree/dev/res/universal/res/adt) (for the other ADTs).
 
 Finally, it is also possible to create custom ADTs, though with limited syntax support. This is discussed at the end of this section.
 
