@@ -518,8 +518,12 @@ _Note: Further sections explain advanced concepts: new users may want to skip th
 In case brevity is needed for readability, you can use the appropriate unicode symbols instead of `\forall` and `\exists`:
 
 * `(∀varDecl+; (cond ;)? expr)`
-* `(∀*varDecl+; (cond ;)? expr)`
 * `(∃varDecl+; (cond ;)? expr)`
+
+For `\forall*` the following alternative notations are available:
+
+* `(∀*varDecl+; (cond ;)? expr)`
+* `(✻varDecl+; (cond;)? expr)`
 
 The IntelliJ plugin [Spec & Math Symbols](https://plugins.jetbrains.com/plugin/14267-spec--math-symbols) may be useful to type these symbols.
 
