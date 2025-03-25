@@ -616,6 +616,8 @@ Finally, nested quantifiers are essentially instantiated separately: in principl
 
 We recommend the following sources for more examples and explanations of how triggers work.
 
+- The paper "Trigger Selection Strategies to Stabilize Program Verifiers" gives an accesible and thorough introduction of triggers. They also describes problems of triggers, and automated solutions. These automated solutions can also be applied manually to PVL programs.
+  - [pdf](https://pit-claudel.fr/clement/papers/dafny-trigger-selection-CAV16.pdf), [doi](http://doi.org/10.1007/978-3-319-41528-4_20)
 - [Dafny FAQ: How does Dafny handle quantifiers? I've heard about "triggers", what are those?](https://github.com/dafny-lang/dafny/wiki/FAQ#how-does-dafny-handle-quantifiers-ive-heard-about-triggers-what-are-those)
 - [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/?page=1&section=#quantifiers)
 - [Stack Overflow: quantifiers - What are triggers in Dafny/Boogie?](https://stackoverflow.com/questions/50668693/what-are-triggers-in-dafny-boogie)
