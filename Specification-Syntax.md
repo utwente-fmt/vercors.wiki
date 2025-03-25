@@ -191,6 +191,9 @@ Internally, `refute expr;` is transformed into `assert !(expr);`, i.e. asserting
 Note that a failing `assert expr;` is not equivalent to a successful `refute expr;`.
 For example, if we know nothing about the value of a variable `a`, then both `assert a>0;` and `refute a>0;` will fail, as `a` _could_ be greater than zero, but it also could be less.
 
+For assert, VerCors supports the following alternative syntax:
+
+* `⊢ expr;`
 
 ## Ghost Code
 Recall that annotations must never have side-effects on the program state, otherwise the results of methods would be different between VerCors (which takes the annotations into account) and the compiler (which treats them as comments).
