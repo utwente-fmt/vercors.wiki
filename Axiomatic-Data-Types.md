@@ -387,6 +387,7 @@ Short Description | Return type | Syntax
 ----------------- | ------------- | -------------
 Constructor | `set<T>` | `set<T> { e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the set is not initialized, an empty set is constructed.
 Constructor | `set<T>` | `{ e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the set to be initiliazed.
+Constructor | `set<int>` | `{ e1 .. e2 }`<br>Constructs a set with all elements between e1 (inclusive) and e2 (exclusive).
 Constructor | `set<T>` | `{t: T }`<br>Constructs an empty set with element of type `T`
 Length | `int` | `\|s1\|` or `s1.size`<br>Returns the length/cardinality of the set `s1` 
 Empty | `boolean` | `s1.isEmpty`<br>Returns whether `|s1| == 0`
