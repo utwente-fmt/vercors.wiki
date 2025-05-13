@@ -113,7 +113,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `map<T1, T2>{k1->v1, k2->v2,...}` | map literal mapping `k1` (of type `T1`) to `v1`  (of type `T2`), etc. |
 | `tuple<T1, T2>{v1, v2}` | tuple literal containing the two values `v1` (of type `T1`) and `v2` (of type `T2`). |
 | `[t: T]`, `{t: T}`, `b{t: T}` | literal describing the empty `seq<T>`, `set<T>` and `bag<T>`, respectively. Note that `T` is a type parameter that should be replaced with the appropriate type, while `t:` is part of the syntax and should occur literally, e.g. `int[] emp = [t: int];`. |
-| `{l .. r}` | Literal of type `seq<int>` describing the integer range from `l` (incl) to `r` (excl). |
+| `{l .. r}` | Literal of type `set<int>` describing the integer range from `l` (incl) to `r` (excl). |
 | `set<T>{ e \| selectors ; filter }` | Set comprehension, creating set that contains expressions of the form `e` (of type `T`), based on the variables defined in `selectors` if they match filter expression `filter`. Note the restrictions described at https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types. |
 | `x \in xs` | Membership check if element `x` is contained in collection `xs`. Note: For bags, it returns the number of occurrences, **not** a boolean. |
 | `(\sum int idx; range; e)` | Sequence summation: sum expression `e` (which depends on the index `idx`) for all indices within the given range. Note: currently not supported. |
