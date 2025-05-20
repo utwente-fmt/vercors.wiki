@@ -397,7 +397,7 @@ Set Union | `set<T>` | `s1 + s2` or `s1.union(s2)`<br>Denotes the set of all ele
 Set Difference | `set<T>` | `s1 - s2` or `s1.difference(s2)`<br>Denotes the set of all elements from set `s1` that are not in set `s2`
 Subset | `boolean` | `s1 <= s2` or `s1.subsetOf(s2)`<br>Returns `true` if set `s1` is a subset of set `s2`
 Strict Subset | `boolean` | `s1 < s2` or `s1.strictSubsetOf(s2)`<br>Returns `true` if set `s1` is a strict subset of set `s2`
-Intersection |`set<T>` | `s1 * s2` or `s1.intersect(s2)`<br>Denotes the set of all elements that are both in sets `s1` and `s2`
+Intersection |`set<T>` | `s1.intersect(s2)`<br>Denotes the set of all elements that are both in sets `s1` and `s2`
 Set Comprehension | `set<T>` | `set<T> { main \| variables; selector }`<br>Constructs a set of elements of the form `main` over the quantified variables in `variables` that match `selector`
 
 
