@@ -367,7 +367,7 @@ Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with 
 Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the sequence to be initialized.
 Constructor | `seq<T>` | `[t: T ]`<br>Constructs an empty sequence with element of type `T`
 Length | `int` | `\|s1\|` or `s1.size` <br>Returns the length/cardinality of the sequence `s1`
-Empty | `boolean` | `s1.isEmpty`<br>Returns whether `|s1| == 0`
+Empty | `boolean` | `s1.isEmpty`<br>Returns whether `\|s1\| == 0`
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
 Concatenation | `seq<T>` | `s1 + s2` or `s1.concat(s2)`<br>Denotes the sequence with elements from `s1` followed by the elements of `s2`
 Contains | `boolean` | `e \in xs` or `xs.contains(e)`. True if `e` is in `xs`. 
@@ -390,7 +390,7 @@ Constructor | `set<T>` | `{ e1, e2, ... }`<br>Constructs a set with elements of 
 Constructor | `set<int>` | `{ e1 .. e2 }`<br>Constructs a set with all elements between e1 (inclusive) and e2 (exclusive).
 Constructor | `set<T>` | `{t: T }`<br>Constructs an empty set with element of type `T`
 Length | `int` | `\|s1\|` or `s1.size`<br>Returns the length/cardinality of the set `s1` 
-Empty | `boolean` | `s1.isEmpty`<br>Returns whether `|s1| == 0`
+Empty | `boolean` | `s1.isEmpty`<br>Returns whether `\|s1\| == 0`
 Comparison | `boolean` | `s1 == s2`<br>Returns `true` if `s1` and `s2` are equivalent
 Membership | `boolean` | `e \in s1` or `s1.contains(e)`<br>Returns `true` if the value `e` is in the set `s1`
 Set Union | `set<T>` | `s1 + s2` or `s1.union(s2)`<br>Denotes the set of all elements from sets `s1` and `s2` of the same type `T`
@@ -408,7 +408,7 @@ Constructor | `bag<T>` | `bag<T> { e1, e2, ... }`<br>Constructs a bag with eleme
 Constructor | `bag<T>` | `b{ e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the bag to be initiliazed.
 Constructor | `bag<T>` | `b{t: T }`<br>Constructs an empty bag with element of type `T`
 Length | `int` | `\|b1\|` or `b1.size`<br>Returns the length/cardinality of the bag `b1` 
-Empty | `boolean` | `b1.isEmpty`<br>Returns whether `|b1| == 0`
+Empty | `boolean` | `b1.isEmpty`<br>Returns whether `\|b1\| == 0`
 Multiplicity | `int` | `e \in b1` or `b1.count(e)`<br>Returns the number of occurrences of value `e` in bag `b1`
 Comparison | `boolean` | `b1 == b2`<br>Returns `true` if `b1` and `b2` are equivalent
 Bag Union | `bag<T>` | `b1 + b2` or `b1.sum(b2)`<br>Denotes the bag of all elements from bags `b1` and `b2` of the same type `T`
@@ -426,7 +426,7 @@ Build/Add | `map<K,V>` | `m1.add(k1, v1)`<br>Adds the key/value pair `(k1,v1)` t
 GetByKey | `V` | `m1.get(k1)` or `map[k1]`<br>Gets the value mapped by the key `k1` from the map `m1`.
 Remove | `map<K,V>` | `m1.remove(k1)`<br>Removes the key `k1` and its associated value from the map `m1`.
 Length | `int` | `m1.size` or `\|m1\|`<br>Returns the length/cardinality of the map `m1` 
-Empty | `boolean` | `m1.isEmpty`<br>Returns whether `|m1| == 0`
+Empty | `boolean` | `m1.isEmpty`<br>Returns whether `\|m1\| == 0`
 Comparison | `boolean` | `m1.equals(m2)` or `m1 == m2`<br>Returns `true` if the keysets of `m1` and `m2` are equivalent and the keys map to the same values.
 Key Set | `set<K>` | `m1.keys`<br>Returns a set of keys in map `m1`
 Value Set | `set<V>` | `m1.values`<br>Returns a set of the values in map `m1`
