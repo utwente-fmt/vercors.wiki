@@ -4,7 +4,7 @@
 * [Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial)
   * [Background](https://github.com/utwente-fmt/vercors/wiki/Background)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
-* [Prototypical Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
+* [Prototypal Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax)
 * [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions)
 * [GPGPU Verification](https://github.com/utwente-fmt/vercors/wiki/GPGPU-Verification)
