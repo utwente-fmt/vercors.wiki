@@ -144,6 +144,7 @@ As mentioned above, `context_everywhere expr;` in the method contract will impli
 This can be useful for expressions that hold for the entirety of the method, e.g. in the case of `xs!=null`; but it can also be a subtle cause for errors if it adds invariants to a loop that were not intended there (especially in the case of multiple loops).
 For example, a method to insert an element into a sorted array may add the new value at the end, and then step by step restore the ordering of the array; in that case, adding a sortedness property as `context_everywhere` would not verify.
 
+In PVL and C a loop invariant may also be attached to a label such that loops formed using `goto`s can be verified.
 
 ## Assumptions and Assertions
 Sometimes, VerCors has trouble deriving a post-condition from the given code and established facts (like pre-conditions), and it requires explicitly specifying an intermediate step to guide the verification.
