@@ -1,6 +1,6 @@
-_This tutorial explains how to specify arrays and pointers in vercors. Java and PVL support arrays, whereas C and the GPGPU frontends only support pointers. The tutorial assumes you are familiar with arrays and pointers already._
+_This tutorial explains how to specify arrays and pointers in VerCors. The tutorial assumes you are familiar with arrays and pointers already._
 
-# Array permissions
+# Array permissions in Java and PVL
 We have learned already how to specify ownership of variables on the heap. Arrays generalize this concept by treating each element of the array as a separate location on the heap. For example, you might specify:
 
 ```java
@@ -91,12 +91,14 @@ mat != null ** mat.length == M **
 
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
 
-# Pointers
-Pointers themselves are quite well-supported, but we don't support casting and structs in C, making the end result quite limited. For the support that we do have, pointers can be specified with two constructs: `\pointer` and `\pointer_index`.
+# Pointers and Arrays in C and GPGPU languages
+We offer three syntactic sugar constructs for pointers: `\pointer` and `\pointer_index`.
 
-We write `\pointer(p, size, perm)` to express that `p != NULL`, the pointer `p` is valid from (at least) `0` to `size-1`, and we assert `perm` permission over those locations.
+We write `\pointer(p, size, perm)` to express that `p != NULL`, the pointer `p` is valid from (at least) `0` to `size-1`, and we assert `perm` permission over those locations. This desugars to `(p != NULL && \pointer_block_offset(p) + size < \pointer_block_length(p)) ** (\forall int i = 0 .. size; Perm(p[i], perm)`
 
-We write `\pointer_index(p, index, perm)` to express that `p != NULL`, `(p+i)` is a valid location, and we have permission `perm` at that location.
+We write `\pointer_index(p, index, perm)` to express that `p != NULL`, `(p+i)` is a valid location, and we have permission `perm` at that location. This desugars to `(p != NULL && 0 <= \pointer_block_offset(p) + index && \pointer_block_offset(p) + index < \pointer_block_length(p)) ** Perm(p[index], perm)`
+
+We write `\pointer_length(p)` to get the amount of elements between `p` and the end of the allocation. This desugars to `\pointer_block_length(p) - \pointer_block_offset(p)`.
 
 ```c
 /*@
@@ -111,6 +113,14 @@ void test(int *a) {
     //@ assert \pointer(b, 5, write);
 }
 ```
+
+The following low-level constructs are available for reasoning about pointers:
+
+- `\pointer_block_offset(p)`: this returns an integer representing the amount of elements between the start of the allocation and the pointer `p`
+- `\pointer_block_length(p)`: this returns an integer representing the amount of elements in the allocation
+- `\pointer_block(p)`: this returns an object representing the allocation upon which the pointer is based (i.e. its provenance) it is only useful for comparing the provenance of two pointers
+
+All pointer operations may also be applied to arrays. However, since array types include their size it is (usually) not necessary to specify their length in specifications. VerCors will automatically add preconditions and loop invariants to ensure that the size of the underlying pointer matches the size specified by the array type.
 
 # Injectivity, object arrays and efficient verification
 _This section contains advanced information, and can be skipped on a first read._
