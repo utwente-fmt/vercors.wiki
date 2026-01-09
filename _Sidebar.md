@@ -26,7 +26,7 @@
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
   * [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)
-  * [VerCors usage & debugging cheat sheet](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage-&-debugging-cheatsheet)
+  * [VerCors usage, tips & proof debugging tips](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage,-tips-&-proof-debugging-tips)
 * [Case Studies](https://github.com/utwente-fmt/vercors/wiki/Case-Studies)
 
 **Developing for VerCors**
