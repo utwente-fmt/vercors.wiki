@@ -1,4 +1,4 @@
-## Information & Questions
+# VerCors usage & tips
 
 If you're working on a project with **VerCors**, feel free to ask us about the **VerCors community chat**.
 
@@ -100,14 +100,14 @@ However, non-linear arithmetic is [generally undecidable](https://stackoverflow.
 
 **Example PVL code that does not verify:**
 
-```pvl
+```java
 requires x > 0 && a > 0 && n > 0 && x < n && x < a;
 void f(int x, int a, int n) {
   assert a * x + x < a * n;
 }
 ```
 
-To enable Z3’s non-linear solver:
+If you are working with non-linearity, we suggest to enable Z3’s non-linear solver with the following flag:
 
 ```bash
 --prover-config:smt.arith.solver=6
@@ -168,3 +168,81 @@ Located in the `example` folder:
 - `demo/demo1.pvl`, `demo/demo2.pvl`
 
 Additional examples are available in the **wiki/tutorial**.
+
+
+# Proof debugging
+Often you will not write a specification, which immediately proves your code correct. In this section we suggest some general proof debugging steps to help you in the progress. We suggest using the `--watch` flag as mentioned above for these.
+
+Dafny, a similar verifier but not based on separation logic, also has a useful [section on proof debugging](https://dafny.org/dafny/DafnyRef/DafnyRef#sec-verification-debugging). Most tips are also applicable to VerCors.
+ 
+## Using assert, assume, inhale and exhale.
+### Different branches
+Suppose you want to verify code with the following structure.
+```java
+ requires A;
+ ensures B;
+void f(...) {
+  if(...){
+    ...
+  } else if(...) {
+    ...
+  } else {
+    ...
+  }
+}
+```
+And the ensure annotation fails, but you do not know for which branch. This can be discovered as follows.
+```java
+ requires A;
+ ensures B;
+void f(...) {
+  if(...){
+    ...
+    assert B; // First branch passes
+  } else if(...) {
+    ...
+    assert B;  // Second branch passes
+  } else {
+    ...
+    assert B;  // Throws verification error, so apparently the error was here.
+  }
+}
+```
+
+
+### Inserting `assume false` for faster answers
+After an `assume false` is placed, all verification conditions afterwards, within the same path, pass vacuously. Typically this allows verification to be faster when building up a proof. For example:
+```java
+ requires A;
+ ensures B;
+void f(...) {
+  if(...){
+    assume false; // This branch is skipped
+    ...
+  } else if(...) {
+    assume false; // Just like this branch
+    ...
+  } else {
+    ... // This branch is still verified.
+  }
+}
+```
+
+### Using inhale and exhale to model a complex problem.
+Sometimes a proof fails deep down some nested statements. It can than be easier to model the program using inhales and exhales to see what is going, with less complex verification conditions.
+For example, in the following we build up an arbitrary array, which we can then modify
+```java
+void test(){
+ int[] A;
+ assume A != null && A.length == 32;
+ inhale (\forall* int i; 0<=i && i<32; Perm({:A[i]:}, write));
+ assume (\forall int i; 0<=i && i<32; {:A[i]:} > 0);
+  loop_invariant... // For loop which modifies the array, you want to check
+ for (int i=0; i<32;i++) {
+   ....
+ }
+}
+```
+
+
+
