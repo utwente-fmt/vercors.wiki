@@ -1,6 +1,8 @@
 # VerCors usage & tips
 
-If you're working on a project with **VerCors**, feel free to ask us about the **VerCors community chat**.
+If you're working on a project with **VerCors**, you’re welcome to join the **VerCors community chat**.
+Feel free to ask any question, big or small. The chat is an informal place to get help and lowers the barrier to getting started.
+Shoot a message to [vercors@lists.utwente.nl](mailto:vercors@lists.utwente.nl) so we can invite you!
 
 ---
 
@@ -224,6 +226,23 @@ void f(...) {
     ...
   } else {
     ... // This branch is still verified.
+  }
+}
+```
+
+### Checking if code is reached
+Sometimes, it might be unclear if code is actually reached. It could be that the path conditions are formed in such a way that this is impossible. Placing `assert false` will only throw an assertion error if this is reached.
+```java
+ requires A;
+ ensures B;
+void f(...) {
+  if(...){
+    ...
+  } else if(...) {
+    assert false; // If this doesn't raise an assertion error, apparently this code is not reached.
+    ...
+  } else {
+    ... 
   }
 }
 ```
