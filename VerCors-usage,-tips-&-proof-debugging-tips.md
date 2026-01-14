@@ -92,6 +92,15 @@ class C {
     void m() { }
 }
 ```
+---
+
+### Disable consistency checks
+Flag:
+```bash
+--dev-unsafe-optimization
+```
+Turns of internal checks, which can greatly decrease running time especially for larger files. Implies `--dev-no-sat`.
+This does not impact the result of the verification result, however when errors occur they are mostly less readable.
 
 ---
 
