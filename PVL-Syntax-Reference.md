@@ -89,6 +89,7 @@ In PVL, the specification types above can also be used in the regular program. A
 | `with` | augment an expression with a side effect to happen before evaluating it, e.g. `/*@ with specInit(); @*/ init()`. Previously used for ghost parameters, now obsolete (?) // TODO |
 | `then` | augment an expression with a side effect to happen after evaluating it, e.g. `init() /*@ then specInit(); @*/`. Previously used for ghost return values, now obsolete (?) // TODO |
 | `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
+| `\pow(a,b)` | Power/Exponentiation |
 
 ### ADTs
 Axiomatic Data types have several dedicated operators. Some also have corresponding functions, e.g. `s1.subsetOf(s2)` for `s1 <= s2`. There are also functions that do not have an operator equivalence, e.g. `xs.removeAt(i)`. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types for the full list.
@@ -125,7 +126,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `==`, `!=` | Equals and not equals for reasoning about the equality of expressions |
 | `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean expressions |
 | `<`, `<=`, `>`, `>=` | Smaller-than, smaller-or-equal, greater-than and greater-or-equal, respectively, for comparing numerical expressions. |
-| `+`, `-`, `*`, `/`, `%`, `^^` | Addition, subtraction, multiplication, integer division, modulo and power/exponentiation respectively. |
+| `+`, `-`, `*`, `/`, `%` | Addition, subtraction, multiplication, integer division, modulo respectively. |
 | `++`, `--` | As a postfix operator `i++`, increase `i` by 1 (resp. decrease for `--`). Also note the `++` binary operator above. |
 | `new T(<args>)` | Creates a new object of type `T`. |
 | `new T[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
