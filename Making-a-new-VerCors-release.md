@@ -8,7 +8,7 @@ Follow these steps:
 
    Open the release, click the "edit" button of the release, and click the "Generate release notes" button at the top. Take case that the proper "Previous tag" is set, to make sure only commits are included in the release notes that are actually in the release. Do a brief readthrough and expand or delete text where necessary.
 
-3. **Upload a docker image**
+3. **Upload a docker image (optional)**
 
    Build a docker image locally of the commit that you just tagged with the new version. This is done using the `docker` target the build system. Push that to one of the following docker registries. Also update the `latest` tag in the respective registry.
 
