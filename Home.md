@@ -34,7 +34,7 @@ Some features of VerCors are only relevant for advanced users:
 A few helpful resources for reference during the daily work with VerCors:
   * [**What does this VerCors error message mean?**](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages) explains some common error messages and how to fix them.
   * [**PVL Syntax Reference**](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) provides a brief summary in tabular form of all the language constructs supported in PVL (many of which are also relevant for annotating programs in other languages). For a more detailed explanation, please refer to the chapters on [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and the [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) (see above).
-  * [VerCors usage, tips & proof debugging tips](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage,-tips-&-proof-debugging-tips) Some general tips for people starting out with VerCors.
+  * [**VerCors usage, tips & proof debugging tips**](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage,-tips-&-proof-debugging-tips) Some general tips for people starting out with VerCors.
   * [**Case Studies**](https://github.com/utwente-fmt/vercors/wiki/Case-Studies) provides a list of case studies that have been done with VerCors. 
 
 ### Developing for VerCors
