@@ -16,7 +16,6 @@
 * [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)
 * [Inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto)
-* [VerCors by Error](https://github.com/utwente-fmt/vercors/wiki/VerCors-by-Error)
 * [VeyMont](https://github.com/utwente-fmt/vercors/wiki/VeyMont)
 * [Platform-Dependent Verification](https://github.com/utwente-fmt/vercors/wiki/Platform-Dependent-Verification)
 * Advanced Concepts

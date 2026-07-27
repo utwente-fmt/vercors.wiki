@@ -1,5 +1,7 @@
 The installation and running instructions can be found on the [Github homepage](https://github.com/utwente-fmt/vercors) of this project.
 
+Alternatively, you can also try VerCors online [here](https://vercors.ewi.utwente.nl/try_online/). Most code blocks from this tutorial are also verifiable from the browser.
+
 # Syntax highlighting
 
 When writing a program in PVL, the Prototypal Verification Language of VerCors, syntax highlighting can be obtained in the following way:

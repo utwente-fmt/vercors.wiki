@@ -2,7 +2,7 @@ _This section describes the syntax of the specification language, which is indep
 
 In this part of the tutorial, we will take a look at how specifications are expressed in VerCors.
 While this tutorial provides more detailed explanations of the various constructs, a concise list can be found in the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) in the annex.
-The specification language is similar to [JML](http://www.eecs.ucf.edu/~leavens/JML/index.shtml).
+The specification language is similar to [JML](https://www.cs.ucf.edu/~leavens/JML/index.shtml). 
 
 Depending on the input language, specification are embedded into the target code in two different ways:
 In most languages, such as Java and C, the specifications are provided in special comments.
@@ -646,24 +646,28 @@ Removing the trigger around `f(k,y)` in the second quantifier leads to a success
 ##### Advanced trigger syntax
 It is possible to specify multiple triggers for a single quantifier. In this case, the solver requires all triggers to be present before instantiating the quantifier. This also relaxes the requirement that all bindings must occur in a trigger: instead they must collectively occur in the set of all triggers. For example, a quantifier might state a pairwise equality:
 
-```
-(forall int i, int j; 0 <= i && i < |xs| && 0 <= j && j < |ys|; {:xs[i]:} + {:ys[j]:} == i + j)
+```pvl
+(forall int i, int j; 0 <= i && i < |xs| &&
+  0 <= j && j < |ys|;
+  {:xs[i]:} + {:ys[j]:} == i + j)
 ```
 
 This quantifier is only instantiated when both a term of the shape `xs[?]` and a term of the shape `ys[?]` is encountered by the solver. `{xs[i], ys[i]}` is also referred to as a trigger set.
 
 In some cases it is useful to specify multiple trigger sets. In that case, _all_ terms must be matched of _any_ of the trigger sets. By default, a trigger is part of trigger set `0`. For example:
 
-```
+```pvl
 (∀`seq`<T> xs, int i, T t;
-    0 <= i && i < seq_length(xs) ==> {:1:seq_length({:2:seq_update(xs, i, t):}):} == {:2:seq_length(xs):})
+    0 <= i && i < seq_length(xs) ==> 
+    {:1:seq_length({:2:seq_update(xs, i, t):}):} ==
+    {:2:seq_length(xs):})
 ```
 
 This quantifier is instantiated when a term of the shape `seq_length(seq_update(xs, i, t))` is encountered, _or_ both a term of the shape `seq_update(xs, i, t)` _and_ `seq_length(xs)`. In such a case, it is required that the `xs` appearing in both patterns are equal before the quantifier is instantiated.
 
 Finally, nested quantifiers are essentially instantiated separately: in principle the inner quantifier is never instantiated, unless the outer quantifier is instantiated. When specifying a trigger that is not meant for the innermost quantifier, you can use some number of `<` symbols to indicate the trigger belongs to the quantifier that many levels up. For example:
 
-```
+```pvl
 (∀int i; (∀int j; {:<:xs[i]:} == {:xs[j]:}))
 ```
 

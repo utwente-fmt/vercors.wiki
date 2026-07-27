@@ -39,14 +39,17 @@ final class Tree {
   Tree right;
 
   /*@
-  resource tree() = Perm(value, write) ** Perm(priority, write) ** Perm(left, write) ** Perm(right, write) 
-    ** (left != null ==> left.tree()) ** (right != null ==> right.tree());
+  resource tree() = Perm(value, write) ** Perm(priority, write) ** 
+   Perm(left, write) ** Perm(right, write) ** (left != null ==> 
+    left.tree()) ** (right != null ==> right.tree());
 
   requires t.tree();
   static pure boolean sorted(Tree t) 
   = t != null ==> \unfolding t.tree() \in 
-    (t.left != null ==> sorted(t.left) && \unfolding t.left.tree() \in t.priority >= t.left.priority) 
-    && (t.right!= null ==> sorted(t.right) && \unfolding t.right.tree() \in t.priority >= t.right.priority);
+    (t.left != null ==> sorted(t.left) && \unfolding t.left.tree() \i
+     n t.priority >= t.left.priority) 
+    && (t.right!= null ==> sorted(t.right) && \unfolding t.right.tree() \in 
+     t.priority >= t.right.priority);
   @*/
 ```
 
@@ -83,7 +86,8 @@ static Tree get_left(Tree t) {
   Tree res = t.left;
   /*@
   create {
-    use Perm(t.value, write) ** Perm(t.priority, write) ** Perm(t.left, write) ** Perm(t.right, write);
+    use Perm(t.value, write) ** Perm(t.priority, write) **
+     Perm(t.left, write) ** Perm(t.right, write);
     use t.right != null ==> t.right.tree();
     use res == t.left;
     fold t.tree();
@@ -145,7 +149,8 @@ requires t.tree() ** sorted(t);
 requires \unfolding t.tree() \in t.left != null;
 ensures \result != null ** \result.tree();
 ensures sorted(\result) && wand_helper(\result, root_prio);
-ensures \result.tree() ** sorted(\result) ** wand_helper(\result, root_prio) 
+ensures \result.tree() ** sorted(\result) **
+ wand_helper(\result, root_prio) 
         -* 
         t.tree() ** sorted(t);
 @*/
@@ -156,13 +161,15 @@ static Tree get_left_sorted(Tree t) {
   /*@
   create {
     // necessary parts for t.tree()
-    use Perm(t.value, write) ** Perm(t.priority, write) ** Perm(t.left, write) ** Perm(t.right, write);
+    use Perm(t.value, write) ** Perm(t.priority, write) **
+     Perm(t.left, write) ** Perm(t.right, write);
     use t.right != null ==> t.right.tree();
     use res == t.left;
     // necessary parts for t.sorted()
     use res != null;
     use t.priority == root_prio;
-    use t.right != null ==> sorted(t.right) && \unfolding t.right.tree() \in t.priority >= t.right.priority;
+    use t.right != null ==> sorted(t.right) && 
+     \unfolding t.right.tree() \in t.priority >= t.right.priority;
     // assemble parts
     fold t.tree();
     qed res.tree() ** sorted(res) ** wand_helper(res, root_prio) 
@@ -181,12 +188,15 @@ requires \unfolding t.tree() \in t.left != null;
 static boolean check_left_priority_sorted(Tree t, int max_priority) {
   //@ ghost int root_prio;
   Tree left = get_left_sorted(t) /*@ then { root_prio = root_prio; } @*/;
-  // now we have left.tree(), sorted(left) and wand_helper(left, root_prio), as well as the wand
+  // now we have left.tree(), sorted(left) and wand_helper(left,
+  // root_prio), as well as the wand
   //@ unfold left.tree();
   boolean res = left.priority <= max_priority;
   //@ fold left.tree();
-  //@ apply (left.tree() ** sorted(left) ** wand_helper(left, root_prio)) -* (t.tree() ** sorted(t));
-  // now left.tree() is no longer directly available, but t.tree() is back and sorted
+  /*@ apply (left.tree() ** sorted(left) ** 
+   wand_helper(left, root_prio)) -* (t.tree() ** sorted(t));*/
+  // now left.tree() is no longer directly available, but t.tree()
+  // is back and sorted
   return res;
 }
 ```

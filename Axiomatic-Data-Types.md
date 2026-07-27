@@ -70,7 +70,8 @@ Sortedness is a property that is often used in the verification of sorting algor
 
 <!-- testMethod Pass -->
 ```pvl
-pure boolean sorted(seq<int> xs) = (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
+pure boolean sorted(seq<int> xs) = 
+  (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
 ```
 
 ### Distinct Element
@@ -152,9 +153,28 @@ assert s6 - s5 == { 4, 5, 6};
 assert s5 * s6 == { 3 };
 ```
 
+## Getting an element
+It is possible to a get a random element from a set, using `choose` and `choose_fresh` constructs. With `choose` the same element is always picked, which `choose_fresh` a non deterministic choice is made.
+
+<!-- testBlock Pass -->
+```pvl
+set<int> s = { 1, 2, 2, 3 };
+assert \choose_fresh(s) \in s;
+assert \choose(s) \in s;
+
+assert \choose(s) == \choose(s);
+
+// The following will fail. We _could_ get the same elment
+// but this is not guaranteed.
+// assert \choose_fresh(s) == \choose_fresh(s);
+```
+
+
+
 ## Set comprehension
 
-*Please note that set comprehensions are [currently not supported](https://github.com/utwente-fmt/vercors/discussions/1068).*
+> [!IMPORTANT]
+> Set comprehensions are [currently not supported](https://github.com/utwente-fmt/vercors/discussions/1068).
 
 An advanced way to create a set is using *set comprehension*. The syntax is `set<T> { main | variables; selector }` and consists of three parts: the `main`, the `variables` and the `selector`.
 
@@ -162,7 +182,7 @@ The `variables` are the variables that are quantified over and these variables c
 
 For example, we can construct the set of all even integers from 0 to 9 as follows:
 
-```
+```pvl
 set<int> {x | int x <- {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}; x % 2 == 0};
 ```
 
@@ -240,8 +260,6 @@ assert b11 - b12 == bag<int> { 1, 2 };
 assert b13 * b14 == bag<int> { 2, 3 };
 ```
 
-## Examples
-`TODO`
 
 # Map 
 Maps are an unordered, collection of key/value pairs with unique keys. Maps are finite and immutable (i.e. once created they cannot be altered).
@@ -250,8 +268,10 @@ A map can be constructed using the syntax `map<K,V> { k1 -> v1, k2 -> v2, ...}`.
 
 <!-- testBlock Pass -->
 ```pvl
-map<int, boolean> m1 = map<int,boolean>{1 -> true, 2 -> true, 0 -> false};
-map<int, boolean> m2 = map<int,boolean>{1 -> true, 2 -> true, 0 -> false, 1 -> false, 1 -> true};
+map<int, boolean> m1 = map<int,boolean>{1 -> true, 
+  2 -> true, 0 -> false};
+map<int, boolean> m2 = map<int,boolean>{1 -> true, 
+  2 -> true, 0 -> false, 1 -> false, 1 -> true};
 assert m1 == m2;
 ```
 
@@ -294,10 +314,6 @@ assert m3[3] == 9;
 assert |m4| == 0;
 ```
 
-## Examples
-`TODO`
-
-
 
 # Tuple
 A tuple is an ordered, immutable collection containing exactly two elements.
@@ -310,14 +326,6 @@ tuple<int, boolean> t1 = tuple<int, boolean> { 1, false };
 assert t1.fst == 1;
 assert t1.snd == false;
 ```
-
-## Examples
-`TODO`
-
-
-
-
-
 
 
 # Option
@@ -344,12 +352,6 @@ assert o3 == o4;
 assert o4 != o5;
 assert o5 != o6;
 ```
-
-## Examples
-`TODO`
-
-
-
 
 
 
@@ -454,8 +456,8 @@ Comparison | `boolean` | `o1 == o2` <br> Returns `true` if the element contained
 
 ADTs can be useful to provide VerCors with domain-specific assumptions. For example, a custom int-tuple ADT can be defined in PVL as follows:
 
-```java
-
+<!-- test -->
+```pvl
 adt MyTuple {
   pure MyTuple cons(int l, int r);
   pure int left(MyTuple t);

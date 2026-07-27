@@ -46,19 +46,9 @@ Using Java terminology, in the above example the field `f` is "guarded" by the b
 
 The lock statement has the following syntax:
 
-<!-- standaloneSnip onlyLockStatement
-lock_invariant true;
-class C {
-    void m(C o) {
--->
-<!-- codeSnip onlyLockStatement -->
 ```pvl
 lock o;
 ```
-<!-- standaloneSnip onlyLockStatement
-} }
--->
-
 
 Where `o` can be an arbitrary expression. The only constraint is that `o` is not `null`. The default lock invariant for a class is `true`, so by default `lock o` does not give you extra information, until a `lock_invariant` is specified.
 

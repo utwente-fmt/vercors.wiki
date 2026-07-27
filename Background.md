@@ -9,10 +9,10 @@ _Software verification_ is the task of reasoning about the behaviour of the soft
 The most basic case could be considered to be the compiler, which checks that the program e.g. does not misspell a name. 
 Only if the compiler does not find any errors, then the program can be executed.
 However, many errors that are more intricate can slip past the compiler.
-To catch these, there are two possibilities: _Static analysis_ and _dynamic analysis_. 
+To catch these, there are two possibilities: _static analysis_ and _dynamic analysis_. 
 Dynamic analysis runs the program and watches its behaviour.
 One example is testing, where you provide the software with a concrete input, let it compute an output and check that it is the expected one. 
-While this can show errors, it cannot guarantee the absence of errors: Maybe it only works for this specific input, and even that only in non-leap years.
+While this can show errors, it cannot guarantee the absence of errors: maybe it only works for this specific input, and even that only in non-leap years.
 _Static analysis_ looks at the source code itself, and can thus reason in more general terms.
 The compiler is part of this category, and so is VerCors.
 
@@ -33,20 +33,24 @@ The chapter ["Specification Syntax"](https://github.com/utwente-fmt/vercors/wiki
 Annotations can have different purposes, and two are particularly relevant:
 _Assertions_ or _proof obligations_ are properties the user wants to be proven, for instance that a function computes the correct value.
 _Assumptions_ provide the tool with additional knowledge to help its proof; the tool takes them as given facts and does _not_ prove them.
-A common example are method pre-conditions, where the user specifies the context in which the method is called.
+A common example is method preconditions, where the user specifies the context in which the method is called.
 That way, when analysing the method itself, the tool can reason more accurately e.g. about the values of input parameters.
-However, that means that the analysis results is only applicable if the respective assumptions are met.
+However, that means that the analysis result is only applicable if the respective assumptions are met.
 So users (particularly new users) should pay attention what facts were actually proven, and what was assumed, and be aware under which conditions the analysis result holds.
+
+> [!WARNING]
+> Assumptions are not proved by the tool. If an assumption is too strong, contradictory, or simply wrong, the proof result may still look successful while no real program behaviour has been established.
 
 As an example, consider the following code:
 
-```java
+<!-- test Fail -->
+```C
 int foo(int arg) {
   return 10/arg;
 }
 ```
 
-If we _assume_ that the method is only invoked with arguments `arg>0`, then we can _assert_ (or _prove_) that no division by zero occurs, and even that the result is between 0 and 10. 
+If we _assume_ that the method is only invoked with arguments `arg > 0`, then we can _assert_ (or _prove_) that no division by zero occurs, and even that the result is between 0 and 10. 
 Note that if the assumption is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then we can derive any boolean statement, because the implication "if assumption then statement" is trivially true. 
 Thus, users must be careful in their choice of assumptions.
 

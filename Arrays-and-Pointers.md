@@ -3,6 +3,7 @@ _This tutorial explains how to specify arrays and pointers in VerCors. The tutor
 # Array permissions in Java and PVL
 We have learned already how to specify ownership of variables on the heap. Arrays generalize this concept by treating each element of the array as a separate location on the heap. For example, you might specify:
 
+<!-- test -->
 ```java
 /*@
 requires ar != null && ar.length == 3;
@@ -15,6 +16,7 @@ This means we require the length to be 3, and require and return permission over
 
 Of course writing a specific length and manually asserting permission over each location is cumbersome, so we can write a contract that accepts arrays of any length as such:
 
+<!-- test -->
 ```java
 /*@
 requires ar != null;
@@ -27,6 +29,7 @@ As mentioned in the permissions tutorial, the permissions are combined with `**`
 
 As you might expect, we can also use forall to specify properties about the values of the array:
 
+<!-- test -->
 ```java
 /*@
 requires ar != null;
@@ -34,11 +37,12 @@ context (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
 ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
 */
 void identity(int[] ar) {
-    for(int i = 0; i < ar.length; i++)
     /*@
-    loop_invariant (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
-    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
-    {
+      loop_invariant i <= 0 && i<=ar.length;
+      loop_invariant (\forall* int i; 0 <= i && i < ar.length;
+        Perm(ar[i], write));
+      loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
+    for(int i = 0; i < ar.length; i++) {
         ar[i] = i;
     }
 }
@@ -47,23 +51,26 @@ void identity(int[] ar) {
 # Syntactic sugar
 Specifying arrays quickly leads to prefix a lot of statements with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
 
+<!-- test -->
 ```java
 /*@
-context_everywhere (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
+context_everywhere (\forall* int i; 0 <= i && i < ar.length;
+  Perm(ar[i], write));
 ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
 */
 void identity(int[] ar) {
-    for(int i = 0; i < ar.length; i++)
-    /*@
-    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
-    {
-        ar[i] = i;
-    }
+  /*@
+    loop_invariant i <= 0 && i<=ar.length;
+    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */ 
+  for(int i = 0; i < ar.length; i++) {
+    ar[i] = i;
+  }
 }
 ```
 
 This whole forall* can also be written as `Perm(ar[*], write)`, which still means write permission over all the elements of the array:
 
+<!-- test -->
 ```java
 /*@
 requires ar != null;
@@ -71,22 +78,23 @@ context_everywhere Perm(ar[*], write);
 ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
 */
 void identity(int[] ar) {
-    for(int i = 0; i < ar.length; i++)
-    /*@
-    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
-    {
-        ar[i] = i;
-    }
+  /*@
+    loop_invariant i <= 0 && i<=ar.length;
+    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */  
+  for(int i = 0; i < ar.length; i++) {
+      ar[i] = i;
+  }
 }
 ```
 
 If you want to specify the length of an array, you can write as well: `\array(ar, N)` which is equivalent to `ar != null && ar.length == N`. More interestingly, there is also `\matrix(mat, M, N)`, which is equivalent to:
 
-```
+```java
 mat != null ** mat.length == M **
 (\forall* int i; 0 <= i && i < M; Perm(mat[i], read)) **
 (\forall int i; 0 <= i && i < M; mat[i].length == N) **
-(\forall int i; 0 <= i && i < M; (\forall int j; 0 <= j && j < M && mat[i] == mat[j]; i == j))
+(\forall int i; 0 <= i && i < M; (\forall int j; 
+  0 <= j && j < M && mat[i] == mat[j]; i == j))
 ```
 
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
@@ -100,17 +108,19 @@ We write `\pointer_index(p, index, perm)` to express that `p != NULL`, `(p+i)` i
 
 We write `\pointer_length(p)` to get the amount of elements between `p` and the end of the allocation. This desugars to `\pointer_block_length(p) - \pointer_block_offset(p)`.
 
+<!-- test -->
 ```c
 /*@
-requires \pointer(a, 10, write);
-*/
+requires \pointer(a, 10, write);*/
 void test(int *a) {
-    //@ assert \pointer(a, 10, write);
-    //@ assert \pointer(a, 8, write);
-    //@ assert (\forall* int i; 0 <= i && i < 10; \pointer_index(a, i, write));
-    int *b = a+5;
-    //@ assert a[5] == b[0];
-    //@ assert \pointer(b, 5, write);
+  /*@ 
+  assert \pointer(a, 10, write);
+  assert \pointer(a, 8, write);
+  assert (\forall* int i; 0 <= i && i < 10;
+    \pointer_index(a, i, write));*/
+  int *b = a+5;
+  //@ assert a[5] == b[0];
+  //@ assert \pointer(b, 5, write);
 }
 ```
 
@@ -130,13 +140,14 @@ Due to a technical limitation in the backend of VerCors, the location denoted by
 <!-- test Fail -->
 ```pvl
 class Box {
-    int value;
+  int value;
 
-    void test() {
-        Box box1 = new Box();
-        seq<Box> boxes = seq<Box>{box1, box1};
-        exhale (\forall* int i; 0 <= i && i < |boxes|; Perm(boxes[i].value, 1\10));
-    }
+  void test() {
+    Box box1 = new Box();
+    seq<Box> boxes = seq<Box>{box1, box1};
+    exhale (\forall* int i; 0 <= i && i < |boxes|; 
+      Perm(boxes[i].value, 1\10));
+  }
 }
 ```
 
@@ -149,21 +160,23 @@ This limitation is especially important in for example arrays of objects:
 <!-- test Fail -->
 ```pvl
 class Box {
-    int value;
+  int value;
 
-    requires a != null ** (\forall* int i; 0 <= i && i < a.length; Perm(a[i], read));
-    requires (\forall* int i; 0 <= i && i < a.length; a[i] != null ** Perm(a[i].value, write));
-    void test(Box[] a) {
-        
-    }
+  requires a != null ** (\forall* int i; 0 <= i && i < a.length;
+   Perm(a[i], read));
+  requires (\forall* int i; 0 <= i && i < a.length; a[i] != null **
+   Perm(a[i].value, write));
+  void test(Box[] a) {
+    
+  }
 
-    void foo() {
-        Box box = new Box();
-        Box[] boxes = new Box[2];
-        boxes[0] = box;
-        boxes[1] = box;
-        test(boxes); // fails
-    }
+  void foo() {
+    Box box = new Box();
+    Box[] boxes = new Box[2];
+    boxes[0] = box;
+    boxes[1] = box;
+    test(boxes); // fails
+  }
 }
 ```
 

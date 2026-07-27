@@ -1,4 +1,4 @@
-This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. The language is similar to Java, so it has classes, methods, etc. It doesn't have modifiers like public and private. This language is used for research too, so some special constructs like the [par-block](https://github.com/utwente-fmt/vercors/wiki/Tutorial-Parallel-Blocks) have been added to it. This section elaborates on the basic language features of PVL. The more advanced features are described in later sections. A complete reference overview of the PVL language and specification syntax can be found [here](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference).
+This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. The language is similar to Java, so it has classes, methods, and related constructs, but it does not have access modifiers such as `public` and `private`. PVL is also used for research, so it includes dedicated verification-oriented constructs such as [parallel blocks](https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks). This page focuses on the basic language features of PVL. More advanced features are described in later chapters. A complete reference overview of the PVL language and specification syntax can be found [here](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference).
 
 ## Basic types and expressions
 
@@ -9,16 +9,16 @@ Currently, VerCors supports the types ```int```, ```boolean```, and ```void``` (
 Standard operators can be used to form expressions from values and variables of type ```int``` or ```boolean```:
 * boolean operators: ```&&, ||, !, ==>, ==, !=, <, <=, >, >=```
 * arithmetic operators: ```+, -, *, /, ++, --```
-* if-then-else expression: ```b ? e1 : e2``` where ```b``` is a boolean expressions, and ```e1``` and ```e2``` are expressions of the same type
+* if-then-else expression: ```b ? e1 : e2``` where ```b``` is a boolean expression, and ```e1``` and ```e2``` are expressions of the same type
 
 Other expressions:
 * Create new object: ```new T(...)``` where ```T(...)``` is defined by the constructor of class ```T```
-* Create an array: ```new T[i]``` where ```T``` is a type (so ```int```, ```boolean```, or a class ```T```) and ```i``` a non-negative integer.
+* Create an array: ```new T[i]``` where ```T``` is a type (so ```int```, ```boolean```, or a class ```T```) and ```i``` is a non-negative integer.
 
 ## Classes, fields, methods
 
-A program consists of one of more classes. Classes have a name, zero or more fields, zero or more constructors, and zero or more methods. Below we show a small example class:
-```
+A program consists of one or more classes. Classes have a name, zero or more fields, zero or more constructors, and zero or more methods. Below we show a small example class:
+```pvl
 class MyForest {
     int nrTrees;
     
@@ -40,13 +40,16 @@ A method body consists of statements. The basic statements of PVL are:
 * assignment: ```x = e;``` where ```x``` is a variable and ```e``` an expression.
 * return: ```return e;```, where e is an expression of the type of the method
 * if-statement: ```if (b) then { s1 }``` or ```if (b) then { s1 } else { s2 }```, where ```b``` is a boolean expression and  ```s1``` and ```s2``` are (sequences of) statements.
-* while-loop: ```while (b) { s1 }```, where ```b``` is a boolean expression and  ```s1``` a (sequence of) statement.
+* while-loop: ```while (b) { s1 }```, where ```b``` is a boolean expression and ```s1``` is a (sequence of) statements.
 * for-loop: ```for(int i = e1; b; e2)```, where ```i``` is an identifier ```e1``` is an integer expression, ```b``` a boolean about ```i``` and ```e2``` an update of ```i```.
 * comments: single line comments ```// put a comment here```, or multiline comments ```/*  put a comment here */```.
 
+> [!TIP]
+> PVL follows Java-like surface syntax in many places, but verification-oriented constructs are documented separately in the specification chapters.
+
 Below we show a method using these constructs:
 
-```
+```pvl
 int myExampleMethod(int nr) {
     nr = nr + 3;
     if(nr > 10) { /* here is a multi-line comment
@@ -69,7 +72,7 @@ Proof helpers do not have an equivalent in regular programming languages, but ca
 
 You can use `if(*)` to encode a non-deterministic branch. Exactly one branch of the `if` is chosen, but it is not known to the solver which one. The syntax is as a normal if, but with the condition `*`:
 
-```
+```pvl
 void test() {
     if(*) {
         x[0] = 3;

@@ -14,14 +14,14 @@ Additionally, this page describes PVL, the Prototypal Verification Language. It 
 
 ## PVL
 * At the top level of a program, there can be methods directly (like in C). But more commonly, those are defined within a `class`:
-```
+```pvl
 class ClassName {
     // Here you can add any constructors, class variables and method declarations
 }
 ```
 * The keyword `this` is used to refer to the current object, `null` for the null reference ("pointer to nothing").
 * You can write single-line or multi-line comments as follows:
-```
+```pvl
 // This is a single-line comment
 /* 
     This is a 
@@ -30,6 +30,9 @@ class ClassName {
 ```
 * Like in C or Java, statements in PVL should end with a semi-colon `;`.
 * For a more detailed description, see https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language
+
+> [!CAUTION]
+> This page is a reference overview. Some entries describe experimental, deprecated, or lightly documented constructs that exist in the parser or verifier but are not recommended for everyday use.
 
 # Types and Data Structures
 The following table lists the basic and composed data types supported in the specification language.
@@ -54,7 +57,7 @@ The following table lists the basic and composed data types supported in the spe
 | `tuple<T1,T2>` | Defines a pair, where the first entry is of type `T1` and the second of type `T2`. Can be nested to create larger tuples. See https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types |
 | `pointer<T>` | Defines the type of a pointer to an element of type `T`. `T` should be replaced by a type. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
 | `type<T>` | Used to define type variables that are subtype of `T`. Mostly used for rewrite rules, e.g. `(\forall type<any> T; (\forall T t; expr))` |
-| `either<T1, T2>` | Defines the type of an object `o` that is either of type `T1` or of type `T2`. See TODO |
+| `either<T1, T2>` | Defines a sum type whose values are either of type `T1` or of type `T2`. Values of this type are typically constructed with `Left(e)` or `Right(e)`. |
 | language type | A type from the base language, e.g. Java, can also be used in the specifications for that language. This usually provides basic types like `int`. |
 
 
@@ -81,13 +84,13 @@ In PVL, the specification types above can also be used in the regular program. A
 | `**` | Separating conjunction. `a ** b` denotes that `a` and `b` point to different variables on the heap and that both expressions must evaluate to true. This is used to reason about multiple resources. Same precedence as conjunction `&&`. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
 | `-*`| "Magic wand" or "separating implication". Same precedence as implication `==>`. See https://github.com/utwente-fmt/vercors/wiki/Magic-Wands |
 | `[p]pred(<args>)` | `[p]` before a predicate invocation scales all permissions in `pred` by a factor of `p`. See https://github.com/utwente-fmt/vercors/wiki/Predicates |
-| `Left(e)` | // unclear. Seems related to type "either" TODO |
-| `Right(e)` | // unclear. Seems related to type "either" TODO |
+| `Left(e)` | Constructor for `either<T1, T2>` values that stores a value of the left-hand type `T1`. |
+| `Right(e)` | Constructor for `either<T1, T2>` values that stores a value of the right-hand type `T2`. |
 | `?.` | `o?.m(<args>)` is a conditional invocation of method `m`, equivalent to `o!=null ==> o.m(<args>)`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax |
 | `m() given {a=b, c=d}` | Invokes method `m` with expression `b` as value of ghost parameter `a` and similar for `c` and `d`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax  |
 | `m() yields {a=b, c=d}` | Invokes method `m`, and storing ghost return value `b`  in `a` and similar for `c` and `d`. See https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax  |
-| `with` | augment an expression with a side effect to happen before evaluating it, e.g. `/*@ with specInit(); @*/ init()`. Previously used for ghost parameters, now obsolete (?) // TODO |
-| `then` | augment an expression with a side effect to happen after evaluating it, e.g. `init() /*@ then specInit(); @*/`. Previously used for ghost return values, now obsolete (?) // TODO |
+| `with` | Augments an expression with a side effect that happens before evaluation, e.g. `/*@ with specInit(); @*/ init()`. This is legacy syntax; prefer `given` parameters and ordinary specification statements in new examples. |
+| `then` | Augments an expression with a side effect that happens after evaluation, e.g. `init() /*@ then specInit(); @*/`. This is legacy syntax; prefer `yields` and ordinary specification statements in new examples. |
 | `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
 | `\pow(a,b)` | Power/Exponentiation |
 
@@ -150,19 +153,19 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `commited(x)`| Check whether lock `x` has been initialised. See https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks |
 | `idle(t)` | Returns true if thread `t` is idle (before calling `t.fork()` or after calling `t.join()`). Overall a thread starts as idle, if the thread is forked, it goes to a 'running' state. If join is called on a running thread, then it goes back to an 'idle' state. For examples, see https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/forkjoin/ |
 | `running(t)` | Returns true if thread `t` is running. Overall a thread can go through the following states: idle --[t.fork()]--> running --[t.join()]--> idle. For examples, see https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/forkjoin/ |
-| `\polarity_dependent(onInhale, onExhale)` | Evaluate this expression differently, depending on whether it is inhaled (e.g. precondition when verifying method body) or exhaled (e.g. precondition when verifying calling context). `onInhale` and `onExhale` are the two forms of this expression. **Note: Use with care, can easily cause unsoundness!** TODO |
+| `\polarity_dependent(onInhale, onExhale)` | Evaluates this expression differently depending on whether it is inhaled (e.g. a precondition while verifying a method body) or exhaled (e.g. a precondition while verifying a caller). `onInhale` and `onExhale` are the two variants. **Use with care: this is an advanced construct that can easily become unsound.** |
 
 ## Resources
 
 | Code | Description |
 | --- | --- |
 | `Perm(var, p)` | Defines permissions for variable `var`. If `p` is `1` or `write` then it denotes write permission, anything between 0 and 1 or `read` denotes read permission. Be aware that you cannot use arithmetic when using `read` such as `read/2` or dividing `read` among multiple threads! `Perm(...)` is of the type Resource. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
-| `perm(var)` | The amount of permission currently held for variable `var`. **Do not confuse with capitalised `Perm` above!** `perm(x)` is of the type frac. See TODO |
+| `perm(var)` | The amount of permission currently held for variable `var`. **Do not confuse this with capitalised `Perm` above.** `perm(x)` has type `frac` and can be used in specifications that inspect the current permission amount. |
 | `PointsTo(var, p, val)` | Denotes permissions `p` for variable `var` similar to `Perm()`. Moreover, variable `var` points to the value `val`. `PointsTo()` is of the type Resource. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
 | `Value(var)`| Defines a read-only permission on the given variable. This read-only permission cannot become a write permission and it can duplicate as often as necessary. See https://github.com/utwente-fmt/vercors/wiki/Permissions |
 | `HPerm(var, p)` | History permission, related to process algebra models. See https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models |
 | `APerm(var, p)` | Action permission, related to process algebra models. See https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models |
-| `ArrayPerm(arr, i, step, count, perm)` | Denotes permission `p` to `arr[i]`, `arr[i+step]`, ..., `arr[i+(count-1)*step]`. Currently not supported. TODO |
+| `ArrayPerm(arr, i, step, count, perm)` | Denotes permission `perm` to `arr[i]`, `arr[i+step]`, ..., `arr[i+(count-1)*step]`. This syntax is currently not supported and is kept here for reference only. |
 | `\array(arr, len)` | Shortcut for `arr != null && arr.length == len`. Does **not** specify permissions. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
 | `\matrix(mat, m, n)` | Indicates that `mat` is an `m` by `n` matrix, i.e. an array of pairwise-distinct arrays. Contains `read` permissions for the outer array, but no permissions for the matrix elements. See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
 | `\pointer(x, size, p)` | Indicates that `x` is a pointer, like an array in C. Elements `x[0]` to `x[size-1]` are not `NULL` and can be dereferenced. For each of them, we have permission `p`.  See https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers |
@@ -187,8 +190,8 @@ PVL provides similar control flow constructs as other languages, e.g. loops and 
 | `loopContract for(T var = lo .. hi) stmt` | Ranged `for` loop. `loopContract` and `stmt` as above. The loop variable `var`(of type `T`) ranges from `lo` (incl.) to `hi` (excl.). |
 | `loopContract while (cond) stmt`| Classic `while` loop. `loopContract` and `stmt` as above, boolean condition `cond`. |
 | `par identifier(iters) contract { ... }` | Parallel block. See https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks |
-| `parallel { parBlocks }` | TODO |
-| `sequential { parBlocks }` | TODO |
+| `parallel { parBlocks }` | Executes multiple parallel blocks parallelly. |
+| `sequential { parBlocks }` | Executes multiple parallel blocks sequentially, the inner blocks might still be parallel. |
 | `vec (iters) { ... }` | Vector block: A variant of the parallel block where every step is executed in lock step. `iters` should define what variables are iterated over, e.g., `int i = 0..10`. Not the absence of a contract, compared to regular `par` blocks. |
 | `atomic(inv) { ... }` | Atomic block: performs the actions within the block atomically. See https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks |
 | `invariant invName(expr) { ... }` | Define resource expression `expr` as a named invariant that can then be referenced inside the given block `{...}`, e.g. by an `atomic` |
@@ -262,6 +265,6 @@ Histories and futures, jointly referred to as ["Process algebra models"](https:/
 | --- | --- |
 | `Future f` | Declare a Future object called `f` |
 | `Future(f, p, val)` | It denotes that we have permissions `p` on future `f` of which the state is  `val` |
-| `choose f, p1, pre, post` | //TODO check this support and definition
+| `choose f, p1, pre, post` | Legacy future-related construct. Public documentation is currently limited; avoid relying on it in new examples unless you also consult the implementation or research material. |
 | `create f, val` | Create a future `f` with the initial state `val` |
 | `destroy f` | Destroy the future `f` |

@@ -60,6 +60,8 @@ For splitting and merging we use the `**` operator, which is known as the separa
 Consider the formula `Perm(x.f, 1) ** Perm(y.f, 1)`. The permissions for a field `f` cannot exceed `1`, therefore we can deduce that `x != y`.
 
 One may also try to verify the following alteration, which obviously does not pass, since write permission for `this.val` is needed, but only read permission is obtained via the precondition. VerCors will again give an 'InsufficientPermission' failure on this example.
+
+<!-- test Fail-->
 ```java
 /*@
   requires Perm(this.val, 1\2);
@@ -74,6 +76,7 @@ If you replace both ownership predicates for `Perm(this.val, 3/2)`, then the too
 
 # Self-framing
 Consider the following variant on our program. Would this verify?
+<!-- test Fail -->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -86,6 +89,7 @@ void incr(int n) {
 This program does not verify and gives an 'InsufficientPermission' failure when given to VerCors. The reason is that, also in the specifications one cannot read from shared-memory without the required permissions. In this program, the `ensures` clause accesses `this.val`, however no ownership for `this.val` is ensured by the `incr` method. Note that, without a notion of ownership, one cannot establish the postcondition: perhaps some other thread changed the contents of `this.val` while evaluating the postcondition. By having a notion of ownership, no other thread can change the contents of `this.val` while we evaluate the postcondition of the call, since no other threads can have resources to do so.
 
 Moreover, the order of specifying permissions and functional properties does matter. For example, the following program also does not verify, even though it ensures enough permissions to establish the postcondition:
+<!-- test Fail-->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -100,6 +104,7 @@ VerCors enforces that shared-memory accesses are _framed_ by ownership resources
 
 # Permission leaks
 So what about the following change? Can VerCors successfully verify the following program?
+<!-- test -->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -111,6 +116,7 @@ void incr(int n) {
 }
 ```
 VerCors is able to verify the example program given above. However, less permission for `this.val` is ensured then is required, meaning that any thread that calls `c.incr` will need to give up write permission for `c.val`, but only receives read permission back in return, after `incr` has terminated. So this example has a _permission leak_. Recall that threads need full permission in order to write to shared heap locations, so essentially, calling `c.incr` has the effect of losing the ability to ever write to `c.val` again. In some cases this can be problematic, while in other cases this can be helpful, as losing permissions in such a way causes shared-memory to become read-only, specification-wise. However, in the scenario given below the permission leak will prevent successful verification:
+<!-- test Fail -->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -135,6 +141,7 @@ In the `incr2` method, the first call `incr(n)` will consume write permission fo
 We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`.
 
 Similarly, one can write `Perm(o.f, read)` to express a non-zero read permission. Note that if this is used in a pre- and postcondition, it is not guaranteed to be the same amount of permissions. The underlying amount of permissions is an unspecified fraction and can therefore not be merged back into a write permission. This can be observed in the following program where the `assert` fails:
+<!-- test Fail -->
 ```java
 class Counter {
 	int val;
@@ -163,7 +170,7 @@ class Counter {
 `read` is mostly useful for specifying immutable data structures. One can also write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely.
 
 If you instead want to express that you require some non-zero amount of read permission and that the same amount of permission is returned you an either add a ghost parameter of type `frac` which must be provided at every call site to specify the amount of available read permission, or you can use `AutoValue(o.f)`. Similarly to `Value`, `AutoValue` expresses that some amount of read permission is required. However, unlike `Value` no amount of read permission is removed when `AutoValue` is exhaled, it merely checks that there exists some amount of read permission. When the `AutoValue` in a precondition is inhaled you gain a symbolic non-zero, non-write amount of read permission which must be exhaled at the end of the context again. If the same `AutoValue` expression does not appear in the postcondition an automatic leak check is added. Usage looks like this (unlike the previous example the assert now passes):
-
+<!-- test -->
 ```java
 class Counter {
 	int val;

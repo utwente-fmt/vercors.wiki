@@ -7,7 +7,7 @@ We will introduce the syntax of choreographies through a simple example. Then we
 
 Choreographies are defined using the `choreography` keyword. They have a name, arguments, and a body. For example, the next code snippet defines a choreography named `Example`, and has two parameters, the integers `x` and `y`.
 
-```
+```pvl
 choreography Example(int x, int y) {
   // Empty body
 }
@@ -16,7 +16,7 @@ choreography Example(int x, int y) {
 The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class with two integer fields. We then define two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
 
 
-```
+```pvl
 class Store {
   int v;
   int temp;
@@ -36,7 +36,7 @@ The `Store` class is a regular PVL class, for more information we refer the read
 
 The run definition of a choreography contains the logic of the choreography, and determines the interactions between the endpoints. It is defined using the `run` keyword and a block of choreographic statements. The next example exchanges the two values using choreographic statements. First, each endpoint sends their `v` value to the `temp` field of the other endpoint using the `communicate` statement. Then, each endpoint copies the value in their `temp` fields to their `v` fields using `:=`, the choreographic assignment operator. The difference between choreographic assignment and regular assignment, is that a choreographic assignment may only read and write to memory that is owned by the endpoint being assigned to.
 
-```
+```pvl
 choreography Example(int x, int y) {
   endpoint alex = Store(x);
   endpoint bobby = Store(y);
@@ -54,7 +54,7 @@ choreography Example(int x, int y) {
 
 This example lacks contracts and permissions. However, it can still be verified, and an implementation can also be generated. This can be done using the following command:
 
-```
+```bash
 $ vercors --veymont example.pvl --generate-permissions --veymont-output example_output.pvl
 [INFO] Start: VeyMont (at 10:52:56)
 [INFO] Choreography verified successfully (duration: 00:00:10)
@@ -77,7 +77,7 @@ If you want to use only one of these steps, you can use the `--choreography`, `-
 
 Channel invariants & choreographic contracts can be used to specify & verify functional correctness and memory safety. Using choreographic contracts, we can manually specify the permissions that VeyMont generated for us with the `--generate-permissions` flag:
 
-```
+```pvl
 class Store {
   int v;
   int temp;
@@ -110,7 +110,7 @@ choreography Example(int x, int y) {
 
 Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a very simple inference rule, which allows us to omit the `\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferrable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
 
-```
+```pvl
 choreography Example(int x, int y) {
   endpoint alex = Store(x);
   endpoint bobby = Store(y);
@@ -132,7 +132,7 @@ VeyMont verifies the above two examples successfully.
 
 We will now go one step further and specify functional correctness of the above example. Specifically, we will verify that, if `x` and `y` are positive and negative respectively, the fields `bobby.v` and `alex.v` will also be positive and negative, respectively, after executing the choreography. We do this by adding a contract to the main choreography, to constrain `x` and `y`. We also enhance the contract of `run` by adding this requirement. This results in the following choreography:
 
-```
+```pvl
 requires x > 0 && y < 0;
 choreography Example(int x, int y) {
   endpoint alex = Store(x);
@@ -159,7 +159,7 @@ We will now finish verifying the implementation by adding a property over the me
 
 Adding the constraints as channel invariants results in the following choreography:
 
-```
+```pvl
 requires x > 0 && y < 0;
 choreography Example(int x, int y) {
   endpoint alex = Store(x);

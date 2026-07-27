@@ -258,14 +258,14 @@ See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-S
 
 Sometimes it is necessary to briefly open a predicate within an expression, for example, to temporarily gain access to a field. This can be achieved using the `\unfolding` operator. It has the following concrete syntax:
 
-```
+```pvl
 \unfolding myPredicate(arg1, arg2, ...) \in expression
 ```
 
 It takes the instance of the predicate that needs unfolding, followed by `\in`, and then an expression in which the predicate must be unfolded. After evaluating the internal expression, the predicate is folded again, without any changes to the predicate or the program state. For Java, the alternative syntax is `\Unfolding` (notice the capital U), since `\unfolding` causes a compiler error.
 
 Below is an example usage of `\unfolding` in a `Cell` class where the predicate does not have a parameter for the value inside the `Cell`. To work around this, `\unfolding` is used.
-
+<!-- test -->
 ```java
 class Cell {
   //@ ensures state() ** \unfolding state() \in x == 0;
@@ -287,7 +287,7 @@ public static void main() {
 ## Recursive predicates
 
 Predicates can directly and indirectly recurse without problems, provided they are not `inline`. This can be used to for example model permissions over data structures with a size that cannot be known statically, such as a linked list. In the below code example, an instance of `state` predicate of the class `LinkedListNode` contains the permission for one field, as well as permissions for all fields of the tail of the list. Additionally, the argument of the `state` predicate reflects the numbers stored in the linked list.
-
+<!-- test -->
 ```java
 class LinkedListNode {
   //@ resource state(seq<int> data) = Perm(v, write) ** Perm(next, write) ** v == data[0] ** (next != null ==> next.state(tail(data)));
@@ -300,7 +300,7 @@ class LinkedListNode {
 ## Scaling & splitting
 
 VerCors offers syntax to specify fractions of predicates, similar to how permissions can be specified in fractions. This can be useful to, for example, allow one half of a state predicate to be passed to one thread, and one to another. For a predicate `state(args)` on a variable `x`, the syntax for specifying a fraction `f` of the predicate is: `[f]x.state(args)`. The code below shows an example of how scaling can be used.
-
+<!-- test -->
 ```java
 class Cell {
   //@ ensures state(0);
@@ -333,7 +333,7 @@ public static void main() {
 ## Inline predicates
 
 Predicates can be given the `inline` attribute:
-
+<!-- test -->
 ```java
 class C {
   //@ inline resource state() = Perm(x, write);
@@ -342,7 +342,7 @@ class C {
 ```
 
 If the `inline` attribute is given to a predicate, VerCors will inline the definition of that predicate wherever the predicate occurs. This means that the following code snippet:
-
+<!-- test -->
 ```java
 //@ requires c.state();
 void foo(C c) {
@@ -351,7 +351,7 @@ void foo(C c) {
 ```
 
 Is equal to:
-
+<!-- test -->
 ```java
 //@ requires Perm(c.x, write);
 void foo(C c) {
@@ -373,7 +373,7 @@ There is informal & incomplete support for predicates with thread-dependent reso
 
 To restrict the number of threads, and hence the possible values of `\current_thread`, assumptions can be made. This can be done either in preconditions, or in predicate bodies. For example, for some `N`:
 
-```silver
+```pvl
 requires 0 <= \current_thread && \current_thread < N;
 ```
 
@@ -385,7 +385,7 @@ requires 0 <= \current_thread && \current_thread < N;
 
 When using predicates, VerCors might yield the following error:
 
-```
+```bash
 Verification aborted exceptionally: java.util.concurrent.ExecutionException: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
   Cause: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
 ```
