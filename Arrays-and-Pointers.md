@@ -1,6 +1,7 @@
 _This tutorial explains how to specify arrays and pointers in VerCors. The tutorial assumes you are familiar with arrays and pointers already._
 
 # Array permissions in Java and PVL
+
 We have learned already how to specify ownership of variables on the heap. Arrays generalize this concept by treating each element of the array as a separate location on the heap. For example, you might specify:
 
 <!-- test -->
@@ -49,6 +50,7 @@ void identity(int[] ar) {
 ```
 
 # Syntactic sugar
+
 Specifying arrays quickly leads to prefix a lot of statements with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
 
 <!-- test -->
@@ -100,6 +102,7 @@ mat != null ** mat.length == M **
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
 
 # Pointers and Arrays in C and GPGPU languages
+
 We offer three syntactic sugar constructs for pointers: `\pointer` and `\pointer_index`.
 
 We write `\pointer(p, size, perm)` to express that `p != NULL`, the pointer `p` is valid from (at least) `0` to `size-1`, and we assert `perm` permission over those locations. This desugars to `(p != NULL && \pointer_block_offset(p) + size < \pointer_block_length(p)) ** (\forall int i = 0 .. size; Perm(p[i], perm)`
@@ -133,6 +136,7 @@ The following low-level constructs are available for reasoning about pointers:
 All pointer operations may also be applied to arrays. However, since array types include their size it is (usually) not necessary to specify their length in specifications. VerCors will automatically add preconditions and loop invariants to ensure that the size of the underlying pointer matches the size specified by the array type.
 
 # Injectivity, object arrays and efficient verification
+
 _This section contains advanced information, and can be skipped on a first read._
 
 Due to a technical limitation in the backend of VerCors, the location denoted by a permission expression in a quantified expression must be unique for each binding of the quantifier. For example, if we write:

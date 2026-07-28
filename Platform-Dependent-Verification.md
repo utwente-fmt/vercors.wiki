@@ -1,16 +1,17 @@
 When verifying a program, particularly one written in C or C++, the correctness of the program may depend on specifics of the target platform. For example, there may be pointer arithmetic that assumes an integer takes up 4 bytes, operations on integers may over/underflow, and for bitwise arithmetic we also need to know how big to make the bit vectors. By default, VerCors will make no assumptions which are not guaranteed by the C standard.[^1] The C standard guarantees the following for the sizes of integer types [[source]](https://en.cppreference.com/w/c/language/arithmetic_types):
 
 Type | Width in bits | Relation
--- | -- | -- 
+-- | -- | --
 char | exactly 8* | ≤ sizeof(short int)
 short int | at least 16 | ≤ sizeof(int)
 int | at least 16 | ≤ sizeof(long int)
 long int | at least 32 | ≤ sizeof(long long int)
-long long int | at least 64 
+long long int | at least 64 | -
 
-\* In VerCors we make the assumption that bytes are 8 bits, since the C standard guarantees that sizeof(char) is equal to 1 this implies that chars are 8 bits
+> [!NOTE]
+> In VerCors we make the assumption that bytes are 8 bits, since the C standard guarantees that sizeof(char) is equal to 1 this implies that chars are 8 bits
 
-If your code requires stronger guarantees than the C standard provides you will need to set a target using VerCors' `--target` flag. The target is specified as a target triple in the same syntax used by Clang. (we use Clang to determine the sizes) A reference for this format can be found [here](https://clang.llvm.org/docs/CrossCompilation.html#target-triple). Currently we support four data models:
+If your code requires stronger guarantees than the C standard provides you will need to set a target using VerCors' `--target` flag. The target is specified as a target triple in the same syntax used by Clang. (we use Clang to determine the sizes) A reference for this format can be found at [llvm.org](https://clang.llvm.org/docs/CrossCompilation.html#target-triple). Currently we support four data models:
 
 Type | LP32 | ILP32 | LLP64 | LP64
 -- | :--: | :--: | :--: | :--:

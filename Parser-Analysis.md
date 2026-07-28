@@ -1,16 +1,19 @@
 Over time it's been noticed that there are two large issues with the parsing stage across multiple input languages:
+
 * Parsing is slow for certain languages
 * Memory usage can be extreme due to `_sharedContextCache` being a shared static field in each parser
 
 We've long suspected that both could be fixed by making the grammar more straightforward to parse, but so far we haven't conclusively found what we should change. There are now a couple flags that analyze what is happening during parsing to help with that. I've tried to add (in an overly confident tone) what ANTLR is now reporting to us. I'm pretty sure there are holes in my understanding of ANTLR still, so apologies in advance.
 
 ## Flags to analyse ANTLR
+
 You can pass `--dev-parsing-ambiguities` and `--dev-parsing-sensitivities`. ANTLR only cares about ambiguities in the sense that it has to tell you for each rule which alternative it chose. A decision is considered context-sensitive when we cannot decide with one token of lookahead what alternative to choose. While matching a production like `(expr expr)* expr expr expr` we do need more lookahead than one, because it is not clear while reading expressions whether to continue in the `*` or read the last three expressions. Nevertheless this is not context-sensitive, because ANTLR dumps all terminals/non-terminals flatly into the context that represents the current production, so even in the face of a context-sensitive decision like this, the resulting data structure is the same anyway.
 
 ## Format of the output
+
 When enabling either flag you will receive outputs like this:
 
-```
+```bash
 ======================================
 At /tmp/vercors-interpreted-13716491317094529415.ipp
 --------------------------------------
@@ -42,7 +45,7 @@ Prediction of rule theTypeName required full context and took 0.00s:
 
 **Note 2**: The name of the rule refers to the rule in the input grammar. In the case of left-recursive grammars (e.g. most of our expressions), the grammar is instead rewritten, so you may see alternatives that do not make much sense, like this:
 
-```
+```bash
 ======================================
 At /home/pieter/vercors/res/universal/res/jdk/java/lang/String.java
 --------------------------------------
@@ -65,6 +68,8 @@ Note that the first alternative ends in `+`. This language represents the tail p
 **Note 3**: Note that the alternatives are recovered from the augmented transition network in the parser, and then pretty-printed as a production rule. This means that they may not exactly correspond to the input, even when not left-recursive. Especially note that a rule such as `(a | b?)` is pretty-printed as `(a | b)?`, which is equivalent (!)
 
 ## Now what
+
 I'm not certain what you should actually change when something is reported. Nevertheless I offer some thoughts:
+
 * I think ambiguities are universally bad: an input should really have at most one derivation. It can be indicative of duplicate rules.
 * Maybe we should try doing stuff like `exp2: exp1 (('*'|'/') exp1)*` instead of `exp2: exp1 | exp2 '*' exp1 | exp2 '/' exp1`

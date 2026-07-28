@@ -2,7 +2,7 @@ _This section describes the syntax of the specification language, which is indep
 
 In this part of the tutorial, we will take a look at how specifications are expressed in VerCors.
 While this tutorial provides more detailed explanations of the various constructs, a concise list can be found in the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) in the annex.
-The specification language is similar to [JML](https://www.cs.ucf.edu/~leavens/JML/index.shtml). 
+The specification language is similar to [JML](https://www.cs.ucf.edu/~leavens/JML/index.shtml).
 
 Depending on the input language, specification are embedded into the target code in two different ways:
 In most languages, such as Java and C, the specifications are provided in special comments.
@@ -25,7 +25,7 @@ requires y>0;
 public int add(int x, int y) { /* ... */ }
 ```
 
-**Tip** Always remember to place the `@`! 
+**Tip** Always remember to place the `@`!
 It can be aggravating to spend significant time debugging, just to realise that parts of the specification were put in regular comments and ignored by the tool.
 
 For PVL, the specifications are inserted directly into the code, _without_ the special comments around them:
@@ -38,6 +38,7 @@ requires x>0;
 requires y>0;
 int add(int x, int y) { /* ... */ }
 ```
+
 Given that the syntax is otherwise identical, we will use the commented version in the rest of the tutorial, to make the separation between specifications and target code more obvious.
 The examples in this chapter are in Java, but you can find the respective examples in other languages on the [website](https://vercors.ewi.utwente.nl/try_online/examples?ExampleSearch%5Bid%5D=&ExampleSearch%5Btitle%5D=&ExampleSearch%5Bfeature%5D=&ExampleSearch%5Bsource%5D=1&ExampleSearch%5Blanguagename%5D=) (as well as a Java file of all the examples below).
 
@@ -48,8 +49,8 @@ Specifications in the form of _method contracts_ that specify the observable beh
 We will first look at the former, then at the latter, and conclude with a description of the kind of expressions that VerCors supports (e.g. boolean connectives).
 For the earlier parts, it suffices to know that expressions in VerCors specifications are an extension of whatever expressions the target language supports.
 
-
 # Method Contracts
+
 Method contracts specify the behaviour of the method that is visible to the calling environment, by means of pre-conditions and post-conditions.
 _Pre-conditions_ use the keyword `requires` and restrict the situations in which the method can be invoked, e.g. restricting parameters to be non-null.
 _Post-conditions_ use the keyword `ensures` and describe the behaviour of the method by defining the program state after the call finishes.
@@ -83,13 +84,14 @@ class Test {
   }
 }
 ```
+
 Recall that VerCors analyses methods in isolation, purely based on their contract and independent from any actual calling contexts.
 It tries to prove that if the pre-condition is satisfied before the method body is executed, then the post-condition holds afterwards.
 In the example of the `add` method above, _if_ the input parameters are non-negative, _then_ the result is, too.
 Note that the pre-condition `x>=0` is not actually required for executing the method body, but it is necessary to prove the post-condition.
 In contrast, in the example of `append`, the pre-condition `xs!=null` is actually needed for `\old(xs.length)` to be well-defined, and potentially to prove absence of null-pointer dereferences in the method body.
 Note that, to fully specify the correct behaviour of `append`, one would have to compare the values inside of `xs` and `\result`.
-Since these values are stored on the heap (and not on the stack like the reference `xs` itself), this would require access permissions, which will be introduced in the next chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions).
+Since these values are stored on the heap (and not on the stack like the reference `xs` itself), this would require access permissions, which will be introduced in the next chapter [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
 **Note:** Method contracts must not have side effects, so for example calls to (non-pure) methods are forbidden inside contracts.
 Pre- and post-conditions are processed in-order, so for example swapping the order of two pre-conditions could result in a failed verification (e.g. you need to specify that an integer variable is within range before you can use it as an array index in another pre-condition).
@@ -100,7 +102,8 @@ Sometimes, the same expression is needed as a pre- and as a post-condition, for 
 In that case, the keyword `context` can be used as a short-hand notation: `context xs != null;` stands for `requires xs!=null; ensures xs!=null;`.
 An even further reaching short-hand is `context_everywhere expr;`, which adds `expr` as a pre- and as a post-condition, as well as a loop invariant for all loops inside the method body (see below).
 
-### Contracts for C declarations:
+## Contracts for C declarations
+
 When verifying C programs, function contracts can also be placed on function declarations:
 <!-- c-example.h -->
 ```C
@@ -152,14 +155,16 @@ void use(){
 }
 ```
 
-**Note:** When using contracts without providing an implementation, one has to be careful to make sure that the contract does not contain inconsistencies. Otherwise, its use can lead to unsoundness. 
+**Note:** When using contracts without providing an implementation, one has to be careful to make sure that the contract does not contain inconsistencies. Otherwise, its use can lead to unsoundness.
 
 # Auxiliary Annotations
+
 When method bodies become more complicated than the toy examples above, it becomes more difficult for VerCors to prove by itself that the post-conditions hold after executing the method, and additional annotations are needed inside the method body to guide the verification.
 These can take the form of loop invariants, assumptions and assertions, or ghost code.
 Ghost code can also occur outside of methods, for instance to define helper functions.
 
 ## Loop Invariants
+
 Loop invariants are similar to the `context` in a method contracts, but for loops:
 They specify expressions that must hold before entering the loop (like a pre-condition), as well as after each loop iteration, incl. the last iteration (like a post-condition).
 Loop invariants use the keyword `loop_invariant` and are placed above the loop header:
@@ -177,6 +182,7 @@ public int mult(int a, int b) {
   return res;
 }
 ```
+
 Let us examine why this program verifies (you can skip this paragraph if you are familiar with software verification and loop invariants):
 The first loop invariant holds before we start the loop, because we initialise both `i` and `res` to zero, and `0 == 0*a` is true.
 Then in each iteration, we increase `i` by one and `res` by `a`, so if `res == i*a` held before the iteration, then it will also hold afterwards.
@@ -188,10 +194,10 @@ Note that if `i` or `b` were floating point numbers, `i` might have gone from `b
 Likewise, any increment by more than one could step over `b`.
 Only the combination of all these factors lets us assert the invariant at the end of the loop iteration.
 When the loop stops iterating, we know three things: Each of the two loop invariants holds, and the loop condition does no longer hold (otherwise we would still be iterating).
-Note that the combination of the second loop invariant and the negated loop condition, `i<=b && !(i<b)`, ensures that `i==b`. 
+Note that the combination of the second loop invariant and the negated loop condition, `i<=b && !(i<b)`, ensures that `i==b`.
 Combining that with the first invariant ensures the post-condition of the method.
 
-Remember that VerCors checks for partial correctness, so there is no check whether the loop actually stops iterating at some point. 
+Remember that VerCors checks for partial correctness, so there is no check whether the loop actually stops iterating at some point.
 It just asserts that _if_ the loop stops, then the post-condition holds.
 
 As mentioned above, `context_everywhere expr;` in the method contract will implicitly add `expr` as a loop invariant to _all_ loops in the method body.
@@ -201,9 +207,10 @@ For example, a method to insert an element into a sorted array may add the new v
 In PVL and C a loop invariant may also be attached to a label such that loops formed using `goto`s can be verified.
 
 ## Assumptions and Assertions
+
 Sometimes, VerCors has trouble deriving a post-condition from the given code and established facts (like pre-conditions), and it requires explicitly specifying an intermediate step to guide the verification.
 VerCors first proves these intermediate steps, and then can use them to derive the desired facts.
-This can be done with the keyword `assert`: 
+This can be done with the keyword `assert`:
 <!-- testMethod -->
 ```java
 //@ ensures a==0 ? \result == 0 : \result >= 10;
@@ -216,6 +223,7 @@ public int mult10(int a) {
   return 10*res;
 }
 ```
+
 (Note that VerCors would be able to verify this example even without the assertion, but this demonstrates how to use `assert`.)
 
 **Tip** Assertions can also be useful for debugging:
@@ -234,6 +242,7 @@ int x = 2;
 int y = x + 3;
 //@ assert y == 4;
 ```
+
 This snippet verifies, even though the actual value of `y` at the end is 5.
 However, based on the (wrong) assumptions that `x==1` on Line 2, the assertion holds.
 Therefore, **assumptions should be used with caution!**
@@ -251,6 +260,7 @@ For assert, VerCors supports the following alternative syntax:
 * `⊢ expr;`
 
 ## Ghost Code
+
 Recall that annotations must never have side-effects on the program state, otherwise the results of methods would be different between VerCors (which takes the annotations into account) and the compiler (which treats them as comments).
 However, it can be useful to extend the program state, for example introducing additional helper variables to keep track of intermediate results.
 This helper code, which only exists for the purpose of verification, is called _ghost code_, and the respective variables form the _ghost state_.
@@ -295,10 +305,11 @@ public int minTimes5(int x, int y) {
 }
 
 ```
+
 Note the definition of a ghost variable `min` at the beginning of the method, and the ghost `if` statement at its end.
 
-
 ### Ghost Methods and Functions
+
 You can use ghost code not only within methods but also to declare entire ghost methods:
 <!-- testMethod -->
 ```java
@@ -321,12 +332,14 @@ void some_method(int val1, int val2, int z) {
   //@ assert z == z2;
 }
 ```
+
 The conditional addition `cond_add` is defined as a ghost method.
 Otherwise, it looks like any normal method, including having a method contract (in this case, just a single precondition).
 Note that the precondition is not wrapped in the special comment `//@`, like the precondition of `some_method` is, because the entire ghost method already is inside a special comment `/*@`.
-We then use this ghost method in the body of `some_method` (but only inside annotations!). 
+We then use this ghost method in the body of `some_method` (but only inside annotations!).
 
 #### Functions and Pure Methods
+
 _Functions_ are, in a way, a special kind of ghost methods.
 They look like any method, but they are pure by design (as signified by the keyword `pure`) and their body is a single expression following an `=`, rather than a block of statements:
 <!-- testMethod -->
@@ -337,6 +350,7 @@ pure int cond_add(boolean cond, int x, int y)
   = cond ? x+y : x;
 @*/
 ```
+
 Note that the `ghost` keyword is not used:
 It is only required when using a construct from the target language (e.g. `if`, variable declarations, etc), _not_ for specification-internal constructs like defining a function.
 However, using a stand-alone call statement to call the function (e.g. invoke a lemma directly and not in an `assert`) still needs the `ghost` keyword, as method calls are constructs from the target language: `//@ ghost myLemma();`.
@@ -344,7 +358,7 @@ The important distinction to normal methods, apart from the fact that they have 
 Thus, the body cannot contain for instance calls to non-pure methods.
 
 Remember that in VerCors, only the contract of a method is used to reason about the behaviour of a method call, the actual behaviour of the method body is not taken into account at this point.
-For functions, this restriction is not as strict: 
+For functions, this restriction is not as strict:
 For simple functions like the one above, VerCors actually uses the "real" behaviour of the function to analyse the behaviour of a call to that function.
 Thus, the behaviour does not need to be specified explicitly in a post-condition, like it does for other methods.
 However, this only works for simple functions, and for example a recursive function may still need a post-condition specifying its behaviour.
@@ -366,8 +380,8 @@ static /*@ pure @*/ int cond_add(boolean cond, int x, int y) {
 }
 ```
 
-
 #### Abstract Methods and Functions
+
 Ghost functions and methods do not require a body.
 Sometimes, you are only interested in the assertions that a function or method gives in its post-condition, and do not care about the actual implementation.
 In such a case, you can omit the body, turning the method or function _abstract_.
@@ -407,11 +421,12 @@ public int mult(int a, int b);
 public pure int add(int a, int b);
 @*/
 ```
+
 Note that VerCors can also work with abstract methods that are not ghost methods (like `mult` in the example above), but your compiler may complain about missing method definitions.
 
-
 #### Inline Functions
-Inline functions are like macros in C: 
+
+Inline functions are like macros in C:
 You can write an expression that occurs frequently in your code as a macro and then use it as if it were a function; but before verifying the program, VerCors replaces every call to the inline function with the function's body as if you had written out the body in place of the function call.
 Therefore, during the analysis, the "real" behaviour of the function is taken into account, rather than just the specification of the function's contract.
 However, inline functions are only possible if the body of the function is simple enough; for example a recursive function cannot be used in that way, otherwise there would be an infinite loop of replacing a function call with the body, which again contains a call.
@@ -420,9 +435,11 @@ Inline functions are declared using the `inline` keyword.
 ```java
 //@ inline pure int min(int x, int y) = (x<y ? x : y);
 ```
-Note that the `inline` keyword is also used for inline predicates (see chapter ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)), which are a similar concept.
+
+Note that the `inline` keyword is also used for inline predicates (see chapter [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)), which are a similar concept.
 
 ### Ghost Parameters and Results
+
 You can extend the header of an existing method, by adding additional parameters and return values to a method.
 This is done by using the `given` and `yields` keywords in the method contract, respectively.
 To assign and retrieve the values when calling the method, use `given` and `yields` symmetrically:
@@ -448,21 +465,22 @@ void other_method() {
   int some_result = some_method(true) /*@ given {y=3, x=2} @*/ /*@ yields {some_ghost=modified_x} @*/;
 }
 ```
+
 There are several points of interest in this example:
-Note that the pre- and post-condition of `some_method` can reference the ghost parameter and result just like normal parameters. 
+Note that the pre- and post-condition of `some_method` can reference the ghost parameter and result just like normal parameters.
 If the ghost parameters and results are not just primitive integers, but heap objects, then permissions are needed to access them, just like with normal parameters and results (see [following chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
 There is no explicit `return` statement for the ghost result; instead, the ghost result is whatever value the variable has when the method returns.
 Therefore, make sure when your method returns that you always have a defined value assigned to your ghost result variable!
-In `other_method`, the `given` keyword is followed by a list of bindings to the ghost parameters. 
-The parameters are named, so the assignment can be in any order, and need not adhere to the order in which the ghost parameters are defined. 
+In `other_method`, the `given` keyword is followed by a list of bindings to the ghost parameters.
+The parameters are named, so the assignment can be in any order, and need not adhere to the order in which the ghost parameters are defined.
 Make sure to assign a value to each ghost parameter!
 Otherwise, the method will be missing a parameter, just as if you called a method `void foo(int x)` as `foo();`.
 Similarly, the `yields` keyword is followed by a block of bindings that retrieve the yielded values. The yielded values may only be immediately assigned to a local variable.
 The respective local variable, `some_ghost`, must be a ghost variable, otherwise you would affect the "real" program state from inside an annotation. Note that it is not required to have an output for every yielded value.
 Both the `given` and the `yields` are placed in a specification comment between the method call and the respective semicolon.
 
-
 ## Expressions
+
 As mentioned above, expressions in specifications are an extension of the expressions available in the target language.
 So if you analyse a Java program, you can use expressions like `a&&b` or `x==y+1` in the specifications just like in Java.
 However, specifications must be free of side-effects (on the program state) and for example calls to non-pure methods are not allowed.
@@ -470,12 +488,12 @@ However, specifications must be free of side-effects (on the program state) and 
 VerCors extends the expressions of the target language by a few more features that you can use in specifications.
 One of them is the implication operator `==>`, which works like you would expect from a logical implication.
 A common usage is `requires x!=null ==> <some statement about fields of x>`.
-Note that the implication binds less than equality or conjunction, so `a==>b&&c` is equivalent to `a==>(b&&c)`. 
+Note that the implication binds less than equality or conjunction, so `a==>b&&c` is equivalent to `a==>(b&&c)`.
 You need to explicitly use parentheses if the operators shall associate differently.
 
 A related new operator is the null-coalescing operator `?.`.
 It can be used as `expr?.fun(args)`, which is a shorthand for `expr!=null ==> expr.fun(args)`.
-One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)).
+One use-case, where this comes in handy, is when using predicates in the place of the function `fun` (see chapter [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)).
 
 Two other new operators are `**` and `-*` from separation logic.
 `**` is the separating conjunct, while `-*` is the separating implication (or "magic wand").
@@ -487,23 +505,25 @@ If the target language does support boolean (e.g. Java), this is not needed (but
 More interestingly, the new types include generic axiomatic data types such as `set<T>` and `option<T>` (with `T` being a type).
 For more information on them and their supported operations (such as getting the size, and indexing elements), see the [respective chapter](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types).
 
-An important new type are fractions, `frac`. 
+An important new type are fractions, `frac`.
 VerCors uses concurrent separation logic (CSL) to manage the ownership and permissions to access heap locations.
 A permission is a value from the interval (0,1], and the type `frac` represents such a value.
 To give a value to a variable of type `frac`, the new operator of _fractional division_ can be used:
 While `2/3` indicates the classical integer division, which in this example gives `0`, using the backslash instead gives a fraction: `2\3`.
-For more on this topic, including some additional keywords for short-hand notations, see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions).
+For more on this topic, including some additional keywords for short-hand notations, see the chapter [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
 Sometimes, you might create complicated expressions and want to use helper variables to simplify them.
 However, certain constructs only allow for expressions, and not for statements such as variable declarations.
-To alleviate that, there is the `\let` construct, which defines a variable just for a single expression: 
+To alleviate that, there is the `\let` construct, which defines a variable just for a single expression:
 `( \let type name = expr1 ; expr2 )`, where `type` is the type of the helper variable, `name` its name, `expr1` defines its value, and `expr2` the complicated expression that you can now simplify by using the helper variable.
 Example:
+
 ```java
 //@ assert (\let int abs_x = (x<0 ? -x : x); y==(z==null ? abs_x : 5*abs_x));
 ```
 
 ### Quantifiers
+
 Note that most target languages, such as Java and C, support array types, such as `int[]`.
 Sometimes, you might want to reason about all elements of the array.
 To do that, VerCors supports using _quantifiers_ in the specifications: `(\forall varDecl, varDecl...; cond; expr)`.
@@ -537,7 +557,7 @@ More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/P
 
 **Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), do _not_ use nesting, this commonly hurts proof performance. Instead, use a list of bindings: `(\forall int i, int j; 0<=i && i<arr1.length && 0<=j && j<arr2.length; arr1[i]!=arr2[j])`.
 
-If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` must be an integral type (e.g. `int`), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`. Note that, depending on the circumstances, spaces are necessary around the `..`. 
+If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` must be an integral type (e.g. `int`), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`. Note that, depending on the circumstances, spaces are necessary around the `..`.
 
 You may freely mix normal bindings and range bindings, and omit the condition as you like. For example, all these quantifiers are equivalent:
 
@@ -573,6 +593,7 @@ Therefore, `\exists` quantifiers are more likely to cause problems with VerCors 
 _Note: Further sections explain advanced concepts: new users may want to skip those._
 
 #### Alternative quantifier syntax
+
 In case brevity is needed for readability, you can use the appropriate unicode symbols instead of `\forall` and `\exists`:
 
 * `(∀varDecl+; (cond ;)? expr)`
@@ -586,6 +607,7 @@ For `\forall*` the following alternative notations are available:
 The IntelliJ plugin [Spec & Math Symbols](https://plugins.jetbrains.com/plugin/14267-spec--math-symbols) may be useful to type these symbols.
 
 #### Triggers
+
 A quantifier `(\forall int i = 0 .. arr.length ; arr[i]>0)` is a rather generic piece of knowledge; to apply it to a concrete case, for example when encountering `arr[1]`, the quantifier must be _instantiated_.
 This basically replaces the quantified variable(s), in this case `i`, with concrete values.
 But this is only done when necessary, so when the concrete case `arr[1]` is actually encountered.
@@ -595,7 +617,7 @@ This can lead to VerCors verifying a program successfully, and when you call it 
 So if you experience such behaviour, quantified expressions are a likely cause.
 
 To avoid that, you can explicitly tell VerCors what kind of expression should cause instantiating the quantifier, disabling the internal heuristics.
-This is called a _trigger_ (or _pattern_, e.g. by Z3); for more information see the [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/?page=1&section=#quantifiers).
+This is called a _trigger_ (or _pattern_, e.g. by Z3); for more information see the [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/quantifiers.html).
 In VerCors, to mark a part of an expression as a trigger, it is enclosed in `{:` and `:}`:
 <!-- standaloneSnip Triggers1
 //:: cases Triggers1
@@ -637,13 +659,14 @@ void bar(int x, int y, int z) {
     //@ assert f(x/2, z) == 0;   // this assertion fails, even though the quantifiers includes this knowledge
 }
 ```
-In this example, the first quantifier asserts that `f(x/2, y) == 0`. 
+
+In this example, the first quantifier asserts that `f(x/2, y) == 0`.
 From that, the second quantifier could derive `f(x/2, z) == 0`, so the second assertion should hold.
 However, the second quantifier has no trigger for `f(k,z)`, so the quantifier does not get instantiated and the knowledge remains hidden.
 Removing the trigger around `f(k,y)` in the second quantifier leads to a successful verification, because without explicit triggers, VerCors' heuristics finds the correct trigger `f(k,z)` automatically.
 
-
 ##### Advanced trigger syntax
+
 It is possible to specify multiple triggers for a single quantifier. In this case, the solver requires all triggers to be present before instantiating the quantifier. This also relaxes the requirement that all bindings must occur in a trigger: instead they must collectively occur in the set of all triggers. For example, a quantifier might state a pairwise equality:
 
 ```pvl
@@ -675,9 +698,9 @@ Finally, nested quantifiers are essentially instantiated separately: in principl
 
 We recommend the following sources for more examples and explanations of how triggers work.
 
-- The paper "Trigger Selection Strategies to Stabilize Program Verifiers" gives an accesible and thorough introduction of triggers. They also describes problems of triggers, and automated solutions. These automated solutions can also be applied manually to PVL programs.
-  - [pdf](https://pit-claudel.fr/clement/papers/dafny-trigger-selection-CAV16.pdf), [doi](http://doi.org/10.1007/978-3-319-41528-4_20)
-- [Dafny FAQ: How does Dafny handle quantifiers? I've heard about "triggers", what are those?](https://github.com/dafny-lang/dafny/wiki/FAQ#how-does-dafny-handle-quantifiers-ive-heard-about-triggers-what-are-those)
-- [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/?page=1&section=#quantifiers)
-- [Stack Overflow: quantifiers - What are triggers in Dafny/Boogie?](https://stackoverflow.com/questions/50668693/what-are-triggers-in-dafny-boogie)
-- [Extending Support for Axiomatic Datatypes in VerCors, Section 2.3](http://purl.utwente.nl/essays/80892). Masters thesis by Ömer Şakar. Includes a visual explanation of the workings of triggers using Axiom Profiler, a quantifier instantiation debugging tool.
+* The paper "Trigger Selection Strategies to Stabilize Program Verifiers" gives an accesible and thorough introduction of triggers. They also describes problems of triggers, and automated solutions. These automated solutions can also be applied manually to PVL programs.
+  * [pdf](https://pit-claudel.fr/clement/papers/dafny-trigger-selection-CAV16.pdf), [doi](http://doi.org/10.1007/978-3-319-41528-4_20)
+* [Dafny FAQ: How does Dafny handle quantifiers? I've heard about "triggers", what are those?](https://github.com/dafny-lang/dafny/wiki/FAQ#how-does-dafny-handle-quantifiers-ive-heard-about-triggers-what-are-those)
+* [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/quantifiers.html)
+* [Stack Overflow: quantifiers - What are triggers in Dafny/Boogie?](https://stackoverflow.com/questions/50668693/what-are-triggers-in-dafny-boogie)
+* [Extending Support for Axiomatic Datatypes in VerCors, Section 2.3](http://purl.utwente.nl/essays/80892). Masters thesis by Ömer Şakar. Includes a visual explanation of the workings of triggers using Axiom Profiler, a quantifier instantiation debugging tool.

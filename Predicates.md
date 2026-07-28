@@ -120,7 +120,7 @@ void foo(int n) {
 }
 ```
 
-A predicate can also be "unfolded". This exchanges a predicate instance for its body. 
+A predicate can also be "unfolded". This exchanges a predicate instance for its body.
 
 <!-- testMethod Pass -->
 ```java
@@ -240,7 +240,7 @@ There are a few situations where VerCors attaches special meanings to certain pr
 
 ## For atomics/locks
 
-For atomics and locks a predicate ```lock_invariant``` is defined. This predicate cannot be folded/unfolded, and has to be manipulated through locking and unlocking. 
+For atomics and locks a predicate ```lock_invariant``` is defined. This predicate cannot be folded/unfolded, and has to be manipulated through locking and unlocking.
 
 Additionally, it can be checked if a lock is currently held through the `held(x)` syntax. `held` is in this case effectively a predicate that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held`, such as splitting and scaling, except for folding and unfolding.
 
@@ -376,8 +376,6 @@ To restrict the number of threads, and hence the possible values of `\current_th
 ```pvl
 requires 0 <= \current_thread && \current_thread < N;
 ```
-
-
 
 # Known problems
 

@@ -8,7 +8,7 @@ They operate directly on the current proof state rather than expressing ordinary
 
 > [!WARNING]
 > `inhale` can introduce permissions or facts without proving where they came from. Used carelessly, it can make a verification result unsound.
-
+<!-- markdownlint-disable-next-line MD028 -->
 > [!IMPORTANT]
 > `exhale` does two things at once: it proves the requested facts at the current program point, and it consumes the corresponding resources afterwards.
 

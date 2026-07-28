@@ -92,13 +92,17 @@ class C {
     void m() { }
 }
 ```
+
 ---
 
 ### Disable consistency checks
+
 Flag:
+
 ```bash
 --dev-unsafe-optimization
 ```
+
 Turns of internal checks, which can greatly decrease running time especially for larger files. Implies `--dev-no-sat`.
 This does not impact the result of the verification result, however when errors occur they are mostly less readable.
 
@@ -134,7 +138,6 @@ With this option, the above example verifies.
 
 VerCors translates its inputs to the [Viper intermediate verification language](https://viper.ethz.ch/tutorial/).  When verification fails, and the error message doesn't help you, it might be useful to see the generated backend file and directly verify it using the [Viper plugin for VS Code](https://marketplace.visualstudio.com/items?itemName=viper-admin.viper).
 
-
 To inspect the generated backend file, add the following flag:
 
 ```bash
@@ -145,6 +148,7 @@ This creates a file named `<outputFile>-0.vpr`.
 Often, it’s useful to also pass `--dev-no-sat` to not get superfluous verification errors about preconditions.
 
 **Notes:**
+
 - The Viper version between VerCors and the VS code plugin might be out of sync.
 - The VS Code plugin has a 100-second timeout (can be disabled).
 
@@ -180,15 +184,18 @@ Located in the `example` folder:
 
 Additional examples are available in the **wiki/tutorial**.
 
+## Proof debugging
 
-# Proof debugging
 Often you will not write a specification, which immediately proves your code correct. In this section we suggest some general proof debugging steps to help you in the progress. We suggest using the `--watch` flag as mentioned above for these.
 
 Dafny, a similar verifier but not based on separation logic, also has a useful [section on proof debugging](https://dafny.org/dafny/DafnyRef/DafnyRef#sec-verification-debugging). Most tips are also applicable to VerCors.
- 
-## Using assert, assume, inhale and exhale.
-### Different branches
+
+### Using assert, assume, inhale and exhale
+
+#### Different branches
+
 Suppose you want to verify code with the following structure.
+
 ```java
  requires A;
  ensures B;
@@ -202,7 +209,9 @@ void f(...) {
   }
 }
 ```
+
 And the ensure annotation fails, but you do not know for which branch. This can be discovered as follows.
+
 ```java
  requires A;
  ensures B;
@@ -220,9 +229,10 @@ void f(...) {
 }
 ```
 
+#### Inserting `assume false` for faster answers
 
-### Inserting `assume false` for faster answers
 After an `assume false` is placed, all verification conditions afterwards, within the same path, pass vacuously. Typically this allows verification to be faster when building up a proof. For example:
+
 ```java
  requires A;
  ensures B;
@@ -239,8 +249,10 @@ void f(...) {
 }
 ```
 
-### Checking if code is reached
+#### Checking if code is reached
+
 Sometimes, it might be unclear if code is actually reached. It could be that the path conditions are formed in such a way that this is impossible. Placing `assert false` will only throw an assertion error if this is reached.
+
 ```java
  requires A;
  ensures B;
@@ -256,9 +268,11 @@ void f(...) {
 }
 ```
 
-### Using inhale and exhale to model a complex problem.
+#### Using inhale and exhale to model a complex problem
+
 Sometimes a proof fails deep down some nested statements. It can than be easier to model the program using inhales and exhales to see what is going, with less complex verification conditions.
 For example, in the following we build up an arbitrary array, which we can then modify
+
 ```java
 void test(){
  int[] A;
@@ -271,6 +285,3 @@ void test(){
  }
 }
 ```
-
-
-

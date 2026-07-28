@@ -15,7 +15,6 @@ choreography Example(int x, int y) {
 
 The body of a choreography consists of endpoint definitions and a single run definition. Endpoint definitions have a name, a class type, and arguments. For example, we can add a `Store` class with two integer fields. We then define two endpoints using the `Store` class. We initialize the endpoints with the `x` and `y` parameters from the main arguments of the choreography.
 
-
 ```pvl
 class Store {
   int v;
@@ -32,7 +31,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-The `Store` class is a regular PVL class, for more information we refer the reader to the PVL documentation [here](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference). It is sometimes omitted in this documentation, but it should be included when verifying the choreography, as otherwise the program cannot be typechecked.
+The `Store` class is a regular PVL class, for more information we refer the reader to the [PVL documentation](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference). It is sometimes omitted in this documentation, but it should be included when verifying the choreography, as otherwise the program cannot be typechecked.
 
 The run definition of a choreography contains the logic of the choreography, and determines the interactions between the endpoints. It is defined using the `run` keyword and a block of choreographic statements. The next example exchanges the two values using choreographic statements. First, each endpoint sends their `v` value to the `temp` field of the other endpoint using the `communicate` statement. Then, each endpoint copies the value in their `temp` fields to their `v` fields using `:=`, the choreographic assignment operator. The difference between choreographic assignment and regular assignment, is that a choreographic assignment may only read and write to memory that is owned by the endpoint being assigned to.
 
@@ -189,14 +188,14 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 # Publications
 
 - The base theory of VeyMont: <https://doi.org/10.1007/978-3-030-99336-8_19>
-- The first tool paper, introducing the base VeyMont implementation: https://doi.org/10.1007/978-3-031-27481-7_19
-  - The artefact: https://doi.org/10.5281/zenodo.7410640
+- The first tool paper, introducing the base VeyMont implementation: <https://doi.org/10.1007/978-3-031-27481-7_19>
+  - The artefact: <https://doi.org/10.5281/zenodo.7410640>
 - The second tool paper, introducing the contract- and permission-preserving endpoint projection: _(published at iFM 2024, DOI pending)_
-  - The artefact: https://doi.org/10.4121/93f68b2c-5f85-4afd-9679-5e92c634a1b0
+  - The artefact: <https://doi.org/10.4121/93f68b2c-5f85-4afd-9679-5e92c634a1b0>
 
 # VeyMont syntax overview
 
-#### Choreography declarations
+## Choreography declarations
 
 - `[contract] choreography Name(parameters...) { choreographic declarations... }`
 
@@ -208,7 +207,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
   The `run` declaration defines the interactions between endpoints. It contains zero or more choreographic statements.
 
-#### Choreographic contract expressions
+### Choreographic contract expressions
 
 - `(\endpoint a; expr)`
 
@@ -246,4 +245,3 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 - `\sender`, `\receiver`
 
   Refer to the sender and receiver of the communicate statement.
-

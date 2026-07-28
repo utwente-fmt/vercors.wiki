@@ -1,6 +1,8 @@
+<!-- markdownlint-disable MD036 -->
 **[Home](https://github.com/utwente-fmt/vercors/wiki)**
 
 **Tutorial**
+
 * [Introduction](https://github.com/utwente-fmt/vercors/wiki/Tutorial)
   * [Background](https://github.com/utwente-fmt/vercors/wiki/Background)
 * [Installing and Running VerCors](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors)
@@ -29,6 +31,7 @@
 * [Case Studies](https://github.com/utwente-fmt/vercors/wiki/Case-Studies)
 
 **Developing for VerCors**
+
 * [Developing for VerCors](https://github.com/utwente-fmt/vercors/wiki/Developing-for-VerCors)
 * [Project Structure](https://github.com/utwente-fmt/vercors/wiki/Project-Structure)
 * [IDE Import](https://github.com/utwente-fmt/vercors/wiki/IDE-Import)

@@ -12,6 +12,7 @@ assert false;
 ``````
 
 There are three possible code block annotations:
+
 - `testBlock` wraps the code in a method and class
 - `testMethod` wraps the code in a class
 - `test` returns the code as is
@@ -56,5 +57,6 @@ assert never();
 }
 -->
 ``````
-Note that the hidden glue code uses `standaloneSnip`, and includes the code inside the HTML comment tags `<!--` and `-->`. 
+
+Note that the hidden glue code uses `standaloneSnip`, and includes the code inside the HTML comment tags `<!--` and `-->`.
 The visible code snippets use `codeSnip`, and the code is outside the comment tags, enclosed in triple back-ticks like any displayed code block.

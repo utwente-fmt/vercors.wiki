@@ -37,8 +37,8 @@ class C {
     }
 }
 ```
-        
-The lock invariant must hold at the end of the constructor. If VerCors cannot prove this, the program will be rejected. 
+
+The lock invariant must hold at the end of the constructor. If VerCors cannot prove this, the program will be rejected.
 
 Using Java terminology, in the above example the field `f` is "guarded" by the built-in lock of the object that has the field `f`. That is, to write permission for `this.f`, and hence access to `this.f`, first the lock on `this` needs to be acquired. This is done using the `lock` statement, which is described in the next section.
 
@@ -107,7 +107,7 @@ Because the only thing we did between `lock` and `unlock` was increment `f`, the
 
 ## `commit` statement
 
-Before a lock can be locked, it must be initialized. In VerCors, a lock is initialized when it is "committed". This is done using the `commit e;` statement. The lock must be committed before the end of the constructor. After any `commit e;` statement, the expression `committed(e)` is guaranteed to be true. 
+Before a lock can be locked, it must be initialized. In VerCors, a lock is initialized when it is "committed". This is done using the `commit e;` statement. The lock must be committed before the end of the constructor. After any `commit e;` statement, the expression `committed(e)` is guaranteed to be true.
 
 In the following example, the lock invariant of `C` requires permission for the field `f`, and that `f` has value 3. The constructor writes 3 to `f`, and then commits the invariant. This ensures that the `tryLock` method can lock on a newly created object of type `C`. Without the `commit` statement, an error would occur. In addition, the postcondition contains `committed(this)`, to indicate that after the constructor the new object is lockable.
 
@@ -150,7 +150,7 @@ For this section, we assume you are familiar with the concept of "lock invariant
 
 Atomics in PVL are used through two statements: the `invariant` statement and the `atomic` statement. We will discuss them separately.
 
-### `invariant` block
+## `invariant` block
 
 The syntax of the `invariant` block is as follows:
 
@@ -161,7 +161,7 @@ invariant invName(true) {
 }
 ```
 
-An invariant block consists of the keyword `invariant`, then a name, and finally an expression that is the atomic invariant of the block. The invariant block may only occur in methods or procedures, and may be nested, provided that the names of each invariant block are unique. 
+An invariant block consists of the keyword `invariant`, then a name, and finally an expression that is the atomic invariant of the block. The invariant block may only occur in methods or procedures, and may be nested, provided that the names of each invariant block are unique.
 
 The invariant block will ensure that the atomic invariant holds at the beginning of the block. Inside the invariant block, you will not have access to the atomic invariant, as it is removed from the state at the beginning of the invariant block. You can get access to the atomic invariant using the `atomic` block, which is explained in the next section. After the invariant block, the atomic invariant may be assumed again.
 

@@ -1,6 +1,6 @@
 The installation and running instructions can be found on the [Github homepage](https://github.com/utwente-fmt/vercors) of this project.
 
-Alternatively, you can also try VerCors online [here](https://vercors.ewi.utwente.nl/try_online/). Most code blocks from this tutorial are also verifiable from the browser.
+Alternatively, you can also try [VerCors online](https://vercors.ewi.utwente.nl/try_online/). Most code blocks from this tutorial are also verifiable from the browser.
 
 # Syntax highlighting
 
@@ -13,4 +13,4 @@ VerCors provides syntax highlighting support for PVL in [TextMate 2](https://mac
 3. Move the contents of `VercorsPVL.tmbundle` (that is, the `./Syntaxes` directory) into the directory you just created.
 4. Restart Sublime Text.
 
-[Visual Studio Code](https://code.visualstudio.com) (VS Code) also has support for TextMate bundles to do syntax highlighting (VS Code runs on Windows, Linux and OSX). Click [here](https://code.visualstudio.com/docs/extensions/themes-snippets-colorizers) for instructions on how to install this  (this has not been tested however).
+[Visual Studio Code](https://code.visualstudio.com) (VS Code) also has support for TextMate bundles to do syntax highlighting (VS Code runs on Windows, Linux and OSX). [This extension](https://code.visualstudio.com/docs/extensions/themes-snippets-colorizers) can be used for this (this has not been tested however).

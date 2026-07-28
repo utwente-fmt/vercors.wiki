@@ -1,6 +1,7 @@
-This page describes the structure of the AST ("abstract syntax tree") of COL ("common object language"). 
+This page describes the structure of the AST ("abstract syntax tree") of COL ("common object language").
 
 # Definition
+
 Let's start by looking at the anatomy of a node:
 
 <img src="https://user-images.githubusercontent.com/901022/194063866-71fd2621-1608-488f-80f6-473fd8ae0a1a.svg" width="100%" alt="final case class FloorDiv[G](left: Expr[G], right: Expr[G])(val blame: Blame[DivByZero])(implicit val o: Origin) extends Expr[G] with FloorDivImpl[G]">
@@ -16,15 +17,18 @@ Let's start by looking at the anatomy of a node:
 * `with FloorDivImpl[G]`: to keep the file shorter, the implementation of nodes is moved into a trait in a different file.
 
 # Hierarchy
+
 All nodes are defined in one file, `Node.scala`. This is because we want `Node` to be a sealed type: this means the compiler knows the type is closed, and `match` expressions can be checked for completeness.
 
 `Node` is at the top of the node hierarchy. Its direct descendants are:
+
 * `NodeFamily`: A marker trait. Its immediate descendants constitute the "node families".
 * `Declaration`: The declarations are all nodes that can be referred to. Its immediate descendants constitute the "declaration kinds".
 
 Node families and declaration kinds act very similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an `Expr` node is always rewritten to an `Expr` node, a `Statement` node always to a `Statement` node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects `GlobalDeclaration`s (but not `ClassDeclaration`s), a class collects `ClassDeclaration`s (but not `Variable`s), etc.
 
 # Adding a node
+
 **TL;DR**: Copy a similar node in `Node.scala`, edit `CoercingRewriter`, implement `CoercionUtils.getCoercion` and `Types.leastCommonSuperType` for types, edit `ColDefs` for new declaration kinds, edit `Printer`.
 
 All nodes have to have their definition in `Node.scala` to inherit `Node`. Since helpers are generated based on the structure of this file, you have to take into account:
@@ -53,5 +57,3 @@ Furthermore, consider:
 * **Expr**s must define a method `def t: Type[G]` in their implementation trait
 * **Type**s must consider both `Types.leastCommonSupertype` and `CoercionUtils.getCoercion`
 * **Coercion**s must have a default implementation in `CoercingRewriter.applyCoercion`
-
-

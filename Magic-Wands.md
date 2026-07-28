@@ -1,15 +1,14 @@
 The handling of magic wands is non-trivial, so this chapter takes a closer look at that.
 For further reading, see e.g. _"Witnessing the elimination of magic wands". Blom, S.; and Huisman, M. STTT, 17(6): 757–781. 2015_.
 
-Also take a look at the Viper tutorial for wands: http://viper.ethz.ch/tutorial/?page=1&section=#magic-wands
-
+Also take a look at the [Viper tutorial for wands](http://viper.ethz.ch/tutorial/magic-wands.html).
 
 <!-- PB: note to editor: if VerCors starts supporting "\applying" in contracts, please edit the section about \old where it is explained how \old interacts with \unfolding -->
 
-
 # What are Magic Wands?
-The "Magic Wand" or _separating implication_ is a connective in separation logic using the symbol `-*`. 
-It represents a part of a resource (see ["Predicates"](https://github.com/utwente-fmt/vercors/wiki/Predicates)) or "resource with a hole":
+
+The "Magic Wand" or _separating implication_ is a connective in separation logic using the symbol `-*`.
+It represents a part of a resource (see [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)) or "resource with a hole":
 `A -* B` means "if you give me an `A`, I can give you a `B` in return".
 Thus, it is similar to a logical implication `A ==> B`; however, it consumes the `A` when it is exchanged for a `B`.
 
@@ -22,6 +21,7 @@ So you have the explicit resource for the left sub-tree, and a wand such that if
 This joining is called _applying_ the wand.
 
 # Syntax in VerCors
+
 We will use the following binary tree as example:
 
 <!-- standaloneSnip magicWandAndTree
@@ -56,7 +56,8 @@ final class Tree {
 So a `Tree` contains a data item `value`, a priority and two references to the sub-trees; the `tree` resource contains write permissions for all those fields, as well as recursive permissions for the sub-trees; and the `sorted` function ensures that the priority in the root node is the largest in the `Tree` (like in a priority queue).
 
 ## Creating a Wand
-To create a wand, use the keyword `create {...}`. 
+
+To create a wand, use the keyword `create {...}`.
 Inside the curly braces, you have to provide the necessary information to create the wand:
 
 You need to explicitly specify which resources from the current context should be folded into the wand.
@@ -97,11 +98,13 @@ static Tree get_left(Tree t) {
   return res;
 }
 ```
+
 Notice how in the example, all the permissions necessary for folding `tree(t)` are provided with `use`, **except** the part that is in the premise of the wand, `tree(t.left)`.
 If we had provided that as well, it would have become part of the wand, rather than being the "missing piece", and the first post-condition `ensures tree(\result)` would have failed for lack of permission (since this permission is bundled into the wand, and no longer directly available).
 Additionally, we had to provide the fact that `res` is the left sub-tree of `t`, so that `fold tree(t)` knows that the premise of the wand fits into the missing part of the predicate.
 
 ## Applying a Wand
+
 To combine the "missing piece" with the wand and obtain the full resource, use the keyword `apply`.
 Since we already specified how the merging works when we created the wand, no further logic is needed now:
 
@@ -125,8 +128,9 @@ static boolean check_left_priority(Tree t, int max_priority) {
 ```
 
 ## More Complex Expressions
+
 Sometimes, we may want to reason about the things contained in a wand; for example we decompose a sorted tree, and want to say it will be sorted again after the merger.
-However, as long as `tree(t)` is split into the sub-tree and the wand, we cannot call `sorted(t)` as it needs the full predicate `tree(t)`. 
+However, as long as `tree(t)` is split into the sub-tree and the wand, we cannot call `sorted(t)` as it needs the full predicate `tree(t)`.
 But simply ignoring the sortedness when splitting and later merging again would mean that we can no longer make any assertions about sortedness afterwards.
 As a solution, we encode the property into the wand, by adding conjuncts to the premise and antecedence of the wand: `A**B -* C**D`.
 We can only apply such a wand if we hold the permissions of `A` _and_ the properties in `B` hold.
@@ -208,11 +212,10 @@ static boolean check_left_priority_sorted(Tree t, int max_priority) {
 Now, when creating the wand, we need to `use` additional information in order to be able to ensure sortedness after the merger:
 The condition for the right side can simply be provided.
 The condition for the left side is part of the premise of the wand (in particular `sorted`).
-The comparison between the priority of the root and the priority of the left node is wrapped into a helper function, `wand_helper`. 
+The comparison between the priority of the root and the priority of the left node is wrapped into a helper function, `wand_helper`.
 Since the premise of the wand contains no permissions for `t.priority`, we use a ghost variable `root_prio` to communicate that value.
 
 Applying the wand is nearly as simple as before.
 However, we again need to use the ghost variable `root_prio` as an intermediate storage for the priority of `t`.
-
 
 You see that adding such additional constraints about the wand's resources is possible, but can carry significant overhead of helper functions, `use` statements, etc.

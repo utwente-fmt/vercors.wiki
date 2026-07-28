@@ -1,6 +1,7 @@
 This section explains how to verify GPGPU programs in VerCors. The tool supports both OpenCL and CUDA languages. The synchronization feature (i.e., barrier) in these languages is also supported by VerCors. To demonstrate GPGPU verification, we show two examples in both OpenCl and CUDA, one without barrier and the other one with barrier.
 
 ## OpenCL/CUDA without Barrier
+
 This simple method shows an OpenCL program that adds two arrays and stores the result in another array:
 
 <!-- test -->
@@ -17,6 +18,7 @@ __kernel void openCLAdd(int a[], int b[], int c[]) {
    c[tid] = a[tid] + b[tid];
 }  
 ```
+
 and this method shows the same example in CUDA:
 
 <!-- test -->
@@ -34,13 +36,14 @@ __global__ void CUDAAdd(int a[], int b[], int c[]) {
 }  
 ```
 
-In both examples, first we should include the header files (i.g., opencl.h and cuda.h). Next we obtain thread identifiers and then each thread does the computation (lines 8-9 of OpenCL and 8-9 of CUDA examples). As we can see obtaining the global thread identifiers are different in OpenCL and CUDA. 
+In both examples, first we should include the header files (i.g., opencl.h and cuda.h). Next we obtain thread identifiers and then each thread does the computation (lines 8-9 of OpenCL and 8-9 of CUDA examples). As we can see obtaining the global thread identifiers are different in OpenCL and CUDA.
 
-In the specification of the methods, we specify read permission for each thread in arrays "_a_" and "_b_" and write permission in array "_c_" as pre- and postcondition. The keyword "\\_pointer_index_" is used with three arguments, array name, index and permission to indicate which thread has what permission to which location. Finally in the last postcondition we specify the result of the methods that each location in array "_c_" contains the sum of the values in the corresponding locations in arrays "_a_" and "_b_". Note that in the specification we can use the shorthand keyword "\\_gid_" instead of "_get_global_id(0)_" and "_threadIdx.x_" in the tool. 
+In the specification of the methods, we specify read permission for each thread in arrays "_a_" and "_b_" and write permission in array "_c_" as pre- and postcondition. The keyword "\\_pointer_index_" is used with three arguments, array name, index and permission to indicate which thread has what permission to which location. Finally in the last postcondition we specify the result of the methods that each location in array "_c_" contains the sum of the values in the corresponding locations in arrays "_a_" and "_b_". Note that in the specification we can use the shorthand keyword "\\_gid_" instead of "_get_global_id(0)_" and "_threadIdx.x_" in the tool.
 
-*Note:* In CUDA, to compute the global id, normally `threadIdx` is combined with `blockDim`. Unfortunately, `blockDim` is not yet supported in VerCors, so the examples in this chapter only use `threadIdx`.
+_Note:_ In CUDA, to compute the global id, normally `threadIdx` is combined with `blockDim`. Unfortunately, `blockDim` is not yet supported in VerCors, so the examples in this chapter only use `threadIdx`.
 
 ## OpenCL/CUDA with Barrier
+
 In GPU programming, when there is only one thread block, there is a mechanism to sunchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
 
 <!-- test -->
@@ -75,6 +78,7 @@ In GPU programming, when there is only one thread block, there is a mechanism to
     array[tid] = temp;
  }  
 ```
+
 And this is the CUDA version of the example:
 
 <!-- test -->
@@ -110,4 +114,4 @@ __global__ void CUDALeftRotation(int array[], int size) {
 
 The above examples illustrate GPU programs that rotates the elements of an array to the left. Each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-19). Then each thread synchronizes in a barrier (line 26). After that, each thread writes the value read into its own location at index "_tid_" in the array (line 28).
 
-We specify that there is only one thread block in the specification of the programs using the keyword "_opencl_gcount_" (the first precondition). The precondition of the barrier follows from the precondition of the function and the computations before the barrier. If the precondition of the barrier holds, the postcondition can be assumed after the barrier. Then, the postcondition of the method can follow from the postcondition of the barrier. Note that in the specification we can use the shorthand keyword "\\_lid_" instead of "_get_local_id(0)_" and "_threadIdx.x_" in the tool.     
+We specify that there is only one thread block in the specification of the programs using the keyword "_opencl_gcount_" (the first precondition). The precondition of the barrier follows from the precondition of the function and the computations before the barrier. If the precondition of the barrier holds, the postcondition can be assumed after the barrier. Then, the postcondition of the method can follow from the postcondition of the barrier. Note that in the specification we can use the shorthand keyword "\\_lid_" instead of "_get_local_id(0)_" and "_threadIdx.x_" in the tool.
