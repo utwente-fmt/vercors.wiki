@@ -25,8 +25,8 @@ requires y>0;
 public int add(int x, int y) { /* ... */ }
 ```
 
-**Tip** Always remember to place the `@`!
-It can be aggravating to spend significant time debugging, just to realise that parts of the specification were put in regular comments and ignored by the tool.
+> [!Tip] Always remember to place the `@`!
+> It can be aggravating to spend significant time debugging, just to realise that parts of the specification were put in regular comments and ignored by the tool.
 
 For PVL, the specifications are inserted directly into the code, _without_ the special comments around them:
 <!-- testMethod -->
@@ -226,12 +226,12 @@ public int mult10(int a) {
 ```
 
 > [!Note] VerCors would be able to verify this example even without the assertion, but this demonstrates how to use `assert`.
-
-**Tip** Assertions can also be useful for debugging:
-If VerCors fails to prove the post-condition, adding `assert` statements throughout the method body can help to pinpoint where the verification fails, either because of a shortcoming of VerCors or because of an actual error in the code.
-Additionally, `assert false;` should always fail, so if the verification does not seem to terminate, adding such statements throughout the method can show where VerCors gets stuck.
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Tip] Assertions can also be useful for debugging:
+> If VerCors fails to prove the post-condition, adding `assert` statements throughout the method body can help to pinpoint where the verification fails, either because of a shortcoming of VerCors or because of an actual error in the code.
+> Additionally, `assert false;` should always fail, so if the verification does not seem to terminate, adding such statements throughout the method can show where VerCors gets stuck.
 Finally, remember that a contradiction e.g. in the pre-conditions can imply anything; even `false`.
-So `assert false;` can be used to check that no such contradiction occurred: If it verifies, something went seriously wrong.
+> So `assert false;` can be used to check that no such contradiction occurred: If it verifies, something went seriously wrong.
 
 While assertions add additional proof obligations, _assumptions_ introduce additional facts that VerCors just takes for granted afterwards, similar to pre-conditions.
 This is done via the keyword `assume`.
@@ -258,7 +258,9 @@ For example, if we know nothing about the value of a variable `a`, then both `as
 
 For assert, VerCors supports the following alternative syntax:
 
-* `⊢ expr;`
+```pvl
+⊢ expr;
+```
 
 ## Ghost Code
 
