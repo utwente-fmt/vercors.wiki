@@ -25,7 +25,7 @@ All nodes are defined in one file, `Node.scala`. This is because we want `Node` 
 * `NodeFamily`: A marker trait. Its immediate descendants constitute the "node families".
 * `Declaration`: The declarations are all nodes that can be referred to. Its immediate descendants constitute the "declaration kinds".
 
-Node families and declaration kinds act very similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an `Expr` node is always rewritten to an `Expr` node, a `Statement` node always to a `Statement` node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects `GlobalDeclaration`s (but not `ClassDeclaration`s), a class collects `ClassDeclaration`s (but not `Variable`s), etc.
+Node families and declaration kinds act similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an `Expr` node is always rewritten to an `Expr` node, a `Statement` node always to a `Statement` node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects `GlobalDeclaration`s (but not `ClassDeclaration`s), a class collects `ClassDeclaration`s (but not `Variable`s), etc.
 
 # Adding a node
 

@@ -107,7 +107,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a very simple inference rule, which allows us to omit the `\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferrable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
+Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a simple inference rule, which allows us to omit the `\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
 
 ```pvl
 choreography Example(int x, int y) {

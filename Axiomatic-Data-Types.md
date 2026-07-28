@@ -223,7 +223,7 @@ Similar to sequences and sets, there are two ways to construct a bag: the explic
 bag<int> b1 = bag<int> { 1, 2, 3, 2 };
 bag<int> b2 = bag<int> { };
 ```
-
+<!-- proselint-ignore -->
 The implicit syntax is a shorter syntax. If the bag is initialized with at least one value (using the implicit syntax), VerCors infers the type of the bag. An empty bag can be constructed by providing the type of the bag. For example, `b3` is equivalent to `b1` and `b4` is equivalent to `b2`. Notice how there is no space between `b{` and `t`, this is mandated by the VerCors grammar.
 
 <!-- testBlock Pass -->

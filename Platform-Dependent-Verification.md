@@ -2,11 +2,13 @@ When verifying a program, particularly one written in C or C++, the correctness 
 
 Type | Width in bits | Relation
 -- | -- | --
-char | exactly 8* | ≤ sizeof(short int)
-short int | at least 16 | ≤ sizeof(int)
-int | at least 16 | ≤ sizeof(long int)
-long int | at least 32 | ≤ sizeof(long long int)
-long long int | at least 64 | -
+`char` | exactly 8* | ≤ `sizeof(short int)`
+`short int` | at least 16 | ≤ `sizeof(int)`
+`int` | at least 16 | ≤ `sizeof(long int)`
+<!-- proselint-ignore -->
+`long int` | at least 32 | ≤ `sizeof(long long int)`
+<!-- proselint-ignore -->
+`long long int` | at least 64 | -
 
 > [!NOTE]
 > In VerCors we make the assumption that bytes are 8 bits, since the C standard guarantees that sizeof(char) is equal to 1 this implies that chars are 8 bits
@@ -15,12 +17,13 @@ If your code requires stronger guarantees than the C standard provides you will 
 
 Type | LP32 | ILP32 | LLP64 | LP64
 -- | :--: | :--: | :--: | :--:
-char | 8 | 8 | 8 | 8
-short int | 16 | 16 | 16 | 16
-int | 16 | 32 | 32 | 32
-long int | 32 | 32 | 32 | 64
-long long int | 64 | 64 | 64 | 64
-pointer | 32 | 32 | 64 | 64
+`char` | 8 | 8 | 8 | 8
+`short int` | 16 | 16 | 16 | 16
+`int` | 16 | 32 | 32 | 32
+`long int` | 32 | 32 | 32 | 64
+<!-- proselint-ignore -->
+`long long int` | 64 | 64 | 64 | 64
+`pointer` | 32 | 32 | 64 | 64
 Example Target Triple | `ppc-lv2-unknown` | `i686-linux-unknown` | `x86_64-windows-unknown` | `x86_64-linux-unknown`
 
 Setting the target will cause unsigned integer operations to be guarded with a modulo operation to deal with over- and underflows. To check that signed integers do not over- or underflow (as this is implementation-defined behaviour in C) you can use the `--check-integer-bounds` flag. Without setting this flag such erroneous over- and underflows will be ignored even if a target is set. Using `--check-integer-bounds` will also add additional assumptions to function contracts and loop invariants; it cannot be used without setting the target with `--target`.

@@ -99,6 +99,7 @@ In PVL, the specification types above can also be used in the regular program. A
 | `m() yields {a=b, c=d}` | Invokes method `m`, and storing ghost return value `b`  in `a` and similar for `c` and `d`. See <https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax> |
 | `with` | Augments an expression with a side effect that happens before evaluation, e.g. `/*@ with specInit(); @*/ init()`. This is legacy syntax; prefer `given` parameters and ordinary specification statements in new examples. |
 | `then` | Augments an expression with a side effect that happens after evaluation, e.g. `init() /*@ then specInit(); @*/`. This is legacy syntax; prefer `yields` and ordinary specification statements in new examples. |
+<!-- proselint-ignore -->
 | `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurrence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
 | `\pow(a,b)` | Power/Exponentiation |
 
@@ -160,7 +161,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | --- | --- |
 | `\result` | The value that the method returns, only allowed in postconditions. See <https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax> |
 | `\old(expr)` | Refers to the value of `expr` based on the heap when the method was called. This expression is typically used in postconditions (ensures) or loop invariants, but can also occur e.g. in `assert` statements. Note: local variables are evaluated to their current value, **not** their old value. See <https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax> |
-| `held(x)` | Check whether you are holding a non-reentrant lock. `x` should refer to the lock invariant.  See also: [Queue.pvl](https://github.com/utwente-fmt/vercors/blob/dev/examples/waitnotify/Queue.pvl). |
+| `held(x)` | Check whether you are holding a non-reentrant lock. `x` should refer to the lock invariant. See also: [Queue.pvl](https://github.com/utwente-fmt/vercors/blob/dev/examples/waitnotify/Queue.pvl). |
 | `commited(x)` | Check whether lock `x` has been initialised. See <https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks> |
 | `idle(t)` | Returns true if thread `t` is idle (before calling `t.fork()` or after calling `t.join()`). Overall a thread starts as idle, if the thread is forked, it goes to a 'running' state. If join is called on a running thread, then it goes back to an 'idle' state. For examples, see <https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/forkjoin/> |
 | `running(t)` | Returns true if thread `t` is running. Overall a thread can go through the following states: idle --[t.fork()]--> running --[t.join()]--> idle. For examples, see <https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/forkjoin/> |
@@ -179,10 +180,10 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `ArrayPerm(arr, i, step, count, perm)` | Denotes permission `perm` to `arr[i]`, `arr[i+step]`, ..., `arr[i+(count-1)*step]`. This syntax is currently not supported and is kept here for reference only. |
 | `\array(arr, len)` | Shortcut for `arr != null && arr.length == len`. Does **not** specify permissions. See <https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers> |
 | `\matrix(mat, m, n)` | Indicates that `mat` is an `m` by `n` matrix, i.e. an array of pairwise-distinct arrays. Contains `read` permissions for the outer array, but no permissions for the matrix elements. See <https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers> |
-| `\pointer(x, size, p)` | Indicates that `x` is a pointer, like an array in C. Elements `x[0]` to `x[size-1]` are not `NULL` and can be dereferenced. For each of them, we have permission `p`.  See <https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers> |
-| `\pointer_index(x, idx, p)` | Indicates that `x` is a pointer or array in C, which is not NULL. For `x[idx]`, we have permission `p` (no statement about other array elements).  See <https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers> |
-| `\pointer_block_length(x)` | The length of the pointer block (i.e. C array) that `x` is part of. This is the size (in the amount of elements) of the allocation that `x` is a part of. |
-| `\pointer_block_offset(x)` | The offset of `x` within the pointer block (i.e. C array). This is the offset (in the amount of elements) of the pointer `x` compared to the start of the allocation that `x` is a part of. |
+| `\pointer(x, size, p)` | Indicates that `x` is a pointer, like an array in C. Elements `x[0]` to `x[size-1]` are not `NULL` and can be dereferenced. For each of them, we have permission `p`. See <https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers> |
+| `\pointer_index(x, idx, p)` | Indicates that `x` is a pointer or array in C, which is not NULL. For `x[idx]`, we have permission `p` (no statement about other array elements). See <https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers> |
+| `\pointer_block_length(x)` | The length of the pointer block (i.e. C array) that `x` is part of. This is the size (the amount of elements) of the allocation that `x` is a part of. |
+| `\pointer_block_offset(x)` | The offset of `x` within the pointer block (i.e. C array). This is the offset (the amount of elements) of the pointer `x` compared to the start of the allocation that `x` is a part of. |
 | `\pointer_block(x)` | The block which contains the location `x`. You may need to assume that a pointer originates from the same block as another pointer if VerCors cannot figure out that the two pointers have the same provenance. (i.e. they originate from the same allocation) |
 | `\pointer_length(x)` | The remaining length of the pointer block (i.e. C array) that `x` is a part of starting at `x`. This is the amount of locations for elements (including this one) between `x` and the end of the allocation. |
 

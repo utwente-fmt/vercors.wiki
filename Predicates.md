@@ -232,7 +232,7 @@ class MyProgram {
 }
 ```
 
-To summarise, predicates are very effective at hiding implementation details. They allow encapsulation. However, predicates do not protect the client from breaking changes. If the interface changes, any clients will have to change too.
+To summarise, predicates are effective at hiding implementation details. They allow encapsulation. However, predicates do not protect the client from breaking changes. If the interface changes, any clients will have to change too.
 
 # Reserved/internal predicates
 

@@ -61,10 +61,11 @@ VerCors particularly targets parallel and concurrent programs, as they are more 
 One typical example is two parts of the program accessing the same memory location at the same time.
 This can lead to the unintuitive fact that, right after one thread wrote a value to a variable, that variable might already have an entirely different value due to the other thread jumping in between and changing it.
 To avoid one thread invalidating the properties and invariants maintained and observed by the other threads, VerCors uses _Permission-Based Separation Logic (PBSL)_ as its logical foundation.
-PBSL is a program logic that has a very strong notion of _ownership_ in the form of _(fractional) permissions_:
+PBSL is a program logic that has a strong notion of _ownership_ in the form of _(fractional) permissions_:
 A thread can only read from, or write to, shared memory if it owns enough permission to do so.
 So just because a variable is on the heap, shared and technically accessible by everyone, that does not mean that just anyone can go ahead and use it; they need to coordinate with the others by getting permission first.
 The specification language of VerCors has constructs to deal with ownership and permissions (see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
+<!-- proselint-ignore -->
 An advantage of this approach is that, due to the explicit handling of ownership, we get properties like data-race freedom and memory safety for free; these properties are consequences of the soundness argument of the logic.
 You will notice that the handling of permissions makes up a significant part of the verification effort, and _"Insufficient Permissions"_ is a frequent complaint by VerCors in the beginning.
 And while VerCors can be used to analyse sequential programs, it always requires this overhead of managing permissions.

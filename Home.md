@@ -29,7 +29,7 @@ Some features of VerCors are only relevant for advanced users:
 
 * [**Magic Wands**](https://github.com/utwente-fmt/vercors/wiki/Magic-Wands) describes the *magic wand* operator `-*` of separation logic (a.k.a. *separating implication*), and how it is supported in VerCors.
 * [**Inhale and exhale**](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale) describes how to explicitly inhale and exhale permissions. Note that this can easily lead to unsoundness, and should only be used when really necessary.
-* [**Term Rewriting Rules**](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules) explains how users can add custom rules to VerCors that rewrite expressions, e.g. to simplify nested quantifiers. VerCors already has several simplification rules, so this feature is intended for advanced users working on very specific verification cases that are not well supported by VerCors.
+* [**Term Rewriting Rules**](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules) explains how users can add custom rules to VerCors that rewrite expressions, e.g. to simplify nested quantifiers. VerCors already has several simplification rules, so this feature is intended for advanced users working on specific verification cases that are not well supported by VerCors.
 * [**Profiling**](https://github.com/utwente-fmt/vercors/wiki/Profiling) explains how to have VerCors output a timing profile of a verification, for measuring and diagnosing slow problems.
 
 #### Annex

@@ -11,7 +11,7 @@ That's it! Some common SBT tasks and their replacements:
 
 - `compile`: The build in IntelliJ instructs mill via BSP to build the project, no settings required anymore. From the command line: `./mill vercors.compile`
 - `reload`: not necessary anymore, meta-build definitions such as ColHelper are just normal definitions in mill.
-- `clean`: this now cleans everything completely, I don't think there is a way to clean only a part. However, mill seems to be very conservative with caching when you change the build definition, so it should rarely be necessary to clean the project.
+- `clean`: this now cleans everything completely, I don't think there is a way to clean only a part. However, mill seems to be conservative with caching when you change the build definition, so it should rarely be necessary to clean the project.
 
 For run configurations: choose the classpath of module "vercors" (as it was with SBT also).
 

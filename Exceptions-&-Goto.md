@@ -65,7 +65,7 @@ The thrown exception is handled in the `main` method by wrapping the call to `fi
 
 ## The signals clause
 
-The signals clause supported in VerCors is very similar to the signals clauses supported in JML ([documented here](https://www.cs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the postcondition that must hold if an exception is thrown. The declared postcondition holds when the thrown type matches the type stated in the `signals` clause. When an exception is thrown, normal `ensures` postconditions do not hold; instead, only the relevant `signals` clauses apply.
+The signals clause supported in VerCors is similar to the signals clauses supported in JML ([documented here](https://www.cs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the postcondition that must hold if an exception is thrown. The declared postcondition holds when the thrown type matches the type stated in the `signals` clause. When an exception is thrown, normal `ensures` postconditions do not hold; instead, only the relevant `signals` clauses apply.
 
 As an artificial example, we can define a `signals` clause for a method that sums two numbers. The method throws an exception if one of the numbers is equal to five.
 

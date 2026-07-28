@@ -16,11 +16,12 @@ This seems to happen when you try to specify a ``loop_invariant`` in a `for`-loo
 
 ### java.lang.*
 
-This is never supposed to happen, but unfortunately, it did. Thank you for finding this bug in VerCors. Try searching our issue tracker to see if you believe this bug is already being addressed. If not, please let us know about it by adding it!
+This is never supposed to happen, but unfortunately, it did. Thank you for finding this bug in VerCors. Try searching our issue tracker to see if you believe this bug is already being addressed. If not, please let us know about it by adding it.
 
+<!-- proselint-ignore -->
 ### No viable alternative at
 
-This is a parsing error, you may have made a typo, or inadvertently used a reserved keyword as a variable. Check your code at the position indicated. If this is the start of a line, make sure there is a semicolon ``;`` at the previous line.
+This is a parsing error, you may have made a typo, or inadvertently used a reserved keyword as a variable. Check your code at the position indicated. If this is the start of a line, make sure there is a semicolon `;` at the previous line.
 
 ### NotWellFormed:InsufficientPermission
 
