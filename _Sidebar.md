@@ -23,7 +23,11 @@
 * Advanced Concepts
   * [Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules)
   * [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Magic-Wands)
-  * [Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
+  * [Inhale and Exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
+* [Causes of non-verification and countermeasures](https://github.com/utwente-fmt/vercors/wiki/Causes-of-non-verification-and-countermeasures)
+  * [Frames & Extract](https://github.com/utwente-fmt/vercors/wiki/Frames-&-Extract)
+  * [Opaque Functions](https://github.com/utwente-fmt/vercors/wiki/Opaque-Functions)
+  * [Unique Types](https://github.com/utwente-fmt/vercors/wiki/Unique-Types)
 * Non Supported Features
   * [Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * Annex
