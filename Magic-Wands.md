@@ -71,7 +71,8 @@ All necessary permissions and boolean facts for such a merger must be provided v
 
 The final statement within the curly braces of `create` has to be `qed A-*B;`, with `A-*B` being replaced by the wand you created.
 
-**Note** that the wand operator `-*` has the precedence like an implication, thus it is less binding than the separating conjunct `**` and boolean connectives like `&&`.
+> [!Note]
+> The wand operator `-*` has the precedence like an implication, thus it is less binding than the separating conjunct `**` and boolean connectives like `&&`.
 
 <!-- codeSnip magicWandAndTree -->
 ```java
@@ -136,7 +137,8 @@ As a solution, we encode the property into the wand, by adding conjuncts to the 
 We can only apply such a wand if we hold the permissions of `A` _and_ the properties in `B` hold.
 This stricter requirement is rewarded with the fact that we will get both the permissions in `C` and the properties of `D` after applying the wand.
 
-**Note** that VerCors currently only allows method calls as conjuncts in wands, so properties like an equality `a==b` must be wrapped in a function in order to be used.
+> [!Note]
+> Note that VerCors currently only allows method calls as conjuncts in wands, so properties like an equality `a==b` must be wrapped in a function in order to be used.
 
 <!-- codeSnip magicWandAndTree -->
 ```java

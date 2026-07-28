@@ -147,10 +147,8 @@ To inspect the generated backend file, add the following flag:
 This creates a file named `<outputFile>-0.vpr`.  
 Often, it’s useful to also pass `--dev-no-sat` to not get superfluous verification errors about preconditions.
 
-**Notes:**
-
-- The Viper version between VerCors and the VS code plugin might be out of sync.
-- The VS Code plugin has a 100-second timeout (can be disabled).
+> [!Note] The Viper version between VerCors and the Viper VS code plugin might be out of sync.
+> The Viper VS Code plugin has a 100-second timeout (can be disabled).
 
 ---
 

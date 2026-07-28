@@ -52,7 +52,7 @@ int foo(int arg) {
 ```
 
 If we _assume_ that the method is only invoked with arguments `arg > 0`, then we can _assert_ (or _prove_) that no division by zero occurs, and even that the result is between 0 and 10.
-Note that if the assumption is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then we can derive any boolean statement, because the implication "if assumption then statement" is trivially true.
+> [Warning] If the assumption is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then we can derive any boolean statement, because the implication "if assumption then statement" is trivially true.
 Thus, users must be careful in their choice of assumptions.
 
 # Separation Logic

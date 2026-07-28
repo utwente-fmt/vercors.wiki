@@ -28,4 +28,6 @@ Example Target Triple | `ppc-lv2-unknown` | `i686-linux-unknown` | `x86_64-windo
 
 Setting the target will cause unsigned integer operations to be guarded with a modulo operation to deal with over- and underflows. To check that signed integers do not over- or underflow (as this is implementation-defined behaviour in C) you can use the `--check-integer-bounds` flag. Without setting this flag such erroneous over- and underflows will be ignored even if a target is set. Using `--check-integer-bounds` will also add additional assumptions to function contracts and loop invariants; it cannot be used without setting the target with `--target`.
 
-Additionally, setting the target may also influence the macros defined by the preprocessor. Note that if you do not specify a target (or set `--target unset`) then Clang will use the current platform's target to determine which macros to set. In this case VerCors will make no assumptions about the integer size but if your code uses the macros defined by the preprocessor your verification may not be completely portable.
+Additionally, setting the target may also influence the macros defined by the preprocessor.
+
+> [!Note] If you do not specify a target (or set `--target unset`) then Clang will use the current platform's target to determine which macros to set. In this case VerCors will make no assumptions about the integer size but if your code uses the macros defined by the preprocessor your verification may not be completely portable.

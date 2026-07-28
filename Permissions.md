@@ -209,7 +209,7 @@ class Counter {
 ```
 
 > [!NOTE]
-> Note that `AutoValue` may only be used in combination with `**`, `==>`, `\let .. in ..`, and `.. ? .. : ..`. For the implication, let, and ternary expressions the `AutoValue` may only appear on the right-hand side and in the postcondition the left-hand side will automatically be wrapped in `\old(_)` because the leak check must always occur at the end of the scope to prevent unsoundness.
+> `AutoValue` may only be used in combination with `**`, `==>`, `\let .. in ..`, and `.. ? .. : ..`. For the implication, let, and ternary expressions the `AutoValue` may only appear on the right-hand side and in the postcondition the left-hand side will automatically be wrapped in `\old(_)` because the leak check must always occur at the end of the scope to prevent unsoundness.
 
 If you want to express that a thread has no ownership over a certain heap element, then one can use the keyword `none`, e.g. `Perm(o.f, none)`. This is equivalent to writing `true`. It can be useful in situations where the amount of permission is conditional, e.g. `Perm(o.f, cond ? 1\2 : none)`.
 

@@ -93,9 +93,11 @@ In contrast, in the example of `append`, the pre-condition `xs!=null` is actuall
 Note that, to fully specify the correct behaviour of `append`, one would have to compare the values inside of `xs` and `\result`.
 Since these values are stored on the heap (and not on the stack like the reference `xs` itself), this would require access permissions, which will be introduced in the next chapter [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions).
 
-**Note:** Method contracts must not have side effects, so for example calls to (non-pure) methods are forbidden inside contracts.
-Pre- and post-conditions are processed in-order, so for example swapping the order of two pre-conditions could result in a failed verification (e.g. you need to specify that an integer variable is within range before you can use it as an array index in another pre-condition).
-Note that unsatisfiable pre-conditions (e.g. contradictory conditions, or simply `false`) can lead to unexpected results, because the implication "if pre-condition before, then post-condition after" becomes trivially true for any post-condition, and VerCors is able to prove any arbitrary statement.
+> [!Note] Method contracts must not have side effects, so for example calls to (non-pure) methods are forbidden inside contracts.
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Important] Pre- and post-conditions are processed in-order, so for example swapping the order of two pre-conditions could result in a failed verification (e.g. you need to specify that an integer variable is within range before you can use it as an array index in another pre-condition).
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Caution] Unsatisfiable pre-conditions (e.g. contradictory conditions, or simply `false`) can lead to unexpected results, because the implication "if pre-condition before, then post-condition after" becomes trivially true for any post-condition, and VerCors is able to prove any arbitrary statement.
 
 **Context:**
 Sometimes, the same expression is needed as a pre- and as a post-condition, for example the fact that a global variable is not null.
@@ -155,7 +157,7 @@ void use(){
 }
 ```
 
-**Note:** When using contracts without providing an implementation, one has to be careful to make sure that the contract does not contain inconsistencies. Otherwise, its use can lead to unsoundness.
+> [!Caution] When using contracts without providing an implementation, one has to be careful to make sure that the contract does not contain inconsistencies. Otherwise, its use can lead to unsoundness.
 
 # Auxiliary Annotations
 
@@ -197,8 +199,7 @@ When the loop stops iterating, we know three things: Each of the two loop invari
 Note that the combination of the second loop invariant and the negated loop condition, `i<=b && !(i<b)`, ensures that `i==b`.
 Combining that with the first invariant ensures the post-condition of the method.
 
-Remember that VerCors checks for partial correctness, so there is no check whether the loop actually stops iterating at some point.
-It just asserts that _if_ the loop stops, then the post-condition holds.
+> [!Warning] Without further instruction, VerCors checks for partial correctness, so there is no check whether the loop actually stops iterating at some point. It just asserts that _if_ the loop stops, then the post-condition holds. VerCors can check loop termination by adding a `decreases` clause, more on that in the chapter on [Termination](https://github.com/utwente-fmt/vercors/wiki/Termination).
 
 As mentioned above, `context_everywhere expr;` in the method contract will implicitly add `expr` as a loop invariant to _all_ loops in the method body.
 This can be useful for expressions that hold for the entirety of the method, e.g. in the case of `xs!=null`; but it can also be a subtle cause for errors if it adds invariants to a loop that were not intended there (especially in the case of multiple loops).
@@ -224,7 +225,7 @@ public int mult10(int a) {
 }
 ```
 
-(Note that VerCors would be able to verify this example even without the assertion, but this demonstrates how to use `assert`.)
+> [!Note] VerCors would be able to verify this example even without the assertion, but this demonstrates how to use `assert`.
 
 **Tip** Assertions can also be useful for debugging:
 If VerCors fails to prove the post-condition, adding `assert` statements throughout the method body can help to pinpoint where the verification fails, either because of a shortcoming of VerCors or because of an actual error in the code.
@@ -334,9 +335,9 @@ void some_method(int val1, int val2, int z) {
 ```
 
 The conditional addition `cond_add` is defined as a ghost method.
-Otherwise, it looks like any normal method, including having a method contract (in this case, just a single precondition).
-Note that the precondition is not wrapped in the special comment `//@`, like the precondition of `some_method` is, because the entire ghost method already is inside a special comment `/*@`.
-We then use this ghost method in the body of `some_method` (but only inside annotations!).
+Otherwise, it looks like any normal method, including having a method contract (in this case, just a single precondition). We then use this ghost method in the body of `some_method` (but only inside annotations!).
+
+> [!Note] The precondition is not wrapped in the special comment `//@`, like the precondition of `some_method` is, because the entire ghost method already is inside a special comment `/*@`.
 
 #### Functions and Pure Methods
 
@@ -422,7 +423,7 @@ public pure int add(int a, int b);
 @*/
 ```
 
-Note that VerCors can also work with abstract methods that are not ghost methods (like `mult` in the example above), but your compiler may complain about missing method definitions.
+> [!Note] VerCors can also work with abstract methods that are not ghost methods (like `mult` in the example above), but your compiler may complain about missing method definitions.
 
 #### Inline Functions
 
@@ -436,7 +437,7 @@ Inline functions are declared using the `inline` keyword.
 //@ inline pure int min(int x, int y) = (x<y ? x : y);
 ```
 
-Note that the `inline` keyword is also used for inline predicates (see chapter [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)), which are a similar concept.
+> [!Note] The `inline` keyword is also used for inline predicates (see chapter [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)), which are a similar concept.
 
 ### Ghost Parameters and Results
 
@@ -552,12 +553,13 @@ void foo(int[] arr) { /* ... */ }
 <!-- standaloneSnip Quantifiers1
 }
 -->
-Note that in practice, you would also have to specify permissions to access the values in the array.
-More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions).
+> [!Note] In practice, you would also have to specify permissions to access the values in the array.
+> More on that in the [next chapter](https://github.com/utwente-fmt/vercors/wiki/Permissions).
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Tip] If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), do _not_ use nesting, this commonly hurts proof performance. Instead, use a list of bindings: `(\forall int i, int j; 0<=i && i<arr1.length && 0<=j && j<arr2.length; arr1[i]!=arr2[j])`.
 
-**Tip** If you want to quantify over more than one variable (e.g. saying `arr1[i] != arr2[j]` for all `i` and `j`), do _not_ use nesting, this commonly hurts proof performance. Instead, use a list of bindings: `(\forall int i, int j; 0<=i && i<arr1.length && 0<=j && j<arr2.length; arr1[i]!=arr2[j])`.
-
-If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` must be an integral type (e.g. `int`), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`. Note that, depending on the circumstances, spaces are necessary around the `..`.
+If your boundary condition is an interval (like in the examples above), you can use the shorter notation `(\forall type name = e1 .. e2 ; expr)`, where `type` must be an integral type (e.g. `int`), `name` is the name of the quantified variable, `e1` and `e2` are expressions defining the interval bounds (lower bound inclusive, upper bound exclusive) and `expr` is the expression you are interested in: `(\forall int i = 0 .. arr.length ; arr[i]>0)`.
+> [!Important] Depending on the circumstances, spaces are necessary around the `..` because of unambiguous parsing.
 
 You may freely mix normal bindings and range bindings, and omit the condition as you like. For example, all these quantifiers are equivalent:
 
@@ -587,10 +589,12 @@ void foo(int[] arr) { /* ... */ }
 -->
 Again, note that in practice, you would also have to specify permissions to access the values in the array.
 
-**Note** `\forall` quantifiers are easier to reason about than `\exists`, because they can be applied indiscriminately whenever an element is encountered, while `\exists` needs to find the element to which it can be applied.
+> [!Note]
+> `\forall` quantifiers are easier to reason about than `\exists`, because they can be applied indiscriminately whenever an element is encountered, while `\exists` needs to find the element to which it can be applied.
 Therefore, `\exists` quantifiers are more likely to cause problems with VerCors (e.g. non-termination of the analysis), and they should be **used with care**!
-
-_Note: Further sections explain advanced concepts: new users may want to skip those._
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Note]
+> Further sections explain advanced concepts: new users may want to skip those._
 
 #### Alternative quantifier syntax
 
@@ -641,12 +645,13 @@ void foo(int[] arr) {
 -->
 (Again, [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions) were omitted.)
 
-Note that the trigger must involve all quantified variables.
-So if you have a quantifier with multiple bindings `(\forall int i, int j; ... ; expr)`, a trigger in `expr` must be about both `i` and `j`.
-Also note that you cannot use arithmetic expressions or relations as triggers. Most other operators e.g. about sequences and sets may appear in triggers.
-For instance in the example above, `{: arr[i]>0 :}` would **not** be a valid trigger.
-
-**Warning** A wrong choice of triggers can lead to failed verifications of true statements:
+> [!Important] The trigger must involve all quantified variables.
+> So if you have a quantifier with multiple bindings `(\forall int i, int j; ... ; expr)`, a trigger in `expr` must be about both `i` and `j`.
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Warning] You cannot use arithmetic expressions or relations as triggers. Most other operators e.g. about sequences and sets may appear in triggers.
+> For instance in the example above, `{: arr[i]>0 :}` would **not** be a valid trigger.
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Warning] A wrong choice of triggers can lead to failed verifications of true statements:
 <!-- testMethod Fail -->
 ```java
 /*@ pure @*/ int f(int a, int b);

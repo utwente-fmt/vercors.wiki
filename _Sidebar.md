@@ -9,12 +9,12 @@
 * [Prototypal Verification Language](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language)
 * [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax)
 * [Permissions](https://github.com/utwente-fmt/vercors/wiki/Permissions)
+* [Termination](https://github.com/utwente-fmt/vercors/wiki/Termination)
 * [GPGPU Verification](https://github.com/utwente-fmt/vercors/wiki/GPGPU-Verification)
 * [Axiomatic Data Types](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types)
 * [Arrays and Pointers](https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers)
 * [Parallel Blocks](https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks)
 * [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks)
-* [Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)
 * [Inheritance](https://github.com/utwente-fmt/vercors/wiki/Inheritance)
 * [Exceptions & Goto](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto)
@@ -24,6 +24,8 @@
   * [Term Rewriting Rules](https://github.com/utwente-fmt/vercors/wiki/Rewriting-Rules)
   * [Magic Wands](https://github.com/utwente-fmt/vercors/wiki/Magic-Wands)
   * [Inhale and exhale](https://github.com/utwente-fmt/vercors/wiki/Inhale-and-exhale)
+* Non Supported Features
+  * [Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)
   * [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference)

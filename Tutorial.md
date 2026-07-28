@@ -15,7 +15,7 @@ You can find an overview of the chapters on the right.
 
 # VerCors
 
-VerCors is a verification tool that uses _static analysis_ to prove _partial correctness_ of a given piece of code.
+VerCors is a verification tool that uses _static analysis_ to prove _(partial) correctness_ of a given piece of code.
 It requires users (e.g. software developers) to add _annotations in the code_, which specify the expected behaviour.
 The chapter [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) of this tutorial describes the syntax for these annotations.
 VerCors particularly targets parallel and concurrent programs, using the permission-based _Concurrent Separation Logic (CSL)_ as its logical foundation.
@@ -34,8 +34,7 @@ Analysis of a method body happens solely based on the contract, not considering 
 While VerCors currently supports Java, C (including OpenMP), OpenCL and PVL, it is designed to be extendable, in the sense that support for other input languages with parallel and concurrent language constructs (for example C#) can be added without much difficulty.
 For that, the aim for VerCors is to allow reasoning over many different general concurrency structures, like statically scoped concurrency (e.g. GPU kernels), dynamically scoped concurrency (e.g. fork/join parallelism), and automated parallelism (e.g. programs that are automatically parallelised using OpenMP).
 
-Note that VerCors checks for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions.
-No proof is attempted to check whether the program actually terminates.
+> [!Important] By default VerCors checks only for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions. Only when `decrease` clauses are added, an attempt is made to proof termination of the program. More information on that in the chapter on [Termination](https://github.com/utwente-fmt/vercors/wiki/Termination)
 
 It is worth noting that VerCors is not the only tool that can perform static verification on annotated programs; there are actually many tools that can do a similar job.
 Examples of such tools are: [Dafny](http://research.microsoft.com/dafny), [OpenJML](http://www.openjml.org/), [KeY](https://www.key-project.org/), [VeriFast](https://github.com/verifast/verifast), and [VCC](https://research.microsoft.com/vcc).

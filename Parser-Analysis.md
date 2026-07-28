@@ -46,9 +46,11 @@ Prediction of rule theTypeName required full context and took 0.00s:
 <!-- proselint-ignore -->
 * No indicator means it was not considered a viable alternative, even before considering context. (There are no lines without an indicator in this example)
 
-**Note 1**: if there are multiple `>` lines, this means that there is an **ambiguity** in the parser: both are valid. If there is only one `>`, there must be a `[x]`: it means the grammar is **sensitive to context**. I think that context-sensitivities can be normal/fine if the indicated region is quite small.
-
-**Note 2**: The name of the rule refers to the rule in the input grammar. In the case of left-recursive grammars (e.g. most of our expressions), the grammar is instead rewritten, so you may see alternatives that do not make much sense, like this:
+> [!Note]
+> If there are multiple `>` lines, this means that there is an **ambiguity** in the parser: both are valid. If there is only one `>`, there must be a `[x]`: it means the grammar is **sensitive to context**. I think that context-sensitivities can be normal/fine if the indicated region is quite small.
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Note]
+> The name of the rule refers to the rule in the input grammar. In the case of left-recursive grammars (e.g. most of our expressions), the grammar is instead rewritten, so you may see alternatives that do not make much sense, like this:
 
 ```bash
 ======================================
@@ -68,9 +70,10 @@ Prediction of rule expr required full context and took 0.00s:
 ======================================
 ```
 
-Note that the first alternative ends in `+`. This language represents the tail part of the left-recursive alternatives of `expr`. The operator precedence is here already encoded by antlr automatically through semantic predicates `{_ >= _p}?`, I don't know the exact mechanics.
+> [!Note] The first alternative ends in `+`. This language represents the tail part of the left-recursive alternatives of `expr`. The operator precedence is here already encoded by antlr automatically through semantic predicates `{_ >= _p}?`, I don't know the exact mechanics.
 
-**Note 3**: Note that the alternatives are recovered from the augmented transition network in the parser, and then pretty-printed as a production rule. This means that they may not exactly correspond to the input, even when not left-recursive. Especially note that a rule such as `(a | b?)` is pretty-printed as `(a | b)?`, which is equivalent (!)
+<!-- markdownlint-disable-next-line MD028 -->
+> [!Note] The alternatives are recovered from the augmented transition network in the parser, and then pretty-printed as a production rule. This means that they may not exactly correspond to the input, even when not left-recursive. Especially note that a rule such as `(a | b?)` is pretty-printed as `(a | b)?`, which is equivalent (!)
 
 ## Now what
 
