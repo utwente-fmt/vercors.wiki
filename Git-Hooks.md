@@ -5,7 +5,7 @@ We use [git hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) for
 
 # Updating or installing git hooks
 
-You can install the git hooks for this repository with `./util/gitconfig.sh` in a terminal or Git Bash. This causes the scripts in `util/githooks` to be run at the listed event. Currenty only `pre-commit` does anything interesting.
+You can install the git hooks for this repository with `./util/gitconfig.sh` in a terminal or Git Bash. This causes the scripts in `util/githooks` to be run at the listed event. Currently only `pre-commit` does anything interesting.
 
 # Formatting files
 

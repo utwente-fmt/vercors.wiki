@@ -30,7 +30,7 @@ VerCors' analysis is _modular_, proving each method in isolation:
 Each method has a contract specifying the pre-conditions that must be met before calling the method, and the post-conditions that are certain when the method call finishes.
 Analysis of a method body happens solely based on the contract, not considering any actual calling environments.
 
-While VerCors currently supports Java, C (incl. OpenMP), OpenCL and PVL, it is designed to be extensible, in the sense that support for other input languages with parallel and concurrent language constructs (for example C#) can be added without much difficulty.
+While VerCors currently supports Java, C (including OpenMP), OpenCL and PVL, it is designed to be extensible, in the sense that support for other input languages with parallel and concurrent language constructs (for example C#) can be added without much difficulty.
 For that, the aim for VerCors is to allow reasoning over many different general concurrency structures, like statically-scoped concurrency (e.g. GPU kernels), dynamically-scoped concurrency (e.g. fork/join parallelism), and automated parallelism (e.g. programs that are automatically parallelised using OpenMP).
 
 Note that VerCors checks for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions.

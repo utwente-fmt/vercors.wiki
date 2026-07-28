@@ -44,7 +44,7 @@ _Note:_ In CUDA, to compute the global id, normally `threadIdx` is combined with
 
 ## OpenCL/CUDA with Barrier
 
-In GPU programming, when there is only one thread block, there is a mechanism to sunchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
+In GPU programming, when there is only one thread block, there is a mechanism to synchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
 
 <!-- test -->
 ```opencl
@@ -112,6 +112,6 @@ __global__ void CUDALeftRotation(int array[], int size) {
 }  
 ```
 
-The above examples illustrate GPU programs that rotates the elements of an array to the left. Each thread ("_tid_") stores its right neighbor in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-19). Then each thread synchronizes in a barrier (line 26). After that, each thread writes the value read into its own location at index "_tid_" in the array (line 28).
+The above examples illustrate GPU programs that rotates the elements of an array to the left. Each thread ("_tid_") stores its right neighbour in a temporary location (i.e., "_temp_"), except thread "_size_-1" which stores the first element in the array (lines 15-19). Then each thread synchronizes in a barrier (line 26). After that, each thread writes the value read into its own location at index "_tid_" in the array (line 28).
 
-We specify that there is only one thread block in the specification of the programs using the keyword "_opencl_gcount_" (the first precondition). The precondition of the barrier follows from the precondition of the function and the computations before the barrier. If the precondition of the barrier holds, the postcondition can be assumed after the barrier. Then, the postcondition of the method can follow from the postcondition of the barrier. Note that in the specification we can use the shorthand keyword "\\_lid_" instead of "_get_local_id(0)_" and "_threadIdx.x_" in the tool.
+We specify that there is only one thread block in the specification of the programs using the keyword `_opencl_gcount_` (the first precondition). The precondition of the barrier follows from the precondition of the function and the computations before the barrier. If the precondition of the barrier holds, the postcondition can be assumed after the barrier. Then, the postcondition of the method can follow from the postcondition of the barrier. Note that in the specification we can use the shorthand keyword "\\_lid_" instead of "_get_local_id(0)_" and "_threadIdx.x_" in the tool.

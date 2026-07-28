@@ -41,7 +41,7 @@ This simply makes the tool available to run on the internet.
 
 * Data at <https://gitlab.utwente.nl/fmt/vercors/vercors-back-up>
 * Note the page will return a 404 without correct permissions
-* Contact Ömer Șakar for credentials
+* Contact Ömer Şakar for credentials
 
 # tool-server
 

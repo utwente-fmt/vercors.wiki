@@ -1,4 +1,4 @@
-This document gives instructions on how to configure a development environment for VerCors, using either **[⌄Intellij IDEA](#intellij-idea)** or **[⌄Visual Studio Code](#vscode)**. Most VerCors developers use Intellij IDEA. Although VerCors supports Windows, MacOs and other unixen, most developers use a Linux distribution, so the development experience is tested more thoroughly on Linux.
+This document gives instructions on how to configure a development environment for VerCors, using either **[⌄Intellij IDEA](#intellij-idea)** or **[⌄Visual Studio Code](#vscode)**. Most VerCors developers use Intellij IDEA. Although VerCors supports Windows, MacOs and other Unix OS's, most developers use a Linux distribution, so the development experience is tested more thoroughly on Linux.
 
 # Basic setup
 
@@ -15,7 +15,7 @@ Install required dependencies:
 apt install curl git openjdk-17-jdk-headless
 ```
 
-> Note that VerCors will also work with later jdks – it is not necessary to install an older one. `openjdk-17-jdk` includes `openjdk-17-jdk-headless`.
+> Note that VerCors will also work with later JDKs – it is not necessary to install an older one. `openjdk-17-jdk` includes `openjdk-17-jdk-headless`.
 
 Clone the VerCors repository (~500MB):
 
@@ -71,7 +71,7 @@ winget install Git.git
 winget install ms-openjdk-17
 ```
 
-> Note that VerCors will also work with later jdks – it is not necessary to install an older one.
+> Note that VerCors will also work with later JDKs – it is not necessary to install an older one.
 
 Restart the command prompt, navigate to the directory where you want to install VerCors and clone the VerCors repository (~500MB):
 
@@ -97,7 +97,7 @@ Move into the repository:
 cd vercors
 ```
 
-> To be able to properly view the compilation messages hereafter, it is useful to enable colors for the terminal. To do this, first type "regedit" in the windows search bar and open the application. Then navigate to Computer\HKEY_CURRENT_USER\Console. Right-click the folder "Console" and click on `New > Create DWORD (32-bit) Value` and name it `VirtualTerminalLevel`. Click on the new DWORD value and set its value to `1`.
+> To be able to properly view the compilation messages hereafter, it is useful to enable colors for the terminal. To do this, first type `regedit` in the windows search bar and open the application. Then navigate to Computer\HKEY_CURRENT_USER\Console. Right-click the folder "Console" and click on `New > Create DWORD (32-bit) Value` and name it `VirtualTerminalLevel`. Click on the new DWORD value and set its value to `1`.
 
 Compile VerCors:
 
@@ -138,7 +138,7 @@ Open or import the VerCors project from the root of the repository (i.e. the `ve
 
 - Go to `Run > Edit Configurations > Edit Configuration Templates`
 - Edit the `Application` template
-- Go to `Modidify options > Add VM options`
+- Go to `Modify options > Add VM options`
 - Enter `-Xss20m` in the `VM options` field
 - Edit the `ScalaTest` template
 - Enter `-Xss20m` in the `VM options` field

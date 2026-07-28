@@ -99,7 +99,7 @@ In PVL, the specification types above can also be used in the regular program. A
 | `m() yields {a=b, c=d}` | Invokes method `m`, and storing ghost return value `b`  in `a` and similar for `c` and `d`. See <https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax> |
 | `with` | Augments an expression with a side effect that happens before evaluation, e.g. `/*@ with specInit(); @*/ init()`. This is legacy syntax; prefer `given` parameters and ordinary specification statements in new examples. |
 | `then` | Augments an expression with a side effect that happens after evaluation, e.g. `init() /*@ then specInit(); @*/`. This is legacy syntax; prefer `yields` and ordinary specification statements in new examples. |
-| `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
+| `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurrence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
 | `\pow(a,b)` | Power/Exponentiation |
 
 ## ADTs
@@ -115,7 +115,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `xs[k]` | Sequence indexing: `k`th element of sequence `xs`; Map indexing: value associated with key `k` |
 | `::` | `x :: xs` prepends element `x` to the front of sequence `xs`. |
 | `++` | `xs ++ x` appends element `x` to the end of sequence `xs`. // Note: Discouraged, support may get removed. |
-| `e[l .. r]` | Range indexing of sequence `e` (slicing). Creates a new sequence with the elements of `e` between indices `l` (incl.) and `r`(excl.). One of `l` or `r` may be omitted. |
+| `e[l .. r]` | Range indexing of sequence `e` (slicing). Creates a new sequence with the elements of `e` between indices `l` (inclusive) and `r` (exclusive). One of `l` or `r` may be omitted. |
 | `e[k -> v]` | Updating of map `e` at index `k` to new value `v` (**not** in-place). |
 | `\|xs\|` | Cardinality of collection `xs`, e.g. length of sequence, size of set. |
 | `\values(e1, e2, e3)` | create a sequence that stores the values from array `e1` between indices `e2` and `e3`. |
@@ -126,7 +126,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `map<T1, T2>{k1->v1, k2->v2,...}` | map literal mapping `k1` (of type `T1`) to `v1`  (of type `T2`), etc. |
 | `tuple<T1, T2>{v1, v2}` | tuple literal containing the two values `v1` (of type `T1`) and `v2` (of type `T2`). |
 | `[t: T]`, `{t: T}`, `b{t: T}` | literal describing the empty `seq<T>`, `set<T>` and `bag<T>`, respectively. Note that `T` is a type parameter that should be replaced with the appropriate type, while `t:` is part of the syntax and should occur literally, e.g. `int[] emp = [t: int];`. |
-| `{l .. r}` | Literal of type `set<int>` describing the integer range from `l` (incl) to `r` (excl). |
+| `{l .. r}` | Literal of type `set<int>` describing the integer range from `l` (inclusive) to `r` (exclusive). |
 | `set<T>{ e \| selectors ; filter }` | Set comprehension, creating set that contains expressions of the form `e` (of type `T`), based on the variables defined in `selectors` if they match filter expression `filter`. Note the restrictions described at <https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types>. |
 | `x \in xs` | Membership check if element `x` is contained in collection `xs`. Note: For bags, it returns the number of occurrences, **not** a boolean. |
 | `(\sum int idx; range; e)` | Sequence summation: sum expression `e` (which depends on the index `idx`) for all indices within the given range. Note: currently not supported. |
@@ -139,7 +139,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `&&`, `\|\|`, `!` | And, or, and negation respectively for reasoning with boolean expressions |
 | `<`, `<=`, `>`, `>=` | Smaller-than, smaller-or-equal, greater-than and greater-or-equal, respectively, for comparing numerical expressions. |
 | `+`, `-`, `*`, `/`, `%` | Addition, subtraction, multiplication, integer division, modulo respectively. |
-| `++`, `--` | As a postfix operator `i++`, increase `i` by 1 (resp. decrease for `--`). Also note the `++` binary operator above. |
+| `++`, `--` | As a postfix operator `i++`, increase `i` by 1 (respectively decrease for `--`). Also note the `++` binary operator above. |
 | `new T(<args>)` | Creates a new object of type `T`. |
 | `new T[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
 | `boolExpr ? exprA : exprB;` | Evaluates `boolExpr`, if this is true it will return `exprA` and otherwise `exprB`. |
@@ -198,7 +198,7 @@ PVL provides similar control flow constructs as other languages, e.g. loops and 
 | `return expr;` | Exit current method and return value of expression `expr`. The expression can be omitted for `void` methods. |
 | `if(cond) thenStmt else elseStmt` | Branching control flow, depending on value of boolean expression `cond`. Statements `thenStmt` and `elseStmt` can be single statements, or compound statements using `{...}`. The `else` branch can be omitted. |
 | `loopContract for (init; cond; update) stmt` | Classic `for` loop. `loopContract` defines loop invariants and variants as defined below. The body `stmt` can be a single statement, or compound using `{...}`. The initialisation `init` can be one or more statements separated by comma, or omitted. The same holds for the `update` statement(s). The boolean expression `cond` can also be omitted. |
-| `loopContract for(T var = lo .. hi) stmt` | Ranged `for` loop. `loopContract` and `stmt` as above. The loop variable `var`(of type `T`) ranges from `lo` (incl.) to `hi` (excl.). |
+| `loopContract for(T var = lo .. hi) stmt` | Ranged `for` loop. `loopContract` and `stmt` as above. The loop variable `var`(of type `T`) ranges from `lo` (inclusive) to `hi` (exclusive). |
 | `loopContract while (cond) stmt` | Classic `while` loop. `loopContract` and `stmt` as above, boolean condition `cond`. |
 | `par identifier(iters) contract { ... }` | Parallel block. See <https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks> |
 | `parallel { parBlocks }` | Executes multiple parallel blocks parallelly. |

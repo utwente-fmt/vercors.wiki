@@ -138,7 +138,7 @@ There are several caveats to look out for when using built-in locks in PVL.
 
 ### Avoid: locking a lock twice
 
-PVL locks are non-reentrant: locking a lock twice, without unlocking the lock inbetween, will result in a deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur.
+PVL locks are non-reentrant: locking a lock twice, without unlocking the lock between, will result in a deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur.
 
 ### Avoid: deadlocking interleavings
 

@@ -1,6 +1,6 @@
 *This section discusses axiomatic data types supported by VerCors.*
 
-Axiomatic data types are data types that are defined by a set of uninterpreted functions and axioms that define the behavior of these functions. This is in contrast to concrete data types which are defined by their implementation in a programming language such as Java or C++. Axiomatic datatypes are not to be confused with *algebraic* datatypes.
+Axiomatic data types are data types that are defined by a set of uninterpreted functions and axioms that define the behaviour of these functions. This is in contrast to concrete data types which are defined by their implementation in a programming language such as Java or C++. Axiomatic data types are not to be confused with *algebraic* data types.
 
 In the sections below, we are going to go over all ADTs supported by VerCors, give the definition of each, and show examples of common operations defined on them. A reference table can be found at the end showing all the operations defined on the ADTs.
 <!-- markdownlint-disable-next-line MD059 -->
@@ -210,7 +210,7 @@ class SetComp {
 }
 ```
 
-Here we define a function `plus` to wrap the expression `a+b` and use an invokation of the `plus` function as the `main` of our set comprehension.
+Here we define a function `plus` to wrap the expression `a+b` and use an invocation of the `plus` function as the `main` of our set comprehension.
 
 # Bag
 
@@ -371,8 +371,8 @@ The tables below are a reference for all the functions/operations that are defin
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
-Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the sequence is not initialized, an empty sequence is constructed.
-Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the sequence to be initialized.
+Constructor | `seq<T>` | `seq<T> { e1, e2, ... }`<br>Constructs a sequence with elements of type `T` initialized with values `e1`, `e2`, etc. When the sequence is not initialized, an empty sequence is constructed.
+Constructor | `seq<T>` | `[ e1, e2, ... ]`<br>Constructs a sequence with elements of type `T` initialized with values `e1`, `e2`, etc. This syntax requires the sequence to be initialized.
 Constructor | `seq<T>` | `[t: T ]`<br>Constructs an empty sequence with element of type `T`
 Length | `int` | `\|s1\|` or `s1.size` <br>Returns the length/cardinality of the sequence `s1`
 Empty | `boolean` | `s1.isEmpty`<br>Returns whether `\|s1\| == 0`
@@ -394,8 +394,8 @@ Summation | int | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements o
 
 Short Description | Return type | Syntax
 ----------------- | ------------- | -------------
-Constructor | `set<T>` | `set<T> { e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the set is not initialized, an empty set is constructed.
-Constructor | `set<T>` | `{ e1, e2, ... }`<br>Constructs a set with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the set to be initiliazed.
+Constructor | `set<T>` | `set<T> { e1, e2, ... }`<br>Constructs a set with elements of type `T` initialized with values `e1`, `e2`, etc. When the set is not initialized, an empty set is constructed.
+Constructor | `set<T>` | `{ e1, e2, ... }`<br>Constructs a set with elements of type `T` initialized with values `e1`, `e2`, etc. This syntax requires the set to be initialized.
 Constructor | `set<int>` | `{ e1 .. e2 }`<br>Constructs a set with all elements between e1 (inclusive) and e2 (exclusive).
 Constructor | `set<T>` | `{t: T }`<br>Constructs an empty set with element of type `T`
 Length | `int` | `\|s1\|` or `s1.size`<br>Returns the length/cardinality of the set `s1`
@@ -413,8 +413,8 @@ Set Comprehension | `set<T>` | `set<T> { main \| variables; selector }`<br>Const
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
-Constructor | `bag<T>` | `bag<T> { e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. When the bag is not initialized, an empty bag is constructed.
-Constructor | `bag<T>` | `b{ e1, e2, ... }`<br>Constructs a bag with elements of type `T` initiliazed with values `e1`, `e2`, etc. This syntax requires the bag to be initiliazed.
+Constructor | `bag<T>` | `bag<T> { e1, e2, ... }`<br>Constructs a bag with elements of type `T` initialized with values `e1`, `e2`, etc. When the bag is not initialized, an empty bag is constructed.
+Constructor | `bag<T>` | `b{ e1, e2, ... }`<br>Constructs a bag with elements of type `T` initialized with values `e1`, `e2`, etc. This syntax requires the bag to be initialized.
 Constructor | `bag<T>` | `b{t: T }`<br>Constructs an empty bag with element of type `T`
 Length | `int` | `\|b1\|` or `b1.size`<br>Returns the length/cardinality of the bag `b1`
 Empty | `boolean` | `b1.isEmpty`<br>Returns whether `\|b1\| == 0`
@@ -430,7 +430,7 @@ Intersection | `bag<T>` | `b1 * b2` or `b1.intersect(b2)`<br>Denotes the bag of 
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
-Constructor | `map<K,V>` | `map<K,V> { k1 -> v1, k2 -> v2, ...}`<br>Constructs a map with key-value pairs of type `K` and `V` respectively initiliazed with pairs `k1,v1`, `k2,v2`, etc.
+Constructor | `map<K,V>` | `map<K,V> { k1 -> v1, k2 -> v2, ...}`<br>Constructs a map with key-value pairs of type `K` and `V` respectively initialized with pairs `k1,v1`, `k2,v2`, etc.
 Build/Add | `map<K,V>` | `m1.add(k1, v1)`<br>Adds the key/value pair `(k1,v1)` to the map `m1`. If the key is already present in `m1`, update the value of the key.
 GetByKey | `V` | `m1.get(k1)` or `map[k1]`<br>Gets the value mapped by the key `k1` from the map `m1`.
 Remove | `map<K,V>` | `m1.remove(k1)`<br>Removes the key `k1` and its associated value from the map `m1`.

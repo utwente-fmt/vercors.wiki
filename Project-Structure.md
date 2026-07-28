@@ -84,7 +84,7 @@ Files that are specific to `<platform>`, not included on build for other platfor
 
 Files that are included on all platforms
 
-* `adt`: definitions for VerCors' datatypes
+* `adt`: definitions for VerCors' data types
 * `c`: header files that specify C functions
 * `include`: miscellaneous library files that are loaded into vercors
 * `jdk`: Java files that specify Java methods and classes
@@ -127,7 +127,7 @@ Contains debug output from VerCors, Viper, Boogie, and Z3 when configured to out
 * `hre/perf`: Platform-independent profiling utilities, measuring time usages and resource usage
 * `hre/platform`: Detects the current platform (Windows/Unix/Mac), mostly used to determine executable format (PE/ELF/Mach-O)
 * `hre/progress`: Utilities to maintain a tree of tasks currently executing across threads, for accounting profiling information and display.
-* `hre/resource`: Utility to locate platform-approriate resources.
+* `hre/resource`: Utility to locate platform-appropriate resources.
 * `hre/stages`: Named functions, with an input and output type that can be chained, and catch `VerificationError`s by default.
 * `hre/unix`: Unix-specific utilities, currently only `getrusage` (where MacOS here _does_ count as unix)
 * `hre/util`: misc
@@ -159,4 +159,4 @@ Contains debug output from VerCors, Viper, Boogie, and Z3 when configured to out
 * `vct/col/resolve`: Resolves names and types in the AST according to the semantics of Java, C, PVL and the specification language. (PB: I would prefer to move this out of the `col` module)
 * `vct/col/rewrite`: Utilities that build on the generated `AbstractRewriter`.
 * `vct/col/typerules`: Defines the typing rules for the COL language. Transformations can be applied along applications of type rules using `CoercingRewriter`.
-* `vct/col/util`: General AST utilities, such as a comparator, factory helpers, a subtitutor for expressions and types, and more.
+* `vct/col/util`: General AST utilities, such as a comparator, factory helpers, a substituter for expressions and types, and more.

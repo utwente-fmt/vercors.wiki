@@ -166,7 +166,7 @@ Ghost code can also occur outside of methods, for instance to define helper func
 ## Loop Invariants
 
 Loop invariants are similar to the `context` in a method contracts, but for loops:
-They specify expressions that must hold before entering the loop (like a pre-condition), as well as after each loop iteration, incl. the last iteration (like a post-condition).
+They specify expressions that must hold before entering the loop (like a pre-condition), as well as after each loop iteration, including the last iteration (like a post-condition).
 Loop invariants use the keyword `loop_invariant` and are placed above the loop header:
 <!-- testMethod -->
 ```java
@@ -698,9 +698,9 @@ Finally, nested quantifiers are essentially instantiated separately: in principl
 
 We recommend the following sources for more examples and explanations of how triggers work.
 
-* The paper "Trigger Selection Strategies to Stabilize Program Verifiers" gives an accesible and thorough introduction of triggers. They also describes problems of triggers, and automated solutions. These automated solutions can also be applied manually to PVL programs.
+* The paper "Trigger Selection Strategies to Stabilize Program Verifiers" gives an accessible and thorough introduction of triggers. They also describes problems of triggers, and automated solutions. These automated solutions can also be applied manually to PVL programs.
   * [pdf](https://pit-claudel.fr/clement/papers/dafny-trigger-selection-CAV16.pdf), [doi](http://doi.org/10.1007/978-3-319-41528-4_20)
 * [Dafny FAQ: How does Dafny handle quantifiers? I've heard about "triggers", what are those?](https://github.com/dafny-lang/dafny/wiki/FAQ#how-does-dafny-handle-quantifiers-ive-heard-about-triggers-what-are-those)
 * [Viper tutorial on triggers](http://viper.ethz.ch/tutorial/quantifiers.html)
 * [Stack Overflow: quantifiers - What are triggers in Dafny/Boogie?](https://stackoverflow.com/questions/50668693/what-are-triggers-in-dafny-boogie)
-* [Extending Support for Axiomatic Datatypes in VerCors, Section 2.3](http://purl.utwente.nl/essays/80892). Masters thesis by Ömer Şakar. Includes a visual explanation of the workings of triggers using Axiom Profiler, a quantifier instantiation debugging tool.
+* [Extending Support for Axiomatic Data Types in VerCors, Section 2.3](http://purl.utwente.nl/essays/80892). Masters thesis by Ömer Şakar. Includes a visual explanation of the workings of triggers using Axiom Profiler, a quantifier instantiation debugging tool.

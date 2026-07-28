@@ -35,7 +35,7 @@ class MyForest {
 }
 ```
 
-The keyword `this` can be used to refer to the current object. Methods and functions may also be declared outside any class, mimicking the behavior of static methods in Java.
+The keyword `this` can be used to refer to the current object. Methods and functions may also be declared outside any class, mimicking the behaviour of static methods in Java.
 
 ## Control flow: return, if, while, for
 

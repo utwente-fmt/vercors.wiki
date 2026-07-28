@@ -269,7 +269,7 @@ Any time that an expression uses the heap to evaluate itself, we look where the 
 - (4) is evaluated at label `c`
 - (5) is evaluated at label `d`, which is the same heap that (1) is evaluated with
 
-Now, why is the answer `6006`? This is because the expression `z.f` is evaluated with an old heap, but _not_ with an older value of the variable `z`. Thus: it only counts that `z` aliases the same object as `y` when we enter the assertion. The value for `y.f` at all our heaps are, repspectively:
+Now, why is the answer `6006`? This is because the expression `z.f` is evaluated with an old heap, but _not_ with an older value of the variable `z`. Thus: it only counts that `z` aliases the same object as `y` when we enter the assertion. The value for `y.f` at all our heaps are, respectively:
 
 - (1) `y.f == 2`, since we just assigned it
 - (2) `y.f == 2`, since an assignment to `x` has no effect on `y`
