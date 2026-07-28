@@ -136,7 +136,7 @@ With this option, the above example verifies.
 
 ### View Backend Files
 
-VerCors translates its inputs to the [Viper intermediate verification language](https://viper.ethz.ch/tutorial/).  When verification fails, and the error message doesn't help you, it might be useful to see the generated backend file and directly verify it using the [Viper plugin for VS Code](https://marketplace.visualstudio.com/items?itemName=viper-admin.viper).
+VerCors translates its inputs to the [Viper intermediate verification language](https://viper.ethz.ch/tutorial/). When verification fails, and the error message doesn't help you, it might be useful to see the generated backend file and directly verify it using the [Viper plugin for VS Code](https://marketplace.visualstudio.com/items?itemName=viper-admin.viper).
 
 To inspect the generated backend file, add the following flag:
 
