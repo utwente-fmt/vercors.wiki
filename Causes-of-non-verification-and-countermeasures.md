@@ -88,7 +88,7 @@ Without these intermediate lemma steps, it is often impossible to actually prove
 
 ## 3. Proof brittleness
 
-Even correct proofs can be brittle. Small edits such as reordering assertions, changing helper definitions, or adding unrelated facts can change solver behavior.
+Even correct proofs can be brittle. Small edits such as reordering assertions, changing helper definitions, or adding unrelated facts can change solver behaviour.
 
 Why this happens:
 
