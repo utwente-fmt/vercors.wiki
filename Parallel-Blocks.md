@@ -142,22 +142,29 @@ As we can see defining nested parallel blocks allow us to define thread layout i
 
 <!-- test -->
 ```pvl
-context_everywhere inp != null && out != null;
-context_everywhere inp.length == size && out.length == size; 
-context_everywhere (∀ int i; 0 <= i && i < size;
- inp[i].length == size && out[i].length == size);
-context (∀* int i; 0 <= i && i < size; 
-         (∀* int j; 0 <= j && j < size; Perm(inp[i][j], read)));
-context (∀* int i; 0 <= i && i < size; 
-         (∀* int j; 0 <= j && j < size; Perm(out[i][j], write)));
-ensures (∀ int i; 0 <= i && i < size; 
-         (∀ int j; 0 <= j && j < size; out[i][j] == inp[j][i]));
+context_everywhere size>0;
+context_everywhere inp != null && out != null; /// && out == size;
+context_everywhere inp.length == size && out.length == size;
+context_everywhere (∀* int i; 0 <= i && i < size; 
+  Perm({:1:inp[i]:}, read) ** Perm({:2:out[i]:}, read));
+context_everywhere (∀ int i; 0 <= i && i < size; 
+  {:1:inp[i]:} != null && inp[i].length == size &&
+  {:2:out[i]:} != null && out[i].length == size);
+context_everywhere (∀ int i, int j; 0 <= i && i < size && 0 <= j && j < size;
+  i != j ==> ({:1:inp[i]:} != {:1:inp[j]:} && {:2:out[i]:} != {:2:out[j]:}));
+
+context (∀* int i, int j; 0 <= i && i < size && 0 <= j && j < size; 
+  Perm({:inp[i][j]:}, read));
+context (∀* int i, int j; 0 <= i && i < size && 0 <= j && j < size; 
+  Perm({:out[i][j]:}, write));
+ensures (∀* int i, int j; 0 <= i && i < size && 0 <= j && j < size;
+  {:out[i][j]:} == inp[j][i]);
 void transpose(int[][] inp, int[][] out, int size){
 
   par threadXY (int tidX = 0 .. size, int tidY = 0 .. size)
-   context Perm(inp[tidY][tidX], read);
-   context Perm(out[tidX][tidY], write);
-   ensures out[tidX][tidY] == inp[tidY][tidX];
+    context Perm({:inp[tidY][tidX]:}, read);
+    context Perm({:out[tidX][tidY]:}, write);
+    ensures {:out[tidX][tidY]:} == inp[tidY][tidX];
   {
     out[tidX][tidY] = inp[tidY][tidX]; 
   } 
@@ -172,35 +179,37 @@ There might be some scenarios that we have multiple parallel blocks and all thre
 ```pvl
 context_everywhere a != null && b != null && c != null;
 context_everywhere a.length == size && b.length == size && c.length == size; 
-context (∀* int i; i >= 0 &&  i < size; Perm(a[i], write));
-context (∀* int i; i >= 0 &&  i < size; Perm(b[i], write));
-context (∀* int i; i >= 0 &&  i < size; Perm(c[i], write));
-ensures (∀ int i; i >= 0 &&  i < size; a[i] == 
- \old(a[i]) + 1 && b[i] == \old(b[i]) + 1 && 
- c[i] == \old(c[i]) + 1);
+context (∀* int i; i >= 0 &&  i < size; Perm({:a[i]:}, write));
+context (∀* int i; i >= 0 &&  i < size; Perm({:b[i]:}, write));
+context (∀* int i; i >= 0 &&  i < size; Perm({:c[i]:}, write));
+ensures (∀ int i; i >= 0 &&  i < size; {:a[i]:} == 
+  \old(a[i]) + 1 && {:2:b[i]:} == \old(b[i]) + 1 && 
+  {:3:c[i]:} == \old(c[i]) + 1);
 void simPar(int[] a, int[] b, int[] c, int size){
-  par thread1 (int tid1 = 0 .. size)
-   context Perm(a[tid1], write);
-   ensures a[tid1] == \old(a[tid1]) + 1;
-  {
-    a[tid1] = a[tid1] + 1; 
-  } and
-  thread2 (int tid2 = 0 .. size)
-   context Perm(b[tid2], write);
-   ensures b[tid2] == \old(b[tid2]) + 1;
-  {
-    b[tid2] = b[tid2] + 1;
-  } and
-  thread3 (int tid3 = 0 .. size)
-   context Perm(c[tid3], write);
-   ensures c[tid3] == \old(c[tid3]) + 1;
-  {
-    c[tid3] = c[tid3] + 1;
+  parallel {
+    par thread1 (int tid1 = 0 .. size)
+    context Perm({:a[tid1]:}, write);
+    ensures {:a[tid1]:} == \old(a[tid1]) + 1;
+    {
+      a[tid1] = a[tid1] + 1; 
+    }
+    par thread2 (int tid2 = 0 .. size)
+    context Perm({:b[tid2]:}, write);
+    ensures {:b[tid2]:} == \old(b[tid2]) + 1;
+    {
+      b[tid2] = b[tid2] + 1;
+    }
+    par thread3 (int tid3 = 0 .. size)
+    context Perm({:c[tid3]:}, write);
+    ensures {:c[tid3]:} == \old(c[tid3]) + 1;
+    {
+      c[tid3] = c[tid3] + 1;
+    }
   }
 }
 ```
 
-As we can see we use `and` between each parallel block (lines 15 and 21) to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where `a`, `b` and `c` are objects included a field `val`:
+As we can see we use `parallel` to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where `a`, `b` and `c` are objects included a field `val`:
 
 <!-- test -->
 ```pvl
@@ -209,25 +218,29 @@ class HasVal {
 }
 
 class Main {
-  context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
-  ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 &&
-   c.val == \old(c.val) + 1;                      
+   context Perm(a.val, write) ** Perm(b.val, write) ** Perm(c.val, write);
+   ensures a.val == \old(a.val) + 1 && b.val == \old(b.val) + 1 &&
+    c.val == \old(c.val) + 1;                      
   void IncPar(HasVal a, HasVal b, HasVal c){
-    par 
-     context Perm(a.val, write);
-     ensures a.val == \old(a.val) + 1;
-    {
-    a.val = a.val + 1; 
-    } and
-     context Perm(b.val, write);
-     ensures b.val == \old(b.val) + 1;
-    {
-    b.val = b.val + 1;
-    } and
-     context Perm(c.val, write);
-     ensures c.val == \old(c.val) + 1;
-    {
-    c.val = c.val + 1;
+    parallel {
+      par 
+       context Perm(a.val, write);
+       ensures a.val == \old(a.val) + 1;
+      {
+        a.val = a.val + 1; 
+      }
+      par
+       context Perm(b.val, write);
+       ensures b.val == \old(b.val) + 1;
+      {
+        b.val = b.val + 1;
+      }
+      par
+       context Perm(c.val, write);
+       ensures c.val == \old(c.val) + 1;
+      {
+        c.val = c.val + 1;
+      }
     }
   }
 }

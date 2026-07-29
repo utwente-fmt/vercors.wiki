@@ -193,7 +193,7 @@ class MyProgram {
   //@ ensures c.state(2);
   void foo(Counter c) {
     //@ assert c.state(0);
-    c.increment(2) /*@ with { oldCount = 0; } @*/;
+    c.increment(2) /*@ given { oldCount = 0 } */;
     //@ assert c.state(2);
   }
 }
@@ -205,6 +205,9 @@ If the interface of `Counter` changes, the client code will have to change too. 
 
 <!-- test Pass -->
 ```java
+//:: cases predicates-?-the-counter-example-now-with-predicates-2
+//:: verdict Pass
+//:: tools silicon
 class CounterExtended {
   int count;
   int numIncrements;
@@ -226,7 +229,7 @@ class MyProgram {
   //@ ensures c.state(2, oldIncrements + 1);
   void foo(CounterExtended c) {
     //@ assert c.state(0, oldIncrements);
-    c.increment(2) /*@ with { oldCount = 0; oldIncrements = oldIncrements; } @*/;
+    c.increment(2) /*@ given { oldCount = 0, oldIncrements = oldIncrements} @*/;
     //@ assert c.state(2, oldIncrements + 1);
   }
 }
@@ -278,9 +281,11 @@ class Cell {
   int x;
 }
 
-public static void main() {
-  Cell c = new Cell();
-  //@ assert \unfolding c.state() \in c.x == 0;
+class Main {
+  public static void main() {
+    Cell c = new Cell();
+    //@ assert \unfolding c.state() \in c.x == 0;
+  }
 }
 ```
 
@@ -290,7 +295,9 @@ Predicates can directly and indirectly recurse without problems, provided they a
 <!-- test -->
 ```java
 class LinkedListNode {
-  //@ resource state(seq<int> data) = Perm(v, write) ** Perm(next, write) ** v == data[0] ** (next != null ==> next.state(tail(data)));
+  /*@ resource state(seq<int> data) = 
+   Perm(v, write) ** Perm(next, write) ** |data|>0 ** v == data[0] **
+   (next != null ==> next.state(data.tail)); */
 
   int v;
   LinkedListNode next;
@@ -302,6 +309,9 @@ class LinkedListNode {
 VerCors offers syntax to specify fractions of predicates, similar to how permissions can be specified in fractions. This can be useful to, for example, allow one half of a state predicate to be passed to one thread, and one to another. For a predicate `state(args)` on a variable `x`, the syntax for specifying a fraction `f` of the predicate is: `[f]x.state(args)`. The code below shows an example of how scaling can be used.
 <!-- test -->
 ```java
+//:: cases predicates-?-advanced-usage-of-predicates-scaling--splitting-1
+//:: verdict Pass
+//:: tools silicon
 class Cell {
   //@ ensures state(0);
   Cell() {
@@ -311,22 +321,23 @@ class Cell {
   //@ resource state(int v) = Perm(x, write) ** v == x;
   int x;
 }
+class Main {
+  //@ requires [1\2]c.state(0);
+  public static void startThread(Cell c);
 
-//@ requires [1\2]c.state(0);
-public void startThread(Cell c);
+  public static void main() {
+    Cell c = new Cell();
+    // Constructing a cell yields a state predicate
+    //@ assert c.state(0);
+    // We can split this into fractions of a predicate
+    //@ assert [1\2]c.state(0) ** [1\2]c.state(0);
 
-public static void main() {
-  Cell c = new Cell();
-  // Constructing a cell yields a state predicate
-  //@ assert c.state(0);
-  // We can split this into fractions of a predicate
-  //@ assert [1\2]c.state(0) ** [1\2]c.state(0);
+    // startThread will claim half of the predicate
+    startThread(c);
 
-  // startThread will claim half of the predicate
-  startThread(c);
-
-  // The other half can be used for something else
-  //@ assert [1\2]c.state(0);
+    // The other half can be used for something else
+    //@ assert [1\2]c.state(0);
+  }
 }
 ```
 

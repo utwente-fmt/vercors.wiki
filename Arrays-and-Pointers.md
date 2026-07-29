@@ -101,6 +101,7 @@ mat != null ** mat.length == M **
 
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
 test
+
 # Pointers and Arrays in C and GPGPU languages
 
 We offer three syntactic sugar constructs for pointers: `\pointer` and `\pointer_index`.

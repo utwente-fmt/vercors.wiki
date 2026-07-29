@@ -59,7 +59,7 @@ int countOnes(seq<int> a, int n)
 {
   int i = 0;
   int c = 0;
-  assert reveal ones(a, i); == 0;
+  assert reveal ones(a, i) == 0;
 
    loop_invariant 0 <= i && i <= n;
    loop_invariant c == ones(a, i);

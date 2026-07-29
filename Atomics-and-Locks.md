@@ -224,6 +224,7 @@ VerCors supports Java's syntax for synchronized blocks. The syntax is as follows
 class C {
     void m() {
         Object expr = this;
+        //@ ghost commit expr;
 -->
 <!-- codeSnip onlySynchronizedBlock -->
 ```java
