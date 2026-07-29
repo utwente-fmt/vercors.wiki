@@ -75,7 +75,7 @@ TODO: Nice example would be overflowing addition here. But we do not have that y
 <!-- standaloneSnip plainSum
 class C {
 -->
-<!-- snip plainSum -->
+<!-- codeSnip plainSum -->
 ```java
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures \result == (a + b);
@@ -103,7 +103,7 @@ A frequently occurring use case is to guarantee that an exception is thrown if a
 <!-- standaloneSnip pickySum
 class C {
 -->
-<!-- snip pickySum -->
+<!-- codeSnip pickySum -->
 ```java
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures \result == (a + b);
@@ -130,7 +130,7 @@ If needed, there is a way to model the causal semantics using an additional `ens
 <!-- standaloneSnip consistentSum
 class C {
 -->
-<!-- snip consistentSum -->
+<!-- codeSnip consistentSum -->
 ```java
 //@ signals (Exception e) a == 5 || b == 5;
 //@ ensures (a == 5 || b == 5) ==> false;

@@ -67,6 +67,6 @@ So just because a variable is on the heap, shared and technically accessible by 
 The specification language of VerCors has constructs to deal with ownership and permissions (see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
 <!-- proselint-ignore -->
 An advantage of this approach is that, due to the explicit handling of ownership, we get properties like data-race freedom and memory safety for free; these properties are consequences of the soundness argument of the logic.
-You will notice that the handling of permissions makes up a significant part of the verification effort, and _"Insufficient Permissions"_ is a frequent complaint by VerCors in the beginning.
+You will notice that the handling of permissions makes up a significant part of the verification effort, and _Insufficient Permissions_ is a frequent complaint by VerCors in the beginning.
 And while VerCors can be used to analyse sequential programs, it always requires this overhead of managing permissions.
 Therefore, if you only wish to verify sequential algorithms, it may be worthwhile to look at alternative tools such as [OpenJML](http://www.openjml.org/) and [KeY](https://www.key-project.org/), which do not use PBSL as their logical foundation.

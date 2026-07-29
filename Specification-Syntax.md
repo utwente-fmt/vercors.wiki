@@ -29,7 +29,7 @@ public int add(int x, int y) { /* ... */ }
 > It can be aggravating to spend significant time debugging, just to realise that parts of the specification were put in regular comments and ignored by the tool.
 
 For PVL, the specifications are inserted directly into the code, _without_ the special comments around them:
-<!-- testMethod -->
+<!-- test -->
 ```pvl
 requires x>0;
 int increment(int x) { /* ... */ }

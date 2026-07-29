@@ -4,7 +4,7 @@ _This tutorial explains how to specify arrays and pointers in VerCors. The tutor
 
 We have learned already how to specify ownership of variables on the heap. Arrays generalize this concept by treating each element of the array as a separate location on the heap. For example, you might specify:
 
-<!-- test -->
+<!-- testMethod -->
 ```java
 /*@
 requires ar != null && ar.length == 3;
@@ -17,7 +17,7 @@ This means we require the length to be 3, and require and return permission over
 
 Of course writing a specific length and manually asserting permission over each location is cumbersome, so we can write a contract that accepts arrays of any length as such:
 
-<!-- test -->
+<!-- testMethod -->
 ```java
 /*@
 requires ar != null;
@@ -30,7 +30,7 @@ As mentioned in the permissions tutorial, the permissions are combined with `**`
 
 As you might expect, we can also use forall to specify properties about the values of the array:
 
-<!-- test -->
+<!-- testMethod -->
 ```java
 /*@
 requires ar != null;
@@ -53,7 +53,7 @@ void identity(int[] ar) {
 
 Specifying arrays quickly leads to prefix a lot of statements with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
 
-<!-- test -->
+<!-- testMethod -->
 ```java
 /*@
 context_everywhere (\forall* int i; 0 <= i && i < ar.length;
@@ -72,7 +72,7 @@ void identity(int[] ar) {
 
 This whole forall* can also be written as `Perm(ar[*], write)`, which still means write permission over all the elements of the array:
 
-<!-- test -->
+<!-- testMethod -->
 ```java
 /*@
 requires ar != null;
@@ -100,7 +100,7 @@ mat != null ** mat.length == M **
 ```
 
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
-
+test
 # Pointers and Arrays in C and GPGPU languages
 
 We offer three syntactic sugar constructs for pointers: `\pointer` and `\pointer_index`.

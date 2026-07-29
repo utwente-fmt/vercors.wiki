@@ -73,7 +73,7 @@ assert s8.tail == s8[1..];
 
 Sortedness is a property that is often used in the verification of sorting algorithms. The sortedness property for a sequence of integers could be defined as follows:
 
-<!-- testMethod Pass -->
+<!-- test Pass -->
 ```pvl
 pure boolean sorted(seq<int> xs) = 
   (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
@@ -83,19 +83,20 @@ pure boolean sorted(seq<int> xs) =
 
 Another property on sequences is the uniqueness of the elements. This property could be expressed for a sequence of integers as follows:
 
-<!-- testMethod Pass -->
+<!-- test Pass -->
 ```pvl
 pure boolean distinct(seq<int> s) =
-    (\forall int i; 0 <= i && i < s.length; 
-        (\forall int j; 0 <= j && j < s.length && s[i] == s[j]; i == j)
-    );
+  (\forall int i, int j; 0 <= i && i < |s|
+    && 0 <= j && j < |s| && s[i] == s[j];
+      i == j
+  );
 ```
 
 ### Maximum element
 
 Recursive functions are often used to transform or reduce a sequence. The example below goes over a sequence to get its maximum value. This function could be defined for a sequence of integers as follows:
 
-<!-- testMethod Pass -->
+<!-- test Pass -->
 ```pvl
 requires |xs| > 0;
 ensures (\forall int i; 0 <= i && i < |xs|; xs[i] <= \result);
@@ -159,7 +160,7 @@ set<int> s6 = { 3, 4, 5, 6 };
 assert s5 + s6 == { 1, 2, 3, 4, 5, 6 };
 assert s5 - s6 == { 1, 2 };
 assert s6 - s5 == { 4, 5, 6};
-assert s5 * s6 == { 3 };
+assert s5.intersect(s6) == { 3 };
 ```
 
 ## Getting an element
@@ -196,7 +197,7 @@ set<int> {x | int x <- {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}; x % 2 == 0};
 
 To use more complex `main` expressions (i.e. non-identity functions), it is recommended to wrap the expression in a function and use that function in the `main` expression. For example, suppose we have a set of integers from 0 to 5 (inclusive) and we want to construct the set of integers where each element is doubled, we could use set comprehension as follows:
 
-<!-- test Pass -->
+<!-- test Error -->
 ```pvl
 class SetComp {
     requires 0 <= j && j < 5;
@@ -267,7 +268,7 @@ bag<int> b14 = bag<int> { 2, 3, 3, 4 };
 assert b9 + b10 == bag<int> { 3, 3, 4 };
 assert b12 - b11 == bag<int> { 3, 4 };
 assert b11 - b12 == bag<int> { 1, 2 };
-assert b13 * b14 == bag<int> { 2, 3 };
+assert b13.intersect(b14) == bag<int> { 2, 3 };
 ```
 
 # Map

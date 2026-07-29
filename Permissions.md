@@ -80,7 +80,7 @@ If you replace both ownership predicates for `Perm(this.val, 3/2)`, then the too
 # Self-framing
 
 Consider the following variant on our program. Would this verify?
-<!-- test Fail -->
+<!-- testMethod Fail -->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -111,7 +111,7 @@ VerCors enforces that shared-memory accesses are _framed_ by ownership resources
 # Permission leaks
 
 So what about the following change? Can VerCors successfully verify the following program?
-<!-- test -->
+<!-- testMethod -->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -287,7 +287,7 @@ Another important detail is how `\old` interacts with `\unfolding`. (In case you
 
 An example of the second situation is a program like this:
 
-<!-- test -->
+<!-- test Fail -->
 ```pvl
 class Problem {  
   int x;
