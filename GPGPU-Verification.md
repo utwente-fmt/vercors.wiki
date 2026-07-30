@@ -217,7 +217,7 @@ __global__ void blur_x(/*@unique<1>*/ int* in, /*@unique<2>*/ int* out, int n) {
 
 It is possible to `extract` the body of a GPU kernel with the annotation `extract_body`, which can speed-up verification. The following more complex GPU kernel uses this. The kernel swaps the contents of two arrays. Internally, this means the verification is modelled differently. Normally a GPU kernel is modelled has having two *implicit* nested parallel blocks around its code: one for the threads and one for the threads blocks. With the `extract_body` the code is verified in isolation in its own method, and the nested parallel blocks call this method in their body. This uses the same mechanics as the `extract` keyword, see the chapter [Frames & Extract](https://github.com/utwente-fmt/vercors/wiki/Frames-&-Extract).
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```opencl
 #include "opencl.h"
 // =================================================================================================
