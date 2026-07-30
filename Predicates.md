@@ -403,7 +403,7 @@ requires 0 <= \current_thread && \current_thread < N;
 
 It is possible to use `unfolding` in the source language, such that correct permission are available. In general the form is `/*@ \unfolding predExpr \in */ expr`. Thus the following example works:
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```java
 class Test {
 //@ resource wrapX(int val) = Perm(x, write) ** x == val;

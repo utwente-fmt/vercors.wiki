@@ -161,7 +161,7 @@ The reason we refer to this as injectivity, is that we should be able to constru
 
 This limitation is especially important in for example arrays of objects:
 
-<!-- test Fail -->
+<!-- test FailOnLatest -->
 ```pvl
 class Box {
   int value;
