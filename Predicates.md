@@ -380,6 +380,7 @@ class Test{
   }
 }
 ```
+
 Because of this inlining semantics, `inline` predicates cannot be recursive. However, besides that limitation they are equal to regular predicates, and hence support arguments and scaling.
 
 Furthermore, because of this inlining semantics, folding and unfolding inline predicates do not change the program state. However, for the ease of flexibility, VerCors allows them, interpreting them as a check for whether or not the contents of a predicate is present.
