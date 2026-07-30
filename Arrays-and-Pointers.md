@@ -33,19 +33,18 @@ As you might expect, we can also use forall to specify properties about the valu
 <!-- testMethod -->
 ```java
 /*@
-requires ar != null;
-context (\forall* int i; 0 <= i && i < ar.length; Perm(ar[i], write));
-ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
-*/
+  requires ar != null;
+  context (\forall* int i; 0 <= i && i < ar.length; Perm({:ar[i]:}, write));
+  ensures (\forall int i; 0 <= i && i < ar.length; {:ar[i]:} == i); */
 void identity(int[] ar) {
-    /*@
-      loop_invariant i <= 0 && i<=ar.length;
-      loop_invariant (\forall* int i; 0 <= i && i < ar.length;
-        Perm(ar[i], write));
-      loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */
-    for(int i = 0; i < ar.length; i++) {
-        ar[i] = i;
-    }
+  /*@
+    loop_invariant 0 <= i && i<=ar.length;
+    loop_invariant (\forall* int i; 0 <= i && i < ar.length;
+      Perm({:ar[i]:}, write));
+    loop_invariant (\forall int j; 0 <= j && j < i; {:ar[j]:} == j); */
+  for(int i = 0; i < ar.length; i++) {
+      ar[i] = i;
+  }
 }
 ```
 
@@ -56,14 +55,15 @@ Specifying arrays quickly leads to prefix a lot of statements with `\forall* int
 <!-- testMethod -->
 ```java
 /*@
-context_everywhere (\forall* int i; 0 <= i && i < ar.length;
-  Perm(ar[i], write));
-ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
+  context_everywhere ar != null;
+  context_everywhere (\forall* int i; 0 <= i && i < ar.length;
+   Perm({:ar[i]:}, write));
+  ensures (\forall int i; 0 <= i && i < ar.length; {:ar[i]:} == i);
 */
 void identity(int[] ar) {
   /*@
-    loop_invariant i <= 0 && i<=ar.length;
-    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */ 
+    loop_invariant 0 <= i && i<=ar.length;
+    loop_invariant (\forall int j; 0 <= j && j < i; {:ar[j]:} == j); */ 
   for(int i = 0; i < ar.length; i++) {
     ar[i] = i;
   }
@@ -75,14 +75,13 @@ This whole forall* can also be written as `Perm(ar[*], write)`, which still mean
 <!-- testMethod -->
 ```java
 /*@
-requires ar != null;
-context_everywhere Perm(ar[*], write);
-ensures (\forall int i; 0 <= && i < ar.length; ar[i] == i);
-*/
+  context_everywhere ar != null;
+  context_everywhere Perm(ar[*], write);
+  ensures (\forall int i; 0 <= i && i < ar.length; {:ar[i]:} == i);*/
 void identity(int[] ar) {
   /*@
-    loop_invariant i <= 0 && i<=ar.length;
-    loop_invariant (\forall int j; 0 <= j && j < i; ar[j] == j); */  
+    loop_invariant 0 <= i && i<=ar.length;
+    loop_invariant (\forall int j; 0 <= j && j < i; {:ar[j]:} == j); */  
   for(int i = 0; i < ar.length; i++) {
       ar[i] = i;
   }

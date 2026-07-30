@@ -67,7 +67,7 @@ void test8() {
 
 ### 5. Extracting loops
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```pvl
 int test12() {
     int x = 2;
@@ -113,7 +113,7 @@ int test11() {
 
 If the surrounding function has a `decreases` obligation, extraction can require an explicit extracted decreases clause.
 
-<!-- test Fail -->
+<!-- test FailOnLatest -->
 ```pvl
 decreases;
 int test13() {
@@ -132,7 +132,7 @@ int test13() {
 
 The above will fail, to get this to verify the extract needs a decreases clause.
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```pvl
 decreases;
 int test13() {
@@ -154,7 +154,7 @@ For recursive methods, a plain extracted decreases clause may fail because the e
 
 ### Failing pattern
 
-<!-- test Fail -->
+<!-- test FailOnLatest -->
 ```pvl
 decreases p;
 requires p >= 0;
@@ -172,7 +172,7 @@ int test14(int p) {
 
 ### Working pattern with tuple decreases
 
-<!-- test -->
+<!-- test PassOnLatest-->
 ```pvl
 decreases p, 1;
 requires p >= 0;

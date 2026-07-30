@@ -27,7 +27,8 @@ A verification lemma is a ghost/proof method whose main purpose is to establish 
 
 A concrete example from this repository is the reachability proof in (`reachability.pvl`)[https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/algo/reachability.pvl]:
 
-<!-- standaloneSnip lemmaReachability 
+<!-- standaloneSnip lemmaReachability
+//:: verdict PassOnLatest
 inline pure boolean ValidGraph(int N, seq<set<int>> transitions) =
   N >= 0 &&
   |transitions| == N &&

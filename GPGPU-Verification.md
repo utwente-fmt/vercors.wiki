@@ -4,7 +4,7 @@ This section explains how to verify GPGPU programs in VerCors. The tool supports
 
 This simple method shows an OpenCL program that adds two arrays and stores the result in another array:
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```opencl
 #include <opencl.h>
 /*@
@@ -26,7 +26,7 @@ __kernel void openCLAdd(global int a[], global int b[], global int c[]) {
 
 and this method shows the same example in CUDA:
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```cuda
 #include <cuda.h>
 /*@
@@ -73,7 +73,7 @@ In the specification of the methods, we specify read permission for each thread 
 
 In GPU programming, when there is only one thread block, there is a mechanism to synchronize threads. This example shows an OpenCL program that uses barrier to synchronize threads:
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```opencl
 #include <opencl.h>
  
@@ -109,7 +109,7 @@ __kernel void openCLLeftRotation(global int a[], int n) {
 
 And this is the CUDA version of the example:
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```cuda
 #include <cuda.h>
 
@@ -258,7 +258,6 @@ inline pure int ceil_div(int a, int b) = (a + b - 1) / b;
 /*@
   context get_local_size(0) == 32 && get_local_size(1) == 1 && get_local_size(2) == 1;
   // Making this num of groups concrete (==10) makes verification a lot faster.
-  // This is better for the automated tests which needs to be faster than 300s, and otherwise fail.
   // In general this can be any get_num_groups(0)>=0, but it takes longer.
   // run with '--prover-config:smt.arith.solver=6' if using nonconcrete num of groups.
   context get_num_groups(0) == 10 && get_num_groups(1) == 1 && get_num_groups(2) == 1;
@@ -267,7 +266,7 @@ inline pure int ceil_div(int a, int b) = (a + b - 1) / b;
   context y_inc >= 1 && y_offset >= 0 && ygm != NULL && \pointer_length(ygm) >= n*y_inc+y_offset;
   context (\forall* int i; 0 <= i && i < ceil_div(n, get_global_size(0))
     && \gtid + i*get_global_size(0) < n;
-      Perm({:xgm[acc1d(\gtid  has+ i*get_global_size(0), x_offset, n, x_inc)]:}, write));
+      Perm({:xgm[acc1d(\gtid + i*get_global_size(0), x_offset, n, x_inc)]:}, write));
   context (\forall* int i; 0 <= i && i < ceil_div(n, get_global_size(0))
     && \gtid + i*get_global_size(0) < n;
       Perm({:ygm[acc1d(\gtid + i*get_global_size(0), y_offset, n, y_inc)]:}, write));

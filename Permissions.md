@@ -38,9 +38,6 @@ Observe that the clause `Perm(this.val, 1)` expresses write permission for `this
 
 Let us now go a bit deeper into the ownership system of VerCors. If one has a permission predicate `Perm(o.f, q)`, then this predicate can be _split_ into `Perm(o.f, q\2) ** Perm(o.f, q\2)`. Moreover, a formula of the form `Perm(o.f, q1) ** Perm(o.f, q2)` can be _merged_ back into `Perm(o.f, q1 + q2)`. For example, if we change the program annotations as shown below, the program still verifies successfully:
 <!-- standaloneSnip mergedPerm 
-//:: case MergedPermission
-//:: tools silicon
-//:: verdict Pass
 class Counter {
 public int val;
 -->
@@ -63,7 +60,12 @@ Consider the formula `Perm(x.f, 1) ** Perm(y.f, 1)`. The permissions for a field
 
 One may also try to verify the following alteration, which does not pass, since write permission for `this.val` is needed, but only read permission is obtained via the precondition. VerCors will again give an 'InsufficientPermission' failure on this example.
 
-<!-- test Fail-->
+<!-- standaloneSnip onlyReadPerm
+//:: verdict Fail
+class Counter {
+public int val;
+-->
+<!-- codeSnip onlyReadPerm-->
 ```java
 /*@
   requires Perm(this.val, 1\2);
@@ -74,13 +76,20 @@ void incr(int n) {
   this.val = this.val + n;
 }
 ```
-
+<!-- standaloneSnip onlyReadPerm
+}
+-->
 If you replace both ownership predicates for `Perm(this.val, 3/2)`, then the tool will report a 'MethodPreConditionUnsound: MethodPreConditionFalse' error because the precondition can then never by satisfied by any caller, since no thread can have permission greater than `1` for any shared-memory location. VerCors is a verification tool for _partial correctness_; if the precondition of a method cannot be satisfied because it is absurd, then the program trivially verifies. To illustrate this, try to change the precondition into `requires false` and see what happens when running VerCors. Note that VerCors does try to help the user identify these cases by showing a 'MethodPreConditionUnsound' if it can derive that the precondition is unsatisfiable. But one has to be a bit careful about the assumptions made on the program as preconditions.
 
 # Self-framing
 
 Consider the following variant on our program. Would this verify?
-<!-- testMethod Fail -->
+<!-- standaloneSnip noPostConditionPerm
+//:: verdict Fail
+class Counter {
+public int val;
+-->
+<!-- codeSnip noPostConditionPerm -->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -90,11 +99,18 @@ void incr(int n) {
   this.val = this.val + n;
 }
 ```
-
+<!-- standaloneSnip noPostConditionPerm
+}
+-->
 This program does not verify and gives an 'InsufficientPermission' failure when given to VerCors. The reason is that, also in the specifications one cannot read from shared-memory without the required permissions. In this program, the `ensures` clause accesses `this.val`, however no ownership for `this.val` is ensured by the `incr` method. Note that, without a notion of ownership, one cannot establish the postcondition: perhaps some other thread changed the contents of `this.val` while evaluating the postcondition. By having a notion of ownership, no other thread can change the contents of `this.val` while we evaluate the postcondition of the call, since no other threads can have resources to do so.
 
 Moreover, the order of specifying permissions and functional properties does matter. For example, the following program also does not verify, even though it ensures enough permissions to establish the postcondition:
-<!-- test Fail-->
+<!-- standaloneSnip wrongOrderPostConditionPerm
+//:: verdict Fail
+class Counter {
+public int val;
+-->
+<!-- codeSnip wrongOrderPostConditionPerm-->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -105,13 +121,19 @@ void incr(int n) {
   this.val = this.val + n;
 }
 ```
-
+<!-- standaloneSnip wrongOrderPostConditionPerm
+}
+-->
 VerCors enforces that shared-memory accesses are _framed_ by ownership resources. Before accessing `this.val` in the first `ensures` clause, the permissions for `this.val` must already be known! In the program given above, the access to `this.val` in the postcondition is _not_ framed by the ownership predicate: it comes too late.
 
 # Permission leaks
 
 So what about the following change? Can VerCors successfully verify the following program?
-<!-- testMethod -->
+<!-- standaloneSnip permissionLeak
+class Counter {
+public int val;
+-->
+<!-- codeSnip permissionLeak-->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -122,9 +144,17 @@ void incr(int n) {
   this.val = this.val + n;
 }
 ```
+<!-- standaloneSnip permissionLeak
+}
+-->
 
 VerCors is able to verify the example program given above. However, less permission for `this.val` is ensured then is required, meaning that any thread that calls `c.incr` will need to give up write permission for `c.val`, but only receives read permission back in return, after `incr` has terminated. So this example has a _permission leak_. Recall that threads need full permission in order to write to shared heap locations, so essentially, calling `c.incr` has the effect of losing the ability to ever write to `c.val` again. In some cases this can be problematic, while in other cases this can be helpful, as losing permissions in such a way causes shared-memory to become read-only, specification-wise. However, in the scenario given below the permission leak will prevent successful verification:
-<!-- test Fail -->
+<!-- standaloneSnip permissionLeakConsequence
+//:: verdict Fail
+class Counter {
+public int val;
+-->
+<!-- codeSnip permissionLeakConsequence-->
 ```java
 /*@
   requires Perm(this.val, 1);
@@ -143,6 +173,9 @@ void incr2(int n) {
   incr(n);
 }
 ```
+<!-- standaloneSnip permissionLeakConsequence
+}
+-->
 
 In the `incr2` method, the first call `incr(n)` will consume write permission for `this.val`, but only produce read permission in return. Therefore, the requirements of the second call `incr(n)` cannot be satisfied, which causes the verification to be unsuccessful.
 

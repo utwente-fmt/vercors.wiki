@@ -11,7 +11,7 @@ This can improve proof stability and performance when inlining function bodies c
 
 An Opaque function body is hidden by default.
 
-<!-- test Fail -->
+<!-- test FailOnLatest -->
 ```pvl
 opaque pure bool f(){
   return true;
@@ -26,7 +26,7 @@ The assertion fails because the body is hidden.
 
 You can use reveal to reason with the body
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```pvl
 opaque pure bool f(){
   return true;
@@ -47,7 +47,7 @@ Use `opaque` when:
 
 As example consider a function which precisely describes the functional correctness of an algorithm, but the algorithm consists of many branches and loops. In that case only innermost loop when the correctness of such a function is determined needs to reveal its body, and most other call sites do not need to know this. See the following example, where we only need reveal `ones` twice, and can use it twice without knowing its body.
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```pvl
   requires 0 <= n && n <= |a|;
 opaque pure int ones(seq<int> a, int n) =

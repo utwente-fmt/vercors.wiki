@@ -344,7 +344,7 @@ class Main {
 ## Inline predicates
 
 Predicates can be given the `inline` attribute:
-<!-- test -->
+<!-- codeSnip inlinePredicate -->
 ```java
 class C {
   //@ inline resource state() = Perm(x, write);
@@ -353,23 +353,33 @@ class C {
 ```
 
 If the `inline` attribute is given to a predicate, VerCors will inline the definition of that predicate wherever the predicate occurs. This means that the following code snippet:
-<!-- test -->
+<!-- codeSnip inlinePredicate -->
 ```java
-//@ requires c.state();
-void foo(C c) {
-  //@ assert c.state();
+class Test{
+  //@ requires c.state();
+  void foo(C c) {
+    //@ assert c.state();
+  }
 }
 ```
+
+<!-- standaloneSnip inlinePredicate2
+class C {
+  //@ inline resource state() = Perm(x, write);
+  int x;
+}
+-->
 
 Is equal to:
-<!-- test -->
+<!-- codeSnip inlinePredicate2 -->
 ```java
-//@ requires Perm(c.x, write);
-void foo(C c) {
-  //@ assert Perm(c.x, write);
+class Test{
+  //@ requires Perm(c.x, write);
+  void foo(C c) {
+    //@ assert Perm(c.x, write);
+  }
 }
 ```
-
 Because of this inlining semantics, `inline` predicates cannot be recursive. However, besides that limitation they are equal to regular predicates, and hence support arguments and scaling.
 
 Furthermore, because of this inlining semantics, folding and unfolding inline predicates do not change the program state. However, for the ease of flexibility, VerCors allows them, interpreting them as a check for whether or not the contents of a predicate is present.
@@ -388,68 +398,13 @@ To restrict the number of threads, and hence the possible values of `\current_th
 requires 0 <= \current_thread && \current_thread < N;
 ```
 
-# Known problems
+## Unfolding in source language
 
-## VerCors crashes when predicates are unfolded
+It is possible to use `unfolding` in the source language, such that correct permission are available. In general the form is `/*@ \unfolding predExpr \in */ expr`. Thus the following example works:
 
-When using predicates, VerCors might yield the following error:
-
-```bash
-Verification aborted exceptionally: java.util.concurrent.ExecutionException: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
-  Cause: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
-```
-
-This is because the current implementation of Java inheritance in VerCors is incomplete. There are two workarounds for this.
-
-First, a predicate declaration can be marked as `final`. This ensures that the inheritance-related logic in VerCors is not applied to that predicate, which means it can be used as described in this chapter. In the code below we show an example usage of this workaround.
-
-<!-- testMethod Pass -->
+<!-- test -->
 ```java
-int x;
-
-//@ final resource state(int val) = Perm(x, write) ** x == val;
-
-//@ requires Perm(x, write) ** x == n;
-//@ ensures state(n);
-void foo(int n) {
-    //@ fold state(n);
-}
-```
-
-Second, if a class has many predicates, or the first workaround does not seem to work, the whole class can be marked as `final`. This ensures the inheritance-related logic in VerCors is not applied to the class at all.
-
-Both workarounds do not change the semantics of Java code that does not use inheritance.
-
-Finally, if neither of the workarounds work, please file an issue.
-
-## Interaction between loop conditions and predicates
-
-Consider the following example:
-
-<!-- testMethod Fail -->
-```java
-//@ resource wrapX(int val) = Perm(x, write) ** x == val;
-int x;
-
-//@ requires wrapX(5);
-void m() {
-  //@ ghost int i = 5;
-
-  //@ loop_invariant wrapX(i);
-  //@ loop_invariant \unfolding wrapX(i) \in 5 <= x && x <= 10;
-  while (x < 10) {
-    //@ unfold wrapX(i);
-    x++;
-    //@ ghost i++;
-    //@ fold wrapX(i);
-  } 
-}
-```
-
-This will give an error on the `while` condition, stating that there is no permission for `x`. This is to be expected, since permission for `x` is contained in the predicate `wrapX(i)`. Since we did not give instructions to `unfold` it, the loop condition cannot access `x`. Intuitively, the following extra syntax should work:
-
-<!-- testMethod Error -->
-```java
+class Test {
 //@ resource wrapX(int val) = Perm(x, write) ** x == val;
 int x;
 
@@ -466,60 +421,5 @@ void m() {
     //@ fold wrapX(i);
   } 
 }
-```
-
-However, this syntax is currently *not* supported by VerCors. Instead, it is recommended to use an inline predicate if possible (see the [Inline Predicates](#inline-predicates) section for more info). Applying this workaround results in the following program:
-
-<!-- testMethod Pass -->
-```java
-//@ inline resource wrapX(int val) = Perm(x, write) ** x == val;
-int x;
-
-//@ requires wrapX(5);
-void m() {
-  //@ ghost int i = 5;
-
-  //@ loop_invariant wrapX(i);
-  //@ loop_invariant 5 <= x && x <= 10;
-  while (x < 10) {
-    x++;
-    //@ ghost i++;
-  } 
 }
-```
-
-Alternatively, the condition can be lifted into its own boolean variable as in the example below. However, this 1) leads to verbose code, and 2) requires modification of non-ghost code. Note that, for presentation reasons, the loop condition `p` is also more strict than in the previous examples.
-
-<!-- testMethod Pass -->
-```java
-//@ resource wrapX(int val) = Perm(x, write) ** x == val;
-int x;
-
-//@ requires wrapX(5);
-void m() {
-  // Put the loop condition in a separate variable. This requires unfolding the predicate temporarily.
-  //@ unfold wrapX(5);
-  boolean p = 5 <= x && x < 10;
-  //@ fold wrapX(5);
-
-  //@ ghost int i = 5;
-
-  //@ loop_invariant wrapX(i);
-  //@ loop_invariant \unfolding wrapX(i) \in 5 <= x && x <= 10;
-  // Require that loop maintains that p equals the previous loop condition
-  //@ loop_invariant p == \unfolding wrapX(i) \in (5 <= x && x < 10);
-  while (p) {
-    //@ unfold wrapX(i);
-    x++;
-    //@ ghost i++;
-
-    // Before the while loop ends, check the loop condition manually
-    // And put the result in p again.
-    p = 5 <= x && x < 10;
-    //@ fold wrapX(i);
-  }
-
-  //@ assert wrapX(10);
-}
-
 ```

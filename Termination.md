@@ -99,7 +99,7 @@ However, it is not checked by default if any statements are also decreasing, suc
 Only if `decreases` is added to a method or function contract, each statement (and also loops) is checked for termination.
 
 ### Example that fails: no decreasing argument for the loop
-<!-- testMethod Fail -->
+<!-- testMethod FailOnLatest -->
 ```java
   //@ decreases;
 int f() {
@@ -113,7 +113,7 @@ int f() {
 This shape is expected to fail with `loopDecreasesFailed`.
 
 ### Example that fails: loop does not terminate
-<!-- testMethod Fail -->
+<!-- testMethod FailOnLatest -->
 ```java
 //@ decreases;
 int f() {
