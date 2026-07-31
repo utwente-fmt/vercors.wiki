@@ -113,8 +113,8 @@ As a solution, we encode the property into the wand, by adding conjuncts to the 
 We can only apply such a wand if we hold the permissions of `A` _and_ the properties in `B` hold.
 This stricter requirement is rewarded with the fact that we will get both the permissions in `C` and the properties of `D` after applying the wand.
 
-> [!Note]
-> Note that VerCors it is often useful to encode boolean facts, such as `a==b` in methods for a wand.
+> [!Important]
+> To use boolean facts such as `a==b` in a wand, these should be encoded in pure functions, otherwise VerCors might not verify. In the example below this is done with `wand_helper`.
 
 <!-- codeSnip magicWandAndTree -->
 ```pvl
