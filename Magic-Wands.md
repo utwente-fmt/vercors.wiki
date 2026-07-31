@@ -76,12 +76,11 @@ Tree get_left(Tree t) {
   return res;
 }
 ```
-After the wand is created, the resources used are removed from the verification state except `A`. Thus in this case, to fold `t.tree()` we needed `Perm(value, write)`, `Perm(priority, write)`, `  Perm(left, write)`, `Perm(right, write)`, `(left != null ==> left.tree())` and `(right != null ==> right.tree())`, and only `left.tree()` is still available (since `left!=null`).
+
+After the wand is created, the resources used are removed from the verification state except `A`. Thus in this case, to fold `t.tree()` we needed `Perm(value, write)`, `Perm(priority, write)`, `Perm(left, write)`, `Perm(right, write)`, `(left != null ==> left.tree())` and `(right != null ==> right.tree())`, and only `left.tree()` is still available (since `left!=null`).
 
 > [!Note]
 > The wand operator `-*` has the precedence like an implication, thus it is less binding than the separating conjunct `**` and boolean connectives like `&&`.
-
-
 
 ## Applying a Wand
 
