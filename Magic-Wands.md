@@ -45,9 +45,9 @@ class Tree {
   
     requires t.tree();
   pure boolean sorted(Tree t) = 
-    t != null ==> \Unfolding t.tree() \in 
-      (t.left != null ==> sorted(t.left) && \Unfolding t.left.tree() \in t.priority >= t.left.priority) &&
-      (t.right!= null ==> sorted(t.right) && \Unfolding t.right.tree() \in t.priority >= t.right.priority);
+    t != null ==> \unfolding t.tree() \in 
+      (t.left != null ==> sorted(t.left) && \unfolding t.left.tree() \in t.priority >= t.left.priority) &&
+      (t.right!= null ==> sorted(t.right) && \unfolding t.right.tree() \in t.priority >= t.right.priority);
 ```
 
 So a `Tree` contains a data item `value`, a priority and two references to the sub-trees; the `tree` resource contains write permissions for all those fields, as well as recursive permissions for the sub-trees; and the `sorted` function ensures that the priority in the root node is the largest in the `Tree` (like in a priority queue).
@@ -57,13 +57,13 @@ So a `Tree` contains a data item `value`, a priority and two references to the s
 To create a wand, use the keyword `package A -* B {...}`.
 Inside the curly braces, you have to provide the necessary information to create the wand:
 
-You can use the resources available specified by `A` and boolean facts from the environment are still available. You need to describe how to merge `A` with the content of the wand to obtain `B`. For example, `A` may contain permissions for the left sub-tree and the wand those for the right sub-tree, and to get the full tree, you need to perform a `fold`. As an example, see the function `get_left` below, which will return the left subtree, given its not empty.
+You can use the resource available from the environment, but after the creation of the want, the resource `A` stays available. Boolean facts from the environment are still available. For example, `A` may contain permissions for the left sub-tree and the wand those for the right sub-tree, and to get the full tree, you need to perform a `fold`. As an example, see the function `get_left` below, which will return the left subtree, given its not empty.
 
 <!-- codeSnip magicWandAndTree -->
 ```pvl
   requires t != null;
   requires t.tree();
-  requires \Unfolding t.tree() \in t.left != null;
+  requires \unfolding t.tree() \in t.left != null;
   ensures \result != null ** \result.tree() ** (\result.tree() -* t.tree());
 Tree get_left(Tree t) {
   unfold t.tree();
@@ -76,6 +76,8 @@ Tree get_left(Tree t) {
   return res;
 }
 ```
+After the wand is created, the resources used are removed from the verification state except `A`. Thus in this case, to fold `t.tree()` we needed `Perm(value, write)`, `Perm(priority, write)`, `  Perm(left, write)`, `Perm(right, write)`, `(left != null ==> left.tree())` and `(right != null ==> right.tree())`, and only `left.tree()` is still available (since `left!=null`).
+
 > [!Note]
 > The wand operator `-*` has the precedence like an implication, thus it is less binding than the separating conjunct `**` and boolean connectives like `&&`.
 
@@ -90,7 +92,7 @@ Since we already specified how the merging works when we created the wand, no fu
 ```pvl
   context t != null;
   context t.tree();
-  requires \Unfolding t.tree() \in t.left != null;
+  requires \unfolding t.tree() \in t.left != null;
 boolean check_left_priority(Tree t, int max_priority) {
   Tree left = get_left(t);
   // now we have tree(left) and a wand tree(left) -* tree(t)
@@ -118,12 +120,12 @@ This stricter requirement is rewarded with the fact that we will get both the pe
 <!-- codeSnip magicWandAndTree -->
 ```pvl
   requires t != null ** t.tree();
-pure boolean wand_helper(Tree t, int max_prio) = \Unfolding t.tree() \in t.priority <= max_prio;
+pure boolean wand_helper(Tree t, int max_prio) = \unfolding t.tree() \in t.priority <= max_prio;
 
   yields int root_prio;
   requires t != null;
   requires t.tree() ** sorted(t);
-  requires \Unfolding t.tree() \in t.left != null;
+  requires \unfolding t.tree() \in t.left != null;
   ensures \result != null ** \result.tree();
   ensures sorted(\result) && wand_helper(\result, root_prio);
   ensures \result.tree() ** sorted(\result) **
@@ -143,7 +145,7 @@ Tree get_left_sorted(Tree t) {
 
   context t != null;
   context t.tree() ** sorted(t);
-  requires \Unfolding t.tree() \in t.left != null;
+  requires \unfolding t.tree() \in t.left != null;
 boolean check_left_priority_sorted(Tree t, int max_priority) {
   ghost int root_prio;
   Tree left = get_left_sorted(t) yields { root_prio = root_prio };
