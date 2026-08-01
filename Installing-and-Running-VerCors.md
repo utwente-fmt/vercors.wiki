@@ -1,16 +1,11 @@
 The installation and running instructions can be found on the [Github homepage](https://github.com/utwente-fmt/vercors) of this project.
 
-Alternatively, you can also try [VerCors online](https://vercors.ewi.utwente.nl/try_online/). Most code blocks from this tutorial are also verifiable from the browser.
+Alternatively, you can also try [VerCors online](https://vercors.ewi.utwente.nl/try_online/) before installing. Most code blocks from this tutorial are also verifiable from the browser.
 
 # Syntax highlighting
 
-When writing a program in PVL, the Prototypal Verification Language of VerCors, syntax highlighting can be obtained in the following way:
+The easiest way to get syntax high lighting for both PVL and for annotations in languages like C, Java, CUDA and OpenCL is using the [VerCors IDE](https://github.com/utwente-fmt/vercors-ide) for VSCode.
 
-VerCors provides syntax highlighting support for PVL in [TextMate 2](https://macromates.com/download) (MacOS X) and [Sublime Text](https://www.sublimetext.com) (Linux and Windows) as a TextMate Bundle. The bundle is located at `./util/VercorsPVL.tmbundle`. On MacOS X for TextMate 2 you can simply double click the `.tmbundle` file to install it. Sublime Text requires you to copy the bundle content to some directory:
+Alternatively, we provide syntax highlighting via a TextMate bundle or vim plugin in the [util/editors](https://github.com/utwente-fmt/vercors/tree/dev/util/editors) directory. A lot of editors have support for importing a TextMate bundle to use as highlighter, such as [this extension](https://github.com/microsoft/vscode-textmate) for VSCode.
 
-1. In Sublime Text, click on the `Preferences > Browse Packages…` menu.
-2. Create a new directory and name it `VercorsPVL`.
-3. Move the contents of `VercorsPVL.tmbundle` (that is, the `./Syntaxes` directory) into the directory you just created.
-4. Restart Sublime Text.
-
-[Visual Studio Code](https://code.visualstudio.com) (VS Code) also has support for TextMate bundles to do syntax highlighting (VS Code runs on Windows, Linux and OSX). [This extension](https://code.visualstudio.com/docs/extensions/themes-snippets-colorizers) can be used for this (this has not been tested however).
+> [!Caution] The TextMate bundle is a bit outdated, we recommend using the VerCors IDE for VSCode.

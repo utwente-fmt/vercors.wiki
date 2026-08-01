@@ -52,8 +52,23 @@ int foo(int arg) {
 ```
 
 If we _assume_ that the method is only invoked with arguments `arg > 0`, then we can _assert_ (or _prove_) that no division by zero occurs, and even that the result is between 0 and 10.
-> [Warning] If the assumption is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then we can derive any boolean statement, because the implication "if assumption then statement" is trivially true.
+
+> [!Warning] If the assumption is unsatisfiable (e.g. two contradictory conditions, or a simple `false`), then we can derive any boolean statement, because the implication "if assumption then statement" is trivially true.
+
+For instance, the following has two contradictory preconditions (`arg>1` and  `arg==1`), meaning we can derive that the result of `foo` is always `20`.
+
+<!-- test Fail -->
+```pvl
+ requires arg>1 && arg==1;
+ ensures \result == 20;
+int foo(int arg) {
+  return 10/arg;
+}
+```
+
 Thus, users must be careful in their choice of assumptions.
+
+> [!Note] Luckily VerCors will warn you that these precondition are contradictory. VerCors will often be able to deduce this, but not always, for instance when the preconditions heavily use [quantifiers](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax.html#quantifiers) or [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Causes-of-non-verification-and-countermeasures.html).
 
 # Separation Logic
 

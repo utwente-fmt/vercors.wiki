@@ -2,7 +2,7 @@
 In this tutorial, we will look at what VerCors is, what it can do, and how _you_ can use it.
 
 VerCors is a toolset for software verification.
-It can be used to reason about programs written in Java, C, OpenCL and PVL, which is a _Prototypal Verification Language_ that is developed alongside VerCors and often used to demonstrate and test the capabilities of VerCors.
+It can be used to reason about programs written in Java, C, OpenCL and PVL, which is the _Prototypal Verification Language_ that is developed alongside VerCors and often used to demonstrate and test the capabilities of VerCors.
 
 In this tutorial, we will first take a brief look at where VerCors fits into the bigger picture of software verification.
 As this is only a brief introduction, we recommend that readers who are new to software verification start with the chapter [Background](https://github.com/utwente-fmt/vercors/wiki/Background), which explains the main terms used below.
@@ -34,7 +34,7 @@ Analysis of a method body happens solely based on the contract, not considering 
 While VerCors currently supports Java, C (including OpenMP), OpenCL and PVL, it is designed to be extendable, in the sense that support for other input languages with parallel and concurrent language constructs (for example C#) can be added without much difficulty.
 For that, the aim for VerCors is to allow reasoning over many different general concurrency structures, like statically scoped concurrency (e.g. GPU kernels), dynamically scoped concurrency (e.g. fork/join parallelism), and automated parallelism (e.g. programs that are automatically parallelised using OpenMP).
 
-> [!Important] By default VerCors checks only for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions. Only when `decrease` clauses are added, an attempt is made to proof termination of the program. More information on that in the chapter on [Termination](https://github.com/utwente-fmt/vercors/wiki/Termination)
+> [!Important] By default VerCors checks only for _partial correctness_, meaning that if the program terminates, then it satisfies its post-conditions. For a total correctness proof, which includes proving termination see the chapter on [Termination](https://github.com/utwente-fmt/vercors/wiki/Termination).
 
 It is worth noting that VerCors is not the only tool that can perform static verification on annotated programs; there are actually many tools that can do a similar job.
 Examples of such tools are: [Dafny](http://research.microsoft.com/dafny), [OpenJML](http://www.openjml.org/), [KeY](https://www.key-project.org/), [VeriFast](https://github.com/verifast/verifast), and [VCC](https://research.microsoft.com/vcc).
