@@ -152,7 +152,7 @@ The precondition of the barrier follows from the precondition of the function an
 
 Both in OpenCL and CUDA we support shared memory (`__shared__` in CUDA and `local` in OpenCL). Static shared memory is declared with a compile-time known size (For example `__shared__ int s[32]` in CUDA and `local int s[32]` in OpenCL), thus the size does not need to be explicitly specified. For dynamic shared memory, you can use `\shared_mem_size(s)` to constraint this. See the following blur example where this is used.
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```cuda
 #include <cuda.h>
 

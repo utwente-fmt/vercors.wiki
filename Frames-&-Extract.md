@@ -14,9 +14,10 @@ The following example, frames a piece of code.
 ```pvl
 void test() {
   int x = 3;
+  int old_x = x;
   frame
-    requires x > 0;
-    ensures x == \old(x) + 1;
+    requires x == old_x;
+    ensures x == old_x + 1;
   {
     x = x + 1;
   }
@@ -32,9 +33,10 @@ The code can be also _extracted_, which puts it in its own method, as shown in t
 ```pvl
 void test() {
   int x = 3;
+  int old_x = x;
   extract frame
-    requires x > 0;
-    ensures x == \old(x) + 1;
+    requires x == old_x;
+    ensures x == old_x + 1;
   {
     x = x + 1;
   }
@@ -47,9 +49,10 @@ This code is converted to the following.
 <!-- test -->
 ```pvl
   given int x;
+  given int old_x;
   yields int modified_x;
-  requires x > 0;
-  ensures modified_x == \old(x) + 1;
+  requires x == old_x;
+  ensures modified_x == old_x + 1;
 void extracted(){
   x = x + 1;
   modified_x = x;
@@ -57,7 +60,8 @@ void extracted(){
 
 void test() {
   int x = 3;
-  extracted() given {x=x} yields {x=modified_x};
+  int old_x = x;
+  extracted() given {x=x, old_x=old_x} yields {x=modified_x};
   assert x == 4;
 }
 ```
@@ -118,15 +122,15 @@ Example:
 <!-- test PassOnLatest -->
 ```pvl
 int test() {
-    int x = 2;
-    extract
-        loop_invariant 0 <= i && i <= 10;
-        loop_invariant x == 2 + i;
-    for (int i = 0; i < 10; i++) {
-        x++;
-    }
-    assert x == 12;
-    return x;
+  int x = 2;
+  extract
+    loop_invariant 0 <= i && i <= 10;
+    loop_invariant x == 2 + i;
+  for (int i = 0; i < 10; i++) {
+    x++;
+  }
+  assert x == 12;
+  return x;
 }
 ```
 
@@ -134,20 +138,20 @@ int test() {
 
 If the enclosing method has a `decreases` obligation, the extracted unit may also need an explicit `decreases` clause.
 
-<!-- test -->
+<!-- test PassOnLatest -->
 ```pvl
-decreases;
+  decreases;
 int test() {
-    int x = 2;
-    extract decreases
-        loop_invariant 0 <= i && i <= 10;
-        loop_invariant x == 2 + i;
-        decreases 10 - i;
-    for (int i = 0; i < 10; i++) {
-        x++;
-    }
-    assert x == 12;
-    return x;
+  int x = 2;
+  extract decreases
+    loop_invariant 0 <= i && i <= 10;
+    loop_invariant x == 2 + i;
+    decreases 10 - i;
+  for (int i = 0; i < 10; i++) {
+    x++;
+  }
+  assert x == 12;
+  return x;
 }
 ```
 
@@ -155,15 +159,17 @@ If the extracted section contains a recursive call, a plain decrease clause may 
 
 <!-- test PassOnLatest -->
 ```pvl
-decreases p, 1;
-requires p >= 0;
+  decreases p, 1;
+  requires p >= 0;
 int test(int p) {
-    if (p == 0) return 0;
+  if (p == 0) return 0;
 
-    extract decreases p, 0 frame
-    requires p > 0;
-    {
-        return test(p - 1);
-    }
+  int result;
+  extract decreases p, 0 frame
+  requires p > 0;
+  {
+    result = test(p - 1);
+  }
+  return result;
 }
 ```

@@ -98,7 +98,6 @@ Supported examples
 
 The following case does not work. `h` indicates that the `x` and `y` may overlap, however in the call site of `f` we know that `x0` and `x1` do not overlap.
 
-<!-- test -->
 ```c
 /*@
 context n > 0;
