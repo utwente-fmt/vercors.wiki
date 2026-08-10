@@ -1,192 +1,169 @@
-# Frames & Extract
+`frame` and `extract` make proof checking more local. They move a block or loop into a separate proof obligation with an explicit contract, which often makes the proof smaller and more robust.
 
-This page explains how `frame` and `extract` can reduce proof scope and improve robustness.
+## Purpose
 
-## What `frame` and `extract` do
+- `frame` introduces a scoped proof context.
+- `extract` checks the enclosed block or loop as a separate extracted method.
+- This is useful when the surrounding proof is too large or too brittle because too much local information is visible at once.
 
-- `frame` creates a scoped proof context.
-- `extract` verifies a statement/loop as an extracted unit, with explicit contracts.
+## Framing \& Extracting Code
 
-This is useful when a proof gets brittle or slow because too much local information is visible at once.
-
-## What is possible
-
-### 1. Extracting a block with hidden local knowledge
-
-When only reads happen inside the extracted block, local facts are hidden unless explicitly required.
-<!-- test Fail -->
-```pvl
-void test1() {
-    int x = 3;
-    extract frame {
-        assert x == 3;
-    }
-}
-```
-
-### 2. Adding explicit requirements
-<!-- test -->
-```pvl
-void test2() {
-    int x = 3;
-    extract frame
-    requires x == 3; {
-        assert x == 3;
-    }
-}
-```
-
-### 3. Adding explicit ensures for writes
-<!-- test -->
-```pvl
-void test4() {
-    int x;
-    extract frame
-    ensures x == 3; {
-        x = 3;
-    }
-    assert x == 3;
-}
-```
-
-### 4. Combining requires and ensures
+The following example, frames a piece of code.
 
 <!-- test -->
 ```pvl
-void test8() {
-    int x = 2;
-    extract frame
-    requires x == 2;
-    ensures x == 4; {
-        x = x * 2;
-        assert x == 4;
-    }
-    assert x == 4;
+void test() {
+  int x = 3;
+  frame
+    requires x > 0;
+    ensures x == \old(x) + 1;
+  {
+    x = x + 1;
+  }
+  assert x == 4;
 }
 ```
 
-### 5. Extracting loops
+This is use full to explicitly set the behaviour of some piece of code, in this cases that it increases the `x` variable by one.
 
-<!-- test PassOnLatest -->
+The code can be also _extracted_, which puts it in its own method, as shown in the following example.
+
+<!-- test -->
 ```pvl
-int test12() {
-    int x = 2;
-    extract
-     loop_invariant 0 <= i && i<=10;
-     loop_invariant x == 2+i;
-    for(int i=0; i<10; i++) {
-        x++;
-    }
-    assert x==12;
+void test() {
+  int x = 3;
+  extract frame
+    requires x > 0;
+    ensures x == \old(x) + 1;
+  {
+    x = x + 1;
+  }
+  assert x == 4;
 }
 ```
 
-## Important limitation: extraction hides local knowledge
+This code is converted to the following.
 
-Without extraction, loops/frames can still use local knowledge more directly.
-With extraction, you usually need to provide that knowledge via explicit `requires`/`ensures` or loop invariants.
+<!-- test -->
+```pvl
+  given int x;
+  yields int modified_x;
+  requires x > 0;
+  ensures modified_x == \old(x) + 1;
+void extracted(){
+  x = x + 1;
+  modified_x = x;
+}
 
-The following fails.
+void test() {
+  int x = 3;
+  extracted() given {x=x} yields {x=modified_x};
+  assert x == 4;
+}
+```
+
+> [!Caution] Be aware that framing removes known information about local variables. Thus the following fails:
 
 <!-- test Fail -->
 ```pvl
-int test10() {
-    int x = 2;
-    extract while(true) {
-        assert x == 2;
-    }
+void test() {
+  int x = 3;
+  frame
+  {
+    x = x + 1;
+  }
+  assert x == 4;
 }
 ```
 
-However this will verify.
+Whilst normally without the frame, this local information is kept.
+
 <!-- test -->
 ```pvl
-int test11() {
-    int x = 2;
-    while(true) {
-        assert x == 2;
-    }
+void test() {
+  int x = 3;
+  x = x + 1;
+  assert x == 4;
 }
 ```
 
-## Termination with extracted code
+Additionally, without setting explicit preconditions, the framed code does not know otherwise known information.
 
-If the surrounding function has a `decreases` obligation, extraction can require an explicit extracted decreases clause.
-
-<!-- test FailOnLatest -->
+<!-- test Fail -->
 ```pvl
-decreases;
-int test13() {
-    int x = 2;
-    extract
-     loop_invariant 0 <= i && i<=10;
-     loop_invariant x == 2+i;
-     decreases 10-i;
-    for(int i=0; i<10; i++) {
-        x++;
-    }
-    assert x==12;
+void test() {
+  int x = 3;
+  extract frame
+  {
+    x = x + 1;
+    assert x > 0;
+  }
 }
-
 ```
 
-The above will fail, to get this to verify the extract needs a decreases clause.
+Similarly, explicit permission must be set for memory locations which are used.
+
+## Extracting loops
+
+Loops can also be extracted. In that case, the extracted code is checked as a method that contains exactly the loop.
+
+- For a `for` loop, the initialization statement is moved before the extracted call.
+- The update statement of the `for` loop is appended as the final step of the generated `while` loop.
+- The loop invariants are added as context annotations.
+- The initialization statement is added as a `requires` fact.
+- The loop condition is added as the negation of the precondition, so the extracted contract effectively records `ensures !(i < n)`.
+
+Example:
 
 <!-- test PassOnLatest -->
 ```pvl
+int test() {
+    int x = 2;
+    extract
+        loop_invariant 0 <= i && i <= 10;
+        loop_invariant x == 2 + i;
+    for (int i = 0; i < 10; i++) {
+        x++;
+    }
+    assert x == 12;
+    return x;
+}
+```
+
+## Termination
+
+If the enclosing method has a `decreases` obligation, the extracted unit may also need an explicit `decreases` clause.
+
+<!-- test -->
+```pvl
 decreases;
-int test13() {
+int test() {
     int x = 2;
     extract decreases
-     loop_invariant 0 <= i && i<=10;
-     loop_invariant x == 2+i;
-     decreases 10-i;
-    for(int i=0; i<10; i++) {
+        loop_invariant 0 <= i && i <= 10;
+        loop_invariant x == 2 + i;
+        decreases 10 - i;
+    for (int i = 0; i < 10; i++) {
         x++;
     }
-    assert x==12;
+    assert x == 12;
+    return x;
 }
 ```
 
-## Recursive case: tuple trick for extracted calls
+If the extracted section contains a recursive call, a plain decrease clause may not be enough. In that case, use a tuple decrease so the recursive call is still decreasing at the extracted level.
 
-For recursive methods, a plain extracted decreases clause may fail because the extracted call can keep the main measure unchanged at that level.
-
-### Failing pattern
-
-<!-- test FailOnLatest -->
-```pvl
-decreases p;
-requires p >= 0;
-int test14(int p) {
-    int res;
-    if(p == 0) return 0;
-    extract decreases p frame
-    requires p > 0;
-    {
-        res = test14(p-1);
-    }
-    return res;
-}
-```
-
-### Working pattern with tuple decreases
-
-<!-- test PassOnLatest-->
+<!-- test PassOnLatest -->
 ```pvl
 decreases p, 1;
 requires p >= 0;
-int test14(int p) {
-    int res;
-    if(p == 0) return 0;
+int test(int p) {
+    if (p == 0) return 0;
 
     extract decreases p, 0 frame
     requires p > 0;
     {
-        res = test14(p-1);
+        return test(p - 1);
     }
-    return res;
 }
 ```
-
-This works because the caller has measure `(p,1)` and the extracted unit uses `(p,0)`, so the extracted call is still lexicographically decreasing.

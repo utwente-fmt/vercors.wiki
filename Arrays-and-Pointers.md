@@ -1,6 +1,6 @@
 _This tutorial explains how to specify arrays and pointers in VerCors. The tutorial assumes you are familiar with arrays and pointers already._
 
-# Array permissions in Java and PVL
+## Array permissions in Java and PVL
 
 We have learned already how to specify ownership of variables on the heap. Arrays generalize this concept by treating each element of the array as a separate location on the heap. For example, you might specify:
 
@@ -48,7 +48,7 @@ void identity(int[] ar) {
 }
 ```
 
-# Syntactic sugar
+## Syntactic sugar
 
 Specifying arrays quickly leads to prefix a lot of statements with `\forall* int i; 0 <= i && i < ar.length;`, so there is some syntactic sugar. First, you might want to use `context_everywhere` for the permission specification of the array, so that it is automatically propagates to loop invariants:
 
@@ -101,7 +101,7 @@ mat != null ** mat.length == M **
 The last line is interesting here. In Java there is no such thing as a true matrix: instead we can make an array of arrays. However, there is nothing preventing you from putting the same row array instance in multiple rows. The last statement says that if we have valid row indices i, j, we know that `i != j ==> mat[i] != mat[j]` (and the contrapositive).
 test
 
-# Pointers and Arrays in C and GPGPU languages
+## Pointers and Arrays in C and GPGPU languages
 
 We offer three syntactic sugar constructs for pointers: `\pointer` and `\pointer_index`.
 
@@ -135,7 +135,7 @@ The following low-level constructs are available for reasoning about pointers:
 
 All pointer operations may also be applied to arrays. However, since array types include their size it is (usually) not necessary to specify their length in specifications. VerCors will automatically add preconditions and loop invariants to ensure that the size of the underlying pointer matches the size specified by the array type.
 
-# Injectivity, object arrays and efficient verification
+## Injectivity, object arrays and efficient verification
 
 _This section contains advanced information, and can be skipped on a first read._
 
@@ -155,7 +155,7 @@ class Box {
 }
 ```
 
-This could be correct: we only exhale `2\10` permission of `box1.value`. The expression is however not well-formed: `i==0` and `i==1` cause the expression `boxes[i].value` to point to the same location. (Please note that it seems that the error from our backend currently is not propagated correctly. Silicon reports "Receiver of boxes[i].value might not be injective." and VerCors translates this into "ExhaleFailed:InsufficientPermission".)
+This could be correct: we only exhale `2\10` permission of `box1.value`. The expression is however not well-formed: `i==0` and `i==1` cause the expression `boxes[i].value` to point to the same location.
 
 The reason we refer to this as injectivity, is that we should be able to construct a function that assigns bindings for a location, e.g. for a given `Box` we can either find a unique `i` that points to the `Box`, or the `Box` does not appear in `boxes`. That function is the inverse of the expression in the `Perm`. The truth value of a `\forall*` carries with it this property of injectivity. This means, for example, that in a method definition a requirement assumes that `\forall*` statements are injective with respect to locations, whereas we must prove it in ensures statements. This usually follows directly from a requirement. In method invocations then as per usual it's the opposite: we must prove that `\forall*` statements in the requirements are injective and may assume it for ensures statements.
 

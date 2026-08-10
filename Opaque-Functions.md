@@ -1,9 +1,9 @@
-# Opaque Functions
+## Opaque Functions
 
 Opaque pure functions let you hide implementation details from the current proof scope.
 This can improve proof stability and performance when inlining function bodies causes heavy solver load.
 
-## Core idea
+### Core idea
 
 - Mark a pure function as `opaque`.
 - Calls to that function do not automatically expose the body.
@@ -37,7 +37,7 @@ void test(){
 }
 ```
 
-## When to use opaque
+### When to use opaque
 
 Use `opaque` when:
 
@@ -78,7 +78,7 @@ int countOnes(seq<int> a, int n)
 }
 ```
 
-## Trade-offs and limitations
+### Trade-offs and limitations
 
 - You lose automatic body-level facts at call sites.
 - Assertions that rely on body details can fail unless you `reveal`.

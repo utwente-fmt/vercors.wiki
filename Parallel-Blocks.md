@@ -73,7 +73,7 @@ As postcondition of the parallel block (1) first each thread has write permissio
 
 ### Caution: barrier syntax
 
-In this chapter syntax is introduced for barriers. There is a caveat to using barriers, which we want to explain first so it is not missed. Barrier syntax in VerCors has two forms. Form 1:
+In this section syntax is introduced for barriers. There is a caveat to using barriers, which we want to explain first so it is not missed. Barrier syntax in VerCors has two forms. Form 1:
 
 ```pvl
 barrier(barrierName) {

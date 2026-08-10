@@ -1,6 +1,6 @@
 This page lists all the case studies that have been done with VerCors.
 
-# Published case studies
+## Published case studies
 
 * **Automated Verification of the Parallel Bellman-Ford Algorithm**. M. Safari, W. Oortwijn and M. Huisman (SAS 2021).
   * Paper: <https://doi.org/10.1007/978-3-030-88806-0_17>
@@ -34,11 +34,11 @@ This page lists all the case studies that have been done with VerCors.
   * This was in collaboration with the company _Technolution_.
   * This case study uses a combination of mCRL2 (model checker) and VerCors to prove correctness of the software.
 
-# Student projects
+## Student projects
 
 Be aware that not all student projects verify complete functional correctness!
 
-## Master projects
+### Master projects
 
 * **Verification of a model checking algorithm in VerCors**. H. Hollander (2021).
   * Master thesis: <http://purl.utwente.nl/essays/88268>
@@ -48,7 +48,7 @@ Be aware that not all student projects verify complete functional correctness!
   * Code: <https://fmt.ewi.utwente.nl/media/rbt.zip>
   * This has been continued in [**Permission-Based Verification of Red-Black Trees and Their Merging**](https://research.utwente.nl/en/publications/permission-based-verification-of-red-black-trees-and-their-mergin) (more info in the published case studies list above)
 
-## Bachelor projects
+### Bachelor projects
 
 * **Let's sort this out: GPGPU Verification of Radix Sort**. D.H.M.A. van Oorschot (2020).
   * Bachelor thesis: <http://purl.utwente.nl/essays/80589>

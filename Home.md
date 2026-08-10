@@ -1,15 +1,15 @@
 ## Welcome to the VerCors wiki
 
 This wiki acts as a tutorial how to use the VerCors verifier, and (to some extent) as a guide for VerCors developers.
-You can find the chapters of the wiki in the Sidebar on the right. Below, we give a brief overview:
+You can find the sections of the wiki in the Sidebar on the right. Below, we give a brief overview:
 
 ### Tutorial
 
 * [**Introduction**](https://github.com/utwente-fmt/vercors/wiki/Tutorial) describes how the VerCors verifier fits into the vast field of software verification.
   * [**Background**](https://github.com/utwente-fmt/vercors/wiki/Background) is intended for people who are new to software verification (e.g. students) and explains what it is about. Advanced users can skip this.
 * [**Installing and Running VerCors**](https://github.com/utwente-fmt/vercors/wiki/Installing-and-Running-VerCors) provides the practical details how to install or build VerCors and execute it afterwards (e.g. dependencies).
-* [**Prototypal Verification Language**](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) gives an introduction to the features and syntax of VerCors' own language *PVL*, which is similar to Java and which is used to test and develop VerCors' capabilities. This chapter is more explanatory than the table in the [Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) (see below).
-* [**Specification Syntax**](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) describes how to annotate a program to prove its correctness. Like the previous chapter, it gives more explanations than the [Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference).
+* [**Prototypal Verification Language**](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) gives an introduction to the features and syntax of VerCors' own language *PVL*, which is similar to Java and which is used to test and develop VerCors' capabilities. This section is more explanatory than the table in the [Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) (see below).
+* [**Specification Syntax**](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) describes how to annotate a program to prove its correctness. Like the previous section, it gives more explanations than the [Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference).
 * [**Permissions**](https://github.com/utwente-fmt/vercors/wiki/Permissions) explains how to specify access permissions for heap locations, which is a crucial part of the separation logic underlying VerCors.
 * [**Axiomatic Data Types**](https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types) describes several data types natively supported by VerCors (i.e. in PVL and specifications), such as sequences and sets, and the operations supported for those types.
 * [**Arrays and Pointers**](https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers) explains how to specify permissions and facts when accessing heap locations indirectly, via arrays or (in C) pointers.
@@ -37,8 +37,8 @@ Some features of VerCors are only relevant for advanced users:
 A few helpful resources for reference during the daily work with VerCors:
 
 * [**What does this VerCors error message mean?**](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages) explains some common error messages and how to fix them.
-* [**PVL Syntax Reference**](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) provides a brief summary in tabular form of all the language constructs supported in PVL (many of which are also relevant for annotating programs in other languages). For a more detailed explanation, please refer to the chapters on [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and the [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) (see above).
-* [**VerCors usage, tips & proof debugging tips**](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage,-tips-&-proof-debugging-tips) Some general tips for people starting out with VerCors.
+* [**PVL Syntax Reference**](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) provides a brief summary in tabular form of all the language constructs supported in PVL (many of which are also relevant for annotating programs in other languages). For a more detailed explanation, please refer to the sections on [PVL](https://github.com/utwente-fmt/vercors/wiki/Prototypal-Verification-Language) and the [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) (see above).
+* [**VerCors usage tips**](https://github.com/utwente-fmt/vercors/wiki/VerCors-usage-tips) Some general tips for people starting out with VerCors.
 * [**Case Studies**](https://github.com/utwente-fmt/vercors/wiki/Case-Studies) provides a list of case studies that have been done with VerCors.
 
 ### Developing for VerCors

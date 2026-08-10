@@ -58,7 +58,7 @@ In the specification of the methods, we specify read permission for each thread 
 > [!Note] Normally `\gtid` resolves to the global thread id of all dimensions. I.e. that would be:
 > `get_global_id(0)+get_global_id(1)*get_global_size(0)+get_global_id(2)*get_global_id(0)*get_global_id(1)` for OpenCL and similarly for CUDA, but since we only have one dimension it is simpler.
 <!-- markdownlint-disable-next-line MD028 -->
-> [!Important] Annotations with thread and block identifiers (such as `get_global_id(0)`, `blockDim.x`, `threadIdx.x`) should have *triggers* specified (See the section about [quantifiers](Specification-Syntax#quantifiers)). This is because the contract is implicitly quantified over the number of *threads* and number of *thread blocks*. Thus, a line like `context Perm({:a[\gtid]:}, read);` actually gets translated towards the following for the one dimensional case:
+> [!Important] Annotations with thread and block identifiers (such as `get_global_id(0)`, `blockDim.x`, `threadIdx.x`) should have *triggers* specified (See the section about [quantifiers](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax-Expressions-&-Quantifiers-in-Annotations#quantifiers)). This is because the contract is implicitly quantified over the number of *threads* and number of *thread blocks*. Thus, a line like `context Perm({:a[\gtid]:}, read);` actually gets translated towards the following for the one dimensional case:
 
 ```opencl
 /*@ context (∀ int bid, int tid; 
@@ -152,7 +152,7 @@ The precondition of the barrier follows from the precondition of the function an
 
 Both in OpenCL and CUDA we support shared memory (`__shared__` in CUDA and `local` in OpenCL). Static shared memory is declared with a compile-time known size (For example `__shared__ int s[32]` in CUDA and `local int s[32]` in OpenCL), thus the size does not need to be explicitly specified. For dynamic shared memory, you can use `\shared_mem_size(s)` to constraint this. See the following blur example where this is used.
 
-<!-- Test -->
+<!-- test -->
 ```cuda
 #include <cuda.h>
 
@@ -211,11 +211,11 @@ __global__ void blur_x(/*@unique<1>*/ int* in, /*@unique<2>*/ int* out, int n) {
 }
 ```
 
-> [!Note] We have used the `unique` type modifiers to speed up verification, which are explained in more detail in the chapter [Unique Types](https://github.com/utwente-fmt/vercors/wiki/Unique-Types).
+> [!Note] We have used the `unique` type modifiers to speed up verification, which are explained in more detail in the section [Unique Types](https://github.com/utwente-fmt/vercors/wiki/Unique-Types).
 
-## Extract body
+## Extract GPU Body
 
-It is possible to `extract` the body of a GPU kernel with the annotation `extract_body`, which can speed-up verification. The following more complex GPU kernel uses this. The kernel swaps the contents of two arrays. Internally, this means the verification is modelled differently. Normally a GPU kernel is modelled has having two *implicit* nested parallel blocks around its code: one for the threads and one for the threads blocks. With the `extract_body` the code is verified in isolation in its own method, and the nested parallel blocks call this method in their body. This uses the same mechanics as the `extract` keyword, see the chapter [Frames & Extract](https://github.com/utwente-fmt/vercors/wiki/Frames-&-Extract).
+It is possible to `extract` the body of a GPU kernel with the annotation `extract_body`, which can speed-up verification. The following more complex GPU kernel uses this. The kernel swaps the contents of two arrays. Internally, this means the verification is modelled differently. Normally a GPU kernel is modelled has having two *implicit* nested parallel blocks around its code: one for the threads and one for the threads blocks. With the `extract_body` the code is verified in isolation in its own method, and the nested parallel blocks call this method in their body. This uses the same mechanics as the `extract` keyword, see the section [Frames & Extract](https://github.com/utwente-fmt/vercors/wiki/Frames-&-Extract).
 
 <!-- test PassOnLatest -->
 ```opencl

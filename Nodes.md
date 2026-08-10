@@ -1,6 +1,6 @@
 This page describes the structure of the AST ("abstract syntax tree") of COL ("common object language").
 
-# Definition
+## Definition
 
 Let's start by looking at the anatomy of a node:
 
@@ -16,7 +16,7 @@ Let's start by looking at the anatomy of a node:
 * `extends Expr[G]`: denotes the node family the node belongs to, in this case the expressions.
 * `with FloorDivImpl[G]`: to keep the file shorter, the implementation of nodes is moved into a trait in a different file.
 
-# Hierarchy
+## Hierarchy
 
 All nodes are defined in one file, `Node.scala`. This is because we want `Node` to be a sealed type: this means the compiler knows the type is closed, and `match` expressions can be checked for completeness.
 
@@ -27,7 +27,7 @@ All nodes are defined in one file, `Node.scala`. This is because we want `Node` 
 
 Node families and declaration kinds act similarly in rewriters. Rewriting a node family always requires that you return a node from the same node family. For example, an `Expr` node is always rewritten to an `Expr` node, a `Statement` node always to a `Statement` node, and so on. Similarly, declarations are always collected at the granularity of a declaration kind. A program collects `GlobalDeclaration`s (but not `ClassDeclaration`s), a class collects `ClassDeclaration`s (but not `Variable`s), etc.
 
-# Adding a node
+## Adding a node
 
 **TL;DR**: Copy a similar node in `Node.scala`, edit `CoercingRewriter`, implement `CoercionUtils.getCoercion` and `Types.leastCommonSuperType` for types, edit `ColDefs` for new declaration kinds, edit `Printer`.
 

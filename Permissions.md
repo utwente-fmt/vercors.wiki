@@ -81,7 +81,7 @@ void incr(int n) {
 -->
 If you replace both ownership predicates for `Perm(this.val, 3/2)`, then the tool will report a 'MethodPreConditionUnsound: MethodPreConditionFalse' error because the precondition can then never by satisfied by any caller, since no thread can have permission greater than `1` for any shared-memory location. VerCors is a verification tool for _partial correctness_; if the precondition of a method cannot be satisfied because it is absurd, then the program trivially verifies. To illustrate this, try to change the precondition into `requires false` and see what happens when running VerCors. Note that VerCors does try to help the user identify these cases by showing a 'MethodPreConditionUnsound' if it can derive that the precondition is unsatisfiable. But one has to be a bit careful about the assumptions made on the program as preconditions.
 
-# Self-framing
+## Self-framing
 
 Consider the following variant on our program. Would this verify?
 <!-- standaloneSnip noPostConditionPerm
@@ -126,7 +126,7 @@ void incr(int n) {
 -->
 VerCors enforces that shared-memory accesses are _framed_ by ownership resources. Before accessing `this.val` in the first `ensures` clause, the permissions for `this.val` must already be known! In the program given above, the access to `this.val` in the postcondition is _not_ framed by the ownership predicate: it comes too late.
 
-# Permission leaks
+## Permission leaks
 
 So what about the following change? Can VerCors successfully verify the following program?
 <!-- standaloneSnip permissionLeak
@@ -179,7 +179,7 @@ void incr2(int n) {
 
 In the `incr2` method, the first call `incr(n)` will consume write permission for `this.val`, but only produce read permission in return. Therefore, the requirements of the second call `incr(n)` cannot be satisfied, which causes the verification to be unsuccessful.
 
-# Some extra notation
+## Some extra notation
 
 We end the section by mentioning some notational enhancements for handling permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`.
 
@@ -250,7 +250,7 @@ If you want to express permissions to multiple locations, one may use `\forall* 
 
 If you want to reason about the value that the variable refers to as well then you can use `PointsTo(var, p, val)` which denotes that you have permission `p`for variable `var` which has value `val`. It is similar to saying `Perm(var, p)` and `var == val`.
 
-## Old Heap State
+### Old Heap State
 
 As mentioned earlier, you can use `\old(_)` to evaluate an expression in an older state. By state here we mean strictly the heap, and not any local variables. By default, the `\old` predicate uses the heap just after the precondition as the heap to evaluate the expression in. You can specify a different heap with `\old[l](_)`, where `l` is either a ghost label (`//@ ghost label l`) or a regular label in your input language.
 

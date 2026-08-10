@@ -3,7 +3,7 @@ VeyMont generates an implementation from a choreography using the endpoint proje
 
 We will introduce the syntax of choreographies through a simple example. Then we will show how to verify it using the permission generation capabilities of VeyMont. Finally, we will introduce the syntax for choreography contracts & permissions, and channel invariants. Using these, we will verify a property of the example. We will assume the reader is familiar with PVL concepts such as permissions, the separating conjunction, contracts and classes. At the end of this section we will give some further directions for reading, as well as an overview of all syntax that VeyMont supports.
 
-# Choreography syntax
+## Choreography syntax
 
 Choreographies are defined using the `choreography` keyword. They have a name, arguments, and a body. For example, the next code snippet defines a choreography named `Example`, and has two parameters, the integers `x` and `y`.
 
@@ -49,7 +49,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-# Using VeyMont: choreographic verification & permission generation
+## Using VeyMont: choreographic verification & permission generation
 
 This example lacks contracts and permissions. However, it can still be verified, and an implementation can also be generated. This can be done using the following command:
 
@@ -72,7 +72,7 @@ This command executes several steps:
 
 If you want to use only one of these steps, you can use the `--choreography`, `--generate`, and `--implementation` flags, respectively, to make veymont skip the other steps.
 
-# Choreographic contracts
+## Choreographic contracts
 
 Channel invariants & choreographic contracts can be used to specify & verify functional correctness and memory safety. Using choreographic contracts, we can manually specify the permissions that VeyMont generated for us with the `--generate-permissions` flag:
 
@@ -127,7 +127,7 @@ choreography Example(int x, int y) {
 
 VeyMont verifies the above two examples successfully.
 
-# Channel invariants & functional correctness
+## Channel invariants & functional correctness
 
 We will now go one step further and specify functional correctness of the above example. Specifically, we will verify that, if `x` and `y` are positive and negative respectively, the fields `bobby.v` and `alex.v` will also be positive and negative, respectively, after executing the choreography. We do this by adding a contract to the main choreography, to constrain `x` and `y`. We also enhance the contract of `run` by adding this requirement. This results in the following choreography:
 
@@ -181,11 +181,11 @@ choreography Example(int x, int y) {
 
 The generated implementation of this final version of the choreography verifies.
 
-# What next?
+## What next?
 
 More choreographies can be found in the test suite of VeyMont, as well as in the tool papers.
 
-# Publications
+## Publications
 
 - The base theory of VeyMont: <https://doi.org/10.1007/978-3-030-99336-8_19>
 - The first tool paper, introducing the base VeyMont implementation: <https://doi.org/10.1007/978-3-031-27481-7_19>
@@ -193,9 +193,9 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 - The second tool paper, introducing the contract- and permission-preserving endpoint projection: _(published at iFM 2024, DOI pending)_
   - The artefact: <https://doi.org/10.4121/93f68b2c-5f85-4afd-9679-5e92c634a1b0>
 
-# VeyMont syntax overview
+## VeyMont syntax overview
 
-## Choreography declarations
+### Choreography declarations
 
 - `[contract] choreography Name(parameters...) { choreographic declarations... }`
 
@@ -207,7 +207,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
   The `run` declaration defines the interactions between endpoints. It contains zero or more choreographic statements.
 
-### Choreographic contract expressions
+#### Choreographic contract expressions
 
 - `(\endpoint a; expr)`
 
@@ -219,7 +219,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
   This is shorthand syntax for `(\endpoint a; Perm(obj.f, p))`.
 
-#### Choreographic statements
+##### Choreographic statements
 
 - `channel_invariant expr;`
 
@@ -237,7 +237,7 @@ More choreographies can be found in the test suite of VeyMont, as well as in the
 
   Assigns `expr` to `target` in the context of endpoint `a`. Used as a fallback when VeyMont cannot infer the endpoint context directly from `target`.
 
-#### Channel invariant expressions
+##### Channel invariant expressions
 
 - `\msg`
 

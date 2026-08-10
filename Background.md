@@ -1,8 +1,8 @@
-In this chapter, we explain some of the terms related to VerCors, for example _static analysis_.
+In this section, we explain some of the terms related to VerCors, for example _static analysis_.
 If you are already an experienced user of software verification tools, feel free to skip it.
-If you are new to the topic, we recommend reading this chapter to better understand the other chapters.
+If you are new to the topic, we recommend reading this section to better understand the other sections.
 
-# Software Verification
+## Software Verification
 
 Nowadays, we as a society rely heavily on software, and software errors can have a major impact, even causing deaths.
 Thus, software developers strive to reduce the number of software errors as much as possible.
@@ -29,7 +29,7 @@ Other tools require the user (meaning the software developer) to specify which v
 This requires much more effort by the user, who has to _annotate_ the code, i.e. provide additional information inside the program that is not needed to run the program, but only for analysing it.
 As a reward for the additional effort, the user can get more accurate results.
 VerCors follows this approach, requiring the user to provide specifications as annotations.
-The chapter [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) of this tutorial describes the syntax for these annotations.
+The section [Specification Syntax](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax) of this tutorial describes the syntax for these annotations.
 
 Annotations can have different purposes, and two are particularly relevant:
 _Assertions_ or _proof obligations_ are properties the user wants to be proven, for instance that a function computes the correct value.
@@ -68,9 +68,9 @@ int foo(int arg) {
 
 Thus, users must be careful in their choice of assumptions.
 
-> [!Note] Luckily VerCors will warn you that these precondition are contradictory. VerCors will often be able to deduce this, but not always, for instance when the preconditions heavily use [quantifiers](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax.html#quantifiers) or [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Causes-of-non-verification-and-countermeasures.html).
+> [!Note] Luckily VerCors will warn you that these precondition are contradictory. VerCors will often be able to deduce this, but not always, for instance when the preconditions heavily use [quantifiers](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax-Expressions-&-Quantifiers-in-Annotations#quantifiers) or [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Proof-Brittleness-and-Countermeasures#cause-non-linear-arithmetic).
 
-# Separation Logic
+## Separation Logic
 
 VerCors particularly targets parallel and concurrent programs, as they are more difficult to understand intuitively and thus are more error-prone than sequential programs.
 One typical example is two parts of the program accessing the same memory location at the same time.
@@ -79,7 +79,7 @@ To avoid one thread invalidating the properties and invariants maintained and ob
 PBSL is a program logic that has a strong notion of _ownership_ in the form of _(fractional) permissions_:
 A thread can only read from, or write to, shared memory if it owns enough permission to do so.
 So just because a variable is on the heap, shared and technically accessible by everyone, that does not mean that just anyone can go ahead and use it; they need to coordinate with the others by getting permission first.
-The specification language of VerCors has constructs to deal with ownership and permissions (see the chapter ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
+The specification language of VerCors has constructs to deal with ownership and permissions (see the section ["Permissions"](https://github.com/utwente-fmt/vercors/wiki/Permissions)).
 <!-- proselint-ignore -->
 An advantage of this approach is that, due to the explicit handling of ownership, we get properties like data-race freedom and memory safety for free; these properties are consequences of the soundness argument of the logic.
 You will notice that the handling of permissions makes up a significant part of the verification effort, and _Insufficient Permissions_ is a frequent complaint by VerCors in the beginning.

@@ -1,5 +1,3 @@
-*This section discusses axiomatic data types supported by VerCors.*
-
 Axiomatic data types are data types that are defined by a set of uninterpreted functions and axioms that define the behaviour of these functions. This is in contrast to concrete data types which are defined by their implementation in a programming language such as Java or C++. Axiomatic data types are not to be confused with *algebraic* data types.
 
 In the sections below, we are going to go over all ADTs supported by VerCors, give the definition of each, and show examples of common operations defined on them. A reference table can be found at the end showing all the operations defined on the ADTs.
@@ -8,7 +6,7 @@ The axiomatizations used by VerCors and its back end Viper can be found [here](h
 
 Finally, it is also possible to create custom ADTs, though with limited syntax support. This is discussed at the end of this section.
 
-# Sequence
+## Sequence
 
 Sequences are an ordered/enumerated collection also commonly referred to as lists. Sequences are finite and immutable (i.e. once created they cannot be altered).
 
@@ -28,8 +26,6 @@ seq<int> s3 = [ 1, 2, 3 ];
 seq<int> s4 = [t: int ];
 ```
 
-<br>
-
 Once we have a sequence, we can query different properties of that sequence. The syntax `s5[i]` can be used to retrieve the element at index `i` from sequence `s5`. The notation `s5.head` is shorthand for `s5[0]`. The length of a sequence `s5` can be obtained by using the notation `|s5|`. Two sequences can be compared using the `==` operator where they are equal iff they are of the same length and the elements at the same indices are equal.
 
 <!-- testBlock Pass -->
@@ -40,9 +36,7 @@ assert |s5| == 5;
 assert s5 == seq<int> { 1, 2, 4, 8, 16 };
 ```
 
-<br>
-
-## Constructing sequences from existing sequences
+### Constructing sequences from existing sequences
 
 As mentioned above sequences are immutable, however it is possible to construct a new sequence from an existing sequence.
 
@@ -67,9 +61,9 @@ assert s8[..2] == [ 1, 2 ];
 assert s8.tail == s8[1..]; 
 ```
 
-## Examples
+### Examples
 
-### Sortedness
+#### Sortedness
 
 Sortedness is a property that is often used in the verification of sorting algorithms. The sortedness property for a sequence of integers could be defined as follows:
 
@@ -79,7 +73,7 @@ pure boolean sorted(seq<int> xs) =
   (\forall int i ; 0 <= i && i < |xs|-1; xs[i] <= xs[i+1]);
 ```
 
-### Distinct Element
+#### Distinct Element
 
 Another property on sequences is the uniqueness of the elements. This property could be expressed for a sequence of integers as follows:
 
@@ -92,7 +86,7 @@ pure boolean distinct(seq<int> s) =
   );
 ```
 
-### Maximum element
+#### Maximum element
 
 Recursive functions are often used to transform or reduce a sequence. The example below goes over a sequence to get its maximum value. This function could be defined for a sequence of integers as follows:
 
@@ -110,7 +104,7 @@ pure int max(seq<int> xs) =
 );
 ```
 
-# Set
+## Set
 
 Sets are an unordered collection with unique values. Sets are finite and immutable (i.e. once created they cannot be altered).
 
@@ -146,7 +140,7 @@ assert e1 \in s8;
 assert s8 < s5;
 ```
 
-## Constructing sets from existing sets
+### Constructing sets from existing sets
 
 As mentioned above sets are immutable, however it is possible to construct a new set from an existing set.
 
@@ -163,7 +157,7 @@ assert s6 - s5 == { 4, 5, 6};
 assert s5.intersect(s6) == { 3 };
 ```
 
-## Getting an element
+### Getting an element
 
 It is possible to a get a random element from a set, using `choose` and `choose_fresh` constructs. With `choose` the same element is always picked, which `choose_fresh` a non deterministic choice is made.
 
@@ -180,7 +174,7 @@ assert \choose(s) == \choose(s);
 // assert \choose_fresh(s) == \choose_fresh(s);
 ```
 
-## Set comprehension
+### Set comprehension
 
 > [!IMPORTANT]
 > Set comprehensions are [currently not supported](https://github.com/utwente-fmt/vercors/discussions/1068).
@@ -213,7 +207,7 @@ class SetComp {
 
 Here we define a function `plus` to wrap the expression `a+b` and use an invocation of the `plus` function as the `main` of our set comprehension.
 
-# Bag
+## Bag
 
 A bag (also called a multiset) is an unordered collection. They are equivalent to sequences without order, or sets with duplicates. Bags are finite and immutable (i.e. once created they cannot be altered).
 
@@ -250,7 +244,7 @@ assert b5 <= b7 && b5 < b8;
 assert b7 == b8;
 ```
 
-## Constructing bags from existing bags
+### Constructing bags from existing bags
 
 As mentioned above bags are immutable, however it is possible to construct a new bag from an existing bag.
 
@@ -271,7 +265,7 @@ assert b11 - b12 == bag<int> { 1, 2 };
 assert b13.intersect(b14) == bag<int> { 2, 3 };
 ```
 
-# Map
+## Map
 
 Maps are an unordered, collection of key/value pairs with unique keys. Maps are finite and immutable (i.e. once created they cannot be altered).
 
@@ -325,7 +319,7 @@ assert m3[3] == 9;
 assert |m4| == 0;
 ```
 
-# Tuple
+## Tuple
 
 A tuple is an ordered, immutable collection containing exactly two elements.
 
@@ -338,7 +332,7 @@ assert t1.fst == 1;
 assert t1.snd == false;
 ```
 
-# Option
+## Option
 
 The option data type is a container that either represents the presence of an element in the container or the absence of it.
 
@@ -364,11 +358,11 @@ assert o4 != o5;
 assert o5 != o6;
 ```
 
-# ADT Reference
+## ADT Reference
 
 The tables below are a reference for all the functions/operations that are defined on the different ADTs.
 
-## Sequence
+### Sequence
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
@@ -386,12 +380,12 @@ Tail | `seq<T>` | `s1.tail`<br>Denotes the sequence with the elements from `s1` 
 Prepend | `seq<T>` | `x::xs` or `xs.prepend(x)`<br>Denotes the sequence with elements of `xs` prepended with the element `x`
 Slicing | `seq<T>` | `s1[i..j]` or `s1.slice(i, j)`<br>Denotes the subsequence of sequence `s1` from index `i` until index `j` (exclusive)
 Dropping | `seq<T>` | `s1[i..]` or `s1.drop(i)`<br>Denotes the subsequence starting at `i`
-Taking | `seq`<T>` | `s1[..j]` or `s1.take(j)`<br>Denotes the subsequence of the first `j` elements
+Taking | `seq<T>` | `s1[..j]` or `s1.take(j)`<br>Denotes the subsequence of the first `j` elements
 Updating | `seq<T>` | `s1[i -> v]` or `s1.update(i, v)`<br>Denotes the sequence with elements from `s1` where index `i` has been updated to value `v`
-Removing | `seq`<T> | `s1.removeAt(i)`<br>Denotes the sequence where the element at index `i` is removed. Equivalent to `s1[..i] + s1[i+1..]`
-Summation | int | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements of a sequence of integers `s1` between the indices `low` and `up` (exclusive)
+Removing | `seq<T>` | `s1.removeAt(i)`<br>Denotes the sequence where the element at index `i` is removed. Equivalent to `s1[..i] + s1[i+1..]`
+Summation | `int` | `(\sum int i; low <=i && i< up; s1[i]);`<br>Sum the elements of a sequence of integers `s1` between the indices `low` and `up` (exclusive)
 
-## Set
+### Set
 
 Short Description | Return type | Syntax
 ----------------- | ------------- | -------------
@@ -410,7 +404,7 @@ Strict Subset | `boolean` | `s1 < s2` or `s1.strictSubsetOf(s2)`<br>Returns `tru
 Intersection | `set<T>` | `s1.intersect(s2)`<br>Denotes the set of all elements that are both in sets `s1` and `s2`
 Set Comprehension | `set<T>` | `set<T> { main \| variables; selector }`<br>Constructs a set of elements of the form `main` over the quantified variables in `variables` that match `selector`
 
-## Bag
+### Bag
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
@@ -427,7 +421,7 @@ Subset | `boolean` | `b1 <= b2` or `b1.subbagOf(b2)`<br>Returns `true` if bag `b
 Strict Subset | `boolean` | `b1 < b2` or `b1.strictSubbagOf(b2)`<br>Returns `true` if bag `b1` is a strict subset of bag `b2`
 Intersection | `bag<T>` | `b1 * b2` or `b1.intersect(b2)`<br>Denotes the bag of all elements that are both in bags `b1` and `b2`
 
-## Map
+### Map
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
@@ -437,13 +431,13 @@ GetByKey | `V` | `m1.get(k1)` or `map[k1]`<br>Gets the value mapped by the key `
 Remove | `map<K,V>` | `m1.remove(k1)`<br>Removes the key `k1` and its associated value from the map `m1`.
 Length | `int` | `m1.size` or `\|m1\|`<br>Returns the length/cardinality of the map `m1`
 Empty | `boolean` | `m1.isEmpty`<br>Returns whether `\|m1\| == 0`
-Comparison | `boolean` | `m1.equals(m2)` or `m1 == m2`<br>Returns `true` if the keysets of `m1` and `m2` are equivalent and the keys map to the same values.
+Comparison | `boolean` | `m1.equals(m2)` or `m1 == m2`<br>Returns `true` if the key sets of `m1` and `m2` are equivalent and the keys map to the same values.
 Key Set | `set<K>` | `m1.keys`<br>Returns a set of keys in map `m1`
 Value Set | `set<V>` | `m1.values`<br>Returns a set of the values in map `m1`
 Item Set | `set<tuple<K,V>>` | `m1.items`<br>Returns a set of tuples corresponding to the key-value pairs in map `m1`
 Disjoint | `boolean` | `m1.disjoint(m2)`<br>Returns `true` if no key is in both the key set of `m1` and the key set of `m2`.
 
-## Tuple
+### Tuple
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
@@ -451,7 +445,7 @@ Constructor | `tuple<F,S>` | `tuple<F,S> {fst, snd}`<br>Construct a tuple with f
 Get First Element | `F` | `t.fst`<br> Get the first element of the tuple `t` (of type `tuple<F,S>`)
 Get Second Element | `S` | `t.snd`<br> Get the second element of the tuple `t` (of type `tuple<F,S>`)
 
-## Option
+### Option
 
 Short Description | Return type | Syntax
 ----------------- | ----------- | -------------
@@ -461,7 +455,7 @@ Getter | `T` | `e.get`<br>Returns the value contained in the option if it is fil
 Getter | `T` | `e.getOrElse(t)`<br>Returns the value contained in the option, `t` otherwise
 Comparison | `boolean` | `o1 == o2` <br> Returns `true` if the element contained in the option `o1` is equivalent to the element wrapped in the option `o2`, or both are empty
 
-# Custom ADTs
+## Custom ADTs
 
 ADTs can be useful to provide VerCors with domain-specific assumptions. For example, a custom int-tuple ADT can be defined in PVL as follows:
 

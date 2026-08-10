@@ -1,4 +1,4 @@
-This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. The language is similar to Java, so it has classes, methods, and related constructs, but it does not have access modifiers such as `public` and `private`. PVL is also used for research, so it includes dedicated verification-oriented constructs such as [parallel blocks](https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks). This page focuses on the basic language features of PVL. More advanced features are described in later chapters. The chapter [PVL-Syntax-Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) gives a complete overview of the PVL language and specification syntax.
+This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. The language is similar to Java, so it has classes, methods, and related constructs, but it does not have access modifiers such as `public` and `private`. PVL is also used for research, so it includes dedicated verification-oriented constructs such as [parallel blocks](https://github.com/utwente-fmt/vercors/wiki/Parallel-Blocks). This page focuses on the basic language features of PVL. More advanced features are described in later sections. The section [PVL-Syntax-Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) gives a complete overview of the PVL language and specification syntax.
 
 ## Basic types and expressions
 
@@ -49,7 +49,7 @@ A method body consists of statements. The basic statements of PVL are:
 * comments: single line comments ```// put a comment here```, or multiline comments ```/*  put a comment here */```.
 
 > [!TIP]
-> PVL follows Java-like surface syntax in many places, but verification-oriented constructs are documented separately in the specification chapters.
+> PVL follows Java-like surface syntax in many places, but verification-oriented constructs are documented separately in the specification sections.
 
 Below we show a method using these constructs:
 

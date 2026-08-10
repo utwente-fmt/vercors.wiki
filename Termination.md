@@ -1,5 +1,3 @@
-# Termination
-
 By default, VerCors focuses on partial correctness: if a method or function returns, then its postcondition must hold.
 To prove total correctness, you also need to prove termination.
 

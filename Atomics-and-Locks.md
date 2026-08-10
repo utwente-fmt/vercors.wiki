@@ -2,7 +2,7 @@ VerCors supports three forms of synchronization primitives. Two can only be used
 
 Warning: at the time of writing, VerCors supports only non-reentrant locks. This means locking twice in a row is unsound, which could have implications for code that uses Java's `synchronized`. See the caveats section at the end of this document for more info.
 
-# PVL: Built-in locks
+## PVL: Built-in locks
 
 Using built-in locks in PVL consists of the following parts:
 
@@ -11,7 +11,7 @@ Using built-in locks in PVL consists of the following parts:
 - The `unlock` statement
 - The `commit` statement and `committed(l)` expression, which indicate whether or not a lock is initialized.
 
-## Lock invariant
+### Lock invariant
 
 A lock invariant can be defined for a class with the following syntax:
 
@@ -42,7 +42,7 @@ The lock invariant must hold at the end of the constructor. If VerCors cannot pr
 
 Using Java terminology, in the above example the field `f` is "guarded" by the built-in lock of the object that has the field `f`. That is, to write permission for `this.f`, and hence access to `this.f`, first the lock on `this` needs to be acquired. This is done using the `lock` statement, which is described in the next section.
 
-## `lock` statement
+### `lock` statement
 
 The lock statement has the following syntax:
 
@@ -73,7 +73,7 @@ Notice how the lock is acquired before `f` is incremented. Because after lock st
 
 The above example is still incomplete: when `f` has been incremented, the lock should be unlocked again. This is done with the `unlock` statement, which we describe next.
 
-## `unlock` statement
+### `unlock` statement
 
 The unlock statement has the following syntax:
 
@@ -105,7 +105,7 @@ class C {
 
 Because the only thing we did between `lock` and `unlock` was increment `f`, the write permission for `f` is still available, and hence VerCors can trivially prove that the lock invariant can be re-established. Hence, this example verifies.
 
-## `commit` statement
+### `commit` statement
 
 Before a lock can be locked, it must be initialized. In VerCors, a lock is initialized when it is "committed". This is done using the `commit e;` statement. The lock must be committed before the end of the constructor. After any `commit e;` statement, the expression `committed(e)` is guaranteed to be true.
 
@@ -132,25 +132,25 @@ void tryLock() {
 }
 ```
 
-## Built-in lock: caveats
+### Built-in lock: caveats
 
 There are several caveats to look out for when using built-in locks in PVL.
 
-### Avoid: locking a lock twice
+#### Avoid: locking a lock twice
 
 PVL locks are non-reentrant: locking a lock twice, without unlocking the lock between, will result in a deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur.
 
-### Avoid: deadlocking interleavings
+#### Avoid: deadlocking interleavings
 
 Deadlocks can occur when using multiple locks. For example, consider a situation with two locks, `l1` and `l2`. Process A first locks `l1`, and then tries to acquire `l2`. Process B locks `l2`, and then tries to acquire `l1`. Since built-in locks in PVL are blocking, this interleaving will deadlock. VerCors does not warn about this situation if it occurs. Hence, it needs to be checked manually that this situation does not occur, because it can otherwise allow unsoundness to occur.
 
-# PVL: Atomics
+## PVL: Atomics
 
 For this section, we assume you are familiar with the concept of "lock invariant", as introduced int the previous section.
 
 Atomics in PVL are used through two statements: the `invariant` statement and the `atomic` statement. We will discuss them separately.
 
-## `invariant` block
+### `invariant` block
 
 The syntax of the `invariant` block is as follows:
 
@@ -165,7 +165,7 @@ An invariant block consists of the keyword `invariant`, then a name, and finally
 
 The invariant block will ensure that the atomic invariant holds at the beginning of the block. Inside the invariant block, you will not have access to the atomic invariant, as it is removed from the state at the beginning of the invariant block. You can get access to the atomic invariant using the `atomic` block, which is explained in the next section. After the invariant block, the atomic invariant may be assumed again.
 
-### `atomic` block
+#### `atomic` block
 
 The syntax of the `atomic` block is as follows:
 
@@ -193,11 +193,11 @@ The atomic block is similar to the lock invariant and `lock`/`unlock` statements
 1. The synchronization done by the atomic block is scoped, so unlocking is done automatically.
 2. Declaration of the invariant is done at the method level, instead of at the class level.
 
-# Java: synchronized
+## Java: synchronized
 
 The `synchronized` statement allows you to work with lock invariants in Java. It is a combination of built-in locks from PVL, and atomics from PVL, which are both explained in previous sections. Specifically, VerCors supports the lock invariant syntax for Java classes, and `synchronized` blocks work almost identically to atomic blocks. Both concepts will be discussed in the next sections.
 
-## Java: lock invariants
+### Java: lock invariants
 
 VerCors supports the lock invariant syntax for Java classes. The syntax is as follows:
 
@@ -215,7 +215,7 @@ Notice how the syntax is identical to the PVL syntax, except that it must now be
 
 The lock invariant has to hold at the end of a constructor, otherwise verification will fail. The lock invariant is assumed at the beginning of `synchronized` blocks, and has to be re-established at the end of synchronized blocks. If it cannot be re-established, VerCors will reject the program and verification will fail.
 
-## Java: synchronized block
+### Java: synchronized block
 
 VerCors supports Java's syntax for synchronized blocks. The syntax is as follows:
 
@@ -240,18 +240,18 @@ Note the similarity to the `atomic` block statement. The only requirement is tha
 
 The only additional behaviour of the `synchronized` expr is that it accounts for exceptions. That is, when an exception is thrown before the end of the synchronized block, the lock is still closed, and hence the lock invariant still needs to be re-established.
 
-## Caveats
+### Caveats
 
 There are some caveats to verifying Java locks in VerCors.
 
-### Avoid: locking in the constructor
+#### Avoid: locking in the constructor
 
 Similar to PVL, VerCors does not allow locking on an object before the lock invariant is established. However, VerCors does not check for this, so the user must manually ensure that this does not occur.
 
-### Avoid: locking on an object twice
+#### Avoid: locking on an object twice
 
 Similar to PVL, VerCors models Java's locks as single-entrant locks. This is inaccurate, as Java's locks are actually re-entrant. We are working on improving this, but this is currently not yet implemented. Therefore, users have to take care that locking twice on a single object does not occur. If it does occur, it might cause unsoundness.
 
-### Avoid: deadlocking interleavings
+#### Avoid: deadlocking interleavings
 
 Some interleaving of `synchronized` locking sequences might deadlock. VerCors does not warn, nor check for this. Therefore, it is the user's responsibility to ensure that this does not occur.

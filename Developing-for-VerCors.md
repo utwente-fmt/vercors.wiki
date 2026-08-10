@@ -1,6 +1,6 @@
 In summer 2024, Pieter wrote this developer's guide on the internals of VerCors: <https://pieter-bos.github.io/vercors-doc/>. It provides some useful background on the setup of the project, and how to do certain tasks.
 
-# PR/Branch management
+## PR/Branch management
 
 Some general guidelines/notes to take into account when developing for VerCors:
 
@@ -12,7 +12,7 @@ Some general guidelines/notes to take into account when developing for VerCors:
 - **Branch cleanup:** delete your branch after its PR has been merged, unless you plan on continuing development on it. Don't leave it lying around unused.
 - **Quality control:** on the dev & master branch, all tests (except flaky ones) should pass, and all files should be formatted using the auto formatter. On your own branch you can pretty much do whatever you want.
 
-# Example workflow
+## Example workflow
 
 _Below you can find a description of what a typical workflow looks like._
 

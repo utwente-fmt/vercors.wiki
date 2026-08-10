@@ -3,7 +3,7 @@ In general, the specification language extends the language that is verified, li
 
 Additionally, this page describes PVL, the Prototypal Verification Language. It is a language similar to Java or C and can be verified like them, so the same specification constructs are available. However, it is developed specifically for VerCors, so we also provide the information that is usually found in the language documentation, like the C standard.
 
-# General
+## General
 
 * Specifications are usually embedded in JML-like comments: `/*@ spec @*/` or `//@ spec line`. **Exception**: In PVL, specifications are **not** embedded in comments, instead they are written into the code directly.
 * In PVL, **identifiers** can consist of the characters a-z, A-Z, 0-9 and \_. However, they must **start** with an underscore or letter (a-z, A-Z).
@@ -13,7 +13,7 @@ Additionally, this page describes PVL, the Prototypal Verification Language. It 
   Note that the following words are reserved and can therefore **not** be used as identifiers: create, action, destroy, send, recv, use, open, close, atomic, from, merge, split, process, apply, label, \result, write, read, none, empty and current_thread. However, keywords can be wrapped in backticks, to turn them into identifiers, e.g. `create` cannot be used as an identifier, but `` `create` `` is an identifier.
 * Most specification constructs are self-contained statements, like preconditions, loop invariants or ghost assignments. Those end with a semicolon `;`. However, a few elements, like `with` side conditions, are parts of another statement, and do not have their own semicolon.
 
-## PVL
+### PVL
 
 * At the top level of a program, there can be methods directly (like in C). But more commonly, those are defined within a `class`:
 
@@ -40,7 +40,7 @@ class ClassName {
 > [!CAUTION]
 > This page is a reference overview. Some entries describe experimental, deprecated, or lightly documented constructs that exist in the parser or verifier but are not recommended for everyday use.
 
-# Types and Data Structures
+## Types and Data Structures
 
 The following table lists the basic and composed data types supported in the specification language.
 
@@ -67,7 +67,7 @@ The following table lists the basic and composed data types supported in the spe
 | `either<T1, T2>` | Defines a sum type whose values are either of type `T1` or of type `T2`. Values of this type are typically constructed with `Left(e)` or `Right(e)`. |
 | language type | A type from the base language, e.g. Java, can also be used in the specifications for that language. This usually provides basic types like `int`. |
 
-## PVL
+### PVL
 
 In PVL, the specification types above can also be used in the regular program. Additionally, the following types are available:
 
@@ -81,9 +81,9 @@ In PVL, the specification types above can also be used in the regular program. A
 | `char` | Character |
 | `T[]` | Array which contains elements of type `T`. `T` should be replaced by a type. Note that when you initialize a new array, you should always define the length of the array, e.g. `new int[3]` instead of `new int[]`. |
 
-# Expressions
+## Expressions
 
-## Operators
+### Operators
 
 | Code | Description |
 | --- | --- |
@@ -103,7 +103,7 @@ In PVL, the specification types above can also be used in the regular program. A
 | `(\let T t = exprA; exprB)` | Evaluates `exprB`, replacing every occurrence of `t` with the result of evaluating`exprA`. The surrounding parentheses `(` `)` are required. |
 | `\pow(a,b)` | Power/Exponentiation |
 
-## ADTs
+### ADTs
 
 Axiomatic Data types have several dedicated operators. Some also have corresponding functions, e.g. `s1.subsetOf(s2)` for `s1 <= s2`. There are also functions that do not have an operator equivalence, e.g. `xs.removeAt(i)`. See <https://github.com/utwente-fmt/vercors/wiki/Axiomatic-Data-Types> for the full list.
 
@@ -132,7 +132,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `x \in xs` | Membership check if element `x` is contained in collection `xs`. Note: For bags, it returns the number of occurrences, **not** a boolean. |
 | `(\sum int idx; range; e)` | Sequence summation: sum expression `e` (which depends on the index `idx`) for all indices within the given range. Note: currently not supported. |
 
-## PVL
+### PVL
 
 | Code | Description |
 | --- | --- |
@@ -145,7 +145,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `new T[length]` | Creates a new array which contains objects of type `T` with `length` number of items. |
 | `boolExpr ? exprA : exprB;` | Evaluates `boolExpr`, if this is true it will return `exprA` and otherwise `exprB`. |
 
-## Quantified Expressions
+### Quantified Expressions
 
 | Code | Description |
 | --- | --- |
@@ -155,7 +155,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `array[*]` | This is syntactic sugar for a `\forall*` expression that ranges over all elements in the array `array`, typically used in a `Perm` expression. Instead of the example above for `\forall*`, you can then write `Perm(array[*], write)`. This **cannot** be used within nested `\forall*` expressions. See <https://github.com/utwente-fmt/vercors/wiki/Permissions> |
 | `(\forperm T1 o1, ..., Tn on \in loc; expr)` | Universal quantifier over accessible locations: Boolean expression `expr` has to hold for all variables `o1` of type `T1`, ..., `on` of type `Tn` for which we currently have at least read permission to `loc`. Example: `(\forperm MyClass obj \in obj.f; obj.f==0)` Note: the outer parentheses are required. |
 
-## Specification-only Expressions
+### Specification-only Expressions
 
 | Code | Description |
 | --- | --- |
@@ -167,7 +167,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `running(t)` | Returns true if thread `t` is running. Overall a thread can go through the following states: idle --[t.fork()]--> running --[t.join()]--> idle. For examples, see <https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/forkjoin/> |
 | `\polarity_dependent(onInhale, onExhale)` | Evaluates this expression differently depending on whether it is inhaled (e.g. a precondition while verifying a method body) or exhaled (e.g. a precondition while verifying a caller). `onInhale` and `onExhale` are the two variants. **Use with care: this is an advanced construct that can easily become unsound.** |
 
-## Resources
+### Resources
 
 | Code | Description |
 | --- | --- |
@@ -187,7 +187,7 @@ Axiomatic Data types have several dedicated operators. Some also have correspond
 | `\pointer_block(x)` | The block which contains the location `x`. You may need to assume that a pointer originates from the same block as another pointer if VerCors cannot figure out that the two pointers have the same provenance. (i.e. they originate from the same allocation) |
 | `\pointer_length(x)` | The remaining length of the pointer block (i.e. C array) that `x` is a part of starting at `x`. This is the amount of locations for elements (including this one) between `x` and the end of the allocation. |
 
-# Control flow constructs (PVL)
+## Control flow constructs (PVL)
 
 PVL provides similar control flow constructs as other languages, e.g. loops and methods. However, there are also some unique additional control flow constructs that are explained here.
 
@@ -218,7 +218,7 @@ PVL provides similar control flow constructs as other languages, e.g. loops and 
 | `goto l;` | jump to the location of the label `l`. |
 | `communicate x.f1 -> y.f2;` | VeyMont syntax: send value of field `x.f1` to field `y.f2`. Opposite direction also possible via `<-`. |
 
-# Verification flow constructs
+## Verification flow constructs
 
 | Code | Description |
 | --- | --- |
@@ -241,11 +241,11 @@ PVL provides similar control flow constructs as other languages, e.g. loops and 
 | `send channelName, delta: expr;` | Transfer permissions and boolean facts contained in the resource expression `expr` to another thread, identified via the channel name. Used within parallelised loops, and `delta` is the amount of loop iterations how far the expression is sent ahead. Example: `send S,1: Perm(arr[i+1], 1\2);` sends permission for the next array element to the next iteration. That way, the next iteration can write to its `arr[i]`, even if it did not originally have all the permission. See e.g. <https://github.com/utwente-fmt/vercors/blob/dev/examples/concepts/arrays/JavaArrayExamples.java>. See also `recv` below. |
 | `recv channelName;` | Receive the expression sent by a `send` as specified above, with the matching channel name. Blocks until it is received. |
 
-## Histories & Futures <a name="historiesAndFutures"></a>
+### Histories & Futures
 
 Histories and futures, jointly referred to as [Process algebra models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models) are currently under redesign. Thus, the following parts may not be up to date.
 
-### Defining processes
+#### Defining processes
 
 | Code | Description |
 | --- | --- |
@@ -254,7 +254,7 @@ Histories and futures, jointly referred to as [Process algebra models](https://g
 | `process1 * process 2` | Sequential composition, do `process1` followed by `process2` |
 | `process1 \|\| process 2` | Parallel composition, do `process1` and `process2` at the same time (interleaved) |
 
-### History-related constructs
+#### History-related constructs
 
 | Code | Description |
 | --- | --- |
@@ -271,7 +271,7 @@ Histories and futures, jointly referred to as [Process algebra models](https://g
 | `modifies vars` | List of locations that might be modified |
 | `accessible vars` | List of locations that might be accessed |
 
-### Future-related constructs
+#### Future-related constructs
 
 | Code | Description |
 | --- | --- |

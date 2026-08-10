@@ -1,11 +1,11 @@
-The handling of magic wands is non-trivial, so this chapter takes a closer look at that.
+The handling of magic wands is non-trivial, so this section takes a closer look at that.
 For further reading, see e.g. _"Witnessing the elimination of magic wands". Blom, S.; and Huisman, M. STTT, 17(6): 757–781. 2015_.
 
 Also take a look at the [Viper tutorial for wands](http://viper.ethz.ch/tutorial/magic-wands.html).
 
 <!-- PB: note to editor: if VerCors starts supporting "\applying" in contracts, please edit the section about \old where it is explained how \old interacts with \unfolding -->
 
-# What are Magic Wands?
+## What are Magic Wands?
 
 The "Magic Wand" or _separating implication_ is a connective in separation logic using the symbol `-*`.
 It represents a part of a resource (see [Predicates](https://github.com/utwente-fmt/vercors/wiki/Predicates)) or "resource with a hole":
@@ -20,7 +20,7 @@ For a tree `T` with left sub-tree `L` and right sub-tree `R`, and a recursive pr
 So you have the explicit resource for the left sub-tree, and a wand such that if you join the sub-tree back into it, you get the predicate for the whole tree back.
 This joining is called _applying_ the wand.
 
-# Syntax in VerCors
+## Syntax in VerCors
 
 We will use the following binary tree as example:
 
@@ -52,7 +52,7 @@ class Tree {
 
 So a `Tree` contains a data item `value`, a priority and two references to the sub-trees; the `tree` resource contains write permissions for all those fields, as well as recursive permissions for the sub-trees; and the `sorted` function ensures that the priority in the root node is the largest in the `Tree` (like in a priority queue).
 
-## Creating a Wand
+### Creating a Wand
 
 To create a wand, use the keyword `package A -* B {...}`.
 Inside the curly braces, you have to provide the necessary information to create the wand:
@@ -82,7 +82,7 @@ After the wand is created, the resources used are removed from the verification 
 > [!Note]
 > The wand operator `-*` has the precedence like an implication, thus it is less binding than the separating conjunct `**` and boolean connectives like `&&`.
 
-## Applying a Wand
+### Applying a Wand
 
 To combine the "missing piece" with the wand and obtain the full resource, use the keyword `apply`.
 Since we already specified how the merging works when we created the wand, no further logic is needed now:
@@ -104,7 +104,7 @@ boolean check_left_priority(Tree t, int max_priority) {
 }
 ```
 
-## More Complex Expressions
+### More Complex Expressions
 
 Sometimes, we may want to reason about the things contained in a wand; for example we decompose a sorted tree, and want to say it will be sorted again after the merger.
 However, as long as `tree(t)` is split into the sub-tree and the wand, we cannot call `sorted(t)` as it needs the full predicate `tree(t)`.
@@ -162,7 +162,7 @@ boolean check_left_priority_sorted(Tree t, int max_priority) {
 ```
 
 <!-- standaloneSnip magicWandAndTree
-} // Closing brace for class Tree, which started at the beginning of this chapter
+} // Closing brace for class Tree, which started at the beginning of this section
 -->
 
 Applying the wand is nearly as simple as before.

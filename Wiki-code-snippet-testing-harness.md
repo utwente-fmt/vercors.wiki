@@ -1,8 +1,8 @@
-VerCors supports extracting tests from the tutorial and automatically running the extracted tests. The following syntax is recognized in the tutorial. For example usages of this syntax, see the raw version of the chapter of [Axiomatic Data Types](https://raw.githubusercontent.com/wiki/utwente-fmt/vercors/Axiomatic-Data-Types.md). As the annotations will be hidden when viewing the rendered markdown, click on "edit page".
+VerCors supports extracting tests from the tutorial and automatically running the extracted tests. The following syntax is recognized in the tutorial. For example usages of this syntax, see the raw version of the section of [Axiomatic Data Types](https://raw.githubusercontent.com/wiki/utwente-fmt/vercors/Axiomatic-Data-Types.md). As the annotations will be hidden when viewing the rendered markdown, click on "edit page".
 
 The tests are automatically run whenever `dev` the `wiki` pages get update via a [github action](https://github.com/utwente-fmt/vercors/actions/workflows/wiki-case-compat.yml).
 
-# Verdicts
+## Verdicts
 
 Each tests can have the following verdicts:
 
@@ -13,7 +13,7 @@ Each tests can have the following verdicts:
 - `FailOnLatest`, indicates that the test should fail on `dev` but not on the online version of VerCors.
 Any other verdict will give an error when building the website.
 
-# Self-contained code blocks
+## Self-contained code blocks
 
 Testcases defined by template, e.g.:
 
@@ -34,7 +34,7 @@ There are three possible code block annotations:
 
 The case name of the generated test is derived from the heading structure.
   
-# Snippets
+## Snippets
 
 To combine multiple code blocks into one test case (potentially with hidden glue code), you can use Snippets.
 The markdown for that might look like this:
@@ -73,7 +73,3 @@ assert never();
 
 Note that the hidden glue code uses `standaloneSnip`, and includes the code inside the HTML comment tags `<!--` and `-->`.
 The visible code snippets use `codeSnip`, and the code is outside the comment tags, enclosed in triple back-ticks like any displayed code block.
-
-# Verdicts
-
-The

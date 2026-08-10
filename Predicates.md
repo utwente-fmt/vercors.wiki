@@ -37,7 +37,7 @@ This section discusses syntax and semantics of predicates. First a motivating ex
 
 In this section, the language used for the code examples is Java. However, the concepts presented apply to PVL as well.
 
-# Why predicates?
+## Why predicates?
 
 Permissions are useful for indicating access rights and modifications to data. But, adding permissions to private members in the contract leaks implementation details. Consider the following example:
 
@@ -91,7 +91,7 @@ class MyProgram {
 
 It is desirable that permissions are managed such that client code does not depend on irrelevant details, to avoid this rippling effect of modifications. Predicates help with this.
 
-# Predicate syntax and usage
+## Predicate syntax and usage
 
 A predicate is declared as follows:
 
@@ -171,7 +171,7 @@ final class Cell {
 
 Predicates can be used anywhere `Perm` can be used, and hence must also be composed using the separating conjunction (`**`) operator.
 
-# The `Counter` example, now with predicates
+## The `Counter` example, now with predicates
 
 In the next snippet we redefine the `Counter` class to use predicates, instead of plain permissions:
 
@@ -237,11 +237,11 @@ class MyProgram {
 
 To summarise, predicates are effective at hiding implementation details. They allow encapsulation. However, predicates do not protect the client from breaking changes. If the interface changes, any clients will have to change too.
 
-# Reserved/internal predicates
+## Reserved/internal predicates
 
 There are a few situations where VerCors attaches special meanings to certain predicate names.
 
-## For atomics/locks
+### For atomics/locks
 
 For atomics and locks a predicate ```lock_invariant``` is defined. This predicate cannot be folded/unfolded, and has to be manipulated through locking and unlocking.
 
@@ -249,15 +249,15 @@ Additionally, it can be checked if a lock is currently held through the `held(x)
 
 For more information, see the [Atomics and Locks](https://github.com/utwente-fmt/vercors/wiki/Atomics-and-Locks) section.
 
-## Threads
+### Threads
 
 A thread can be in several states, such as idle and running. The syntax for this is `idle(thread)` and `running(thread)`. `idle` and `running` are effectively predicates that cannot be unfolded. Therefore, any semantics and techniques for manipulating predicates discussed in this part of the tutorial can be applied to `held` (such as splitting and scaling).
 
 See the [PVL Syntax Reference](https://github.com/utwente-fmt/vercors/wiki/PVL-Syntax-Reference) section for more details.
 
-# Advanced usage of predicates
+## Advanced usage of predicates
 
-## Unfolding predicates within expressions using `\unfolding`
+### Unfolding predicates within expressions using `\unfolding`
 
 Sometimes it is necessary to briefly open a predicate within an expression, for example, to temporarily gain access to a field. This can be achieved using the `\unfolding` operator. It has the following concrete syntax:
 
@@ -289,7 +289,7 @@ class Main {
 }
 ```
 
-## Recursive predicates
+### Recursive predicates
 
 Predicates can directly and indirectly recurse without problems, provided they are not `inline`. This can be used to for example model permissions over data structures with a size that cannot be known statically, such as a linked list. In the below code example, an instance of `state` predicate of the class `LinkedListNode` contains the permission for one field, as well as permissions for all fields of the tail of the list. Additionally, the argument of the `state` predicate reflects the numbers stored in the linked list.
 <!-- test -->
@@ -304,7 +304,7 @@ class LinkedListNode {
 }
 ```
 
-## Scaling & splitting
+### Scaling & splitting
 
 VerCors offers syntax to specify fractions of predicates, similar to how permissions can be specified in fractions. This can be useful to, for example, allow one half of a state predicate to be passed to one thread, and one to another. For a predicate `state(args)` on a variable `x`, the syntax for specifying a fraction `f` of the predicate is: `[f]x.state(args)`. The code below shows an example of how scaling can be used.
 <!-- test -->
@@ -341,7 +341,7 @@ class Main {
 }
 ```
 
-## Inline predicates
+### Inline predicates
 
 Predicates can be given the `inline` attribute:
 <!-- codeSnip inlinePredicate -->
@@ -385,11 +385,11 @@ Because of this inlining semantics, `inline` predicates cannot be recursive. How
 
 Furthermore, because of this inlining semantics, folding and unfolding inline predicates do not change the program state. However, for the ease of flexibility, VerCors allows them, interpreting them as a check for whether or not the contents of a predicate is present.
 
-## Inheritance
+### Inheritance
 
 Inheritance is not yet supported for predicates.
 
-## Thread-local predicates
+### Thread-local predicates
 
 There is informal & incomplete support for predicates with thread-dependent resources. For this, the predicate must be defined with the `thread_local` modifier. The `\current_thread` keyword can be used inside `thread_local` predicates to get the integer identifier of the current thread. This can be useful to assign e.g. array indices to individual threads in a global manner.
 
@@ -399,7 +399,7 @@ To restrict the number of threads, and hence the possible values of `\current_th
 requires 0 <= \current_thread && \current_thread < N;
 ```
 
-## Unfolding in source language
+### Unfolding in source language
 
 It is possible to use `unfolding` in the source language, such that correct permission are available. In general the form is `/*@ \unfolding predExpr \in */ expr`. Thus the following example works:
 

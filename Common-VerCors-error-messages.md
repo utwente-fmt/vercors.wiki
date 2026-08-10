@@ -46,4 +46,4 @@ See [VerCors crashes when predicates are unfolded](https://github.com/utwente-fm
 
 Viper requires that all `forall` with permission expressions (`forall*` in VerCors) are "injective". That means that different values for the quantified variable(s) must result in different memory locations in the permission expression. For example in `(\forall* int k; 0<=k && k<arr.length; Perm(arr[k].myField, 1))`, different `k` must point to different array elements, i.e. `arr[i]` must be different from `arr[j]` if `i!=j`.
 You need to add a condition like `(\forall int i, int j; 0<=i && i<j && j<arr.length; arr[i] != arr[j])` before the quantifier that "may not be unique". And if `myField` is an object, you might need to do the same for `arr[i].myField` and `arr[j].myField`.
-More info is in the chapter [Arrays-and-Pointers](https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers#injectivity-object-arrays-and-efficient-verification).
+More info is in the section [Arrays-and-Pointers](https://github.com/utwente-fmt/vercors/wiki/Arrays-and-Pointers#injectivity-object-arrays-and-efficient-verification).

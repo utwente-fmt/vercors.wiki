@@ -5,9 +5,9 @@ This section discusses support for exceptions and goto in VerCors. The following
 - Then we discuss the [`signals` contract clause](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto#the-signals-clause), which models exceptions in VerCors.
 - Finally, support for [goto](https://github.com/utwente-fmt/vercors/wiki/Exceptions-&-Goto#goto-and-labels) is discussed.
 
-# Exceptions
+## Exceptions
 
-## Support
+### Support
 
 VerCors currently only supports Java exceptions. They are not supported in PVL. We also do not support signal handlers in C. The table below lists which facets of exceptions in Java are currently supported in VerCors.
 
@@ -24,7 +24,7 @@ VerCors currently only supports Java exceptions. They are not supported in PVL. 
 | JML `signals` | Yes |
 | JML `signals_only` | No |
 
-## Java Exceptions Example
+### Java Exceptions Example
 
 We will now discuss a basic artificial example of exception usage in Java. For a more thorough overview, we refer the reader to the Java tutorial on exceptions: <https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html>.
 
@@ -63,7 +63,7 @@ If the `find` method encounters a negative array element while searching, it thr
 
 The thrown exception is handled in the `main` method by wrapping the call to `find` in a `try-catch` block. Whenever an exception is thrown within a `try-catch` block, the exception is passed to the `catch` block of the type of the exception that matches the type of the `catch` block. This catch block can then handle the exception to allow the program to continue, or perform cleanup such that the program can exit safely. If none of the catch blocks can handle the exception, it is passed further up the call stack, possibly terminating the program if it is not caught and handled.
 
-## The signals clause
+### The signals clause
 
 The signals clause supported in VerCors is similar to the signals clauses supported in JML ([documented here](https://www.cs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC109)). It is a contract element like `requires` or `ensures`, and declares the postcondition that must hold if an exception is thrown. The declared postcondition holds when the thrown type matches the type stated in the `signals` clause. When an exception is thrown, normal `ensures` postconditions do not hold; instead, only the relevant `signals` clauses apply.
 
@@ -96,7 +96,7 @@ Similar to the `throws` attribute, the `signals` clause can name both checked an
 > [!IMPORTANT]
 > A `signals` clause describes what must hold if an exception is thrown. It does not, by itself, force the implementation to throw whenever the condition becomes true.
 
-### Signals does not guarantee an exception
+#### Signals does not guarantee an exception
 
 A frequently occurring use case is to guarantee that an exception is thrown if a certain condition occurs. This is also how the semantics of the `signals` clause is sometimes misinterpreted. Following that line of thought, one might expect the method `sum` to _always_ throw if one of the arguments equals five. However, this is not the case. The implementation for `pickySum` below demonstrates this. The implementation for `pickySum` also satisfies the contract for `sum`, but clearly `pickySum` does not _always_ throw an exception if one of the arguments equals 5:
 
@@ -149,7 +149,7 @@ int consistentSum(int a, int b) throws Exception {
 
 By ensuring that the method cannot terminate normally if one of the arguments equals 5, it is guaranteed that an exception is thrown when one of the arguments equals 5. This encodes the causal semantics using the reactive semantics supported by VerCors.
 
-#### Exception guarantees
+##### Exception guarantees
 
 Java guarantees that methods only throw checked exceptions if they are explicitly mentioned in the `throws` attribute. Unchecked exceptions can always be thrown.
 
@@ -183,7 +183,7 @@ If this example is checked by VerCors, it will yield an error in the `useSum` me
 
 A way to resolve this would be to catch the `RuntimeException` by wrapping the call to `sum` in a `try-catch` block. However, since catching a `RuntimeException` is bad practice, it is sometimes better to indicate in the contract of `useSum` that `useSum` might also throw a `RuntimeException`. This propagates the responsibility for handling the unchecked exception to the caller.
 
-## The signals_only clause
+### The signals_only clause
 
 The `signals_only` clause from JML ([documented here](https://www.cs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110)) is not supported by VerCors. It guarantees that the only types that will be thrown by the method are the types listed in the `signals_only` clause.
 
@@ -199,7 +199,7 @@ void m() {
 
 Alternatively, the abbreviation of `signals_only` documented in [Section 9.9.5 of the JML reference manual](https://www.cs.ucf.edu/~leavens/JML/jmlrefman/jmlrefman_9.html#SEC110) can also be used to approximate the semantics of `signals_only` in VerCors.
 
-# Goto and labels
+## Goto and labels
 
 PVL has support for `goto` and `label`. They are useful for modelling control flow primitives not yet supported in VerCors. The semantics are standard: when the `goto l` statement is encountered, control flow is immediately transferred to the location indicated by the label `l`. For example, the following program verifies:
 

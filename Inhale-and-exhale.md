@@ -1,5 +1,3 @@
-# Inhale and exhale
-
 The statements `inhale` and `exhale` are low-level proof primitives in VerCors.
 They operate directly on the current proof state rather than expressing ordinary program behaviour.
 

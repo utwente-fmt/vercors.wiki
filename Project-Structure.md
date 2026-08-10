@@ -14,7 +14,7 @@ There are also a few cross-cutting concerns:
 
 * **The origin system** tracks how the frontend parse tree is transformed via COL into a backend language. This means that if a message from the backend mentions a part of the AST in the backend language, it can be translated all the way back to its origin in the frontend input.
 
-# Technical Setup
+## Technical Setup
 
 The VerCors project sources are managed on GitHub, at <https://github.com/utwente-fmt/vercors>. The unstable development branch is `dev`, from where we branch to develop new features and bugfixes. Those with access may push feature branches to the main repository, or create a fork if they prefer. A pull request is then made and reviewed by someone appropriate.
 
@@ -24,28 +24,28 @@ We aim to make a new VerCors release once per month, which is done via a tagged 
 
 VerCors is written in java and scala. Code is accepted in either language, but we encourage you to take the time to learn some Scala - it is much better suited to manipulating ASTs. The build structure is defined in the mill build tool.
 
-# Project Structure
+## Project Structure
 
 _NB: this information quickly becomes out of date as vercors is refactored._
 
-## `/`
+### `/`
 
 * `build.sc` is the root build definition. It configures global plugin options, wires sub-project dependencies, configures run-time build information, denotes external dependencies, configures metadata about the project and configures compiler options.
 * `mill`/`mill.bat` bootstrap and run the build tool Mill.
 *
 
-## `/.github/workflows`
+### `/.github/workflows`
 
 * `scalatest.yml` configures Github Actions to run the test suite
 * `build-wiki-pdf.yml` assembles the Github wiki into a latex-flavoured pdf
 
-## `/bin`
+### `/bin`
 
 Convenience run scripts that compile and then run VerCors. They are helpful because they start up slightly quicker than e.g. `./mill vercors.run`, and VerCors starts in the foreground so pretty-printing is supported.
 
 * `bashComplete` generates a bash command completion script
 
-## `/examples`
+### `/examples`
 
 This directory serves the dual purpose of being an archive of past case studies and competition results, as well as the test suite of VerCors. Files in this directory have a header denoting how they are used in the test suite. Names denoted by "case" or "cases" are collected, where overlapping names are joined together as one test case. Files may occur in more than one "case." "tools" denotes the backend used (silicon by default), "verdict" the expected final result (Pass by default).
 
@@ -57,30 +57,30 @@ This directory serves the dual purpose of being an archive of past case studies 
 * `technical` has no good reason to exist: they should most likely be inline test fixtures.
 * `verifythis` is a [verification competition](https://www.pm.inf.ethz.ch/research/verifythis.html) that takes place every year, this is the archive of our results there.
 
-## `/lib`
+### `/lib`
 
 `.jar` files that VerCors depends on, that cannot be specified as e.g. a maven dependency.
 
-## `/out`
+### `/out`
 
 Output of the mill build tool.
 
-## `/res/<project>`
+### `/res/<project>`
 
 Contains the resources root that is related to `<project>`
 
-## `/res/universal`
+### `/res/universal`
 
 Named universal historically after the [universal plugin](https://www.scala-sbt.org/sbt-native-packager/formats/universal.html), this directory contains files that must be available on the classpath, but must not be packed into a jar (e.g. executables)
 
-## `/res/universal/deps/<platform>`
+### `/res/universal/deps/<platform>`
 
 Files that are specific to `<platform>`, not included on build for other platforms.
 
 * `boogie`: The [boogie program verifier](https://github.com/boogie-org/boogie)
 * `z3`: The [Z3 theorem prover](https://github.com/z3prover/z3)
 
-## `/res/universal/res`
+### `/res/universal/res`
 
 Files that are included on all platforms
 
@@ -91,19 +91,19 @@ Files that are included on all platforms
 * `simplify`: Term rewriting rules for simplifying expressions
 * `systemc/config`: Configuration files for the SystemC component
 
-## `/src/<project>`
+### `/src/<project>`
 
 Source files for the `<project>` project. These may be in any language, such as scala, Java, antlr g4, etc. See also **[⌄Project Structure by Package](#project-structure-by-package)**
 
-## `/test/<project>`
+### `/test/<project>`
 
 Source files for testing the `<project>` project.
 
-## `/tmp`
+### `/tmp`
 
 Contains debug output from VerCors, Viper, Boogie, and Z3 when configured to output it.
 
-## `/util`
+### `/util`
 
 * `editors`: various grammar definitions for text editors (i.e. text highlighting), in various states of disrepair (but still useful)
 * `inheritance`: A plan to implement better inheritance support
@@ -115,7 +115,7 @@ Contains debug output from VerCors, Viper, Boogie, and Z3 when configured to out
 * `stupidUnsatCore`: Removes line from an `smt2` script until the result is no longer `unsat`.
 * `wiki`: Utility script that parses the wiki into `pdf`, `html`, the website navigation menu for `html`, a test suite of the examples.
 
-# Project Structure by Package
+## Project Structure by Package
 
 * `.`: in `colhelper`: Utilities to generate helper classes for the Node definitions, such as rewriters, comparators, subnode recursors, etc.
 * `antlr4`: Grammar definitions.
