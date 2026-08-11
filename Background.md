@@ -68,7 +68,7 @@ int foo(int arg) {
 
 Thus, users must be careful in their choice of assumptions.
 
-> [!Note] Luckily VerCors will warn you that these precondition are contradictory. VerCors will often be able to deduce this, but not always, for instance when the preconditions heavily use [quantifiers](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax-Expressions-&-Quantifiers-in-Annotations#quantifiers) or [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Proof-Brittleness-and-Countermeasures#cause-non-linear-arithmetic).
+> [!Note] Luckily VerCors will warn you that these preconditions are contradictory. VerCors will often be able to deduce this, but not always, for instance when the preconditions heavily use [quantifiers](https://github.com/utwente-fmt/vercors/wiki/Specification-Syntax-Expressions-&-Quantifiers-in-Annotations#quantifiers) or [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Proof-Brittleness-and-Countermeasures#cause-non-linear-arithmetic).
 
 ## Separation Logic
 

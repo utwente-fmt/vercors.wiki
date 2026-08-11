@@ -125,7 +125,7 @@ This artificial example shows how a signals clause should be interpreted: when a
 
 It is _not_ guaranteed that an exception is thrown if a `signals` condition occurs. We call this the "causal" semantics. VerCors does _not_ implement this currently.
 
-If needed, there is a way to model the causal semantics using an additional `ensures` clause. To do this, an `ensures` clause needs to be added that implies `false` when the `signals` condition occurs. For example, `pickySum` can be made consistent as follows:
+If needed, there is a way to model the causal semantics using an additional `ensures` clause that implies `false` when the `signals` condition occurs. For example, `pickySum` can be made consistent as follows:
 
 <!-- standaloneSnip consistentSum
 class C {

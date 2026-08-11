@@ -32,7 +32,7 @@
   * [Frames & Extract](https://github.com/utwente-fmt/vercors/wiki/Frames-&-Extract)
   * [Opaque Functions](https://github.com/utwente-fmt/vercors/wiki/Opaque-Functions)
   * [Unique Types](https://github.com/utwente-fmt/vercors/wiki/Unique-Types)
-* Non Supported Features
+* Unsupported Features
   * [Process Algebra Models](https://github.com/utwente-fmt/vercors/wiki/Process-Algebra-Models)
 * Annex
   * [What does this VerCors error message mean?](https://github.com/utwente-fmt/vercors/wiki/Common-VerCors-error-messages)

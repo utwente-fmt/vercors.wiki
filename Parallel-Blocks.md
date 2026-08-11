@@ -209,7 +209,7 @@ void simPar(int[] a, int[] b, int[] c, int size){
 }
 ```
 
-As we can see we use `parallel` to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where `a`, `b` and `c` are objects included a field `val`:
+As we can see we use `parallel` to define simultaneous parallel blocks. This construction can be used in a situation where we decide to run simultaneous instructions. That means, we do not define threads in the parallel blocks, but the par blocks run simultaneously. Below is an example in this situation where `a`, `b` and `c` are objects with a field `val`:
 
 <!-- test -->
 ```pvl

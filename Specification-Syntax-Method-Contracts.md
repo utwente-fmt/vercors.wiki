@@ -57,8 +57,8 @@ When verifying C programs, function contracts can also be placed on function dec
 <!-- c-example.h -->
 ```C
 // c-example.h
-##ifndef _C_EXAMPLE_H
-##define _C_EXAMPLE_H
+#ifndef _C_EXAMPLE_H
+#define _C_EXAMPLE_H
 
 extern int x;
 

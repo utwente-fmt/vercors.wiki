@@ -2,13 +2,15 @@ This page is to explain what the different error messages in VerCors mean. We tr
 If you have a question about error messages, please add a question to this wiki page.
 If you know the answer to a question asked here, please replace the question with the answer (or with a link to the answer elsewhere on the wiki).
 
+## Error messages
+
 ### AssignmentFailed: insufficient permission
 
 This means you are trying to write to a variable (at the left hand side of an assignment) to which VerCors cannot establish a write-permission. The statement ``assert(Perm(lhs,1));`` in which ``lhs`` is the left hand side of this assignment will fail at this point in your code, but should be provable.
 
 ### Illegal argument count
 
-This is a internal VerCors error, that might be due to a parse-error in your script. We have opened an [issue](https://github.com/utwente-fmt/vercors/issues/125) for this.
+This is an internal VerCors error, that might be due to a parse-error in your script. We have opened an [issue](https://github.com/utwente-fmt/vercors/issues/125) for this.
 
 ### Illegal iteration invariant
 
@@ -37,10 +39,6 @@ In particular, use `ensures` instead of `context`.
 ### Type of left/right argument is Resource rather than Boolean
 
 This is a type error. You are using a symbol like ``&&`` that requires boolean values on both sides. Changing ``&&`` to ``**``, or breaking up your specification into multiple lines might solve the problem for you.
-
-### Verification aborted exceptionally: java.util.concurrent.ExecutionException: java.util.concurrent.ExecutionException: java.util.NoSuchElementException: None.get
-
-See [VerCors crashes when predicates are unfolded](https://github.com/utwente-fmt/vercors/wiki/Predicates#vercors-crashes-when-predicates-are-unfolded).
 
 ### "Not injective", or "resource may not be unique with regards to the quantified variables", or similar
 

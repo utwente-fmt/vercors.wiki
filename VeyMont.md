@@ -107,7 +107,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\endpoint` expression to indicate the endpoint for which the expressions is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a simple inference rule, which allows us to omit the `\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
+Specifically, we add permissions to the constructor of `Store`, and permissions to the precondition of `run`. We use the `\endpoint` expression to indicate the endpoint for which the expression is relevant. The endpoint projection uses this information to decide which endpoint to project an expression to. VeyMont knows a simple inference rule, which allows us to omit the `\endpoint` expressions in some cases. Essentially, whenever the endpoint context is directly inferable from the expression, VeyMont tries to do so. In this case, this shortens the contract to the following:
 
 ```pvl
 choreography Example(int x, int y) {
@@ -150,7 +150,7 @@ choreography Example(int x, int y) {
 }
 ```
 
-This version does not yet verify. VeyMont reports an error on the postcondition of the above choreography, reporting that `alex.v` and `bob.v` might not be negative and positive, respectively. Note that this error is discovered only after the choreography is verified! This shows an interesting aspect of VeyMont: at the choreography level, properties over the transferred values are included in the reasoning of VeyMont. While this is only matters for primitive values like integers, it is occasionally useful for verifying choreographies. Note that, while the generated implementation would not verify, it is not because of a bug: there are simply some annotations missing.
+This version does not yet verify. VeyMont reports an error on the postcondition of the above choreography, reporting that `alex.v` and `bob.v` might not be negative and positive, respectively. Note that this error is discovered only after the choreography is verified! This shows an interesting aspect of VeyMont: at the choreography level, properties over the transferred values are included in the reasoning of VeyMont. While this only matters for primitive values like integers, it is occasionally useful for verifying choreographies. Note that, while the generated implementation would not verify, it is not because of a bug: there are simply some annotations missing.
 
 > In deductive program verification terms, there is a modularity boundary at the communicate statement, in the sense of modular verification. When verifying the choreography, this modularity boundary is transparent. When verifying the implementation, this modularity boundary is opaque. The decision of when and where to draw the modularity boundary is a topic of ongoing research, and might change in future versions of VeyMont.
 

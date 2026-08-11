@@ -49,7 +49,7 @@ __global__ void CUDAAdd(int a[], int b[], int c[]) {
 }
 ```
 
-In both examples, first we should include the header files (i.g., `opencl.h` and `cuda.h`). Next we obtain thread identifiers and then each thread does the computation (lines 16-17 of the OpenCL and 19-20 of the CUDA example). As we can see obtaining the global thread identifiers are different in OpenCL and CUDA.
+In both examples, first we should include the header files (e.g., `opencl.h` and `cuda.h`). Next we obtain thread identifiers and then each thread does the computation (lines 16-17 of the OpenCL and 19-20 of the CUDA example). As we can see obtaining the global thread identifiers is different in OpenCL and CUDA.
 
 In the specification of the methods, we specify read permission for each thread in arrays `a` and `b` and write permission in array `c` as pre- and postcondition. Finally in the last postcondition we specify the result of the methods that each location in array `c` contains the sum of the values in the corresponding locations in arrays `a` and `b`. Note that in the specification we can use the shorthand keyword `\gtid` instead of `get_global_id(0)` and `blockIdx.x * blockDim.x + threadIdx.x` in the tool.
 
@@ -221,7 +221,7 @@ It is possible to `extract` the body of a GPU kernel with the annotation `extrac
 ```opencl
 #include "opencl.h"
 // =================================================================================================
-// This file adapated from the CLBlast project. Author(s):
+// This file adapted from the CLBlast project. Author(s):
 //   Cedric Nugteren <www.cedricnugteren.nl>
 //   Verification support: Lars van den Haak
 //
