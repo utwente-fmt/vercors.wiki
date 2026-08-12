@@ -69,9 +69,9 @@ Sometimes, the annotations themselves might impose overhead. It can be smart to 
 Suppose we want to prove the following fact[^1] about integers.
 
 ```pvl
-  requires x > 0 && a > 0 && n > 0 && x < n && x < a;
-void f(int x, int a, int n) {
-  assert a * x + x < a * n;
+  requires x >=0 && y >= 0 && x < m && y < n;
+void f(int x, int y, int m, int n) {
+  assert n * x + y < m * n;
 }
 ```
 
@@ -86,10 +86,10 @@ When dealing with non-linearity, we suggest using [frame and extract](https://gi
 Additionally, facts that cannot be proven in VerCors can be proven externally and then brought in as an axiom or assumption. Structurally, one could for instance define the following abstract pure function, and call this whenever the specific information is needed.
 
 ```pvl
-  // Proven by Lean with the Int.sub_emod lemma
-  requires x > 0 && a > 0 && n > 0 && x < n && x < a;
-  ensures a * x + x < a * n;
-pure void sub_emod(int x, int a, int n);
+  // Proven by Lean with the Nat.mul_add_lt_mul_of_lt_of_lt lemma
+  requires x >=0 && y >= 0 && x < m && y < n;
+  ensures n * x + y < m * n;
+pure void mul_add_lt_mul_of_lt_of_lt(int x, int y, int m, int n);
 ```
 
-[^1]: See the [Lean lemma](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Int/DivMod/Bootstrap.html#Int.sub_emod) which proves this.
+[^1]: See the [Lean lemma](https://leanprover-community.github.io/mathlib4_docs/Batteries/Data/Nat/Lemmas.html#Nat.mul_add_lt_mul_of_lt_of_lt) which proves this.
