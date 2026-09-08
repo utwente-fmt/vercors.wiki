@@ -304,10 +304,10 @@ Any time that an expression uses the heap to evaluate itself, we look where the 
 
 Now, why is the answer `6006`? This is because the expression `z.f` is evaluated with an old heap, but _not_ with an older value of the variable `z`. Thus: it only counts that `z` aliases the same object as `y` when we enter the assertion. The value for `y.f` at all our heaps are, respectively:
 
-- (1) `y.f == 2`, since we just assigned it
-- (2) `y.f == 2`, since an assignment to `x` has no effect on `y`
-- (3) `y.f == 2`, idem
-- (4) `y.f == 3000`, since we just assigned it
+- (1) `y.f == 3000`, since we just assigned `z.f` this
+- (2) `y.f == 2`, since we just assigned `y.f` this
+- (3) `y.f == 2`, since an assignment to `x` has no effect on `y`
+- (4) `y.f == 2`, idem
 - (5) `y.f == 3000` still, since the heap at (1) is the same heap as at label `d`
 
 > [!NOTE]
