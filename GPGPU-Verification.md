@@ -1,5 +1,8 @@
 This section explains how to verify GPGPU programs in VerCors. The tool supports both OpenCL and CUDA languages. The synchronization feature (i.e., barrier) in these languages is also supported by VerCors. To demonstrate GPGPU verification, we show two examples in both OpenCl and CUDA, one without barrier and the other one with barrier.
 
+## Quantified Kernel Contracts
+Contracts for parallel blocks and GPU kernels are automatically quantified over the parallel threads. For example, writing `context xs[blockIdx.x*blockDim.x + threadIdx.x]` in a CUDA kernel contract results in `context (∀ int blockIdx.x=0..gridDim.x, int threadIdx.x=0..blockDim.x; xs[blockIdx.x*blockDim.x + threadIdx.x]);`. The most reasonable trigger here is `xs[blockIdx.x*blockDim.x + threadIdx.x]`, but this expression needs to be rewritten before it is accepted as a trigger. Read the section on [automatic rewriting of quantifiers]((https://github.com/utwente-fmt/vercors/wiki/Rewriting-Quantifiers)) in VerCors to understand how this happens.
+
 ## OpenCL/CUDA without Barrier
 
 This simple method shows an OpenCL program that adds two arrays and stores the result in another array:
