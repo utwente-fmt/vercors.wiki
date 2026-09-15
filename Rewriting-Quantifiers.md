@@ -74,7 +74,7 @@ Here, `abs` denotes the absolute value.
 
 For more details on this precise procedure, and a machine checked proof, we refer to the paper [Scalable Deductive Verification of Data-Level Parallel Programs](https://doi.org/10.1007/978-3-032-32519-8_5).
 
-> ![Caution] If the pattern is completely general (that is, the `a_i` do not resolve to concrete numbers), VerCors may run into problems with [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Proof-Brittleness-and-Countermeasures#cause-non-linear-arithmetic). This is not due to the rewriting itself; it is because the given pattern is already nonlinear.
+> ![Caution] If the pattern is completely general (that is, the `a_i` do not resolve to concrete numbers), VerCors may run into problems with [non-linear arithmetic](https://github.com/utwente-fmt/vercors/wiki/Proof-Brittleness-and-Countermeasures#cause-non-linear-arithmetic). This is not due to the rewriting itself; it is because the given pattern is already non-linear.
 
 ### Multiple patterns
 
@@ -136,4 +136,4 @@ loop_invariant (∀ int i, int j; 0 <= i && i < 5 && 0<= j && j < n;
 ...
 ```
 
-But remember, that the quantifiers only get triggered on syntactical equivalance. Thus even if `xs[plus(i, mul(j,5))]` is semantically equivalent to `xs[plus(mul(j,5), i)]`, only the latter will trigger the quantifier.
+> ![Caution] Remember that the quantifiers only get triggered on syntactical equivalence. Thus even if `xs[plus(i, mul(j,5))]` is semantically equivalent to `xs[plus(mul(j,5), i)]`, only the latter will trigger the quantifier.
