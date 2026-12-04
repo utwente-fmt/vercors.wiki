@@ -73,7 +73,7 @@ Finally, remember that a contradiction e.g. in the pre-conditions can imply anyt
 While assertions add additional proof obligations, _assumptions_ introduce additional facts that VerCors just takes for granted afterwards, similar to pre-conditions.
 This is done via the keyword `assume`.
 This can be dangerous if the assumptions contradict the actual state of the program:
-<!-- testBlock -->
+<!-- testBlock Fail-->
 ```java
 int x = 2;
 //@ assume x == 1;
@@ -81,12 +81,12 @@ int y = x + 3;
 //@ assert y == 4;
 ```
 
-This snippet verifies, even though the actual value of `y` at the end is 5.
+This snippet would verify, even though the actual value of `y` at the end is 5.
 However, based on the (wrong) assumptions that `x==1` on Line 2, the assertion holds.
-Therefore, **assumptions should be used with caution!**
+Therefore, **assumptions should be used with caution!** 
 
-Nevertheless, assumptions can be useful, e.g. for debugging purposes.
-Also, while still being in the process of verifying the code, it can be useful to assume certain basic facts to prove the bigger picture, and then drill deeper and prove that the assumed facts actually hold.
+Nevertheless, assumptions can be useful, e.g. for debugging purposes. 
+Also, while still being in the process of verifying the code, it can be useful to assume certain basic facts to prove the bigger picture, and then drill deeper and prove that the assumed facts actually hold. By default VerCors performs smoke checks (i.e. sanity checks) which attempt to (but are not guaranteed to!) capture mistakes such as these. You can disable these smoke checks with the flag `--no-smoke-checks`, this allows you to introduce contradictory assumption and it may also reduce verification time for complex inputs.
 
 VerCors also supports a `refute` statement, which is the opposite of `assert`.
 Internally, `refute expr;` is transformed into `assert !(expr);`, i.e. asserting the negation.
