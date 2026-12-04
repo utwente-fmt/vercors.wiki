@@ -83,9 +83,9 @@ int y = x + 3;
 
 This snippet would verify, even though the actual value of `y` at the end is 5.
 However, based on the (wrong) assumptions that `x==1` on Line 2, the assertion holds.
-Therefore, **assumptions should be used with caution!** 
+Therefore, **assumptions should be used with caution!**
 
-Nevertheless, assumptions can be useful, e.g. for debugging purposes. 
+Nevertheless, assumptions can be useful, e.g. for debugging purposes.
 Also, while still being in the process of verifying the code, it can be useful to assume certain basic facts to prove the bigger picture, and then drill deeper and prove that the assumed facts actually hold. By default VerCors performs smoke checks (i.e. sanity checks) which attempt to (but are not guaranteed to!) capture mistakes such as these. You can disable these smoke checks with the flag `--no-smoke-checks`, this allows you to introduce contradictory assumption and it may also reduce verification time for complex inputs.
 
 VerCors also supports a `refute` statement, which is the opposite of `assert`.
