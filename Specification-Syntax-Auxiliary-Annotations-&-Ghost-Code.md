@@ -73,7 +73,7 @@ Finally, remember that a contradiction e.g. in the pre-conditions can imply anyt
 While assertions add additional proof obligations, _assumptions_ introduce additional facts that VerCors just takes for granted afterwards, similar to pre-conditions.
 This is done via the keyword `assume`.
 This can be dangerous if the assumptions contradict the actual state of the program:
-<!-- testBlock Fail-->
+<!-- testBlock FailOnLatest -->
 ```java
 int x = 2;
 //@ assume x == 1;
